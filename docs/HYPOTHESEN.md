@@ -421,4 +421,9 @@ Anlass: Die unabhängige Prüfung V5 meldet, dass `tp.basket` Tage mit weniger a
 - Hypothese: Die Rolling-Forward-Optimierung von H-ID2c (Raster 288 Kombinationen, 12 Monate In-Sample, dann vorwärts) hat auf USDJPY einen Vorteil, der mit Daten nach dem Optimierungsfenster weiterbesteht. Die Neu-Optimierung läuft auf dem Fenster 2025-11-01 bis 2026-11-01, der beste In-Sample-t-Wert (wfo_pick.py) wird als feste Eingabe in v5 gesetzt. v5 bleibt unverändert, Standardwerte für alle anderen Eingaben.
 - Ehrlicher Hinweis: Das In-Sample-Fenster überlappt mit Daten, die schon in H-ID2 und H-ID3 gesehen wurden (USDJPY 2024-11 bis 2026-11). Ein Vorteil in diesem Fenster ist deshalb kein Beleg. Einziger unberührter Test ist das Vorwärtsfenster ab 2026-11-02.
 - Vorwärtsfenster: 2026-11-02 bis 2027-05-01 (6 Monate). Bewertung nur auf diesen Trades, gleiche Regeln wie H-ID2c: R/Trade ≥ 0,10 und t ≥ 2 (Trade-CSV via eval_trades.py). Nächste Neu-Optimierung fällig: 2027-05-01.
+- Nachtrag 2026-11-23, vor jeder Ansicht von Vorwärtsdaten (der Pick war bis dahin nicht berechnet, der Demo-Lauf nie gestartet):
+  - Gegenfall: **verworfen**, wenn am 2027-05-01 R/Trade < 0,10 oder t < 2 (Trade-t aus eval_trades.py). Beides erfüllt = bestanden, nur für dieses eine Fenster.
+  - Monatliche Zwischenstände sind nur beschreibend. Die Eingaben bleiben fest, auch bei schlechtem Zwischenstand.
+  - Pflichtvergleich: Münzwurf-Perzentil (100 Startwerte, `InpDirMode=1`, gleiche Eingaben, gleiches Fenster). Es wird berichtet, ist aber kein zusätzliches Kriterium.
+  - Pick: In-Sample 2025-11-01 bis 2026-11-01, Raster 288 (`GRID_WFO`), höchster In-Sample-t (`wfo_pick.py`), berechnet am 2026-11-23. Danach `deploy/mt5/IG_USDJPY_HID4.set`, Auswertung mit `deploy/mt5/hid4_forward.ps1`.
 - Status: **offen**. Kein Live-Geld, nur MetaQuotes-Demo. Nichts wird gehandelt, bevor der Demo-Lauf vom Nutzer bestätigt ist.

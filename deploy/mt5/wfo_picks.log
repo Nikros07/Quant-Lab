@@ -31,3 +31,4 @@ QL_wfo_xau_2	IS t=1.42	Gewinn=9371	Trades=176	Laeufe=288	InpPreset=0 InpEntry=0 
 QL_wfo_xau_3	IS t=1.12	Gewinn=7884	Trades=175	Laeufe=288	InpPreset=0 InpEntry=0 InpOrMin=30 InpAtrMult=1.5 InpRR=2 InpDayDir=3
 QL_wfo_xau_4	IS t=1.22	Gewinn=11528	Trades=210	Laeufe=288	InpPreset=2 InpEntry=1 InpOrMin=15 InpAtrMult=1.5 InpRR=2 InpDayDir=1
 QL_wfo_xau_5	IS t=1.52	Gewinn=13706	Trades=297	Laeufe=288	InpPreset=0 InpEntry=2 InpOrMin=15 InpAtrMult=1.5 InpRR=1.5 InpDayDir=2
+QL_wfo_jpy_hid4	IS t=2.74	Gewinn=21562	Trades=185	Laeufe=288	InpPreset=2 InpEntry=1 InpOrMin=15 InpAtrMult=2 InpRR=2 InpDayDir=1
