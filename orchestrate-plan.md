@@ -1,6 +1,6 @@
 # Orchestrate-Plan: Quant-Lab – Stand sichern, Prüfstand-Lücken schließen, H-ID4 aufsetzen
 
-Stand: 2026-11-23 · Planer: Opus 5.5 · Status: läuft (freigegeben von Nick am 2026-11-23, inkl. lokaler Commits, kein Push)
+Stand: 2026-11-23 · Planer: Opus 5.5 · Status: fertig (freigegeben von Nick am 2026-11-23, inkl. lokaler Commits, kein Push)
 
 Hauptordner: `C:\Users\spide\Desktop\Projekte\Quant-Lab`
 Worktrees: `C:\Users\spide\Desktop\Projekte\_wt\ql-<ID>` auf Branch `orch/<ID>`. Der Planer legt sie an. Jeder Worker arbeitet nur in seinem eigenen Worktree.
@@ -49,13 +49,13 @@ Jede Datei kommt nur in einer Zeile vor.
 | ID | Wer | Aufwand | Größe | Welle | Dateien (nur diese) | Status |
 |---|---|---|---|---|---|---|
 | P0 | Planer | – | S | 0 | `deploy/mt5/IG_v6_EA.mq5` (neu), `deploy/tradingview/TrendFilter_MA12_Dashboard.pine`, Basis-Commit, Worktrees | geprüft |
-| A1 | sonnet | low | M | 1 | `tests/test_calendar.py`, `tests/test_halloween_nov_apr_equity.py`, `tests/test_halloween_nov_apr_equity_etf.py` (neu), `tests/test_country_value_cape_faber_proxy.py`, `tests/test_h13_ratchet_stop.py` | läuft |
-| A2 | haiku | medium | M | 1 | `qlab/trials.py` (neu), `tests/test_trials.py` (neu) | läuft |
-| P1 | Planer | – | S | 1 (parallel) | `qlab/engine.py`, `tests/test_engine.py` | offen |
-| P3 | Planer | – | M | 1 (parallel) | `deploy/mt5/IG_USDJPY_HID4.set` (neu), `deploy/mt5/hid4_forward.ps1` (neu), `deploy/mt5/wfo_picks.log`, `results/H-ID4_*` (neu), `docs/HYPOTHESEN.md` | offen |
-| P2 | Planer | – | S | nach Merge A2 | `scripts/run_all.py`, `results/trials_ledger.csv` (neu) | offen |
-| A3 | haiku | medium | M | 2 | `README.md`, `docs/ROADMAP.md`, `docs/LOGBUCH.md`, `docs/audits/UEBERSICHT.md` | offen |
-| P4 | Planer | – | S | Ende | Merges, Gesamtabnahme, Worktrees entfernen | offen |
+| A1 | sonnet | low | M | 1 | `tests/test_calendar.py`, `tests/test_halloween_nov_apr_equity.py`, `tests/test_halloween_nov_apr_equity_etf.py` (neu), `tests/test_country_value_cape_faber_proxy.py`, `tests/test_h13_ratchet_stop.py` | geprüft |
+| A2 | haiku | medium | M | 1 | `qlab/trials.py` (neu), `tests/test_trials.py` (neu) | geprüft |
+| P1 | Planer | – | S | 1 (parallel) | `qlab/engine.py`, `tests/test_engine.py` | geprüft |
+| P3 | Planer | – | M | 1 (parallel) | `deploy/mt5/IG_USDJPY_HID4.set` (neu), `deploy/mt5/hid4_forward.ps1` (neu), `deploy/mt5/wfo_picks.log`, `results/H-ID4_*` (neu), `docs/HYPOTHESEN.md` | geprüft |
+| P2 | Planer | – | S | nach Merge A2 | `scripts/run_all.py`, `results/trials_ledger.csv` (neu) | geprüft |
+| A3 | haiku | medium | M | 2 | `README.md`, `docs/ROADMAP.md`, `docs/LOGBUCH.md`, `docs/audits/UEBERSICHT.md` | geprüft |
+| P4 | Planer | – | S | Ende | Merges, Gesamtabnahme, Worktrees entfernen | geprüft |
 
 Status: offen → läuft → geprüft (oder: nachbessern, hochgestuft, blockiert).
 
@@ -189,14 +189,14 @@ Wegen Regel 3 gilt diese Reihenfolge: erst festlegen, dann Vorwärtsdaten ansehe
      - Danach den Block FAKTEN-LOGBUCH als neuen Eintrag direkt nach Zeile 3 einfügen, über `## 2026-11-17`.
   4. `docs/audits/UEBERSICHT.md`: an die Punkte 1, 5 und 7 der Liste „Schwächen des Prüfstands“ je den Vermerk aus FAKTEN-AUDIT anhängen.
 - **FAKTEN-README** (`<…>` trägt der Planer vor Welle 2 ein):
-  - Zeile 44: `| `tests/` | über 1 000 Tests |` wird zu `| `tests/` | <N> Tests (pytest, Stand 2026-11-23) |`.
+  - Zeile 44: `| `tests/` | über 1 000 Tests |` wird zu `| `tests/` | 1206 Tests (pytest, Stand 2026-11-23) |`.
   - Zeile 67: Der ganze Satz wird zu: `- Alle Pine-Dateien in `deploy/tradingview/` sind mit dem TradingView-Compiler geprüft: 0 Fehler (2026-11-23, Werkzeug `deploy/tradingview/tools/`). Auf dem Chart bestätigt sind nur TrendFilter v1.1 (2026-10-20) und Intraday Guide v5 Lite. Der MT5-EA lief nur im Strategietester und im Demokonto.`
   - Neuer Abschnitt `## Intraday (TradingView + MT5)` vor dem letzten Abschnitt der Datei:
     - Indikator `deploy/tradingview/Intraday_Guide_v5_Full.pine` und `_Lite.pine` (v5.1): Filter- und Risiko-Hilfe für Prop-Konten. Anleitung: `deploy/tradingview/Intraday_Guide_ANLEITUNG.md`.
     - EAs: `deploy/mt5/IG_v5_Full_EA.mq5`, `deploy/mt5/IG_v6_EA.mq5`, Prop-Simulation `deploy/mt5/IG_PropMC.mq5`.
     - Ergebnis: H-ID1 bis H-ID3 verworfen. Über 2015–2026 auf 7 Märkten etwa −0,07 R je Trade nach Kosten. Die Signale haben keinen belegten Vorteil.
-    - Offen: H-ID4, USDJPY-Vorwärtstest 2026-11-02 bis 2027-05-01. Auswertung mit `deploy/mt5/hid4_forward.ps1`. Erster Stand: <P3-Fakt>.
-    - Demo-Start, nur Nick: <P3-Kurzanleitung>.
+    - Offen: H-ID4, USDJPY-Vorwärtstest 2026-11-02 bis 2027-05-01. Auswertung mit `deploy/mt5/hid4_forward.ps1`. Erster Stand: bis 2026-11-23 10 Trades, −0,17 R/Trade, t −0,47 (nur Zwischenstand, Bewertung erst am 2027-05-01).
+    - Demo-Start, nur Nick: In MT5 einen USDJPY-M5-Chart öffnen, `IG_v5_Full_EA` darauf ziehen, die Eingaben aus `deploy/mt5/IG_USDJPY_HID4.set` laden, Algo-Trading nur auf dem Demo-Konto erlauben. Einmal im Monat `deploy/mt5/hid4_forward.ps1` laufen lassen.
 - **FAKTEN-ROADMAP** (wörtlich einfügen):
   ```
   ## Stand 2026-11-23
@@ -210,8 +210,21 @@ Wegen Regel 3 gilt diese Reihenfolge: erst festlegen, dann Vorwärtsdaten ansehe
   - Phase 7 – offen.
   - Entscheidungen: (1) Startkapital offen. (2) Märkte: MT5 (CFD) und TradingView, Prediction Markets nicht verfolgt. (3) Name und Repo: Quant-Lab, privates Repo `Nikros07/Quant-Lab` (2026-10-26). (4) Risiko: Nick nannte max. etwa 20 % Verlust (2026-10-23). (5) Zeit pro Woche offen.
   ```
-- **FAKTEN-LOGBUCH:** `<trägt der Planer vor Welle 2 ein: Basis-Commit, Worktrees, P0, P1, P2, P3, A1, A2 mit Zahlen>`
-- **FAKTEN-AUDIT:** `<trägt der Planer vor Welle 2 ein, je ein Vermerk „(behoben 2026-11-23: …)“ für Punkt 1, 5 und 7>`
+- **FAKTEN-LOGBUCH** (wörtlich als neuen Eintrag einfügen):
+  ```
+  ## 2026-11-23 — Orchestrate-Runde: Stand gesichert, Prüfstand-Lücken geschlossen, H-ID4 aufgesetzt
+  - Basis-Commit `7766585` (lokal, kein Push) mit allen seit 2026-10-29 offenen Dateien (Intraday Guide v4/v5.1, IG-EAs v5/v6, MT5-Werkzeuge, H-ID1–H-ID4, research/intraday). Jeder Agent arbeitete in einem eigenen Git-Worktree (`Projekte/_wt/ql-<ID>`); übernommen wurde erst nach Prüfung per Merge.
+  - Pine: alle 7 TrendFilter-Dateien mit dem TradingView-Compiler geprüft, 0 Fehler (vorher als „nie kompiliert“ geführt). Dashboard: 17 Inline-Warnungen behoben, jetzt 0/0. Werkzeug für den Check ohne Konto: `deploy/tradingview/tools/`.
+  - Tests geschärft (A1): `or True` und andere immer-wahre Bedingungen in 4 Testdateien durch exakte, hergeleitete Erwartungen ersetzt; neue Testdatei für `halloween_nov_apr_equity_etf`. Der Code weicht nirgends von seiner Doku ab.
+  - Versuchs-Register (A2, P2): `qlab/trials.py`, `results/trials_ledger.csv`. `scripts/run_all.py` trägt jeden Lauf ein, der Deflated Sharpe zählt jetzt projektweit. 113 Einträge nach dem Audit-Lauf `audited_2026-11-23`. DSR `trend_ma12_us_equity_cash_etf`: 0,682 (107 Versuche, alter Lauf) → 0,686 (neuer Lauf). Die Versuche aus Einzelskripten (H5–H21 usw., README: insgesamt ca. 137) sind noch nicht nachgetragen, die Versuchszahl ist also eher zu niedrig.
+  - Engine (P1): Das Zielgewicht gilt jetzt nach Kosten (vorher Gewicht 1,001 nach vollem Kauf, in allen Ausführungsarten). H6-Korb vorher/nachher: CAGR 7,30 % gleich, MaxDD −14,76 % → −14,75 %, Buy&Hold −47,13 % → −47,09 %, Urteile unverändert. Wesentlich ist der Fix nur bei hohen Kosten mit Long-Short (Brutto 2): `wml_volscaled_ff:static_w1` (330 bp je Seite) CAGR −2,28 % → +0,11 % auf denselben Daten, weil die alte Engine das Gewicht bis 11 aufschaukelte; Urteil unverändert (kein Vorteil). Vergleich aller Läufe: `results/engine_fix_2026-11-23.csv` (`scripts/check_engine_fix.py`). Andere Abweichungen des neuen Audit-Laufs zum Oktober-Lauf kommen aus aktualisierten Daten (z. B. `nagel_vix_gated_sector_etf_reversal:vix_20` Sharpe −0,12, Engine-Anteil 0).
+  - H-ID4 (P3): Abbruchregel vor jeder Ansicht von Vorwärtsdaten nachgetragen und committet (`6acf9fb`). Pick auf In-Sample 2025-11-01 bis 2026-11-01 (288 Läufe): InpPreset=2, InpEntry=1, InpOrMin=15, InpAtrMult=2, InpRR=2, InpDayDir=1, In-Sample t = 2,74 (185 Trades). Zur Einordnung: Das Maximum von 288 unabhängigen Zufallsläufen liegt im Mittel bei t ≈ 2,9; der In-Sample-Wert ist also kein Hinweis auf einen Vorteil. Erster Zwischenstand 2026-11-02 bis 2026-11-23 (nur beschreibend): 10 Trades, −0,17 R/Trade, t −0,47, Münzwurf: Netto besser als 25 von 100. Wiederholen mit `deploy/mt5/hid4_forward.ps1`; Demo-Chart mit `deploy/mt5/IG_USDJPY_HID4.set`, Start nur durch Nick.
+  - Tests: 1206 passed, auch mit `-W error`.
+  ```
+- **FAKTEN-AUDIT** (je an das Ende des Punkts anhängen):
+  - Punkt 1: ` **(Behoben 2026-11-23:** Versuchs-Register `qlab/trials.py` → `results/trials_ledger.csv`, `scripts/run_all.py` zählt projektweit. Versuche aus Einzelskripten noch nicht nachgetragen.)`
+  - Punkt 5: ` **(Behoben 2026-11-23:** Zielgewicht gilt nach Kosten, Test `test_full_buy_has_no_cost_leverage`. H6 ändert sich um höchstens 0,04 Prozentpunkte; wesentlich nur bei hohen Kosten mit Long-Short, siehe `results/engine_fix_2026-11-23.csv`.)`
+  - Punkt 7: ` **(Behoben 2026-11-23:** exakte Erwartungen in test_calendar, test_halloween_nov_apr_equity, test_country_value_cape_faber_proxy und test_h13_ratchet_stop; neue Datei test_halloween_nov_apr_equity_etf.py.)`
 - **Nicht tun:** Nur die genannten Stellen ändern, keine Zahlen erfinden, keine Häkchen setzen.
 - **Fertig, wenn:**
   - `git diff --stat` zeigt nur diese 4 Dateien.
@@ -246,3 +259,6 @@ Die Ersparnis liegt unter der 25-%-Schwelle, weil die Rechenkerne laut Tabu-List
 ## Protokoll
 
 - 2026-11-23 Planung: Steckbrief per Haiku. Tests 1162 passed, normal und mit `-W error`. Pine-Check aller 7 TrendFilter-Dateien: 0 Fehler, Dashboard 17 Warnungen. Werkzeug `deploy/tradingview/tools/` angelegt, `.gitignore` um `tools/_send/` ergänzt, `launch.json`-Eintrag `pine-send` zeigt auf `tools/_send`.
+- 2026-11-23 Welle 1: A1 (Sonnet) 129 passed, A2 (Haiku) 6 passed, Dateigrenzen sauber, gemergt. P1 Engine-Fix, P2 Register (113 Einträge), P3 Pick + erster Zwischenstand. Volle Suite 1206 passed (-W error). Agent-Tokens laut Meldung: A1 114 Tsd., A2 89 Tsd.
+- 2026-11-23 Welle 2: A3 (Haiku) 4 Dateien, Prüfbefehle grün, gemergt; README Zeile 48 vom Planer nachgezogen. Agent-Tokens A3 133 Tsd.
+- 2026-11-23 Abschluss: Engine-Vergleich aller 113 Läufe (`scripts/check_engine_fix.py`): nur `wml_volscaled_ff:static_w1` wesentlich (+2,39 Pp CAGR), sonst ≤ 0,042 Pp. Gesamtabnahme: pytest -W error 1206 passed; 10 Pine-Dateien 0 Fehler/0 Warnungen; Worktrees entfernt. Kein Push.

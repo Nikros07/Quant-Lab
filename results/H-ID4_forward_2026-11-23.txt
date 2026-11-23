@@ -1,0 +1,6 @@
+H-ID4 Vorwaertstest USDJPY (IG_v5_Full_EA, M5, 1-Minuten-OHLC), Fenster 2026.11.02 bis 2026.11.23
+Pick (fest seit 2026-11-23): InpPreset=2 InpEntry=1 InpOrMin=15 InpAtrMult=2 InpRR=2 InpDayDir=1
+Trades 10 | R/Trade -0.174 | t -0.47 | Trefferquote 40% | Netto -871 USD | MaxDD -2.0 R
+Muenzwurf (100 Startwerte): Netto besser als 25 von 100 | t-Vergleich erst ab 30 Trades
+Regel 1 R/Trade >= 0,10: nein | Regel 2 t >= 2: nein
+Status: Zwischenstand, nur beschreibend. Bewertung erst am 2027.05.01; Eingaben bleiben fest.
