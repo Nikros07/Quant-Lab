@@ -301,7 +301,9 @@ def test_too_few_candidates_gives_no_signal_not_cash():
     assert len(w3) > 0
     for _, row in w3.iterrows():
         assert (row > 0).sum() == 1 and row.sum() == pytest.approx(1.0)
-        assert row["SPY"] == pytest.approx(1.0) or row["EWC"] == pytest.approx(1.0)   # langsamste Wachstumsreihe
+        # SPY und EWC wachsen gleich langsam (kleinster RP); Gleichstand wird alphabetisch nach Ticker entschieden
+        # (Regel im Modulkopf) -> EWC kommt vor SPY.
+        assert row["EWC"] == pytest.approx(1.0)
 
 
 # --------------------------------------------------------------------------------------

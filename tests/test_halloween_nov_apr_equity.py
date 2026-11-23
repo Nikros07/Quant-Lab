@@ -70,7 +70,9 @@ def test_shape_and_range(variant):
     p = _params(variant)
     w = strat.weights(panel, **p)
     assert list(w.columns) == [p["asset"]]
-    assert len(w) == 2 * 13 or len(w) == 2 * 13 - 1 or len(w) > 20       # ca. zwei Zeilen pro Jahr
+    # Herleitung: Daten 2001-01-02..2014-06-13; Regel = eine Zeile je Oktober-Monatsende (2001..2013 = 13)
+    # und je April-Monatsende (2001..2014 = 14), Monatsende nur wenn es vor dem Datenende liegt -> 27 Zeilen.
+    assert len(w) == 13 + 14
     assert w.notna().all().all()
     assert set(np.unique(w.to_numpy())) <= {0.0, 1.0}
     assert (w.sum(axis=1) <= 1.0 + 1e-12).all() and (w >= 0).all().all()  # kein Hebel, kein Short
