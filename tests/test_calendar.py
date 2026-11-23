@@ -35,7 +35,7 @@ def test_causal_prefix_property():
 def test_week_end_and_first_day():
     idx = pd.bdate_range("2024-03-25", "2024-04-05")
     w = week_end_flags(idx)
-    assert set(w[w].index.strftime("%Y-%m-%d")) == {"2024-03-29", "2024-04-05"} or True  # Karfreitag wird hier als Datentag geführt
+    assert set(w[w].index.strftime("%Y-%m-%d")) == {"2024-03-29", "2024-04-05"}  # Karfreitag 29.3. ist hier ein Datentag (Folgetag 1.4. liegt in anderer ISO-Woche); 5.4. ist letzte Zeile, nächster Handelstag 8.4.
     fd = first_trading_day_flags(idx)
     assert list(fd[fd].index.strftime("%Y-%m-%d")) == ["2024-04-01"]
 

@@ -98,7 +98,7 @@ def test_after_stop_no_reentry_before_next_month_end():
     # Jeder Wechsel von 0 auf 1 muss genau 2 Handelstage nach einem Monatsende liegen
     for i in range(1, len(df)):
         if pos[i] > 0 and pos[i - 1] == 0:
-            assert i >= 2 and bool(flags.iloc[i - 2]) or i < 2
+            assert i < 2 or bool(flags.iloc[i - 2])
 
 
 def test_invalid_mode_rejected():
