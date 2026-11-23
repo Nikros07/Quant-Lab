@@ -7,6 +7,10 @@ Jede Variante steht nur einmal drin: ein doppelter Eintrag wird nicht geschriebe
 
 Die Datei liegt standardmäßig unter results/trials_ledger.csv. Dieses Modul rechnet keine
 Deflated Sharpe, es liefert nur Anzahl und Streuung der Sharpe-Werte.
+
+Spalte sharpe: Tages-Sharpe, nicht annualisiert (qlab.metrics.sharpe_daily), so wie
+qlab.stats.deflated_sharpe Versuchszahl und Streuung erwartet. scripts/run_all.py trägt
+jeden Lauf unter der Hypothese "run_all" ein (seit 2026-11-23).
 """
 from __future__ import annotations
 

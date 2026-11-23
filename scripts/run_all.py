@@ -23,7 +23,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from qlab import controls, metrics, stats  # noqa: E402
+from qlab import controls, metrics, stats, trials  # noqa: E402
 from qlab.data import Panel, french, load_panel, panel_from_returns, risk_free_daily  # noqa: E402
 from qlab.engine import CostModel, TaxModel, check_causality, run_backtest  # noqa: E402
 from strategies._registry import discover  # noqa: E402
@@ -81,6 +81,8 @@ def main():
     ap.add_argument("--tag", default="")
     ap.add_argument("--skip-causality", action="store_true")
     ap.add_argument("--n-boot", type=int, default=1000)
+    ap.add_argument("--no-ledger", action="store_true",
+                    help="Läufe NICHT ins Versuchs-Register results/trials_ledger.csv eintragen (nur für Rauchtests)")
     args = ap.parse_args()
 
     tag = args.tag or ("final" if args.final else "is")
@@ -144,11 +146,24 @@ def main():
         print("Keine Läufe.")
         return
 
-    # Mehrfachtest-Maß: alle Läufe (inkl. Varianten) zählen als Versuche
-    sr_all = np.array([metrics.sharpe_daily(r["res"].ret.loc[r["first"]:], r["res"].rf.loc[r["first"]:]) for r in runs])
+    # Mehrfachtest-Maß (Audit-Schwäche 1, behoben 2026-11-23): Versuche zählen projektweit, nicht nur in diesem Aufruf.
+    # Jeder Lauf kommt ins Versuchs-Register results/trials_ledger.csv (Tages-Sharpe, nicht annualisiert). Eine schon
+    # eingetragene Strategie/Variante zählt nicht doppelt, auch nicht mit anderem Tag, Kosten-Multiplikator oder exec.
+    sr_runs = [metrics.sharpe_daily(r["res"].ret.loc[r["first"]:], r["res"].rf.loc[r["first"]:]) for r in runs]
+    if not args.no_ledger:
+        for r, sr in zip(runs, sr_runs):
+            if np.isfinite(sr):
+                trials.record_trial("run_all", r["id"], r["variant"], float(sr),
+                                    int(len(r["res"].ret.loc[r["first"]:])), f"run_all {tag}")
+    sr_all = np.array(sr_runs)
     sr_all = sr_all[np.isfinite(sr_all)]
-    n_trials = len(runs)
-    var_sr = float(np.var(sr_all, ddof=1)) if len(sr_all) > 2 else 1e-4
+    n_reg = trials.n_trials()
+    n_trials = max(len(runs), n_reg)
+    var_reg = trials.sharpe_variance()
+    if n_reg > 2 and np.isfinite(var_reg):
+        var_sr = var_reg          # Streuung über alle registrierten Versuche
+    else:
+        var_sr = float(np.var(sr_all, ddof=1)) if len(sr_all) > 2 else 1e-4
 
     rows = []
     for r in runs:
@@ -208,7 +223,7 @@ def main():
     # Berichte
     md = []
     md.append(f"# Backtest-Ergebnis `{tag}` (bis {end or 'heute'}, Ausführung: {args.exec}, Kosten ×{args.cost_mult})\n")
-    md.append(f"Läufe: **{n_trials}** (inkl. Varianten, alle zählen als Versuche für den Deflated Sharpe). "
+    md.append(f"Läufe in diesem Aufruf: {len(runs)}. Versuche für den Deflated Sharpe (projektweit, Versuchs-Register): **{n_trials}**. "
               f"Streuung der Tages-Sharpe über alle Läufe: {var_sr:.2e}. "
               f"PBO (gemeinsames Fenster ab {COMMON_START}, {pbo.get('n_strategies', 0)} Läufe): **{fmt_num(pbo.get('pbo'))}**.\n")
     md.append("Kosten sind enthalten (5 bps pro Seite Standard), Steuern NICHT. Benchmarks: SPY Buy&Hold, 60/40 (SPY/IEF).\n")
