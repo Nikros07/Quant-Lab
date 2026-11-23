@@ -26,12 +26,12 @@ Alle Zahlen: bis 2022-12-31, nach Kosten, vor Steuer, Ausführung Eröffnung Fol
 - Die Auswahl der Strategie bleibt damit beim Trendfilter MA12 (halber Drawdown, Rendite ≈ Markt).
 
 ## Schwächen des Prüfstands (aus den Audits, noch nicht behoben)
-1. **(teilweise behoben durch den Gesamtlauf `audited_all`, 107 Läufe)** **Deflated Sharpe zählt nur die Läufe eines Aufrufs** (2–4 statt aller Projektversuche): bei Einzel-`--ids`-Läufen unbrauchbar hoch (1,000). Nur der Sammellauf `audited` mit allen 54 Läufen ist belastbar.
+1. **(teilweise behoben durch den Gesamtlauf `audited_all`, 107 Läufe)** **Deflated Sharpe zählt nur die Läufe eines Aufrufs** (2–4 statt aller Projektversuche): bei Einzel-`--ids`-Läufen unbrauchbar hoch (1,000). Nur der Sammellauf `audited` mit allen 54 Läufen ist belastbar. **(Behoben 2026-11-23:** Versuchs-Register `qlab/trials.py` → `results/trials_ledger.csv`, `scripts/run_all.py` zählt projektweit. Versuche aus Einzelskripten noch nicht nachgetragen.)
 2. **Abbruchkriterien der Spezifikationen werden vom Harness nicht berechnet** (exposure-gematchte Zufalls-Einstiege, 1/N-Kontrolle, beta-gematchter Mix, Alpha-t). Einige wurden in den Audits ad hoc nachgerechnet (siehe Berichte).
 3. **Ausführungsart:** Harness-Standard `open`; Spezifikationen verlangen teils Folgeschluss. Beide Läufe ausweisen.
 4. **Kalender vor 1990:** Feiertage sind erst ab 1990 hinterlegt, Samstagshandel vor 1952 ist nicht modelliert. Die Monatsend-Flags innerhalb der Daten kommen aus dem Datenindex (nur Datumsinformation, kein Kurs); der Kausalitätstest ist für Daten vor 1990 nicht aussagekräftig (11 von 144 dichten Schnitten 1955–57 schlugen fehl, Vollstichprobe unberührt; 0 Verstöße bei 782 dichten Schnitten 1990–2022).
-5. **Engine:** nach einem vollen Kauf mit `close_next` liegt das Gewicht kostenbedingt bei 1,001 (kleiner, ungewollter Hebel).
+5. **Engine:** nach einem vollen Kauf mit `close_next` liegt das Gewicht kostenbedingt bei 1,001 (kleiner, ungewollter Hebel). **(Behoben 2026-11-23:** Zielgewicht gilt nach Kosten, Test `test_full_buy_has_no_cost_leverage`. H6 ändert sich um höchstens 0,04 Prozentpunkte; wesentlich nur bei hohen Kosten mit Long-Short, siehe `results/engine_fix_2026-11-23.csv`.)
 6. **Berichts-Kopfzeilen** zeigen die SPY-Kennzahlen der Vollperiode, auch wenn das Strategiefenster kürzer ist.
-7. **Schwache Tests** (Disjunktionen, die immer wahr sind) in `test_halloween_nov_apr_equity.py` und einigen anderen; `halloween_nov_apr_equity_etf` hat keine eigene Testdatei.
+7. **Schwache Tests** (Disjunktionen, die immer wahr sind) in `test_halloween_nov_apr_equity.py` und einigen anderen; `halloween_nov_apr_equity_etf` hat keine eigene Testdatei. **(Behoben 2026-11-23:** exakte Erwartungen in test_calendar, test_halloween_nov_apr_equity, test_country_value_cape_faber_proxy und test_h13_ratchet_stop; neue Datei test_halloween_nov_apr_equity_etf.py.)
 
 Einzelberichte: `docs/audits/<id>.md`. Wegwerf-Skripte und Logs: `docs/audits/_tmp/`.
