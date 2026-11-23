@@ -2,6 +2,15 @@
 
 Chronologisch, neueste oben. Jeder Eintrag: was gemacht, was gemessen, was daraus folgt (auch Negatives).
 
+## 2026-11-23 — Orchestrate-Runde: Stand gesichert, Prüfstand-Lücken geschlossen, H-ID4 aufgesetzt
+- Basis-Commit `7766585` (lokal, kein Push) mit allen seit 2026-10-29 offenen Dateien (Intraday Guide v4/v5.1, IG-EAs v5/v6, MT5-Werkzeuge, H-ID1–H-ID4, research/intraday). Jeder Agent arbeitete in einem eigenen Git-Worktree (`Projekte/_wt/ql-<ID>`); übernommen wurde erst nach Prüfung per Merge.
+- Pine: alle 7 TrendFilter-Dateien mit dem TradingView-Compiler geprüft, 0 Fehler (vorher als „nie kompiliert“ geführt). Dashboard: 17 Inline-Warnungen behoben, jetzt 0/0. Werkzeug für den Check ohne Konto: `deploy/tradingview/tools/`.
+- Tests geschärft (A1): `or True` und andere immer-wahre Bedingungen in 4 Testdateien durch exakte, hergeleitete Erwartungen ersetzt; neue Testdatei für `halloween_nov_apr_equity_etf`. Der Code weicht nirgends von seiner Doku ab.
+- Versuchs-Register (A2, P2): `qlab/trials.py`, `results/trials_ledger.csv`. `scripts/run_all.py` trägt jeden Lauf ein, der Deflated Sharpe zählt jetzt projektweit. 113 Einträge nach dem Audit-Lauf `audited_2026-11-23`. DSR `trend_ma12_us_equity_cash_etf`: 0,682 (107 Versuche, alter Lauf) → 0,686 (neuer Lauf). Die Versuche aus Einzelskripten (H5–H21 usw., README: insgesamt ca. 137) sind noch nicht nachgetragen, die Versuchszahl ist also eher zu niedrig.
+- Engine (P1): Das Zielgewicht gilt jetzt nach Kosten (vorher Gewicht 1,001 nach vollem Kauf, in allen Ausführungsarten). H6-Korb vorher/nachher: CAGR 7,30 % gleich, MaxDD −14,76 % → −14,75 %, Buy&Hold −47,13 % → −47,09 %, Urteile unverändert. Wesentlich ist der Fix nur bei hohen Kosten mit Long-Short (Brutto 2): `wml_volscaled_ff:static_w1` (330 bp je Seite) CAGR −2,28 % → +0,11 % auf denselben Daten, weil die alte Engine das Gewicht bis 11 aufschaukelte; Urteil unverändert (kein Vorteil). Vergleich aller Läufe: `results/engine_fix_2026-11-23.csv` (`scripts/check_engine_fix.py`). Andere Abweichungen des neuen Audit-Laufs zum Oktober-Lauf kommen aus aktualisierten Daten (z. B. `nagel_vix_gated_sector_etf_reversal:vix_20` Sharpe −0,12, Engine-Anteil 0).
+- H-ID4 (P3): Abbruchregel vor jeder Ansicht von Vorwärtsdaten nachgetragen und committet (`6acf9fb`). Pick auf In-Sample 2025-11-01 bis 2026-11-01 (288 Läufe): InpPreset=2, InpEntry=1, InpOrMin=15, InpAtrMult=2, InpRR=2, InpDayDir=1, In-Sample t = 2,74 (185 Trades). Zur Einordnung: Das Maximum von 288 unabhängigen Zufallsläufen liegt im Mittel bei t ≈ 2,9; der In-Sample-Wert ist also kein Hinweis auf einen Vorteil. Erster Zwischenstand 2026-11-02 bis 2026-11-23 (nur beschreibend): 10 Trades, −0,17 R/Trade, t −0,47, Münzwurf: Netto besser als 25 von 100. Wiederholen mit `deploy/mt5/hid4_forward.ps1`; Demo-Chart mit `deploy/mt5/IG_USDJPY_HID4.set`, Start nur durch Nick.
+- Tests: 1206 passed, auch mit `-W error`.
+
 ## 2026-11-17 - Intraday Guide v5.1: Full verbessert
 - Gebaut: 13 Korrekturen in `Intraday_Guide_v5_Full.pine` (News-Logik, Tagescheck, Datum vor dem Open, Noise-Band, Pullback-Fenster, 1-h-Trend, Trend-Fallback, Chartart-Filter u. a.). Dazu Session-Marken, Beschriftung ohne Überlappung, Chart-Farben, Tabellenposition und Wochenend-Fix.
 - Sicherung: `Intraday_Guide_v5_Full.pine.bak_v50` (Original vor der Änderung). Lite und die übrigen Dateien unverändert.
@@ -9,6 +18,16 @@ Chronologisch, neueste oben. Jeder Eintrag: was gemacht, was gemessen, was darau
 - Runde 2 nach Nicks Chart-Screenshot (EURUSD 5m): Markt automatisch nach Symbol (Forex/Gold → London, DAX → Berlin, US-Indizes → New York), Geldwert je Punkt automatisch (Forex 100000, Gold 100, Silber 5000) mit Warnung bei falschem Eintrag oder über 50 Lots, Eingaben und Plot-Werte nicht mehr in Legende/Preisachse, Zeitzonen als Auswahlliste. Ursache im Screenshot: Lite stand auf DAX mit Geldwert 100 (Gold-Wert) → 6069 Lots; Full auf US-Indizes ohne Geldwert. Erneut kompiliert: beide 0/0. Sicherungen `*.bak_v51r1`.
 - Nicht geprüft: Laufzeitverhalten auf dem echten Chart (Laufzeitfehler, Optik der Cluster-Labels). Folgt durch Nick.
 - Anleitung aktualisiert: v5.1-Abschnitt, Hinweis auf den MT5-Backtest 2015–2026 (7 Märkte, kein Vorteil nach Kosten).
+
+## 2026-11-10 — H-ID3: IG v6 Langzeit-Test (Sweep, Volumen, ADR, Marken)
+- Gebaut: IG_v6_EA.mq5 (v5 plus vier einzeln schaltbare Funktionen, alle standardmaessig AUS), Tooling make_ini_v6.py, un_v6.ps1, eval_v6.py, Gesamtlauf un_v6_tests.ps1. Kompiliert 0 errors.
+- Fix am Werkzeug: make_ini_v6.py kannte das Schluesselwort long nicht (haette abgestuerzt). Ergaenzt: Einlage 1.000.000 USD, InpAcct=100000.
+- Paritaet: v5 und v6 mit Standardwerten liefern identische Trade-Datei (446 Trades, −0,089 R). Test freigegeben.
+- In-Sample 2015–2022, 7 Maerkte: alle Varianten negativ. Kandidat f4 (Marken als Hindernis), R/Trade −0,069, t −5,52. Keine Kombination.
+- Out-of-Sample 2022–2026: Basis −0,054 R/Trade, Kandidat −0,063 R/Trade, t −4,26. USDJPY Kandidat −0,003 R/Trade.
+- US500 fehlt: Tester haengt beim Laden der Tickdaten ab 2017 (>20 Min je Lauf, zwei Versuche). Als fehlend gemeldet.
+- Urteil H-ID3: **verworfen**. Die Filter nehmen Trades weg, die Basis ist auf allen Maerkten leicht negativ.
+- Naechster Schritt: keine Nachbesserung auf denselben Daten. Ergebnis in HYPOTHESEN.md H-ID3. USDJPY-Demo (H-ID4) bleibt offen.
 
 ## 2026-11-09/10 — H-ID2: alle MT5-Modi, Rückwärts-Test, rollende Forward-Optimierung
 - EA neu: `InpDumpTag` speichert jeden Trade als CSV in `Terminal\Common\Files`. Neu ist außerdem `IG_PropMC.mq5`, eine Prop-Challenge-Simulation im Modus „Math calculations“, die ganze Handelstage zufällig zieht.
@@ -191,13 +210,3 @@ Chronologisch, neueste oben. Jeder Eintrag: was gemacht, was gemessen, was darau
 - Kernbefund: Bausteine reichen, aber bisher kein Setup mit belegtem Vorteil. Prüfstand ist der wertvollste Bestand.
 - `CLAUDE.md`, `docs/ROADMAP.md`, `docs/HYPOTHESEN.md` angelegt. Noch kein Code.
 - Nächster Schritt: Nick beantwortet die offenen Entscheidungen (ROADMAP, Ende), dann Phase 0.
-
-## 2026-11-10 — H-ID3: IG v6 Langzeit-Test (Sweep, Volumen, ADR, Marken)
-- Gebaut: IG_v6_EA.mq5 (v5 plus vier einzeln schaltbare Funktionen, alle standardmaessig AUS), Tooling make_ini_v6.py, un_v6.ps1, eval_v6.py, Gesamtlauf un_v6_tests.ps1. Kompiliert 0 errors.
-- Fix am Werkzeug: make_ini_v6.py kannte das Schluesselwort long nicht (haette abgestuerzt). Ergaenzt: Einlage 1.000.000 USD, InpAcct=100000.
-- Paritaet: v5 und v6 mit Standardwerten liefern identische Trade-Datei (446 Trades, −0,089 R). Test freigegeben.
-- In-Sample 2015–2022, 7 Maerkte: alle Varianten negativ. Kandidat f4 (Marken als Hindernis), R/Trade −0,069, t −5,52. Keine Kombination.
-- Out-of-Sample 2022–2026: Basis −0,054 R/Trade, Kandidat −0,063 R/Trade, t −4,26. USDJPY Kandidat −0,003 R/Trade.
-- US500 fehlt: Tester haengt beim Laden der Tickdaten ab 2017 (>20 Min je Lauf, zwei Versuche). Als fehlend gemeldet.
-- Urteil H-ID3: **verworfen**. Die Filter nehmen Trades weg, die Basis ist auf allen Maerkten leicht negativ.
-- Naechster Schritt: keine Nachbesserung auf denselben Daten. Ergebnis in HYPOTHESEN.md H-ID3. USDJPY-Demo (H-ID4) bleibt offen.

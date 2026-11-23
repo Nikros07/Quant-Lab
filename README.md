@@ -41,7 +41,7 @@ Die Strategie hatte in 10 von 31 Jahren ein Minus (S&P 500 und MSCI World je 9),
 |---|---|
 | `qlab/` | Prüfstand: Daten, Engine, Kennzahlen, Kalender, Kontrollen |
 | `strategies/`, `scripts/` | Strategiemodule, Audits, Härtetests und Hypothesen-Läufe H5–H21 |
-| `tests/` | über 1 000 Tests |
+| `tests/` | 1206 Tests (pytest, Stand 2026-11-23) |
 | `docs/` | Hypothesenregister, Logbuch ([`LOGBUCH.md`](docs/LOGBUCH.md)), Strategiebericht ([`STRATEGIE-TRENDFILTER.md`](docs/STRATEGIE-TRENDFILTER.md)), Audits |
 | `research/` | Literatur- und Repo-Recherche (Rohdaten) |
 | `results/` | Ergebnisdateien der Läufe |
@@ -60,9 +60,17 @@ python -m venv .venv
 
 Marktdaten kommen aus öffentlichen Quellen (Yahoo, Ken French, Shiller) und werden lokal in `data_cache/` zwischengespeichert, der nicht im Repo liegt.
 
+## Intraday (TradingView + MT5)
+
+- Indikator `deploy/tradingview/Intraday_Guide_v5_Full.pine` und `_Lite.pine` (v5.1): Filter- und Risiko-Hilfe für Prop-Konten. Anleitung: `deploy/tradingview/Intraday_Guide_ANLEITUNG.md`.
+- EAs: `deploy/mt5/IG_v5_Full_EA.mq5`, `deploy/mt5/IG_v6_EA.mq5`, Prop-Simulation `deploy/mt5/IG_PropMC.mq5`.
+- Ergebnis: H-ID1 bis H-ID3 verworfen. Über 2015–2026 auf 7 Märkten etwa −0,07 R je Trade nach Kosten. Die Signale haben keinen belegten Vorteil.
+- Offen: H-ID4, USDJPY-Vorwärtstest 2026-11-02 bis 2027-05-01. Auswertung mit `deploy/mt5/hid4_forward.ps1`. Erster Stand: bis 2026-11-23 10 Trades, −0,17 R/Trade, t −0,47 (nur Zwischenstand, Bewertung erst am 2027-05-01).
+- Demo-Start, nur Nick: In MT5 einen USDJPY-M5-Chart öffnen, `IG_v5_Full_EA` darauf ziehen, die Eingaben aus `deploy/mt5/IG_USDJPY_HID4.set` laden, Algo-Trading nur auf dem Demo-Konto erlauben. Einmal im Monat `deploy/mt5/hid4_forward.ps1` laufen lassen.
+
 ## Stand und Grenzen
 
 - Alle Zahlen sind vor Steuern (der Steuerblock rechnet nur im S&P-Einzelmodul, nicht im Korb). Lokalwährungs-Indizes ohne Währungsumrechnung; Cash zum US-Zins auch für Märkte mit anderem Zinsniveau (Vorteil für die Strategie).
 - Preisindizes ohne Dividenden, Überlebensverzerrung der Marktauswahl nicht ausgeschlossen, viele Tests auf denselben Daten (Mehrfachtest-Hinweis in den Hypothesen).
-- Die Pine-Dateien sind nicht in TradingView kompiliert; der MT5-EA lief nur im Strategietester und im Demokonto.
+- Alle Pine-Dateien in `deploy/tradingview/` sind mit dem TradingView-Compiler geprüft: 0 Fehler (2026-11-23, Werkzeug `deploy/tradingview/tools/`). Auf dem Chart bestätigt sind nur TrendFilter v1.1 (2026-10-20) und Intraday Guide v5 Lite. Der MT5-EA lief nur im Strategietester und im Demokonto.
 - Der Prüfblock H14–H18 sowie H19–H21 (Struktur-Stops, FVG, Tranchen) sind gelaufen (Ergebnisse in `docs/HYPOTHESEN.md`). Offen: Verifikation von Pine/EA durch unabhängige Prüfer, Literaturrecherche zu weiteren Verfahren, Test auf neuen Daten (Holdout ab 2023).
