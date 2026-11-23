@@ -182,7 +182,15 @@ def run_backtest(panel: Panel, target: pd.DataFrame, cost: CostModel | None = No
         nonlocal cash, n_trades, skipped, realized_ytd
         nav = cash + pos.sum()
         ok = np.isfinite(price)
-        want = desired * nav
+        # Zielgewicht gilt fuer den NAV NACH Abzug der Kosten. Vorher lag ein voller Kauf
+        # kostenbedingt bei 1,001 (ungewollter Hebel, Audit-Schwaeche 5, behoben 2026-11-23).
+        # Kosten haengen vom Volumen ab, das Volumen vom NAV nach Kosten: Festpunkt-Iteration,
+        # Fehler schrumpft je Schritt um den Faktor Kostensatz (10 bp: nach 4 Schritten < 1e-12).
+        nav_eff = nav
+        for _ in range(4):
+            trade = np.where(ok, desired * nav_eff - pos, 0.0)
+            nav_eff = nav - float((np.abs(trade) * bps).sum())
+        want = desired * nav_eff
         trade = np.where(ok, want - pos, 0.0)
         blocked = (~ok) & (np.abs(desired) > 0) & (np.abs(want - pos) > 1e-12)
         if blocked.any():

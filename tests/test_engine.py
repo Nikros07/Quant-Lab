@@ -56,11 +56,28 @@ def test_single_round_trip_cost():
     idx = p.close.index
     tgt = pd.DataFrame({"A": [1.0, 0.0]}, index=[idx[0], idx[10]])
     res = run_backtest(p, tgt, cost=CostModel(default_bps=10.0), rf=rf_zero(p))
-    # 10 bps beim Kauf auf 1.0, 10 bps beim Verkauf auf ~0.999 -> ~ (1-0.001)^2.
-    # Kauf zu 100 % lässt Cash um die Kosten leicht negativ (Kredit, 1,5 % p.a. Aufschlag
-    # über 10 Tage ≈ 0,0006 bp) -> Toleranz 1e-5 statt exakt.
-    assert res.nav.iloc[-1] == pytest.approx((1 - 0.001) * (1 - 0.001), rel=1e-5)
-    assert res.turnover.sum() == pytest.approx(1.0 + 0.999, rel=1e-3) or res.turnover.sum() > 0.9
+    # Zielgewicht gilt nach Kosten: Kauf auf Position 1/1,001, Cash danach exakt 0 (kein Kredit).
+    # Verkauf der ganzen Position kostet 10 bp davon -> NAV-Ende 0,999 / 1,001.
+    assert res.nav.iloc[-1] == pytest.approx(0.999 / 1.001, rel=1e-9)
+    # Umschlag = Volumen / 2 / NAV: Kauf (1/1,001)/2/1, Verkauf (1/1,001)/2/(1/1,001) = 0,5.
+    assert res.turnover.sum() == pytest.approx(0.5 / 1.001 + 0.5, rel=1e-9)
+
+
+@pytest.mark.parametrize("exec_mode", ["open", "close_next", "close"])
+def test_full_buy_has_no_cost_leverage(exec_mode):
+    """Audit-Schwaeche 5: nach vollem Kauf darf das Gewicht nicht ueber dem Ziel liegen (vorher 1,001)."""
+    p = make_panel(tickers=("A",), drift=0.0, vol=0.0)
+    tgt = pd.DataFrame({"A": [1.0]}, index=[p.close.index[0]])
+    res = run_backtest(p, tgt, cost=CostModel(default_bps=10.0), rf=rf_zero(p), exec_mode=exec_mode)
+    assert res.weights["A"].max() == pytest.approx(1.0, abs=1e-12)
+    assert res.weights["A"].iloc[-1] == pytest.approx(1.0, abs=1e-12)
+
+
+def test_weights_after_costs_equal_targets_two_assets():
+    p = make_panel(tickers=("A", "B"), drift=0.0, vol=0.0)
+    tgt = pd.DataFrame({"A": [0.6], "B": [0.4]}, index=[p.close.index[0]])
+    res = run_backtest(p, tgt, cost=CostModel(default_bps=25.0), rf=rf_zero(p), exec_mode="close_next")
+    assert res.weights.iloc[-1].to_list() == pytest.approx([0.6, 0.4], abs=1e-12)
 
 
 def test_cash_earns_risk_free():
