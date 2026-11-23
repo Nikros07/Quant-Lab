@@ -232,3 +232,193 @@ Anlass: Die unabhängige Prüfung V5 meldet, dass `tp.basket` Tage mit weniger a
   - Einordnung: Beide Urteile bleiben wie mit BTC (H16: Timing-Luck groß, Tranchen-Kriterium erfüllt; H20: nicht bestanden, UPI knapp unter dem Phasen-Median). Das BTC-Raster ändert die Aussagen nicht. Beobachtung am Rand: Ohne BTC erreicht `base1x` in der zweiten Hälfte (2007–2022) nur 3,06 % p. a. (UPI 0,43) gegenüber 4,82 % mit BTC (BTC ist erst ab 2015 im Korb); die zweite Hälfte hängt also stark an diesem einen Markt.
 - Status: abgeschlossen, die Urteile von H16 und H20 bleiben unverändert.
 
+
+### H-ID1 — Intraday Guide v5 Full als Handelsregel (MT5-Backtest + Alpaca-Papier)
+- Datum eingetragen: 2026-11-09 (VOR jedem Backtest und vor dem ersten Papier-Trade)
+- Idee: Die Regeln des Indikators (Opening Range 30 min, Ausbruch/Ruecksetzer, Filter 1h-EMA50 + Vortagesschluss + VWAP, Stop 1,5 ATR(15 min), Ziel 2R, Zeitstopp 240 min, max. 3 Trades / 2 Verluste je Tag) handeln automatisch.
+- Mechanismus: Intraday-Momentum nach der Eroeffnung (Gao 2018, Zarattini 2024). Recherche R1-R10: brutto teils positiv, unabhaengig nachgebaut netto ~0. Erwartung daher: kein Vorteil nach Kosten.
+- Daten: MT5-Strategietester mit Broker-Daten (XAUUSD, EURUSD; Modus "Jeder Tick basierend auf echten Ticks"), Standardeinstellungen, Session US 09:30-16:00 NY. Alpaca-Papier: GLD, FXE.
+- Erwartete Kosten: echter Spread im Tester + 0 Kommission (CFD) bzw. Broker-Kommission; Alpaca ohne Kommission, Spread ueber Marktorder.
+- Konkurrenten: Muenzwurf-Modus des EA (gleiche Zeiten, zufaellige Richtung), Buy&Hold des Instruments im selben Zeitraum.
+- Abbruchkriterium: Gilt als "kein Vorteil", wenn (a) der Schnitt je Trade nach Kosten < +0,10 R ist ODER (b) der Abstand zum Muenzwurf kleiner als 2 Standardfehler ist ODER (c) die zweite Haelfte des Zeitraums negativ ist. Kein Herumdrehen an Parametern auf denselben Daten: Standardwerte zuerst, jede weitere Variante zaehlt als eigener Versuch.
+- Anzahl getesteter Varianten: 1 (Standardwerte) je Instrument; Muenzwurf ist Kontrolle, keine Variante.
+- Ergebnis (2026-11-09, MT5-Tester, MetaQuotes-Demo, M5, Modell „1 Minute OHLC“, 2024-11-01 bis 2026-11-01, 100.000 USD, 1:100, 500 USD Risiko je Trade):
+  - EURUSD: 446 Trades, −19.755 USD, **−0,089 R je Trade**, t = −1,80.
+  - XAUUSD: 420 Trades, −4.500 USD, **−0,021 R je Trade**, t = −0,43.
+  - Kriterium (a) ist bei beiden verfehlt. Echte Ticks wurden nicht gerechnet: „1 Minute OHLC“ ist eher zu optimistisch und rettet ein negatives Ergebnis nicht.
+  - Vorher gefundene und behobene EA-Fehler:
+    1. Bei MetaQuotes-Demo ist der Gold-Tick-Wert falsch (0,10 statt 1,00), dadurch waren die Positionen 10-mal zu groß. Jetzt wird über `OrderCalcProfit` gerechnet.
+    2. OnInit brach ab, wenn die Indikatoren noch nicht geladen waren. Sie werden jetzt beim nächsten Tick nachgeholt.
+    3. Im Tester wurde der Hebel 1:100 nur im Format „1:100“ übernommen. Vorher galt 1:10, und 185 Orders wurden mangels Margin abgelehnt.
+- Status: **verworfen** (kein Vorteil mit Standardwerten).
+
+### H-ID1-OPT — Parameter-Optimierung des EA im MT5-Tester (Nicks Auftrag)
+- Datum eingetragen: 2026-11-09, VOR jedem eigenen Optimierungslauf. Raster und Regeln standen schon in der Chat-Nachricht davor fest.
+- Vorher gesehen (ehrlich vermerkt): Nicks eigene Läufe am 09.11. vormittags. Sie zählen nicht als Test, weil das Modell „nur Eröffnungspreise“ war und feste Fakten wie Server-Zeitzone und Terminzeiten mitoptimiert wurden. Ein Standardlauf EURUSD M5, 01.01.–08.11.2026 (Eröffnungspreise), endete bei −10,8 %. Das überschneidet sich mit dem Prüfzeitraum unten, hat das Raster aber nicht beeinflusst.
+- Daten: Broker MetaQuotes-Demo, M5-Chart, Modell „1 Minute OHLC“, Zeitraum 2024-11-01 bis 2026-11-01. Forward-Datum 2026-03-01.
+  - In-Sample (Optimierung): 2024-11-01 bis 2026-03-01, 16 Monate.
+  - Out-of-Sample (ungesehen): 2026-03-01 bis 2026-11-01, 8 Monate.
+- Konto: 100.000 USD, Hebel 1:100. Risiko 0,5 % des Startkapitals = 500 USD je Trade, fest. Schnitt in R = Erwartungswert je Trade / 500.
+- Raster: 4 × 4 × 3 × 4 × 2 × 2 = **768 Kombinationen je Instrument**, vollständig gerechnet (nicht genetisch). Alle übrigen Werte bleiben auf Standard.
+
+  | Parameter | Werte |
+  |---|---|
+  | Stop ATR × | 1,0 / 1,5 / 2,0 / 2,5 |
+  | CRV | 1,5 / 2 / 2,5 / 3 |
+  | Einstieg | Ausbruch / Rücksetzer / beides |
+  | Opening Range (min) | 15 / 30 / 45 / 60 |
+  | Session | US / London |
+  | Tagesrichtung | laufend / aus |
+
+- Instrumente: EURUSD und XAUUSD, also 1.536 Kombinationen insgesamt.
+- Kriterium: „Custom max“ = t-Wert des Netto-Ergebnisses je Trade (OnTester im EA). Unter 30 Trades zählt der Wert als 0.
+- Auswahlregel, vorab fest: **Kandidat = höchster In-Sample-t-Wert.** Nur dessen Out-of-Sample-Ergebnis zählt. Es wird nie nach dem Forward-Ergebnis ausgewählt.
+- Diagnose: Rangkorrelation (Spearman) zwischen In-Sample- und Out-of-Sample-t-Wert über alle vorwärts getesteten Läufe, dazu der Anteil der Läufe mit positivem Out-of-Sample.
+- Mehrfachtest: Der beste von 768 reinen Zufallswerten erreicht im Mittel einen t-Wert von etwa √(2·ln 768) ≈ 3,6. Ein In-Sample-t-Wert unter ~3,6 ist deshalb mit purem Glück vereinbar und **kein Beleg**.
+- Annahme nur, wenn der Kandidat ALLE fünf Punkte erfüllt:
+  1. Out-of-Sample-Schnitt ≥ +0,10 R je Trade nach Spread.
+  2. Out-of-Sample-t-Wert ≥ 2.
+  3. Out-of-Sample-Gewinn über dem 97,5-%-Perzentil von 100 Münzwurf-Läufen (gleiche Parameter, gleicher Zeitraum, Startwerte 1–100).
+  4. Prüflauf mit echten Ticks im Out-of-Sample bestätigt Punkt 1.
+  5. Die H-ID1-Kriterien gelten zusätzlich.
+- Erwartung: kein Vorteil. Der In-Sample-Beste sieht gut aus (t ≈ 3–4), out-of-sample fällt er auf ≈ 0, die Rangkorrelation liegt bei ≈ 0.
+- Selbst wenn er besteht: Das ist nur ein ungesehener Zeitraum von 8 Monaten. Danach kommen Alpaca-Papier und neue Daten. Über echtes Geld entscheidet allein Nick (Phase-7-Tor).
+- Anzahl getesteter Varianten: geplant 1.536, tatsächlich **4.608**. MT5 ignoriert bei Auswahllisten (enum) die Schrittweite und hat deshalb auch DAX-Session sowie Tagesrichtung „Eröffnung“ und „EMA“ gerechnet: 2.304 Läufe je Instrument. Der Kandidat wurde trotzdem nur aus den vorab eingetragenen 768 gewählt. Die DAX-Session liefert bei EURUSD und Gold dieselben Zeiten wie London, also identische Ergebnisse.
+- Ergebnis (2026-11-09):
+
+  | | EURUSD | XAUUSD |
+  |---|---|---|
+  | Kandidat | London, nur Ausbruch, OR 15, Stop 2,0 ATR, CRV 1,5, Tagesrichtung laufend | US, nur Rücksetzer, OR 30, Stop 2,5 ATR, CRV 2,5, Tagesrichtung aus |
+  | In-Sample | +0,143 R, t = 1,59, 150 Trades | +0,049 R, t = 1,15, 242 Trades |
+  | Out-of-Sample | **+0,042 R, t = 0,33**, 81 Trades, PF 1,08, +1.689 USD | **−0,084 R, t = −1,35**, 119 Trades, PF 0,74, −4.976 USD |
+  | Münzwurf (100 Läufe) | besser als 85 von 100 (nötig: > 97,5) | besser als nur 25 von 100, also schlechter als der typische Münzwurf |
+  | Rangkorrelation In-Sample/Forward | +0,36 (n = 92) | **−0,37** (n = 93) |
+  | Forward positiv | 23 von 92 | 6 von 93 |
+
+  - Keine der 4.608 Kombinationen erreichte in-sample t > 2. Bestwert 1,70, Zufallserwartung ~3,9.
+  - EURUSD verfehlt die Punkte 1, 2 und 3, XAUUSD verfehlt alle.
+  - Nur als Beobachtung, nicht vorab eingetragen und deshalb kein Beleg: Bei EURUSD liegen London-Ausbruch mit kurzer OR immer oben, und die Variante Tagesrichtung „Eröffnung“ lag forward bei +0,156 R (t = 1,08, 64 Trades). Wenn überhaupt, ist das eine neue Hypothese, die nur auf **neuen** Daten geprüft werden darf, also ab 2026-11-02.
+- Status: **verworfen**.
+
+### H-ID1-OPT2 — Breite genetische Optimierung („optimier alles“, Nick 2026-11-09)
+- Datum eingetragen: 2026-11-09, vor dem Lauf. Das Ergebnis des Rasters H-ID1-OPT kannte ich zu diesem Zeitpunkt noch nicht.
+- Daten, Split, Konto und Kriterium: wie bei H-ID1-OPT.
+- Algorithmus: genetisch (MT5 „Fast genetic“), Forward ab 2026-03-01.
+- 24 Stellschrauben werden gleichzeitig optimiert:
+  - Session, Opening Range, Restzeit, Haltedauer
+  - Einstieg (inkl. Noise-Band), Ausbruch-Frische, Rücksetzer-Alter, VWAP-Abstand, Noise-Faktor
+  - HTF-EMA-Länge, Tagesrichtung, schnelle und langsame EMA
+  - ADX an/aus und Schwelle, Bias an/aus, VWAP-Art
+  - Stop-Art, ATR ×, Ausstiegsart, CRV, Break-even
+  - Max. Trades je Tag, Mittagspause
+
+  Feste Fakten bleiben fest: Server-Zeitzone, Terminzeiten, Kontowerte.
+- Auswahlregel und Annahme: identisch mit H-ID1-OPT (Kandidat = höchster In-Sample-t-Wert, alle fünf Annahmepunkte).
+- Mehrfachtest: Der Suchraum hat über 10^12 Kombinationen, die genetische Suche probiert Tausende davon. Ein In-Sample-t-Wert hat hier praktisch **keinen** Beweiswert. Nur Forward und Münzwurf zählen.
+- Erwartung: Der In-Sample-Beste wird noch besser aussehen als im Raster, der Forward-Einbruch noch stärker (klassisches Overfitting).
+- Anzahl getesteter Varianten: je Instrument 8.704 genetische Läufe (EURUSD 4.814 verschiedene, XAUUSD 4.714), zusammen ca. 17.400.
+- Ergebnis (2026-11-09):
+
+  | | EURUSD | XAUUSD |
+  |---|---|---|
+  | In-Sample bester t | 3,61 (+0,335 R, PF 1,90, 144 Trades), Zufallserwartung ~4,1 | 3,18 (+0,156 R, PF 2,37, 129 Trades) |
+  | Forward (1-Minuten-OHLC) | **+0,143 R, t = 1,09**, 75 Trades, PF 1,31, +5.374 USD | **−0,086 R, t = −1,04**, 59 Trades, PF 0,70 |
+  | Münzwurf (100 Läufe, Forward) | besser als 94 von 100 (nötig: > 97,5) | nicht gerechnet, weil negativ |
+  | Echte Ticks (Forward) | +0,178 R, t = 1,35, +6.681 USD | – |
+  | Rangkorrelation In-Sample/Forward | +0,61 (viele fast gleiche Läufe, daher überschätzt) | **−0,50** |
+  | Buy & Hold im Forward | EURUSD −4,9 % | Gold −26,6 % (in-sample +41,8 % über 2 Jahre) |
+
+  - EURUSD erfüllt die Punkte 1 und 4, verfehlt aber 2 (t ≥ 2) und 3 (Münzwurf > 97,5).
+  - Bei XAUUSD hat sich das Marktregime gedreht: Gold-Hausse in-sample, Absturz um 27 % im Forward. Was in-sample gut war, war danach schlecht.
+  - Kandidat EURUSD: Session EU/London, nur Ausbruch, OR 15, Stop „weit“ 2 ATR, CRV 1,5, Tagesrichtung EMA, Bias-Filter an, max. 2 Trades je Tag, Haltedauer 360, Restzeit 240.
+- Status: **verworfen**. Der EURUSD-London-Ausbruch bleibt als Idee für eine **neue** Hypothese, die nur auf Daten ab 2026-11-02 geprüft wird.
+
+### H-ID2 — „Voll optimiert“: alle MT5-Modi, Rückwärts-Test, rollende Forward-Optimierung (Nick 2026-11-09)
+- Datum eingetragen: 2026-11-09, vor allen Läufen dieses Blocks.
+- Kandidat ist fest aus H-ID1-OPT2: EURUSD London-Ausbruch, OR 15, Stop „weit“ 2 ATR, CRV 1,5, Tagesrichtung EMA, Bias an, max. 2 Trades, Restzeit 240, Haltedauer 360. Er wird in diesem Block **nicht mehr verändert**.
+- Einstellungen wie bisher: MetaQuotes-Demo, M5, Modell „1 Minute OHLC“ (wo nicht anders angegeben), 100.000 USD, 1:100, 500 USD Risiko je Trade. R = Netto / 500, aus der CSV jedes Trades (`InpDumpTag`). t-Wert = Mittel / Standardabweichung · √n.
+- Die Teiltests:
+
+  | Test | Daten | Annahme |
+  |---|---|---|
+  | **a. Rückwärts-Test** (entscheidend) | Kandidat auf EURUSD 2019-01-01 bis 2024-11-01. Diese Daten hat noch keine Optimierung gesehen. | Schnitt ≥ +0,10 R UND t ≥ 2 UND besser als das 97,5-%-Perzentil von 100 Münzwürfen UND beide Hälften (2019–2021, 2022–2024) positiv |
+  | **b. Andere Märkte** (beschreibend) | Kandidat auf USDJPY 2019-01 bis 2026-11 und XAUUSD ab Verfügbarkeit bis 2026-11. Dazu der Market Scanner (alle Symbole der Marktübersicht, 2024-11 bis 2026-11). | „Überträgt sich“, wenn ≥ 60 % der FX-Majors im Scanner positiv sind |
+  | **c. Rollende Forward-Optimierung** | Je Fenster 12 Monate optimieren, dann 6 Monate vorwärts. Raster: Session × Einstieg × OR {15, 30} × ATR {1,5; 2} × CRV {1,5; 2} × Tagesrichtung = 288 Kombinationen. Auswahl = höchster In-Sample-t-Wert, die Vorwärts-Stücke werden aneinandergehängt. EURUSD und USDJPY: Vorwärts 2020-01 bis 2026-11 (14 Fenster). XAUUSD: Vorwärts ab 2024-01 (6 Fenster). | je Symbol aneinandergehängt ≥ +0,10 R UND t ≥ 2 |
+  | **d. Stress & Verzögerung** | Kandidat EURUSD, echte Ticks, 2026-03 bis 2026-11, Verzögerung zufällig / 500 ms / 2.000 ms | Schnitt bleibt ≥ 80 % des Werts ohne Verzögerung (+0,178 R) |
+  | **e. Plateau** (Complete Optimization) | Nachbarschaft um den Kandidaten, 864 Kombinationen (ATR 1,5–2,5; CRV 1,25–2; OR 10–25; Trades je Tag 1–3; Restzeit 180–300; Stop-Art), 2024-11 bis 2026-11, Forward ab 2026-03 | robust, wenn ≥ 60 % der Nachbarn forward positiv sind UND der Median-Forward > 0 |
+  | **f. Genetisch USDJPY** | 24 Stellschrauben wie bei OPT2, gleicher Zeitraum | wie bei H-ID1-OPT |
+  | **g. Math Calculations** (beschreibend) | Prop-Challenge-Simulation (+10 % Ziel, −10 % Max-DD, −5 % Tag) mit den Trade-Werten aus a/c, Risiko je Trade 0,25–2 %, gleiche Rechnung mit Vorteil 0 als Gegenprobe | – |
+
+- Endauswahl „voll optimiert“: Es zählt nur der Out-of-Sample-Beleg aus a und c, nie ein In-Sample-Wert. Besteht nichts, ist die Antwort „kein belastbares Setup“, und es wird gezeigt, was am nächsten dran war.
+- Anzahl Varianten in diesem Block: a 1, b 1 Kandidat × Symbole, c 34 Fenster × 288, d 3, e 864, f ca. 8.700.
+- Ergebnis (2026-11-10):
+
+  | Test | Ergebnis | Urteil |
+  |---|---|---|
+  | a. Rückwärts 2019–2024 | 681 Trades, **−0,024 R, t = −0,54**, Münzwurf 26/100, Hälften +0,01 / −0,06 R, Max-DD −43 R | ❌ |
+  | b. Andere Märkte | USDJPY 2019–2026 +0,032 R, t = 0,88. XAUUSD 2021–2026 −0,054 R, t = −1,25. Scanner 2024–26: nur 2 von 6 FX-Majors positiv (GBPUSD, USDJPY), US500 t = −3,4 | ❌ |
+  | c. Rollende Forward-Optimierung | EURUSD 1.095 Trades −0,043 R, t = −1,27. **USDJPY 1.278 Trades +0,064 R, t = +2,01**, +40.582 USD, 6 von 7 Jahren positiv, 2024 −0,09. XAUUSD 563 Trades −0,035 R | ❌ (USDJPY knapp: t erfüllt, R < 0,10) |
+  | d. Verzögerungen | 0 / zufällig / 500 / 2.000 ms: +0,178 / +0,204 / +0,179 / +0,201 R | ✅ |
+  | e. Plateau | 846 von 864 Nachbarn in-sample positiv, 256 von 256 forward positiv, Median +0,172 R | ✅ für 2024–2026. Zusammen mit a heißt das: Es ist ein Regime-Effekt von 2024–2026, kein Dauer-Vorteil |
+  | f. Genetisch USDJPY | 5.883 Läufe, bester in-sample t = 4,02 (Zufallserwartung ~4,2). Forward +0,237 R, t = 1,48, nur 36 Trades | ❌ (Punkt 2) |
+  | g. Prop-Simulation | Mit den Trades aus a liegt die Bestehensquote je nach Risiko bei 31–44 %. Mit Vorteil auf 0 gesetzt sind es 38–49 %. Die Quote hängt also vom Risiko ab, nicht vom Algorithmus | – |
+
+- Mehrfachtest: In c wurden 3 Symbole getestet. Die Chance, dass eines davon zufällig t ≥ 2 erreicht, liegt bei etwa 7 %. Die USDJPY-Kette ist deshalb nur ein Hinweis.
+- Status: **verworfen**, kein Setup besteht alle Kriterien. Am nächsten dran ist die rollende Neu-Optimierung auf USDJPY. Sie wäre eine neue Hypothese, prüfbar nur auf Daten ab 2026-11-02.
+
+### H-ID3 — IG v6: Session-Liquidität (Sweep), Volumen, Tagesspanne, Marken als Hindernis — Langzeit-Test über 8 Märkte (Nick 2026-11-10)
+- Datum eingetragen: 2026-11-10, vor dem Bau von v6 und vor allen Läufen dieses Blocks.
+- Idee: v6 = v5 mit Standardwerten plus vier einzeln schaltbare Funktionen (alle standardmäßig AUS, v6 ohne Schalter muss exakt v5 ergeben). Geprüft wird, ob eine davon aus dem bisher negativen v5-Standard einen belastbaren Vorteil macht.
+- Die vier Funktionen und ihr Mechanismus (vorab festgelegt, keine Werte aus Daten):
+
+  | Kürzel | Funktion | Feste Werte | Mechanismus |
+  |---|---|---|---|
+  | F1 | **Liquiditäts-Sweep** als Einstieg: Eine fertige 5-min-Kerze sticht über/unter eine Session-Marke und schließt wieder innerhalb → Einstieg in Gegenrichtung, Stop hinter dem Extrem der Kerze (+0,1 ATR, 0,5–4 ATR), Ziel 2R. Marken: Hoch/Tief des Vortags (Server-Tag), Asien 00:00–06:00 UTC, London 08:00–13:00 London, New York 09:30–16:00 NY, jeweils letzte **fertige** Session. Eine Marke gilt, bis eine Kerze jenseits schließt oder sie einmal gesweept wurde. | Varianten: `f1s` nur Sweep, `f1a` Sweep zusätzlich zu v5 | Hinter alten Hochs/Tiefs liegen Stop- und Ausbruchs-Orders. Werden sie ausgelöst und der Kurs hält sich nicht jenseits, sitzen Ausbruchs-Käufer fest und müssen glattstellen. Beleg in der Literatur schwach (Osler 2003/2005 zeigt eher Kaskaden nach dem Bruch). |
+  | F2 | **Volumen-Filter**: relatives Tick-Volumen = Volumen der Kerze / Mittel derselben Uhrzeit der letzten 20 Tage. Ausbruch: die Ausbruchskerze. Rücksetzer/Sweep: die Signal-Kerze. | Schwelle 1,0 („mehr als üblich“), mind. 10 Vergleichstage | Ausbrüche mit Beteiligung spiegeln echten Orderfluss, Ausbrüche in dünnem Markt eher Rauschen. Vergleich mit derselben Uhrzeit nimmt das Tagesmuster heraus. |
+  | F3 | **ADR-Filter**: Einstieg nur, wenn der Zielabstand (CRV × Stop) noch in die übliche Tagesspanne passt: Long: Tagestief + ADR − Kurs ≥ Zielabstand, Short spiegelbildlich. | ADR = Mittel der letzten 20 Server-Tage, Faktor 1,0 | Tagesspannen sind in ihrer Größe gut vorhersagbar (Volatilitäts-Cluster). Ein Ziel jenseits der üblichen Spanne wird seltener erreicht. |
+  | F4 | **Marken als Hindernis**: Kein Einstieg, wenn zwischen Kurs und Ziel eine noch offene Session-Marke liegt (Long: Hoch-Marke, Short: Tief-Marke). | Faktor 1,0 × Zielabstand | An alten Hochs/Tiefs liegen Gewinnmitnahmen und Gegenorders, der Kurs stockt dort häufiger. |
+
+- Daten: MetaQuotes-Demo, M5, Modell „1 Minute OHLC“, EURUSD, GBPUSD, USDJPY, AUDUSD, USDCAD, USDCHF, XAUUSD, US500. Alle v5-Eingaben auf Standard (Session 09:30–16:00 New York für alle Märkte, kein Markt bekommt eigene Werte). Einlage 1.000.000 USD mit `InpAcct=100000`, damit das Risiko 500 USD je Trade bleibt und eine lange Verlustserie die Ordergröße nicht verfälscht. R = Netto / 500 aus der Trade-CSV.
+  - **In-Sample** 2015-01-01 bis 2022-01-01 (je Markt ab verfügbarer Historie): Basis v5 und jede Funktion einzeln.
+  - **Out-of-Sample** 2022-01-01 bis 2026-11-01: nur die Basis (als Vergleich) und **ein** Kandidat. Einschränkung: 2024-11 bis 2026-11 wurde auf EURUSD, XAUUSD und USDJPY schon mit optimierten v5-Werten angesehen. Die v6-Funktionen und die Standardwerte auf diesen Daten sind neu.
+- Auswahl (nur In-Sample): Varianten `f1s`, `f1a`, `f2`, `f3`, `f4`. Dazu höchstens eine Kombination `combo` = alle aus `f1a`, `f2`, `f3`, `f4`, deren gepooltes R/Trade über der Basis liegt (nur wenn das mindestens zwei sind). Kandidat = höchster gepoolter In-Sample-t-Wert bei mindestens 300 Trades. Ist dessen In-Sample-Mittel ≤ 0, gilt H-ID3 schon als verworfen, der Out-of-Sample-Lauf ist dann nur beschreibend.
+- Annahmeregeln (Out-of-Sample, alle acht Märkte gepoolt, alle müssen gelten):
+  1. Mittel ≥ +0,10 R je Trade
+  2. t ≥ 2, gerechnet je Trade und zusätzlich je Kalendertag (Summe aller Märkte, weil USD-Paare gleichzeitig laufen). Es zählt der kleinere Wert.
+  3. mindestens 5 von 8 Märkten positiv (ein Markt mit weniger als 30 Trades zählt als nicht positiv)
+  4. gepooltes Mittel über dem 97,5-%-Perzentil von 100 Münzwurf-Läufen (`InpDirMode=1`, `InpCoinSeed` 1–100, gleiche Einstellungen, gepoolt je Startwert)
+  5. In-Sample-Mittel des Kandidaten > 0
+- Vorab-Kontrolle: v6 mit Standardwerten muss auf EURUSD 2024-11 bis 2026-11 dieselbe Trade-Liste liefern wie v5 (446 Trades, −0,089 R). Sonst wird nicht getestet.
+- Anzahl Varianten: In-Sample 6 feste + höchstens 1 Kombination, je 8 Märkte. Out-of-Sample 1 Kandidat. Münzwurf 100 Startwerte × 8 Märkte. Keine Optimierung von Zahlenwerten.
+- Erwartung (ehrlich): eher Ablehnung. Die Basis ist auf allen bisher geprüften Märkten leicht negativ, Filter nehmen nur Trades weg, und der Sweep ist im Kern eine unbelegte Händler-Regel. Geschätzte Chance, dass alle fünf Regeln halten: unter 10 %. Wert des Tests: Er zeigt über 8 Märkte und bis zu 12 Jahre, ob Sessions, Volumen oder Tagesspanne überhaupt Information tragen.
+- Ergebnis (2026-11-10): Paritaet OK (v5 und v6 mit Standard: je 446 Trades, −0,089 R, identische Trade-Datei). US500 fehlt (Tester haengt auf Tick-Warnungen 2017, nach 2 Versuchen als fehlend gemeldet). Kandidat nach Regel = f4 (InpLvlRoomOn=true), In-Sample-Mittel negativ.
+
+  | Variante (In-Sample, 2015–2022, 7 Maerkte) | Trades | R/Trade | t | positive Maerkte |
+  |---|---|---|---|---|
+  | base (v5) | 10.631 | −0,069 | −6,62 | 0/7 |
+  | f1s (Sweep allein) | 2.758 | −0,174 | −7,00 | 0/7 |
+  | f1a (Sweep + v5) | 11.990 | −0,085 | −8,45 | 0/7 |
+  | f2 (Volumen) | 7.733 | −0,068 | −5,70 | 0/7 |
+  | f3 (ADR) | 4.889 | −0,100 | −6,38 | 1/7 |
+  | f4 (Marken als Hindernis, Kandidat) | 7.218 | −0,069 | −5,52 | 1/7 |
+
+  Kombination: keine (nur f2 lag ueber der Basis, weniger als zwei). Kontrollen: f1s/f1a andere Trade-Zahl als base; f2, f3, f4 weniger Trades als base; keine Variante über +0,30 R; erster Trade je Markt 2015 (kein Historienproblem).
+
+  | Out-of-Sample 2022–2026 | Trades | R/Trade | t (Trade / Tag) | positive Maerkte |
+  |---|---|---|---|---|
+  | base, gepoolt | 7.381 | −0,054 | −4,42 / −2,91 | 1/7 (XAU +0,029) |
+  | Kandidat f4, gepoolt | 5.086 | −0,063 | −4,26 / −3,00 | 1/7 (XAU +0,009) |
+
+  Je Markt Kandidat (R/Trade, Trades): EURUSD −0,112 (746), GBPUSD −0,060 (727), USDJPY −0,003 (672), AUDUSD −0,108 (683), USDCAD −0,074 (835), USDCHF −0,080 (736), XAUUSD +0,009 (687), US500 fehlt.
+  Basis USDJPY: −0,011 R (996), t −0,34. Kandidat USDJPY: −0,003 R (672), t −0,06.
+  Muenzwurf (nur beschreibend, 7 Maerkte, weil US500 fehlt, Regel 4 nach Vorgabe nicht auswertbar): Perzentil 97,5 % = −0,030 R; Kandidat −0,063 R liegt besser als 25 von 100 Startwerten.
+
+  Regeln: 1 Mittel ≥ +0,10: NEIN (−0,063). 2 t ≥ 2: NEIN (−4,26 / −3,00). 3 ≥ 5 von 8 positiv: NEIN (1 von 8). 4 über 97,5-%-Perzentil: NEIN (nicht auswertbar ohne US500; Kandidat liegt nicht darüber). 5 In-Sample-Mittel > 0: NEIN (−0,069).
+- Status: **verworfen** (alle fünf Regeln verfehlt; Regeln 1, 2, 3, 5 klar, Regel 4 wegen fehlendem US500 nicht auswertbar, aber ohne Einfluss auf das Urteil)
+
+### H-ID4 — USDJPY-Demo: rollende Neu-Optimierung von v5 (Vorwärtstest ab 2026-11-02)
+- Datum eingetragen: 2026-11-10, VOR dem Lauf der Neu-Optimierung und VOR jedem Demo-Start.
+- Hypothese: Die Rolling-Forward-Optimierung von H-ID2c (Raster 288 Kombinationen, 12 Monate In-Sample, dann vorwärts) hat auf USDJPY einen Vorteil, der mit Daten nach dem Optimierungsfenster weiterbesteht. Die Neu-Optimierung läuft auf dem Fenster 2025-11-01 bis 2026-11-01, der beste In-Sample-t-Wert (wfo_pick.py) wird als feste Eingabe in v5 gesetzt. v5 bleibt unverändert, Standardwerte für alle anderen Eingaben.
+- Ehrlicher Hinweis: Das In-Sample-Fenster überlappt mit Daten, die schon in H-ID2 und H-ID3 gesehen wurden (USDJPY 2024-11 bis 2026-11). Ein Vorteil in diesem Fenster ist deshalb kein Beleg. Einziger unberührter Test ist das Vorwärtsfenster ab 2026-11-02.
+- Vorwärtsfenster: 2026-11-02 bis 2027-05-01 (6 Monate). Bewertung nur auf diesen Trades, gleiche Regeln wie H-ID2c: R/Trade ≥ 0,10 und t ≥ 2 (Trade-CSV via eval_trades.py). Nächste Neu-Optimierung fällig: 2027-05-01.
+- Status: **offen**. Kein Live-Geld, nur MetaQuotes-Demo. Nichts wird gehandelt, bevor der Demo-Lauf vom Nutzer bestätigt ist.

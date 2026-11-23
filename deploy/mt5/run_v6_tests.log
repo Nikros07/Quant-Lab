@@ -1,0 +1,136 @@
+﻿17:08:26 START parity
+17:09:17 v6par_v5: n=446  R/Trade=-0.089  t=-1.80  Trefferquote=40%  Netto=-19755 USD  MaxDD=-46.2 R
+17:09:17    je Jahr: 2024: -0.23R/32 | 2025: -0.04R/228 | 2026: -0.12R/186
+17:09:17    1. Haelfte -0.007 R (t -0.09) | 2. Haelfte -0.171 R (t -2.56)
+17:09:17 v6par_v6: n=446  R/Trade=-0.089  t=-1.80  Trefferquote=40%  Netto=-19755 USD  MaxDD=-46.2 R
+17:09:17    je Jahr: 2024: -0.23R/32 | 2025: -0.04R/228 | 2026: -0.12R/186
+17:09:17    1. Haelfte -0.007 R (t -0.09) | 2. Haelfte -0.171 R (t -2.56)
+17:09:17 PARITAET OK
+17:09:17 Phase parity fertig nach 50 s
+17:09:17 START is
+17:09:47 v6_is_base_eu: 1489 Trades (30 s gesamt)
+17:11:07 v6_is_base_gbp: 1537 Trades (110 s gesamt)
+17:11:33 v6_is_base_jpy: 1528 Trades (135 s gesamt)
+17:12:36 v6_is_base_aud: 1509 Trades (199 s gesamt)
+17:13:51 v6_is_base_cad: 1640 Trades (274 s gesamt)
+17:15:09 v6_is_base_chf: 1581 Trades (352 s gesamt)
+17:16:19 v6_is_base_xau: 1347 Trades (421 s gesamt)
+17:36:16 v6_is_base_us5: KEINE CSV Trades (1,619 s gesamt)
+17:36:34 v6_is_f1s_eu: 378 Trades (1,637 s gesamt)
+17:36:43 v6_is_f1s_gbp: KEINE CSV Trades (1,646 s gesamt)
+17:36:59 v6_is_f1s_jpy: 385 Trades (1,661 s gesamt)
+17:37:18 v6_is_f1s_aud: 387 Trades (1,680 s gesamt)
+17:37:33 v6_is_f1s_cad: 463 Trades (1,695 s gesamt)
+17:37:49 v6_is_f1s_chf: 379 Trades (1,711 s gesamt)
+17:38:08 v6_is_f1s_xau: 365 Trades (1,730 s gesamt)
+17:47:32 US500 (us5): Tester haengt (Tick-Warnungen 2017, kein Ende nach >20 Min), 2 Versuche gescheitert, als fehlend gemeldet. Batch gestoppt, Rest ohne us5 neu gestartet.
+17:47:44 START parity
+17:48:35 v6par_v5: n=446  R/Trade=-0.089  t=-1.80  Trefferquote=40%  Netto=-19755 USD  MaxDD=-46.2 R
+17:48:35    je Jahr: 2024: -0.23R/32 | 2025: -0.04R/228 | 2026: -0.12R/186
+17:48:35    1. Haelfte -0.007 R (t -0.09) | 2. Haelfte -0.171 R (t -2.56)
+17:48:35 v6par_v6: n=446  R/Trade=-0.089  t=-1.80  Trefferquote=40%  Netto=-19755 USD  MaxDD=-46.2 R
+17:48:35    je Jahr: 2024: -0.23R/32 | 2025: -0.04R/228 | 2026: -0.12R/186
+17:48:35    1. Haelfte -0.007 R (t -0.09) | 2. Haelfte -0.171 R (t -2.56)
+17:48:35 PARITAET OK
+17:48:35 Phase parity fertig nach 49 s
+17:48:35 START is
+17:48:36 v6_is_base_eu: vorhanden, uebersprungen
+17:48:36 v6_is_base_gbp: vorhanden, uebersprungen
+17:48:36 v6_is_base_jpy: vorhanden, uebersprungen
+17:48:36 v6_is_base_aud: vorhanden, uebersprungen
+17:48:36 v6_is_base_cad: vorhanden, uebersprungen
+17:48:36 v6_is_base_chf: vorhanden, uebersprungen
+17:48:36 v6_is_base_xau: vorhanden, uebersprungen
+17:48:36 v6_is_f1s_eu: vorhanden, uebersprungen
+17:49:06 v6_is_f1s_gbp: 401 Trades (30 s gesamt)
+17:49:06 v6_is_f1s_jpy: vorhanden, uebersprungen
+17:49:06 v6_is_f1s_aud: vorhanden, uebersprungen
+17:49:06 v6_is_f1s_cad: vorhanden, uebersprungen
+17:49:06 v6_is_f1s_chf: vorhanden, uebersprungen
+17:49:06 v6_is_f1s_xau: vorhanden, uebersprungen
+17:49:35 v6_is_f1a_eu: 1672 Trades (60 s gesamt)
+17:50:06 v6_is_f1a_gbp: 1731 Trades (90 s gesamt)
+17:50:39 v6_is_f1a_jpy: 1715 Trades (123 s gesamt)
+17:51:06 v6_is_f1a_aud: 1688 Trades (150 s gesamt)
+17:51:36 v6_is_f1a_cad: 1865 Trades (180 s gesamt)
+17:52:06 v6_is_f1a_chf: 1773 Trades (211 s gesamt)
+17:52:37 v6_is_f1a_xau: 1546 Trades (241 s gesamt)
+17:53:09 v6_is_f2_eu: 1088 Trades (273 s gesamt)
+17:53:39 v6_is_f2_gbp: 1163 Trades (304 s gesamt)
+17:54:13 v6_is_f2_jpy: 1065 Trades (338 s gesamt)
+17:54:45 v6_is_f2_aud: 1090 Trades (370 s gesamt)
+17:55:14 v6_is_f2_cad: 1175 Trades (399 s gesamt)
+17:55:39 v6_is_f2_chf: 1134 Trades (424 s gesamt)
+17:56:02 v6_is_f2_xau: 1018 Trades (447 s gesamt)
+17:56:22 v6_is_f3_eu: 677 Trades (467 s gesamt)
+17:56:48 v6_is_f3_gbp: 668 Trades (492 s gesamt)
+17:57:08 v6_is_f3_jpy: 772 Trades (512 s gesamt)
+17:57:27 v6_is_f3_aud: 715 Trades (531 s gesamt)
+17:57:46 v6_is_f3_cad: 729 Trades (550 s gesamt)
+17:58:05 v6_is_f3_chf: 701 Trades (570 s gesamt)
+17:58:25 v6_is_f3_xau: 627 Trades (589 s gesamt)
+17:58:44 v6_is_f4_eu: 1057 Trades (609 s gesamt)
+17:59:04 v6_is_f4_gbp: 1014 Trades (628 s gesamt)
+17:59:27 v6_is_f4_jpy: 1014 Trades (651 s gesamt)
+17:59:46 v6_is_f4_aud: 991 Trades (671 s gesamt)
+18:00:08 v6_is_f4_cad: 1171 Trades (692 s gesamt)
+18:00:32 v6_is_f4_chf: 1098 Trades (717 s gesamt)
+18:00:53 v6_is_f4_xau: 873 Trades (737 s gesamt)
+18:00:53 In-Sample (Trades vor 2022.01.01), gepoolt ueber alle Maerkte. Zellen: Markt:R/Trades
+18:00:53 base   n=10631 R/Trade=-0.0686 t=-6.62 t_Tag=-4.98 positiv=0/8 | eu:-0.074/1489 gbp:-0.056/1537 jpy:-0.029/1528 aud:-0.092/1509 cad:-0.016/1640 chf:-0.148/1581 xau:-0.067/1347 us5:- | FEHLT: us5
+18:00:53        erster Trade je Markt: eu:2015.01.07 gbp:2015.01.02 jpy:2015.01.05 aud:2015.01.06 cad:2015.01.02 chf:2015.01.07 xau:2015.01.05
+18:00:53 f1s    n= 2758 R/Trade=-0.1735 t=-7.00 t_Tag=-6.33 positiv=0/8 | eu:-0.086/378 gbp:-0.037/401 jpy:-0.150/385 aud:-0.217/387 cad:-0.248/463 chf:-0.291/379 xau:-0.176/365 us5:- | FEHLT: us5
+18:00:53 f1a    n=11990 R/Trade=-0.0850 t=-8.45 t_Tag=-6.81 positiv=0/8 | eu:-0.097/1672 gbp:-0.037/1731 jpy:-0.049/1715 aud:-0.114/1688 cad:-0.045/1865 chf:-0.174/1773 xau:-0.082/1546 us5:- | FEHLT: us5
+18:00:53 f2     n= 7733 R/Trade=-0.0679 t=-5.70 t_Tag=-4.29 positiv=0/8 | eu:-0.075/1088 gbp:-0.047/1163 jpy:-0.006/1065 aud:-0.114/1090 cad:-0.036/1175 chf:-0.141/1134 xau:-0.054/1018 us5:- | FEHLT: us5
+18:00:53 f3     n= 4889 R/Trade=-0.0996 t=-6.38 t_Tag=-5.37 positiv=1/8 | eu:-0.127/677 gbp:-0.071/668 jpy:-0.079/772 aud:-0.119/715 cad:+0.019/729 chf:-0.249/701 xau:-0.075/627 us5:- | FEHLT: us5
+18:00:53 f4     n= 7218 R/Trade=-0.0689 t=-5.52 t_Tag=-4.35 positiv=1/8 | eu:-0.065/1057 gbp:-0.064/1014 jpy:+0.013/1014 aud:-0.119/991 cad:-0.034/1171 chf:-0.153/1098 xau:-0.058/873 us5:- | FEHLT: us5
+18:00:53 
+18:00:53 combo = none
+18:00:54 In-Sample (Trades vor 2022.01.01), gepoolt ueber alle Maerkte. Zellen: Markt:R/Trades
+18:00:54 base   n=10631 R/Trade=-0.0686 t=-6.62 t_Tag=-4.98 positiv=0/8 | eu:-0.074/1489 gbp:-0.056/1537 jpy:-0.029/1528 aud:-0.092/1509 cad:-0.016/1640 chf:-0.148/1581 xau:-0.067/1347 us5:- | FEHLT: us5
+18:00:54        erster Trade je Markt: eu:2015.01.07 gbp:2015.01.02 jpy:2015.01.05 aud:2015.01.06 cad:2015.01.02 chf:2015.01.07 xau:2015.01.05
+18:00:54 f1s    n= 2758 R/Trade=-0.1735 t=-7.00 t_Tag=-6.33 positiv=0/8 | eu:-0.086/378 gbp:-0.037/401 jpy:-0.150/385 aud:-0.217/387 cad:-0.248/463 chf:-0.291/379 xau:-0.176/365 us5:- | FEHLT: us5
+18:00:54 f1a    n=11990 R/Trade=-0.0850 t=-8.45 t_Tag=-6.81 positiv=0/8 | eu:-0.097/1672 gbp:-0.037/1731 jpy:-0.049/1715 aud:-0.114/1688 cad:-0.045/1865 chf:-0.174/1773 xau:-0.082/1546 us5:- | FEHLT: us5
+18:00:54 f2     n= 7733 R/Trade=-0.0679 t=-5.70 t_Tag=-4.29 positiv=0/8 | eu:-0.075/1088 gbp:-0.047/1163 jpy:-0.006/1065 aud:-0.114/1090 cad:-0.036/1175 chf:-0.141/1134 xau:-0.054/1018 us5:- | FEHLT: us5
+18:00:54 f3     n= 4889 R/Trade=-0.0996 t=-6.38 t_Tag=-5.37 positiv=1/8 | eu:-0.127/677 gbp:-0.071/668 jpy:-0.079/772 aud:-0.119/715 cad:+0.019/729 chf:-0.249/701 xau:-0.075/627 us5:- | FEHLT: us5
+18:00:54 f4     n= 7218 R/Trade=-0.0689 t=-5.52 t_Tag=-4.35 positiv=1/8 | eu:-0.065/1057 gbp:-0.064/1014 jpy:+0.013/1014 aud:-0.119/991 cad:-0.034/1171 chf:-0.153/1098 xau:-0.058/873 us5:- | FEHLT: us5
+18:00:54 
+18:00:54 Kandidat = f4 (InpLvlRoomOn=true)  In-Sample R/Trade=-0.0689 t=-5.52
+18:00:54 ACHTUNG: In-Sample-Mittel <= 0 -> H-ID3 gilt als verworfen, Out-of-Sample nur beschreibend.
+18:00:54 Phase is fertig nach 738 s
+18:00:54 START oos
+18:01:15 v6_oos_base_eu: 1082 Trades (21 s gesamt)
+18:01:34 v6_oos_base_gbp: 1026 Trades (39 s gesamt)
+18:01:52 v6_oos_base_jpy: 996 Trades (58 s gesamt)
+18:02:14 v6_oos_base_aud: 1047 Trades (79 s gesamt)
+18:02:32 v6_oos_base_cad: 1173 Trades (98 s gesamt)
+18:02:52 v6_oos_base_chf: 1062 Trades (117 s gesamt)
+18:03:12 v6_oos_base_xau: 995 Trades (138 s gesamt)
+18:03:32 v6_oos_pick_eu: 746 Trades (158 s gesamt)
+18:03:53 v6_oos_pick_gbp: 727 Trades (178 s gesamt)
+18:04:11 v6_oos_pick_jpy: 672 Trades (197 s gesamt)
+18:04:31 v6_oos_pick_aud: 683 Trades (216 s gesamt)
+18:04:52 v6_oos_pick_cad: 835 Trades (238 s gesamt)
+18:05:10 v6_oos_pick_chf: 736 Trades (256 s gesamt)
+18:05:30 v6_oos_pick_xau: 687 Trades (275 s gesamt)
+18:06:57 v6_coin_eu: fertig (363 s gesamt)
+18:08:36 v6_coin_gbp: fertig (462 s gesamt)
+18:10:20 v6_coin_jpy: fertig (565 s gesamt)
+18:11:54 v6_coin_aud: fertig (660 s gesamt)
+18:13:31 v6_coin_cad: fertig (757 s gesamt)
+18:15:06 v6_coin_chf: fertig (852 s gesamt)
+18:16:37 v6_coin_xau: fertig (943 s gesamt)
+18:16:38 Out-of-Sample (Trades ab 2022.01.01). Kandidat = f4 (InpLvlRoomOn=true). Zellen: Markt:R/Trades
+18:16:38 base   n= 7381 R/Trade=-0.0542 t=-4.42 t_Tag=-2.91 positiv=1/8 | eu:-0.074/1082 gbp:-0.050/1026 jpy:-0.011/996 aud:-0.107/1047 cad:-0.074/1173 chf:-0.082/1062 xau:+0.029/995 us5:- | FEHLT: us5
+18:16:38 pick   n= 5086 R/Trade=-0.0625 t=-4.26 t_Tag=-3.00 positiv=1/8 | eu:-0.112/746 gbp:-0.060/727 jpy:-0.003/672 aud:-0.108/683 cad:-0.074/835 chf:-0.080/736 xau:+0.009/687 us5:- | FEHLT: us5
+18:16:38 Muenzwurf: fehlt fuer us5
+18:16:38 
+18:16:38   Regel 1 Mittel >= +0,10 R: NICHT erfuellt (-0.0625)
+18:16:38   Regel 2 t >= 2 (kleinerer von Trade/Tag): NICHT erfuellt (-4.26 / -3.00)
+18:16:38   Regel 3 >= 5 von 8 Maerkten positiv: NICHT erfuellt (1/8)
+18:16:38   Regel 4 ueber 97,5-%-Perzentil Muenzwurf: NICHT erfuellt (+nan)
+18:16:38   Regel 5 In-Sample-Mittel > 0: NICHT erfuellt (-0.0689)
+18:16:38 
+18:16:38 URTEIL H-ID3: VERWORFEN
+18:16:38 Phase oos fertig nach 943 s
+18:16:38 ALLES FERTIG

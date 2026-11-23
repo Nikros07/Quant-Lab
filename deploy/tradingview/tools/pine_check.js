@@ -1,0 +1,9 @@
+// Zwei Schnipsel fuer den eingebauten Browser (javascript_tool), Tab mit http://localhost:8767/send.html.
+// Ablauf als browser_batch: navigate http://localhost:8767/send.html -> SCHNIPSEL 1 -> wait 4 s -> SCHNIPSEL 2.
+// Ergebnis je Datei: hashOk (Text kam unveraendert an), ok, nErr, nWarn, errors[], warnings[] ("zeile:spalte meldung").
+
+// ---- SCHNIPSEL 1: Quellen per URL-Hash auf eine tradingview.com-Seite mitnehmen ----
+setTimeout(() => { location.href = 'https://www.tradingview.com/pine-script-docs/#P=' + encodeURIComponent(JSON.stringify({pine: SRC, meta: META})); }, 50); 'go'
+
+// ---- SCHNIPSEL 2: auf der tradingview.com-Seite alle Dateien kompilieren ----
+const h = location.hash; if (h.startsWith('#P=')) { const o = JSON.parse(decodeURIComponent(h.slice(3))); window.__pine = o.pine; window.__meta = o.meta; history.replaceState(null, '', location.pathname); } const fmt = a => (a || []).map(e => { let m = e.message || ''; const ctx = e.ctx || {}; for (const k in ctx) m = m.split('{' + k + '}').join(String(ctx[k])); return (e.start ? e.start.line + ':' + e.start.column : '?') + ' ' + m; }); const djb = s => { let x = 5381; for (const c of s) { x = (Math.imul(x, 33) ^ c.codePointAt(0)) >>> 0; } return x; }; const out = {}; for (const k of Object.keys(window.__pine)) { const fd = new FormData(); fd.append('source', window.__pine[k]); const r = await fetch('https://pine-facade.tradingview.com/pine-facade/translate_light?user_name=Guest&v=3', {method: 'POST', body: fd, credentials: 'include'}); const j = await r.json(); const res = j.result || {}; out[k] = {hashOk: djb(window.__pine[k]) === window.__meta[k].djb, ok: j.success, nErr: (res.errors||[]).length, nWarn: (res.warnings||[]).length, errors: fmt(res.errors).slice(0,8), warnings: fmt(res.warnings).slice(0,6), reason: j.reason}; } out

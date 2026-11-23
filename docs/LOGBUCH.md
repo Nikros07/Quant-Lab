@@ -2,6 +2,79 @@
 
 Chronologisch, neueste oben. Jeder Eintrag: was gemacht, was gemessen, was daraus folgt (auch Negatives).
 
+## 2026-11-17 - Intraday Guide v5.1: Full verbessert
+- Gebaut: 13 Korrekturen in `Intraday_Guide_v5_Full.pine` (News-Logik, Tagescheck, Datum vor dem Open, Noise-Band, Pullback-Fenster, 1-h-Trend, Trend-Fallback, Chartart-Filter u. a.). Dazu Session-Marken, Beschriftung ohne Überlappung, Chart-Farben, Tabellenposition und Wochenend-Fix.
+- Sicherung: `Intraday_Guide_v5_Full.pine.bak_v50` (Original vor der Änderung). Lite und die übrigen Dateien unverändert.
+- Prüfung: statisch (Opus) und TradingView-Compiler (translate_light): Full und Lite je 0 Fehler, 0 Warnungen.
+- Runde 2 nach Nicks Chart-Screenshot (EURUSD 5m): Markt automatisch nach Symbol (Forex/Gold → London, DAX → Berlin, US-Indizes → New York), Geldwert je Punkt automatisch (Forex 100000, Gold 100, Silber 5000) mit Warnung bei falschem Eintrag oder über 50 Lots, Eingaben und Plot-Werte nicht mehr in Legende/Preisachse, Zeitzonen als Auswahlliste. Ursache im Screenshot: Lite stand auf DAX mit Geldwert 100 (Gold-Wert) → 6069 Lots; Full auf US-Indizes ohne Geldwert. Erneut kompiliert: beide 0/0. Sicherungen `*.bak_v51r1`.
+- Nicht geprüft: Laufzeitverhalten auf dem echten Chart (Laufzeitfehler, Optik der Cluster-Labels). Folgt durch Nick.
+- Anleitung aktualisiert: v5.1-Abschnitt, Hinweis auf den MT5-Backtest 2015–2026 (7 Märkte, kein Vorteil nach Kosten).
+
+## 2026-11-09/10 — H-ID2: alle MT5-Modi, Rückwärts-Test, rollende Forward-Optimierung
+- EA neu: `InpDumpTag` speichert jeden Trade als CSV in `Terminal\Common\Files`. Neu ist außerdem `IG_PropMC.mq5`, eine Prop-Challenge-Simulation im Modus „Math calculations“, die ganze Handelstage zufällig zieht.
+- Skripte in `deploy/mt5`: `eval_trades.py`, `wfo_pick.py`, `eval_all.py`, `run_batchA/B*.ps1`.
+- Paket B brach nach 12 Fenstern ab (PC im Ruhezustand). Danach fortgesetzt, fertige Fenster wurden übersprungen.
+- Der Export des Market Scanners war leer (MT5-Fehler). Die Ergebnisse stammen deshalb aus den Agent-Logs.
+- Ergebnisse siehe HYPOTHESEN, H-ID2:
+  - Der EURUSD-Kandidat ist **auf 2019–2024 durchgefallen** (−0,02 R bei 681 Trades), obwohl er in 2024–2026 ein stabiles Plateau zeigt. Der Effekt hängt also an diesem Zeitraum.
+  - Die rollende Neu-Optimierung verliert auf EURUSD und Gold. **Auf USDJPY liefert sie +0,064 R bei t = 2,01** (1.278 Trades, 2020–2026). Das ist knapp unter der R-Schwelle und nach Mehrfachtest-Korrektur schwach.
+  - Prop-Simulation: Die Bestehensquote hängt am Risiko je Trade, nicht am Vorteil. Bei 0 Vorteil und 2 % Risiko liegt sie bei etwa 49 %.
+  - Verzögerungen bis 2 s sind unschädlich.
+- **Folge:** Kein „voll optimiertes“ Setup ist belegt. Einziger Kandidat für einen Test auf neuen Daten ist die rollende Neu-Optimierung auf USDJPY, also Demo ab 2026-11.
+
+## 2026-11-09 — MT5-EA zum Intraday Guide v5 Full: Backtest und Optimierung (H-ID1, -OPT, -OPT2)
+- **EA** `deploy/mt5/IG_v5_Full_EA.mq5` (Kopie aus dem MT5-Datenordner `Experts\QuantLab`), kompiliert 0/0. Er ist die vollständige Umsetzung der Full-Logik auf M5-Kerzen.
+- Neu heute:
+  - Kriterium „Custom max“ = t-Wert je Trade (OnTester, ab 30 Trades)
+  - `InpCoinSeed` für Münzwurf-Reihen (splitmix64)
+  - Indikator-Handles werden nachgeholt statt OnInit abzubrechen
+  - Punktwert über `OrderCalcProfit`
+- Skripte in `deploy/mt5/`:
+  - `make_ini.py` erzeugt die Tester-ini (UTF-16, alle Eingaben explizit)
+  - `run_mt5.ps1` schließt MT5 normal, startet den Lauf mit `/config` und wartet
+  - `eval_opt.py` wertet XML und Forward-XML aus (Kandidat, Rangkorrelation)
+- **Gefundene Fehler:**
+  1. Nicks Läufe vom Vormittag sind ungültig. Modell „nur Eröffnungspreise“, Server-Zeitzone und Terminzeiten wurden mitoptimiert. Auf M15/M30/H1 brach OnInit ab („history error“).
+  2. Der Hebel im ini muss `1:100` heißen. Mit `100` galt der alte Wert 1:10, und 185 Orders wurden mangels Margin abgelehnt.
+  3. **MetaQuotes-Demo meldet für XAUUSD Tick-Wert 0,10 bei Tick 0,01 und Kontrakt 100.** Dadurch waren die Gold-Lots 10-fach zu groß: 100.000 → 7.529 USD statt −4,5 %. Behoben über `OrderCalcProfit`. Wichtig auch für echte Konten bei solchen Brokern.
+  4. Bei enum-Eingaben ignoriert die MT5-Optimierung die Schrittweite. Statt 768 liefen deshalb 2.304 Kombinationen je Instrument.
+- **H-ID1, Standardwerte** (2024-11 bis 2026-11, M5, 1-Minuten-OHLC, 500 USD Risiko je Trade): verworfen.
+  - EURUSD: 446 Trades, −0,089 R, t = −1,80
+  - XAUUSD: 420 Trades, −0,021 R, t = −0,43
+- **H-ID1-OPT, Raster** (Forward ab 2026-03-01): verworfen.
+  - Kein Lauf erreichte in-sample t > 2.
+  - EURUSD-Kandidat (London, Ausbruch, OR 15, 2 ATR, CRV 1,5): forward +0,042 R, t = 0,33, Münzwurf 85/100.
+  - XAUUSD-Kandidat (US, Rücksetzer, OR 30, 2,5 ATR, CRV 2,5): forward −0,084 R, Münzwurf 25/100, Rangkorrelation −0,37.
+- **H-ID1-OPT2, genetisch über 24 Parameter:**
+  - EURUSD: 8.704 Läufe. Bester in-sample t = 3,61 (+0,335 R, PF 1,90), das liegt unter der Zufallserwartung von ~4,1. Forward **+0,143 R, t = 1,09**, 75 Trades, PF 1,31. Rangkorrelation +0,61, dabei viele fast gleiche Läufe. Wieder dieselbe Familie: London-Ausbruch, OR 15, 2 ATR, CRV 1,5.
+  - EURUSD-Kandidat weiter geprüft: Münzwurf 94/100 (nötig > 97,5). Echte Ticks forward +0,178 R, t = 1,35, also mit echten Spreads nicht schlechter.
+  - XAUUSD: 8.704 Läufe. Bester in-sample t = 3,18 (+0,156 R, PF 2,37), forward −0,086 R, t = −1,04, PF 0,70. Rangkorrelation **−0,50**. Gold stieg in-sample um 42 % und fiel im Forward um 27 %, das Regime hat sich gedreht.
+  - Buy & Hold im Forward: EURUSD −4,9 %, Gold −26,6 %.
+  - MT5 läuft danach wieder normal (Demo 5057780738, jetzt Hedge-Konto).
+- **Folge:** Kein Vorteil belegt. Einziger wiederkehrender Hinweis ist der EURUSD-London-Ausbruch, forward t ≈ 1. Bei +0,14 R und Streuung ~1,1 R braucht ein Nachweis mit t ≥ 2 etwa 250 neue Trades, also rund 2 Jahre. Er darf nur auf Daten ab 2026-11-02 geprüft werden: Demo-Forward oder Papier, kein weiteres Optimieren auf 2024–2026.
+
+## 2026-11-07/08 — Intraday Guide v5: Full + Lite, Prüfung, Lite mit Session-Hochs/-Tiefs
+- Recherche R8 (Tages-Bias), R9 (Zeiteinheiten 5m–1h), R10 (Kursmarken). Neuer Kern: Session, OR, VWAP, Ausbruch/Rücksetzer immer auf 5-min-Kerzen per `request.security`, damit 5m bis 1h dieselben Werte zeigen.
+- `Intraday_Guide_v5_Full.pine` (aus v4 erzeugt, + Bias, Overnight, IB, runde Zahlen, Vorwoche) und `Intraday_Guide_v5_Lite.pine`: beide 0 Fehler / 0 Warnungen im echten Compiler. Code-Übergabe an die TradingView-Seite jetzt über einen lokalen Server und den Adress-Anker (#), Prüfsumme stimmt.
+- Prüf-Workflow (3 von 4 Prüfern fertig, Gegenprüfer am 5-h-Limit abgebrochen, selbst gegengeprüft): 31 Befunde, 7 wichtige. Größte: News-Ausstieg auf 30m/1h zu spät; Alarme verstummen ab Tag 2 (Datum des Tageschecks im Alarm eingefroren); 1h verliert Rücksetzer (Fenster 30 min < Kerze); 1h nahm 4h-Trend; derselbe Rücksetzer konnte zweimal auslösen; Lite ohne Tagesrichtungs-Filter.
+- **Lite (2026-11-08) neu:** alle Korrekturen oben eingebaut, dazu Hoch/Tief der letzten Asien-/London-/NY-Session, heute, Vortag, Vorwoche, letzte 6-h-Kerze (Linien am rechten Rand, zusammengefasst unter 0,1 ATR), Zeile „Druck jetzt“ (VWAP + Session-Open), „Nächste Marken“, Micro-Hinweis bei NQ/ES. Compiler 0/0.
+- **Offen:** Korrekturen in Full einbauen; Lauftest auf echtem Chart (eingebauter Browser ohne TradingView-Login, also nur in Nicks App). Kein Backtest, kein belegter Vorteil.
+
+## 2026-11-06 — Intraday Guide v4: zwei Prüf-Workflows, Recherche R5–R7, echter Compiler-Check
+- v2 und v3 entstanden am 2026-11-05 nach einem ersten Prüf-Workflow (4 Prüfer + Gegenprüfer, 38 Befunde): Ausbruch war ein Dauerzustand statt Ereignis, CFD/Forex-Größe falsch (Gold ~100-fach), Prop-Limit deckelte nicht, Statistik mit Einstieg zum Schluss und ohne Vergleich. v3 hat das umgebaut (Sperren + Auslöser, Einstieg zum nächsten Open, Münzwurf-Vergleich).
+- **Echter Compiler:** TradingView-Endpunkt `translate_light` (derselbe wie der Live-Check im Pine-Editor), aufgerufen aus dem eingebauten Browser ohne Konto. Fand in v3 zwei Fehler, die die Prüfer übersehen hatten (`barsFor(int m)` gilt in v6 als series → `simple int`; inline-Titel-Warnung). Gegenprobe: erkennt Typfehler „series statt simple“ zuverlässig. Aufruf per curl ohne Browser: 403 (nicht umgangen). „Add to chart“ braucht ein Konto → **Laufzeit nie geprüft**.
+- Recherche (Sonnet-Agents): `R5_noise_band_vwap_trail.md` (Zarattini/Aziz/Barbon 2024: Formel aus dem Volltext; Nachbauten seit Frühjahr 2024 auf SPY/ES ≈ 0, NQ positiv nicht signifikant), `R6_tageszeit_intraday_momentum.md` (nur die letzte halbe Stunde ist vorhersagbar; für Tagesmitte und Mittagssperre kein Beleg; Gold/EURUSD kein Effekt bei Gao), `R7_prop_regeln_2026.md` (drei Drawdown-Arten; bei Intraday-Trailing kostet „fast Ziel, dann Stopp“ bis (CRV+1)·R Puffer; Apex-Seiten 403, daher schwach belegt).
+- Zweiter Prüf-Workflow auf v3 (Laufzeit/Logik + Trader/Risiko, 26 Befunde, vom Hauptmodell gegen den Code geprüft). Umgesetzt in `deploy/tradingview/Intraday_Guide_v4.pine`: Münzwurf gepaart (jedes Signal eigener Partner, Seed an der Uhrzeit), Signal-Sperre statt Flanke (kein GRÜN ohne Signal), Ausbruch je Seite einmal am Tag, News-Sperre auch für wartende Einstiege und eine Kerze früher, Futures nur ganze Kontrakte + Micro-Hinweis, Gebühr je Kontrakt, Kontrakt-Limit, Drawdown-Arten (statisch / trailing Tagesschluss / trailing intraday mit Lock), Tagescheck mit Datum (sonst rot), echte Trades und Verluste als Eingabe, Frühschluss- und Kein-Handel-Tage, Glattstellen eine Kerze früher (15-min-Chart), Noise-Band-Einstieg und Band/VWAP-Trail als Optionen, Tagesrichtung „laufend“ als Standard, Mittagssperre Standard aus, Statistik mit ±2 Standardfehlern, Break-even-Trefferquote und Schnitt nach Einstiegsstunde, Einstiegsfenster in der Tabelle, Texte „(ungetestet)“.
+- v4 im TradingView-Compiler: **0 Fehler, 0 Warnungen** (Prüfsumme gegen die Datei bestätigt). v1–v3 gelöscht (nie committet). Anleitung neu: `deploy/tradingview/Intraday_Guide_ANLEITUNG.md`.
+- Offen: Laufzeittest auf einem Chart (Nick mit Konto), Backtest mit Intraday-Daten und Kosten nur nach Eintrag in `docs/HYPOTHESEN.md`. Kein Hypothesen-Eintrag, weil nichts getestet wurde.
+
+## 2026-11-05 — Recherche Intraday-Indikatoren und TradingView-Indikator „Intraday Guide v1"
+- Auftrag von Nick: beste Indikatoren für Funded-Account-Intraday-Trading (3–4 h Haltedauer, auch 1–5-min-Charts), Funktionsweise, Plan, TradingView-Indikator mit Hilfen.
+- Recherche mit vier Haiku-Agents: `research/intraday/R1_trend_momentum.md`, `R2_oszillatoren_volatilitaet.md`, `R3_volumen_struktur_prop.md`, `R4_wissenschaft.md`. Volltexte (SSRN/JFE) nicht gelesen, Zahlen meist aus Abstracts; Stichproben (Chague et al., Gao et al., Marshall et al.) plausibel.
+- Befund: Für keinen klassischen Indikator gibt es einen unabhängigen Intraday-Beleg nach Kosten (Marshall/Cahan/Cahan 2008: 7.846 Regeln auf 5-min-SPY, keine nach Data-Snooping-Korrektur). ORB-Replikation auf fünf Indizes netto ≈ 0 (NQ +0,002 R). Intraday-Momentum (Gao et al. 2018) da, aber klein (R² 1,6 %). Daytrader: Brasilien 97 % der Dauer-Trader verlieren. Prop-Regeln nur bei FTMO offiziell geprüft (Tageslimit 3 % bzw. 5 %).
+- Folge: Indikator als **Filter und Risikowerkzeug**, nicht als Signalquelle. `deploy/tradingview/Intraday_Guide_v1.pine` (Pine v6, am 2026-11-06 durch v4 ersetzt): Checkliste aus 6 Punkten (1-h-Trend, EMA 45/105 min, VWAP-Seite, Opening-Range-Bruch, Abstand VWAP ≤ 2 ATR, ADX ≥ 20), Zeitsperren (Opening Range, Mittagsflaute, ≥ 120 min bis Schluss), Ampel, ATR/ADX aus fester 15-min-Basis (gleich auf allen Chart-Zeiteinheiten), Stop/Ziel/Größe, Tagesbudget und Prop-Limit, max. 3 Signale und nach 2 Verlust-Signalen Schluss, Zeitstopp 240 min, virtuelle Signal-Bilanz, Alarme. Anleitung: `deploy/tradingview/Intraday_Guide_ANLEITUNG.md`.
+- **Nie in TradingView kompiliert, kein Backtest.** Kein Hypothesen-Eintrag, weil nichts getestet wurde; ein Test bräuchte zuerst einen Eintrag in `docs/HYPOTHESEN.md` und Intraday-Daten mit Kosten.
+
 ## 2026-10-29 — Präsentation und Pine v3 (Zonen + Fair Value Gaps)
 - Corporate-Präsentation (18 Folien, PPTX und PDF) in `docs/praesentation/`: Performance von `base1x` auf verschiedenen Risikostufen im Vergleich zu S&P 500 und MSCI World, aus den geprüften Ergebnisdateien; zwei kleine Layoutmängel (Tabellenkopf Folie 6, Balkenbeschriftung Folie 14) standen beim Abschluss noch offen.
 - Neue TradingView-Strategie `deploy/tradingview/TrendFilter_MA12_v3.pine` auf Wunsch von Nick: Basis wie v1.2/v2 (Monats-MA12, 97 % Ordergröße, Ausführung zur nächsten Eröffnung), dazu Support-/Widerstandszonen aus Swing-Tiefs/-Hochs, Fair Value Gaps (bullisch blau, bärisch orange, Mitigation per Schlusskurs) und die Stop-Modi Swing-Low-Stop/-Trail und FVG-Stop/-Trail wie im EA v3.10. Stops sind Standard AUS (im Lab H19/H21 nicht bestanden) und werden am Schlusskurs geprüft (Ausstieg zur nächsten Eröffnung), nicht intraday. **Nie in TradingView kompiliert oder getestet**; bitte auf dem 1D-Chart einfügen, Fehlermeldungen prüfen und Wechsel gegen das Lab vergleichen.
@@ -118,3 +191,13 @@ Chronologisch, neueste oben. Jeder Eintrag: was gemacht, was gemessen, was darau
 - Kernbefund: Bausteine reichen, aber bisher kein Setup mit belegtem Vorteil. Prüfstand ist der wertvollste Bestand.
 - `CLAUDE.md`, `docs/ROADMAP.md`, `docs/HYPOTHESEN.md` angelegt. Noch kein Code.
 - Nächster Schritt: Nick beantwortet die offenen Entscheidungen (ROADMAP, Ende), dann Phase 0.
+
+## 2026-11-10 — H-ID3: IG v6 Langzeit-Test (Sweep, Volumen, ADR, Marken)
+- Gebaut: IG_v6_EA.mq5 (v5 plus vier einzeln schaltbare Funktionen, alle standardmaessig AUS), Tooling make_ini_v6.py, un_v6.ps1, eval_v6.py, Gesamtlauf un_v6_tests.ps1. Kompiliert 0 errors.
+- Fix am Werkzeug: make_ini_v6.py kannte das Schluesselwort long nicht (haette abgestuerzt). Ergaenzt: Einlage 1.000.000 USD, InpAcct=100000.
+- Paritaet: v5 und v6 mit Standardwerten liefern identische Trade-Datei (446 Trades, −0,089 R). Test freigegeben.
+- In-Sample 2015–2022, 7 Maerkte: alle Varianten negativ. Kandidat f4 (Marken als Hindernis), R/Trade −0,069, t −5,52. Keine Kombination.
+- Out-of-Sample 2022–2026: Basis −0,054 R/Trade, Kandidat −0,063 R/Trade, t −4,26. USDJPY Kandidat −0,003 R/Trade.
+- US500 fehlt: Tester haengt beim Laden der Tickdaten ab 2017 (>20 Min je Lauf, zwei Versuche). Als fehlend gemeldet.
+- Urteil H-ID3: **verworfen**. Die Filter nehmen Trades weg, die Basis ist auf allen Maerkten leicht negativ.
+- Naechster Schritt: keine Nachbesserung auf denselben Daten. Ergebnis in HYPOTHESEN.md H-ID3. USDJPY-Demo (H-ID4) bleibt offen.

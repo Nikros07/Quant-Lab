@@ -12,3 +12,4 @@ pip_install.log
 .env.*
 *.pem
 *.key
+deploy/tradingview/tools/_send/

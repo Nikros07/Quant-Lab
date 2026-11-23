@@ -1,0 +1,1444 @@
+// Intraday Guide v5.1 FULL - Hilfe fuer Intraday-Trades mit 3-4 h Haltedauer (Funded Account)
+// Quant-Lab, 2026-11-07. Keine Anlageberatung. Kein Signal ist auf Profitabilitaet getestet (research/intraday/ R1-R10).
+// Idee: Der Indikator soll vor allem schlechte Trades verhindern und das Risiko begrenzen.
+// v5: laeuft auf 1-min- bis 1-h-Charts mit gleichen Regeln. Session, Opening Range, VWAP, Tageshoch/-tief,
+//     Overnight, Initial Balance und EMAs werden immer auf 5-min-Kerzen gerechnet (eine Abfrage) und zum
+//     Schluss jeder Chart-Kerze abgelesen; ATR/ADX aus 15 min. Neu: Tages-Bias (R8), Overnight-Hoch/-Tief,
+//     Initial Balance, runde Zahlen, Wochenmarken (R10). Signale nur zum Kerzenschluss.
+// v5.1: EIN Marken-System fuer alle Linien (Hoch/Tief der letzten Asien-/London-/New-York-Session, heute, Vortag,
+//     Vorwoche, letzte fertige Kerze der Zeiteinheit kTf, Overnight, IB, OR, runde Zahlen): eng beieinander liegende
+//     Marken teilen sich EIN Label, die Linien bleiben auf ihrem echten Preis. Farben passen sich dem Chart an,
+//     Tabelle mit "Druck jetzt" und "Naechste Marken". Die Zeile "Zeitfenster" zeigt am Wochenende nichts als offen.
+//@version=6
+indicator("Intraday Guide v5.1 Full", shorttitle = "IG Full", overlay = true, max_labels_count = 500, max_lines_count = 60, max_boxes_count = 20)
+
+// ============================== Konstanten ==============================
+const string P_AUTO = "Automatisch (nach Symbol)"
+const string P_US  = "US-Indizes 09:30-16:00 New York"
+const string P_DE  = "DAX 09:00-17:30 Berlin"
+const string P_LN  = "London 08:00-16:30 (Gold, EURUSD)"
+const string P_OWN = "Eigene Session"
+
+const string E_BO   = "Ausbruch (Opening Range)"
+const string E_PB   = "Ruecksetzer (EMA/VWAP)"
+const string E_BOTH = "Ausbruch + Ruecksetzer"
+const string E_NB   = "Noise-Band (Zarattini u. a. 2024)"
+
+const string D_RUN  = "laufend (Vortagesschluss bis jetzt)"
+const string D_OPEN = "Eroeffnungsphase (Vortagesschluss bis Ende OR)"
+const string D_EMA  = "EMA schnell ueber/unter langsam"
+const string D_OFF  = "aus"
+
+const string VM_CHART = "Chart-Volumen"
+const string VM_EQ    = "Ohne Volumen (TWAP)"
+
+const string SM_ATR  = "ATR"
+const string SM_WIDE = "Weiter von ATR und Swing"
+
+const string X_TP    = "Ziel (CRV) + Zeitstopp"
+const string X_TRAIL = "Band/VWAP-Trail zum Raster + Zeitstopp"
+
+const string DD_OFF = "aus"
+const string DD_ST  = "statisch (Startkapital minus Betrag)"
+const string DD_EOD = "trailing (hoechster Tagesschluss)"
+const string DD_ID  = "trailing intraday (hoechster Stand)"
+
+const string C_TOT = "Gesamtgewinn"
+const string C_TGT = "Gewinnziel"
+
+const string T_TR = "Oben rechts"
+const string T_BR = "Unten rechts"
+const string T_TL = "Oben links"
+const string T_BL = "Unten links"
+
+const string G_S  = "1 Session und Zeit"
+const string G_N  = "2 Termine und News-Sperre"
+const string G_E  = "3 Einstieg"
+const string G_T  = "4 Filter"
+const string G_V  = "5 VWAP"
+const string G_R  = "6 Stop, Ausstieg, Kosten, Statistik"
+const string G_A  = "7 Konto und Tagescheck"
+const string G_DD = "8 Drawdown-Grenze"
+const string G_C  = "9 Konsistenz-Regel"
+const string G_D  = "10 Anzeige"
+const string G_Z  = "11 Session-Zeiten fuer Hochs/Tiefs"
+
+// ============================== Eingaben ==============================
+preset    = input.string(P_AUTO, "Markt / Session", options = [P_AUTO, P_US, P_DE, P_LN, P_OWN], group = G_S, display = display.none)
+ownSess   = input.session("0930-1600", "Eigene Session", group = G_S, display = display.none)
+ownTz     = input.string("America/New_York", "Eigene Zeitzone", options = ["America/New_York", "America/Chicago", "Europe/London", "Europe/Berlin", "Asia/Tokyo", "Etc/UTC"], group = G_S, display = display.none)
+ownLunchA = input.int(120, "Eigene Mittagsflaute ab (Min nach Open)", minval = 0, group = G_S, display = display.none)
+ownLunchB = input.int(240, "Eigene Mittagsflaute bis (Min nach Open)", minval = 0, group = G_S, display = display.none)
+useLunch  = input.bool(false, "Keine neuen Trades in der Mittagsflaute", group = G_S, tooltip = "Fuer die Mittagssperre gibt es keinen Beleg zur Richtung (R6). Standard aus; die Statistik nach Einstiegsstunde zeigt, ob es auf deinem Markt hilft.", display = display.none)
+orMin     = input.int(30, "Opening Range (Minuten)", options = [5, 15, 30, 60], group = G_S, display = display.none)
+minLeft   = input.int(180, "Neuer Trade nur, wenn bis Schluss noch (Min)", minval = 0, group = G_S, display = display.none)
+maxHold   = input.int(240, "Zeitstopp: max. Haltedauer (Min)", minval = 15, group = G_S, display = display.none)
+flatBuf   = input.int(10, "Vor Schluss glattstellen (Min)", minval = 0, group = G_S, display = display.none)
+earlyList = input.text_area("", "Fruehschluss-Tage, je Zeile JJJJ-MM-TT HH:MM (Session-Zeitzone)", group = G_S, tooltip = "Z. B. 2026-11-27 13:00. Kalender der Boerse selbst pruefen.", display = display.none)
+noTrade   = input.text_area("", "Kein-Handel-Tage, je Zeile JJJJ-MM-TT", group = G_S, tooltip = "Feiertage, FOMC, Verfall, Tage nach grossen Verlusten.", display = display.none)
+
+newsTz   = input.string("America/New_York", "Zeitzone der Termine", options = ["America/New_York", "America/Chicago", "Europe/London", "Europe/Berlin", "Asia/Tokyo", "Etc/UTC"], group = G_N, display = display.none)
+newsList = input.text_area("", "Termine mit Datum, je Zeile JJJJ-MM-TT HH:MM (z. B. 2026-11-13 08:30)", group = G_N, display = display.none)
+daily1On = input.bool(false, "Taeglich um (HHMM)", inline = "d1", group = G_N, display = display.none)
+daily1   = input.int(830, "", minval = 0, maxval = 2359, inline = "d1", group = G_N, display = display.none)
+daily2On = input.bool(false, "Taeglich um (HHMM)", inline = "d2", group = G_N, display = display.none)
+daily2   = input.int(1000, "", minval = 0, maxval = 2359, inline = "d2", group = G_N, display = display.none)
+newsBuf  = input.int(15, "Sperre +- Minuten", minval = 1, group = G_N, display = display.none)
+newsExit = input.bool(true, "Signal-Trade vor Termin schliessen", group = G_N, display = display.none)
+
+entryMode = input.string(E_BOTH, "Einstiegsart", options = [E_BO, E_PB, E_BOTH, E_NB], group = G_E, display = display.none)
+boFresh   = input.int(60, "Ausbruch gilt bis (Min nach erstem Bruch)", minval = 5, group = G_E, display = display.none)
+pbMin     = input.int(30, "Ruecksetzer: Beruehrung hoechstens (Min alt)", minval = 5, group = G_E, display = display.none)
+maxExt    = input.float(2.0, "Max. Abstand zum VWAP fuer Einstieg (ATR)", minval = 0.1, step = 0.1, group = G_E, display = display.none)
+gridMin   = input.int(30, "Noise-Band: Entscheidungsraster (Min)", options = [15, 30, 60], group = G_E, display = display.none)
+nbDays    = input.int(14, "Noise-Band: Tage fuer den Mittelwert", minval = 3, maxval = 30, group = G_E, display = display.none)
+nbMult    = input.float(1.0, "Noise-Band: Faktor", minval = 0.2, step = 0.1, group = G_E, display = display.none)
+
+htfTf   = input.timeframe("60", "Uebergeordneter Trend: Zeiteinheit", group = G_T, display = display.none)
+htfLen  = input.int(50, "Uebergeordneter Trend: EMA-Laenge", minval = 5, group = G_T, display = display.none)
+dayDir  = input.string(D_RUN, "Tagesrichtung", options = [D_RUN, D_OPEN, D_EMA, D_OFF], group = G_T, tooltip = "Belegt ist nur: Rendite bis kurz vor Schluss sagt die letzte halbe Stunde voraus (Gao u. a. 2018, Baltussen u. a. 2021). Fuer Trades in der Tagesmitte ungetestet. Bei Gold/EURUSD fand Gao keinen Effekt.", display = display.none)
+fastMin = input.int(45, "Schneller EMA (Minuten, auch Ruecksetzer-Linie)", minval = 2, group = G_T, display = display.none)
+slowMin = input.int(105, "Langsamer EMA (Minuten)", minval = 4, group = G_T, display = display.none)
+baseTf  = input.timeframe("15", "Basis fuer ATR und ADX", group = G_T, display = display.none)
+useAdx  = input.bool(false, "ADX als Sperre (ohne Beleg)", group = G_T, display = display.none)
+useBias = input.bool(false, "Nicht gegen den Tages-Bias handeln (ungetestet)", group = G_T, tooltip = "Bias = Luecke + Tagestrend + Richtung der ersten 30 min (R8). Fuer 3-4 h nicht belegt; Standard nur Anzeige.", display = display.none)
+adxThr  = input.float(20.0, "ADX mindestens", minval = 0, group = G_T, display = display.none)
+
+vwapMode  = input.string(VM_CHART, "VWAP-Gewichtung", options = [VM_CHART, VM_EQ], group = G_V, tooltip = "Bei CFDs ist das Volumen nur Tick-Volumen des Datenanbieters.", display = display.none)
+showBand1 = input.bool(true, "Band +-1 zeigen", group = G_V, display = display.none)
+showBand2 = input.bool(false, "Band +-2 zeigen", group = G_V, display = display.none)
+
+atrLen   = input.int(14, "ATR-Laenge (auf Basis-Zeiteinheit)", minval = 2, group = G_R, display = display.none)
+stopMode = input.string(SM_ATR, "Stop-Art", options = [SM_ATR, SM_WIDE], group = G_R, display = display.none)
+atrMult  = input.float(1.5, "Stop = ATR x", minval = 0.3, step = 0.1, group = G_R, display = display.none)
+swingMin = input.int(60, "Swing-Fenster (Minuten)", minval = 5, group = G_R, display = display.none)
+exitMode = input.string(X_TP, "Ausstieg", options = [X_TP, X_TRAIL], group = G_R, tooltip = "Trail: Long raus, wenn der Kurs zum Raster-Zeitpunkt unter max(oberes Noise-Band, VWAP) schliesst (Zarattini u. a. 2024, In-Sample). Der ATR-Stop bleibt als harter Stop.", display = display.none)
+rr       = input.float(2.0, "Ziel = Risiko x (CRV)", minval = 0.5, step = 0.25, group = G_R, display = display.none)
+beAt     = input.float(0.0, "Stop auf Einstand ab +R (0 = aus)", minval = 0, step = 0.25, group = G_R, display = display.none)
+costPts  = input.float(0.0, "Spread + Slippage je Trade (in Kurs-Einheiten)", minval = 0, group = G_R, tooltip = "Gleiche Einheit wie der Kurs. EURUSD 1 Pip = 0.0001; NAS100 z. B. 1.0. Ohne Kosten ist die Statistik zu gut.", display = display.none)
+commLot  = input.float(0.0, "Gebuehr je Lot/Kontrakt hin und zurueck (Kontowaehrung)", minval = 0, group = G_R, display = display.none)
+statFrom = input.time(timestamp("01 Jan 2000 00:00 +0000"), "Statistik ab Datum", group = G_R, tooltip = "Einstellungen auf aelteren Daten waehlen, ab diesem Datum pruefen.", display = display.none)
+
+acct       = input.float(100000.0, "Kontogroesse laut Prop-Firm (Startkapital)", minval = 1, group = G_A, display = display.none)
+accCur     = input.string("USD", "Kontowaehrung", options = ["USD", "EUR", "GBP", "CHF", "AUD", "CAD", "JPY"], group = G_A, display = display.none)
+riskPct    = input.float(0.5, "Risiko pro Trade (%)", minval = 0.05, step = 0.05, group = G_A, display = display.none)
+dayStopPct = input.float(1.0, "Eigener Tagesstopp (%)", minval = 0.1, step = 0.1, group = G_A, display = display.none)
+propDayPct = input.float(5.0, "Tageslimit der Prop-Firm (%)", minval = 0.1, step = 0.5, group = G_A, tooltip = "Eigene Firma nachlesen (R7). FTMO 2-Step 5 %, 1-Step 3 %. Bezug (Startkapital oder Tagesstart) und Tageswechsel der Firma pruefen.", display = display.none)
+needDate   = input.bool(true, "Ampel nur mit heutigem Tagescheck", group = G_A, display = display.none)
+inDate     = input.string("", "Tages-Eingaben gelten fuer (JJJJ-MM-TT)", group = G_A, tooltip = "Jeden Morgen auf heute setzen und die Felder darunter pruefen. Sonst bleibt die Ampel heute rot.", display = display.none)
+pnlToday   = input.float(0.0, "Heute realisiert inkl. Gebuehren (Kontowaehrung, Verlust negativ)", group = G_A, display = display.none)
+realN      = input.int(0, "Echte Trades heute (alle Charts)", minval = 0, group = G_A, display = display.none)
+realLoss   = input.int(0, "Davon Verlust-Trades", minval = 0, group = G_A, display = display.none)
+openRisk   = input.float(0.0, "Offenes Risiko echter Trades bis Stop (Kontowaehrung)", minval = 0, group = G_A, tooltip = "NQ und ES zusammen zaehlen, sie laufen fast gleich.", display = display.none)
+pvOver     = input.float(0.0, "Geldwert je 1,0 Kursbewegung fuer 1 Lot (0 = automatisch)", minval = 0, group = G_A, tooltip = "Waehrung des Instruments. 1,0 Kursbewegung, NICHT Pip, NICHT Tick. EURUSD 1 Lot (100000 Einheiten) = 100000. XAUUSD 1 Lot (100 oz) = 100. Automatisch: Futures laut Boerse, Forex 100000, Gold (XAU) 100, Silber (XAG) 5000. Index-CFDs: Kontraktgroesse beim Broker nachlesen.", display = display.none)
+lotStep    = input.float(0.01, "Lot-Schritt (Futures automatisch 1)", minval = 0.0001, group = G_A, display = display.none)
+minLot     = input.float(0.01, "Kleinste Groesse (Futures automatisch 1)", minval = 0.0001, group = G_A, display = display.none)
+maxQty     = input.float(0.0, "Max. Kontrakte/Lots laut Prop-Firm (0 = aus)", minval = 0, group = G_A, display = display.none)
+maxSig     = input.int(3, "Max. Trades pro Tag", minval = 1, group = G_A, display = display.none)
+maxLoss    = input.int(2, "Nach so vielen Verlust-Trades Schluss", minval = 1, group = G_A, display = display.none)
+
+ddMode  = input.string(DD_OFF, "Drawdown-Art", options = [DD_OFF, DD_ST, DD_EOD, DD_ID], group = G_DD, tooltip = "Statisch: FTMO 2-Step. Trailing Tagesschluss: z. B. Topstep, FTMO 1-Step. Trailing intraday: z. B. Apex Intraday - dort hebt offener Gewinn die Grenze an (R7).", display = display.none)
+ddAmt   = input.float(0.0, "Max. Drawdown als Betrag (Kontowaehrung)", minval = 0, group = G_DD, display = display.none)
+ddPeak  = input.float(0.0, "Hoechster Stand fuer Trailing (vom Prop-Dashboard)", minval = 0, group = G_DD, display = display.none)
+ddLock  = input.bool(true, "Trailing-Grenze steigt nicht ueber Startkapital (Lock)", group = G_DD, display = display.none)
+balSod  = input.float(0.0, "Kontostand bei Tagesbeginn (0 = Startkapital)", minval = 0, group = G_DD, display = display.none)
+
+consOn   = input.bool(false, "Konsistenz-Regel beachten", group = G_C, display = display.none)
+consBase = input.string(C_TOT, "Bezug", options = [C_TOT, C_TGT], group = G_C, display = display.none)
+consPct  = input.float(50.0, "Bester Tag hoechstens (%)", minval = 10, maxval = 95, group = G_C, display = display.none)
+totProf  = input.float(0.0, "Gesamtgewinn bis gestern", group = G_C, display = display.none)
+pTarget  = input.float(0.0, "Gewinnziel (bei Bezug Gewinnziel)", minval = 0, group = G_C, display = display.none)
+
+showEma    = input.bool(true, "EMAs zeigen", group = G_D, display = display.none)
+showHtf    = input.bool(true, "Uebergeordneten EMA zeigen", group = G_D, display = display.none)
+showOR     = input.bool(true, "Opening Range zeigen", group = G_D, display = display.none)
+showNoise  = input.bool(true, "Noise-Band zeigen (wenn benutzt)", group = G_D, display = display.none)
+showSHL    = input.bool(true, "Hoch/Tief der letzten Sessions (Asien, London, New York)", group = G_D, display = display.none)
+showDHL    = input.bool(true, "Hoch/Tief heute, Vortag, Vorwoche und Vortagesschluss", group = G_D, display = display.none)
+showKHL    = input.bool(true, "Hoch/Tief der letzten fertigen Kerze:", inline = "k", group = G_D, display = display.none)
+kTf        = input.timeframe("360", "", options = ["60", "240", "360", "720"], inline = "k", group = G_D, display = display.none)
+showON     = input.bool(true, "Overnight-Hoch/-Tief zeigen (vor der Session)", group = G_D, display = display.none)
+showIB     = input.bool(false, "Initial Balance (erste 60 min) zeigen", group = G_D, display = display.none)
+showRound  = input.bool(true, "Naechste runde Zahlen zeigen", group = G_D, display = display.none)
+roundStep  = input.float(0.0, "Schritt runde Zahlen (0 = automatisch)", minval = 0, group = G_D, display = display.none)
+showBg     = input.bool(true, "Sperrzeiten einfaerben", group = G_D, display = display.none)
+showBox    = input.bool(true, "Vorschau-Kaesten fuer Stop und Ziel", group = G_D, display = display.none)
+showStatus = input.bool(true, "Status-Zeile am Kurs", group = G_D, display = display.none)
+compact    = input.bool(false, "Tabelle kompakt (Handy)", group = G_D, display = display.none)
+showStat   = input.bool(true, "Statistik der Signale zeigen", group = G_D, display = display.none)
+tblPos     = input.string(T_TR, "Tabelle", options = [T_TR, T_BR, T_TL, T_BL], group = G_D, display = display.none)
+tblBig     = input.bool(false, "Grosse Schrift", group = G_D, display = display.none)
+
+asSess  = input.session("0900-1500", "Asien (Uhrzeit Tokio)", group = G_Z, display = display.none)
+lnSess  = input.session("0800-1630", "London (Uhrzeit London)", group = G_Z, display = display.none)
+nySess  = input.session("0930-1600", "New York (Uhrzeit New York)", group = G_Z, display = display.none)
+
+// Automatische Markt-Erkennung nach Symbol (alles "simple", damit sess/tz in request.security-Funktionen nutzbar bleiben)
+tkU    = str.upper(syminfo.ticker)
+rtU    = str.upper(syminfo.root)
+isFxS  = syminfo.type == "forex"
+isMetS = str.startswith(tkU, "XAU") or str.startswith(tkU, "XAG")
+isDaxS = str.contains(tkU, "DAX") or str.contains(tkU, "DE40") or str.contains(tkU, "DE30") or str.contains(tkU, "GER40") or str.contains(tkU, "GER30") or rtU == "FDAX" or rtU == "FDXM" or rtU == "FDXS"
+isUsS  = rtU == "NQ" or rtU == "ES" or rtU == "YM" or rtU == "RTY" or rtU == "MNQ" or rtU == "MES" or rtU == "MYM" or rtU == "M2K" or str.contains(tkU, "NAS100") or str.contains(tkU, "US100") or str.contains(tkU, "USTEC") or str.contains(tkU, "NDX") or str.contains(tkU, "SPX") or str.contains(tkU, "US500") or str.contains(tkU, "US30") or str.contains(tkU, "DJI") or str.contains(tkU, "US2000")
+presetE = preset != P_AUTO ? preset : isDaxS ? P_DE : isUsS ? P_US : (isFxS or isMetS) ? P_LN : P_US
+
+// ============================== Hilfsfunktionen ==============================
+// Nur "simple"-Werte verwenden, damit die Laengen fuer ta.ema fest sind
+tfMin = timeframe.isseconds ? timeframe.multiplier / 60.0 : timeframe.isminutes ? timeframe.multiplier * 1.0 : 1440.0
+
+// Minuten in Kerzen der aktuellen Zeiteinheit (mindestens 2)
+barsFor(simple int m) =>
+    math.max(2, math.round(m / tfMin))
+
+// Start und Ende einer Session "HHMM-HHMM" in Minuten ab Mitternacht
+sStartMin(string s) =>
+    str.tonumber(str.substring(s, 0, 2)) * 60 + str.tonumber(str.substring(s, 2, 4))
+
+sEndMin(string s) =>
+    str.tonumber(str.substring(s, 5, 7)) * 60 + str.tonumber(str.substring(s, 7, 9))
+
+fmtP(float x) =>
+    str.tostring(x, format.mintick)
+
+fmtR(float x) =>
+    (x >= 0 ? "+" : "") + str.tostring(x, "0.00")
+
+fmtQ(float q) =>
+    str.tostring(q, "0.##")
+
+fmtM(float x) =>
+    str.tostring(x, "#,##0")
+
+okTxt(bool b) =>
+    b ? "ja" : "nein"
+
+// Uhrzeit ohne Doppelpunkt auf 4 Stellen bringen ("830" -> "0830")
+padHm(string t) =>
+    str.length(t) == 3 ? "0" + t : t
+
+// Zeilen einer Liste ohne Leerzeichen
+parseRows(string txt) =>
+    arr = array.new<string>()
+    if str.length(txt) > 0
+        rows = str.split(txt, "\n")
+        for row in rows
+            s = str.replace_all(row, " ", "")
+            if str.length(s) >= 10
+                array.push(arr, s)
+    arr
+
+// ATR und ADX der Basis-Zeiteinheit, letzte abgeschlossene Kerze (kein Blick in die Zukunft)
+f_base() =>
+    [p_, m_, a_] = ta.dmi(atrLen, atrLen)
+    t_ = ta.atr(atrLen)
+    [t_[1], a_[1]]
+
+// Fuer Charts ueber der Basis-Zeiteinheit: letzte fertige Basis-Kerze innerhalb der Chart-Kerze
+f_baseNow() =>
+    [p_, m_, a_] = ta.dmi(atrLen, atrLen)
+    [ta.atr(atrLen), a_]
+
+// ============================== Session ==============================
+sess   = presetE == P_US ? "0930-1600" : presetE == P_DE ? "0900-1730" : presetE == P_LN ? "0800-1630" : ownSess
+tz     = presetE == P_US ? "America/New_York" : presetE == P_DE ? "Europe/Berlin" : presetE == P_LN ? "Europe/London" : ownTz
+lunchA = presetE == P_US ? 120 : presetE == P_DE ? 180 : presetE == P_LN ? 210 : ownLunchA
+lunchB = presetE == P_US ? 240 : presetE == P_DE ? 300 : presetE == P_LN ? 300 : ownLunchB
+startMinI = int(sStartMin(sess))
+sessLen0  = int(sEndMin(sess)) - startMinI
+sessLen   = sessLen0 <= 0 ? sessLen0 + 1440 : sessLen0
+
+hhmmTxt(int m) =>
+    mm = (startMinI + m) % 1440
+    str.format("{0,number,00}:{1,number,00}", math.floor(mm / 60), mm % 60)
+
+// Session "HHMM-HHMM": Start in Minuten ab Mitternacht und Laenge in Minuten
+hmOf(string s, int pos) =>
+    int(str.tonumber(str.substring(s, pos, pos + 2)) * 60 + str.tonumber(str.substring(s, pos + 2, pos + 4)))
+lenOfS(string s) =>
+    d = hmOf(s, 5) - hmOf(s, 0)
+    d <= 0 ? d + 1440 : d
+asA = hmOf(asSess, 0)
+asN = lenOfS(asSess)
+lnA = hmOf(lnSess, 0)
+lnN = lenOfS(lnSess)
+nyA = hmOf(nySess, 0)
+nyN = lenOfS(nySess)
+
+// Liegt Zeitpunkt t im Fenster? Wochenende (Wochentag des Fensterstarts in der Fenster-Zeitzone: Sa/So) = nie offen.
+inWin(string tzX, int a, int n, int t) =>
+    m  = hour(t, tzX) * 60 + minute(t, tzX)
+    mo = (m - a + 1440) % 1440
+    dw = dayofweek(t - mo * 60000, tzX)
+    mo < n and dw != dayofweek.saturday and dw != dayofweek.sunday
+
+// Hoch/Tief der letzten FERTIGEN Session in einem Zeitfenster (laeuft auf der Basis-Zeiteinheit). Liefert auch die Startzeit.
+sessHL(string tzX, int a, int n) =>
+    m   = hour(time, tzX) * 60 + minute(time, tzX)
+    mo  = (m - a + 1440) % 1440
+    inX = mo < n
+    st  = time - mo * 60000
+    newX = inX and (not inX[1] or st != st[1])
+    var float h  = na
+    var float l  = na
+    var int   t0 = 0
+    var float ph = na
+    var float pl = na
+    var int   pt = 0
+    var bool  run = false
+    if run and (newX or not inX)
+        ph  := h
+        pl  := l
+        pt  := t0
+        run := false
+    if newX
+        h   := high
+        l   := low
+        t0  := st
+        run := true
+    else if inX and run
+        h := math.max(h, high)
+        l := math.min(l, low)
+    [ph, pl, pt]
+
+// Farben passen sich dem Chart an: heller Hintergrund -> dunkle, kraeftige Toene; dunkler Hintergrund -> helle Toene
+bgC     = chart.bg_color
+fgC     = chart.fg_color
+lightBg = 0.299 * color.r(bgC) + 0.587 * color.g(bgC) + 0.114 * color.b(bgC) > 128
+cAs = lightBg ? #6A1B9A : #CE93D8
+cLn = lightBg ? #1565C0 : #64B5F6
+cNy = lightBg ? #00838F : #4DD0E1
+cDy = lightBg ? #37474F : #CFD8DC
+cPd = lightBg ? #AD1457 : #FFD54F
+cWk = lightBg ? #4E342E : #BCAAA4
+cK  = lightBg ? #2E7D32 : #AED581
+cOr = lightBg ? #0D47A1 : #82B1FF
+cVw = lightBg ? #E65100 : #FFB74D
+cOn = lightBg ? #4527A0 : #B39DDB
+cIb = lightBg ? #546E7A : #90A4AE
+cRn = lightBg ? #9E7B00 : #FFF176
+tbBg   = color.new(fgC, 88)
+tbBord = color.new(fgC, 70)
+
+// ============================== Basis-Rechnung auf 5 min ==============================
+// Alles, was von der Uhrzeit abhaengt, laeuft auf festen 5-min-Kerzen (auf 1-4-min-Charts auf der Chart-Kerze)
+// und wird zum Schluss jeder Chart-Kerze abgelesen. So sind Marken und Ereignisse auf 5 min bis 1 h gleich.
+chartMin = timeframe.isminutes ? timeframe.multiplier : timeframe.isseconds ? 1 : 1440
+chartOk  = chart.is_standard
+pbWin    = math.max(pbMin, chartMin)
+coreMin  = math.min(chartMin, 5)
+coreTf   = chartMin <= 5 ? timeframe.period : "5"
+lenF     = math.max(2, math.round(fastMin / coreMin))
+lenS     = math.max(3, math.round(slowMin / coreMin))
+ibMin    = 60
+
+f_core() =>
+    bm    = hour(time, tz) * 60 + minute(time, tz)
+    mOpen = (bm - startMinI + 1440) % 1440
+    inS   = mOpen < sessLen
+    openT = time - mOpen * 60000
+    newS  = inS and (not inS[1] or openT != openT[1])
+    w     = vwapMode == VM_EQ ? 1.0 : nz(volume)
+    p     = hlc3
+    var float s0 = 0.0
+    var float s1 = 0.0
+    var float s2 = 0.0
+    var float e0 = 0.0
+    var float e1 = 0.0
+    var float e2 = 0.0
+    var float oH = na
+    var float oL = na
+    var float oC = na
+    var bool  oOk = false
+    var bool  oW = false
+    var float iH = na
+    var float iL = na
+    var float dH = na
+    var float dL = na
+    var float sO = na
+    var float lastC = na
+    var float pC = na
+    var float nH = na
+    var float nL = na
+    var float onH = na
+    var float onL = na
+    var bool  bUp = false
+    var bool  bDn = false
+    var int   tUp = 0
+    var int   tDn = 0
+    var int   tcU = 0
+    var int   tcD = 0
+    var array<float> rngs = array.new<float>()
+    eF = ta.ema(close, lenF)
+    eS = ta.ema(close, lenS)
+    if newS
+        pC := lastC
+        onH := nH
+        onL := nL
+        nH := na
+        nL := na
+        s0 := 0.0
+        s1 := 0.0
+        s2 := 0.0
+        e0 := 0.0
+        e1 := 0.0
+        e2 := 0.0
+        oH := high
+        oL := low
+        oC := close
+        oOk := mOpen < orMin
+        oW := false
+        iH := high
+        iL := low
+        dH := high
+        dL := low
+        sO := open
+        bUp := false
+        bDn := false
+        tUp := 0
+        tDn := 0
+        tcU := 0
+        tcD := 0
+    else if inS
+        dH := math.max(dH, high)
+        dL := math.min(dL, low)
+        if mOpen < orMin
+            oH := math.max(oH, high)
+            oL := math.min(oL, low)
+            oC := close
+        if mOpen < ibMin
+            iH := math.max(iH, high)
+            iL := math.min(iL, low)
+    if not inS
+        nH := na(nH) ? high : math.max(nH, high)
+        nL := na(nL) ? low : math.min(nL, low)
+    if inS
+        s0 += w
+        s1 += w * p
+        s2 += w * p * p
+        e0 += 1.0
+        e1 += p
+        e2 += p * p
+        lastC := close
+    oD = inS and oOk and mOpen >= orMin
+    if oD and not oD[1]
+        rg = oH - oL
+        oW := array.size(rngs) >= 5 ? rg >= array.median(rngs) : false
+        array.push(rngs, rg)
+        if array.size(rngs) > 20
+            array.shift(rngs)
+    vw = s0 > 0 ? s1 / s0 : e0 > 0 ? e1 / e0 : na
+    vv = s0 > 0 ? s2 / s0 - vw * vw : e0 > 0 ? e2 / e0 - vw * vw : na
+    // Ausbruch = erster 5-min-Schluss ausserhalb der Opening Range
+    if oD and close > oH and not bUp
+        bUp := true
+        tUp := time_close
+    if oD and close < oL and not bDn
+        bDn := true
+        tDn := time_close
+    // Beruehrung von EMA schnell / VWAP nach dem Ausbruch (fuer Ruecksetzer)
+    zU = math.max(eF, nz(vw, eF))
+    zD = math.min(eF, nz(vw, eF))
+    if bUp and time_close > tUp and low <= zU
+        tcU := time_close
+    if bDn and time_close > tDn and high >= zD
+        tcD := time_close
+    // Hochs/Tiefs der grossen Sessions und des laufenden Kalendertags (Tag = Tageskerze des Symbols)
+    [aH, aL, aT] = sessHL("Asia/Tokyo", asA, asN)
+    [lH, lL, lT] = sessHL("Europe/London", lnA, lnN)
+    [yH, yL, yT] = sessHL("America/New_York", nyA, nyN)
+    dT   = time("D")
+    newD = dT != dT[1]
+    var float tdH = na
+    var float tdL = na
+    var int   tdT = 0
+    if newD
+        tdH := high
+        tdL := low
+        tdT := time
+    else
+        tdH := math.max(tdH, high)
+        tdL := math.min(tdL, low)
+    [openT, inS, vw, math.sqrt(math.max(nz(vv), 0.0)), oH, oL, oC, oD, oOk, oW, iH, iL, dH, dL, sO, pC, lastC, onH, onL, bUp, bDn, tUp, tDn, tcU, tcD, eF, eS, aH, aL, aT, lH, lL, lT, yH, yL, yT, tdH, tdL, tdT]
+
+[openT, inS, vwap, vsd, orH, orL, orLastC, orDone0, orValid, orWide, ibH, ibL, dHi, dLo, sOpen, prevSessClose, lastC, onH, onL, brokeUp, brokeDn, boTUp, boTDn, tchUp, tchDn, emaF, emaS, asH, asL, asT, lnH, lnL, lnT, nyH, nyL, nyT, tdHi, tdLo, tdT] = request.security(syminfo.tickerid, coreTf, f_core())
+
+inSessRaw = inS
+sessOpenT = openT
+newSess   = inS and (not inS[1] or openT != openT[1])
+minsIn    = inS ? (time_close - openT) / 60000.0 : na
+// Vor Sessionbeginn (Uhrzeit vor dem Open, ausserhalb der Session) gilt das Datum der KOMMENDEN Session
+preSess   = not inSessRaw and hour(time, tz) * 60 + minute(time, tz) < startMinI
+sessDate  = str.format_time(preSess ? sessOpenT + 86400000 : sessOpenT, "yyyy-MM-dd", tz)
+
+var array<string> earlyArr = parseRows(earlyList)
+var array<string> noDayArr = parseRows(noTrade)
+var int  sessLenE   = sessLen
+var bool dayBlocked = false
+if newSess
+    sessLenE := sessLen
+    for e in earlyArr
+        if str.length(e) >= 14 and str.substring(e, 0, 10) == sessDate
+            t_ = padHm(str.replace_all(str.substring(e, 10), ":", ""))
+            hh = str.tonumber(str.substring(t_, 0, 2))
+            mi = str.tonumber(str.substring(t_, 2, 4))
+            if not na(hh) and not na(mi)
+                sessLenE := (int(hh * 60 + mi) - startMinI + 1440) % 1440
+    dayBlocked := false
+    for e in noDayArr
+        if str.substring(e, 0, 10) == sessDate
+            dayBlocked := true
+
+inSess   = inSessRaw and minsIn <= sessLenE
+minsLeft = inSess ? sessLenE - (time_close - sessOpenT) / 60000.0 : na
+
+// Gehoert dieser Balken zur aktuellen Session? Mit Datum: die Session dieses Datums.
+nowMin    = hour(timenow, tz) * 60 + minute(timenow, tz)
+nowOpenT  = timenow - ((nowMin - startMinI + 1440) % 1440) * 60000
+isNowSess = math.abs(sessOpenT - nowOpenT) < 30 * 60000
+inDateC   = str.replace_all(inDate, " ", "")
+inFresh   = inDateC != "" and inDateC == sessDate
+isToday   = inDateC != "" ? inFresh : isNowSess
+dailyOk   = not needDate or not isNowSess or inFresh
+
+useNB   = entryMode == E_NB
+trailOn = exitMode == X_TRAIL
+tfOk = chartOk and timeframe.isminutes and timeframe.multiplier <= 60 and (not (useNB or trailOn) or (gridMin >= chartMin and gridMin % chartMin == 0))
+
+// ============================== Termine / News ==============================
+parseNews(string txt) =>
+    arr = array.new<int>()
+    if str.length(txt) > 0
+        rows = str.split(txt, "\n")
+        for row in rows
+            s0 = str.replace_all(row, " ", "")
+            // Datum = erste 10 Zeichen, Uhrzeit "8:30" oder "08:30" (auch "830"/"0830")
+            tp = str.length(s0) >= 13 ? padHm(str.replace_all(str.substring(s0, 10), ":", "")) : ""
+            if str.length(tp) >= 4
+                s = str.substring(s0, 0, 10) + tp
+                y  = str.tonumber(str.substring(s, 0, 4))
+                mo = str.tonumber(str.substring(s, 5, 7))
+                dd = str.tonumber(str.substring(s, 8, 10))
+                hh = str.tonumber(str.substring(s, 10, 12))
+                mi = str.tonumber(str.substring(s, 12, 14))
+                if not na(y) and not na(mo) and not na(dd) and not na(hh) and not na(mi)
+                    array.push(arr, timestamp(newsTz, int(y), int(mo), int(dd), int(hh), int(mi), 0))
+    arr
+
+var array<int> newsArr = parseNews(newsList)
+
+dailyTs(int hhmm) =>
+    timestamp(newsTz, year(time, newsTz), month(time, newsTz), dayofmonth(time, newsTz), math.floor(hhmm / 100), hhmm % 100, 0)
+
+newsInfo(int ts) =>
+    blk = time_close >= ts - newsBuf * 60000 and time <= ts + newsBuf * 60000
+    dm  = (ts - time_close) / 60000.0
+    [blk, dm]
+
+newsBlock = false
+float nextNewsMin = na
+if array.size(newsArr) > 0
+    for ts in newsArr
+        [b_, dm_] = newsInfo(ts)
+        if b_
+            newsBlock := true
+        if dm_ >= 0 and (na(nextNewsMin) or dm_ < nextNewsMin)
+            nextNewsMin := dm_
+if daily1On
+    [b1, d1] = newsInfo(dailyTs(daily1))
+    if b1
+        newsBlock := true
+    if d1 >= 0 and (na(nextNewsMin) or d1 < nextNewsMin)
+        nextNewsMin := d1
+if daily2On
+    [b2, d2] = newsInfo(dailyTs(daily2))
+    if b2
+        newsBlock := true
+    if d2 >= 0 and (na(nextNewsMin) or d2 < nextNewsMin)
+        nextNewsMin := d2
+newsCut  = newsExit and not na(nextNewsMin) and nextNewsMin - tfMin < newsBuf
+// Eine Kerze frueher sperren, damit ein Einstieg zum naechsten Open nicht direkt in die Sperre laeuft
+newsSoon = not na(nextNewsMin) and nextNewsMin - tfMin < newsBuf
+
+// ============================== Basisdaten ==============================
+baseLow = timeframe.in_seconds(baseTf) <= timeframe.in_seconds()
+htfEff  = timeframe.in_seconds(htfTf) < timeframe.in_seconds() ? timeframe.period : htfTf
+[atrLo, adxLo] = request.security(syminfo.tickerid, baseTf, f_baseNow(), lookahead = barmerge.lookahead_off)
+[atrHi, adxHi] = request.security(syminfo.tickerid, baseTf, f_base(), lookahead = barmerge.lookahead_on)
+atrB = baseLow ? atrLo : atrHi
+adxB = baseLow ? adxLo : adxHi
+[hE, hE2] = request.security(syminfo.tickerid, htfEff, [ta.ema(close, htfLen)[1], ta.ema(close, htfLen)[2]], lookahead = barmerge.lookahead_on)
+[pdH, pdL, dAtr, dC1, dS20, dS50, pdT] = request.security(syminfo.tickerid, "D", [high[1], low[1], ta.atr(14)[1], close[1], ta.sma(close, 20)[1], ta.sma(close, 50)[1], time[1]], lookahead = barmerge.lookahead_on)
+[wH, wL, wT] = request.security(syminfo.tickerid, "W", [high[1], low[1], time[1]], lookahead = barmerge.lookahead_on)
+[pkH, pkL, pkT] = request.security(syminfo.tickerid, kTf, [high[1], low[1], time[1]], lookahead = barmerge.lookahead_on)
+atr  = nz(atrB)
+
+
+// ============================== Ausbruch und Ruecksetzer (Ereignisse aus der 5-min-Basis) ==============================
+var bool boTakenL = false
+var bool boTakenS = false
+var int  pbUsedU  = 0
+var int  pbUsedD  = 0
+if newSess
+    boTakenL := false
+    boTakenS := false
+    pbUsedU  := 0
+    pbUsedD  := 0
+orDone  = inSess and orDone0
+openRef = na(prevSessClose) ? sOpen : prevSessClose
+openRet = orDone ? orLastC - openRef : na
+gapNow  = inSess ? sOpen - prevSessClose : close - lastC
+gapAtr  = nz(dAtr) > 0 and not na(gapNow) ? gapNow / dAtr : na
+adrUsed = nz(dAtr) > 0 and inSess ? (dHi - dLo) / dAtr * 100.0 : na
+
+// Ausbruch = Ereignis: erster 5-min-Schluss ausserhalb der OR, gueltig fuer boFresh Minuten, je Seite einmal am Tag
+lastUp = brokeUp and (not brokeDn or boTUp > boTDn)
+lastDn = brokeDn and (not brokeUp or boTDn > boTUp)
+boL = orDone and brokeUp and not brokeDn and not boTakenL and close > orH and (time_close - boTUp) <= boFresh * 60000
+boS = orDone and brokeDn and not brokeUp and not boTakenS and close < orL and (time_close - boTDn) <= boFresh * 60000
+
+// Ruecksetzer: nach dem Ausbruch zurueck an EMA schnell / VWAP (auf 5 min), dann Chart-Kerze in Trendrichtung
+pbL = orDone and lastUp and tchUp > pbUsedU and (time_close - tchUp) <= pbWin * 60000 and close > open and close > emaF
+pbS = orDone and lastDn and tchDn > pbUsedD and (time_close - tchDn) <= pbWin * 60000 and close < open and close < emaF
+useBO = entryMode == E_BO or entryMode == E_BOTH
+usePB = entryMode == E_PB or entryMode == E_BOTH
+
+// ============================== Noise-Band (Zarattini, Aziz, Barbon 2024) ==============================
+// sigma(Zeit) = Mittel der letzten nbDays Sessions von |Close(Zeit) / Open - 1|, nur zu Raster-Zeitpunkten.
+// Oberes Band = max(Open, Vortagesschluss) * (1 + Faktor * sigma), unteres = min(...) * (1 - Faktor * sigma).
+nBk = int(math.ceil(sessLen / gridMin)) + 1
+var array<float> nbHist = array.new<float>(nBk * nbDays, na)
+var int nbSlot = -1
+if newSess
+    nbSlot := (nbSlot + 1) % nbDays
+    for k = 0 to nBk - 1
+        array.set(nbHist, nbSlot * nBk + k, na)
+minsClose = inSess ? (time_close - sessOpenT) / 60000.0 : na
+int gridK = inSess ? math.round(minsClose) : -1
+// Rasterentscheidung, wenn diese Kerze eine Rastergrenze erreicht oder ueberquert
+int kC = inSess ? int(math.floor(gridK / gridMin)) : -1
+gridNow = inSess and gridK > 0 and kC >= 1 and math.floor(math.max(gridK - chartMin, 0) / gridMin) < kC
+int kB = gridNow ? kC : -1
+
+sigmaAt(int k) =>
+    float s = 0.0
+    int n = 0
+    for dd = 0 to nbDays - 1
+        if dd != nbSlot
+            v = array.get(nbHist, dd * nBk + k)
+            if not na(v)
+                s += v
+                n += 1
+    n >= 3 ? s / n : na
+
+var float nbUB = na
+var float nbLB = na
+if newSess
+    nbUB := na
+    nbLB := na
+if gridNow and kB >= 0 and kB < nBk and nbSlot >= 0 and not na(sOpen) and sOpen > 0
+    sg = sigmaAt(kB)
+    refHi = math.max(sOpen, nz(prevSessClose, sOpen))
+    refLo = math.min(sOpen, nz(prevSessClose, sOpen))
+    nbUB := na(sg) ? na : refHi * (1 + nbMult * sg)
+    nbLB := na(sg) ? na : refLo * (1 - nbMult * sg)
+    // Heutigen Wert erst NACH der Berechnung speichern (nur Vortage gehen ein)
+    array.set(nbHist, nbSlot * nBk + kB, math.abs(close / sOpen - 1))
+nbL = orDone and gridNow and not na(nbUB) and close > nbUB
+nbS = orDone and gridNow and not na(nbLB) and close < nbLB
+trailL = na(nbUB) ? vwap : math.max(nbUB, nz(vwap, nbUB))
+trailS = na(nbLB) ? vwap : math.min(nbLB, nz(vwap, nbLB))
+
+// ============================== Tages-Bias (R8) ==============================
+// Drei Teile je +-1: Luecke >= 0,25 Tages-ATR, Tagestrend (Schluss > SMA20 > SMA50), Richtung der ersten 30 min
+// (nur wenn die Opening Range mindestens so breit ist wie der Median der letzten 20 Sessions).
+// Vor dem Open zaehlt die Luecke bis jetzt. Ab +2 bullisch, ab -2 baerisch. Termin-Tag = neutral. Fuer 3-4 h NICHT belegt.
+var array<string> evDays = parseRows(newsList)
+isEvent = false
+for e in evDays
+    if str.substring(e, 0, 10) == sessDate
+        isEvent := true
+bGap   = nz(dAtr) <= 0 or na(gapNow) ? 0 : gapNow >= 0.25 * dAtr ? 1 : gapNow <= -0.25 * dAtr ? -1 : 0
+trendOk = not na(dC1) and not na(dS20) and not na(dS50)
+bTrend = not trendOk ? 0 : dC1 > dS20 and dS20 > dS50 ? 1 : dC1 < dS20 and dS20 < dS50 ? -1 : 0
+bOr    = inSess and orDone and orWide ? (orLastC > sOpen ? 1 : orLastC < sOpen ? -1 : 0) : 0
+bias   = isEvent ? 0 : bGap + bTrend + bOr
+biasTx = isEvent ? "NEUTRAL (Termin-Tag)" : bias >= 2 ? "BULLISCH" : bias <= -2 ? "BAERISCH" : "NEUTRAL"
+biasCo = bias >= 2 and not isEvent ? color.new(color.green, 20) : bias <= -2 and not isEvent ? color.new(color.red, 20) : color.new(fgC, 92)
+runRet = inSess and not na(prevSessClose) ? close - prevSessClose : na
+sgnTx(int v) =>
+    v > 0 ? "+" : v < 0 ? "-" : "0"
+
+// Naechste runde Zahlen (R10: hoechstens Hindernis/Ziel, nie Einstieg)
+rStep = roundStep > 0 ? roundStep : math.pow(10, math.floor(math.log10(close)) - 2)
+rUp   = math.ceil(close / rStep) * rStep
+rDn   = math.floor(close / rStep) * rStep
+
+// ============================== Filter und Sperren ==============================
+htfUp = close > hE and hE > hE2
+htfDn = close < hE and hE < hE2
+dRef  = nz(prevSessClose, nz(sOpen, close))
+dUp   = dayDir == D_OFF ? true : dayDir == D_EMA ? emaF > emaS : dayDir == D_OPEN ? nz(openRet) > 0 : close > dRef
+dDn   = dayDir == D_OFF ? true : dayDir == D_EMA ? emaF < emaS : dayDir == D_OPEN ? nz(openRet) < 0 : close < dRef
+vUp   = inSess and not na(vwap) and close > vwap
+vDn   = inSess and not na(vwap) and close < vwap
+adxOk = not useAdx or nz(adxB) >= adxThr
+biasOkL = not useBias or bias > -2
+biasOkS = not useBias or bias < 2
+filtL = htfUp and dUp and vUp and adxOk and biasOkL
+filtS = htfDn and dDn and vDn and adxOk and biasOkS
+cntL  = (htfUp ? 1 : 0) + (dUp ? 1 : 0) + (vUp ? 1 : 0)
+cntS  = (htfDn ? 1 : 0) + (dDn ? 1 : 0) + (vDn ? 1 : 0)
+
+extAtr = atr > 0 and not na(vwap) ? (close - vwap) / atr : 0.0
+extOkL = extAtr <= maxExt
+extOkS = -extAtr <= maxExt
+trigL  = (useBO and boL) or (usePB and pbL) or (useNB and nbL)
+trigS  = (useBO and boS) or (usePB and pbS) or (useNB and nbS)
+
+inLunch  = useLunch and inSess and minsIn >= lunchA and minsIn < lunchB
+gateTime = inSess and orDone and not inLunch and minsLeft >= minLeft and not newsBlock and not newsSoon and not dayBlocked
+
+// ============================== Risiko, Drawdown, Groesse ==============================
+openRiskE = isToday ? openRisk : 0.0
+pnlEff   = isToday ? math.min(pnlToday, 0.0) : 0.0
+pnlT     = isToday ? pnlToday : 0.0
+ownRoom  = acct * dayStopPct / 100.0 + pnlEff - openRiskE
+propRoom = acct * propDayPct / 100.0 + pnlEff - openRiskE
+
+// Drawdown-Grenze: statisch, trailing auf Tagesschluss oder trailing intraday (offener Gewinn hebt die Grenze)
+balStart = balSod > 0 ? balSod : acct
+balNow   = balStart + pnlT
+peakEff  = ddMode == DD_ID ? math.max(math.max(ddPeak, balStart), balNow) : math.max(ddPeak, balStart)
+floorRaw = ddMode == DD_ST ? acct - ddAmt : peakEff - ddAmt
+ddFloor  = ddMode == DD_OFF or ddAmt <= 0 ? na : ddMode != DD_ST and ddLock ? math.min(floorRaw, acct) : floorRaw
+ddRoomE  = na(ddFloor) or not isToday ? na : balNow - ddFloor - openRiskE
+
+dayBudget0 = math.min(ownRoom, propRoom)
+dayBudget  = na(ddRoomE) ? dayBudget0 : math.min(dayBudget0, ddRoomE)
+riskWanted = acct * riskPct / 100.0
+// Entwurf aus R7 (ohne Beleg): Risiko je Trade <= Abstand / (k * maxLoss + 1), k = CRV + 1 bei Intraday-Trailing
+kDD       = ddMode == DD_ID ? rr + 1.0 : 1.0
+riskCapDD = na(ddRoomE) ? riskWanted : ddRoomE / (kDD * maxLoss + 1.0)
+riskEff   = math.max(0.0, math.min(math.min(riskWanted, riskCapDD), dayBudget))
+bufWarn   = acct * dayStopPct / 100.0 > 0.4 * math.min(acct * propDayPct / 100.0, nz(ddRoomE, 1e12))
+
+// Konsistenz: bester Tag <= c * (bisher + heute)  =>  heute <= c * bisher / (1 - c)
+cF      = consPct / 100.0
+consCap = not consOn ? na : consBase == C_TGT ? (pTarget > 0 ? cF * pTarget : na) : (totProf > 0 ? cF * totProf / (1.0 - cF) : na)
+consHit = not na(consCap) and pnlT >= consCap
+
+isFut  = syminfo.type == "futures"
+fxRaw  = request.currency_rate(syminfo.currency, accCur, ignore_invalid_currency = true)
+fxRate = syminfo.currency == accCur ? 1.0 : fxRaw
+pvAuto = isFut ? syminfo.pointvalue : isFxS ? 100000.0 : str.startswith(tkU, "XAU") ? 100.0 : str.startswith(tkU, "XAG") ? 5000.0 : na
+pvBase = pvOver > 0 ? pvOver : pvAuto
+pv     = pvBase * fxRate
+pvWarn = pvOver > 0 and not isFut and not na(pvAuto) and math.abs(pvOver / pvAuto - 1.0) > 0.5
+sizeKnown = not na(pv) and pv > 0
+lotStepE  = isFut ? math.max(lotStep, 1.0) : lotStep
+minLotE   = isFut ? math.max(minLot, 1.0) : minLot
+microDiv  = isFut and (syminfo.root == "NQ" or syminfo.root == "ES" or syminfo.root == "YM" or syminfo.root == "RTY") ? 10.0 : na
+
+swLen   = barsFor(swingMin)
+atrDist = atrMult * atr
+swDistL = close - ta.lowest(low, swLen) + 0.1 * atr
+swDistS = ta.highest(high, swLen) - close + 0.1 * atr
+rawL = stopMode == SM_ATR ? atrDist : math.max(atrDist, swDistL)
+rawS = stopMode == SM_ATR ? atrDist : math.max(atrDist, swDistS)
+// Stop zwischen 0,5 und 4 ATR halten (keine Mini-Stops, keine Riesen-Stops)
+distL = math.min(math.max(rawL, 0.5 * atr), 4.0 * atr)
+distS = math.min(math.max(rawS, 0.5 * atr), 4.0 * atr)
+
+// Groesse: Risiko / ((Stop + Spread) * Geldwert je Punkt + Gebuehr), abgerundet; Futures nur ganze Kontrakte
+qtyFor(float dist) =>
+    float q = 0.0
+    if dist > 0 and sizeKnown and riskEff > 0
+        raw = riskEff / ((dist + costPts) * pv + commLot)
+        q := math.floor(raw / lotStepE + 1e-9) * lotStepE
+        if maxQty > 0
+            q := math.min(q, maxQty)
+        if q < minLotE
+            q := 0.0
+    q
+
+qMicro(float dist) =>
+    float m = 0.0
+    if not na(microDiv) and dist > 0 and sizeKnown and riskEff > 0
+        m := math.floor(riskEff / ((dist + costPts) * pv / microDiv + commLot) + 1e-9)
+    m
+
+costRFor(float dist) =>
+    dist > 0 ? costPts / dist + (sizeKnown ? commLot / (dist * pv) : 0.0) : 0.0
+
+qL = qtyFor(distL)
+qS = qtyFor(distS)
+
+// ============================== Signal-Trades (virtuell) ==============================
+// Zaehlt die eigenen Signale des Indikators. Echte Trades nur ueber die Eingaben im Tagescheck.
+type VTrade
+    int   dir  = 0
+    float e    = na
+    float sl   = na
+    float tp   = na
+    float risk = na
+    int   t0   = 0
+    bool  be   = false
+    float qty  = 0.0
+    float cR   = 0.0
+    float rm   = 0.0
+    float em   = 0.0
+
+type VStats
+    int   n         = 0
+    int   wins      = 0
+    float sumR      = 0.0
+    float sumR2     = 0.0
+    float gw        = 0.0
+    float gl        = 0.0
+    float eq        = 0.0
+    float peak      = 0.0
+    float maxdd     = 0.0
+    int   streak    = 0
+    int   maxStreak = 0
+
+method openAt(VTrade t, int d, float px, float dist, float q, float cR, float rm, float em, bool withTP) =>
+    t.dir  := d
+    t.e    := px
+    t.risk := dist
+    t.sl   := px - d * dist
+    t.tp   := withTP ? px + d * rr * dist : na
+    t.t0   := time
+    t.be   := false
+    t.qty  := q
+    t.cR   := cR
+    t.rm   := rm
+    t.em   := em
+    t
+
+// Eine Kerze verwalten: Stop vor Ziel (vorsichtig), Kurs-Luecke zum schlechteren Open, Kosten in R
+method step(VTrade t, bool sessCut, bool newsNow, bool flatX, bool gridX, float trL, float trS, bool doTrail) =>
+    float r = na
+    string why = ""
+    bool beNow = false
+    int d = t.dir
+    if d != 0
+        if sessCut
+            r := (close[1] - t.e) * d / t.risk
+            why := "Schluss"
+        else
+            hitSL  = d == 1 ? low <= t.sl : high >= t.sl
+            hitTP  = d == 1 ? high >= t.tp : low <= t.tp
+            heldM  = (time_close - t.t0) / 60000.0
+            timeUp = heldM >= maxHold or not inSess or flatX
+            trailX = doTrail and gridX and (d == 1 ? (not na(trL) and close < trL) : (not na(trS) and close > trS))
+            if hitSL
+                px = d == 1 ? math.min(open, t.sl) : math.max(open, t.sl)
+                r := (px - t.e) * d / t.risk
+                why := t.be ? "Einstand" : "Stopp"
+            else if hitTP
+                r := rr
+                why := "Ziel"
+            else if newsNow
+                r := (close - t.e) * d / t.risk
+                why := "News"
+            else if trailX
+                r := (close - t.e) * d / t.risk
+                why := "Trail"
+            else if timeUp
+                r := (close - t.e) * d / t.risk
+                why := "Zeit"
+            else if beAt > 0 and not t.be and (d == 1 ? high - t.e : t.e - low) >= beAt * t.risk
+                t.sl := t.e
+                t.be := true
+                beNow := true
+        if not na(r)
+            r := r - t.cR
+            t.dir := 0
+    [r, why, d, beNow]
+
+method book(VStats s, float r, bool isLoss) =>
+    s.n     := s.n + 1
+    s.sumR  := s.sumR + r
+    s.sumR2 := s.sumR2 + r * r
+    s.eq    := s.eq + r
+    s.peak  := math.max(s.peak, s.eq)
+    s.maxdd := math.min(s.maxdd, s.eq - s.peak)
+    if r > 0
+        s.wins := s.wins + 1
+        s.gw := s.gw + r
+    else
+        s.gl := s.gl - r
+    if isLoss
+        s.streak := s.streak + 1
+        s.maxStreak := math.max(s.maxStreak, s.streak)
+    else if r > 0
+        s.streak := 0
+    s
+
+seOf(VStats s) =>
+    s.n > 1 ? math.sqrt(math.max(s.sumR2 - s.sumR * s.sumR / s.n, 0.0) / (s.n - 1)) / math.sqrt(s.n) : na
+
+var VTrade trd = VTrade.new()
+var VTrade shd = VTrade.new()
+var VStats stR = VStats.new()
+var VStats stZ = VStats.new()
+var int   pendDir  = 0
+var float pendDist = na
+var float pendQty  = 0.0
+var int   pendRnd  = 1
+var float pendCR   = 0.0
+var float pendRM   = 0.0
+var int   sigToday  = 0
+var int   lossToday = 0
+var float rToday    = 0.0
+var float dayMoney  = 0.0
+var float worstDayMoney = 0.0
+var array<int>   bN = array.new<int>(8, 0)
+var array<float> bR = array.new<float>(8, 0.0)
+
+useTP   = exitMode == X_TP
+// Glattstellen, wenn die NAECHSTE Kerze schon im Puffer vor Schluss endet
+flatNow = inSess and minsLeft - tfMin < flatBuf
+
+// 1) Signal der letzten Kerze: Einstieg zum Open dieser Kerze. Jedes Signal bekommt einen eigenen Muenzwurf-Partner.
+if pendDir != 0
+    if inSess and not newSess and not newsCut and not newsBlock and not flatNow
+        if shd.dir != 0
+            rOld = (open - shd.e) * shd.dir / shd.risk - shd.cR
+            if time >= statFrom
+                stZ.book(rOld, rOld < 0)
+            shd.dir := 0
+        trd.openAt(pendDir, open, pendDist, pendQty, pendCR, pendRM, nz(minsIn), useTP)
+        shd.openAt(pendRnd, open, pendDist, 0.0, pendCR, 0.0, nz(minsIn), useTP)
+    pendDir := 0
+
+// 2) Laufende Trades verwalten (auch auf der Einstiegskerze)
+[rR, whyR, dR, beR] = trd.step(newSess, newsCut, flatNow, gridNow, trailL, trailS, trailOn)
+[rZ, whyZ, dZ, beZ] = shd.step(newSess, newsCut, flatNow, gridNow, trailL, trailS, trailOn)
+exitNow = not na(rR)
+if exitNow
+    isLoss = whyR == "Stopp" or (whyR != "Einstand" and rR < 0)
+    rToday += rR
+    if isLoss
+        lossToday += 1
+    if time >= statFrom
+        stR.book(rR, isLoss)
+        dayMoney += rR * trd.rm
+        worstDayMoney := math.min(worstDayMoney, dayMoney)
+        bi = math.min(7, int(math.floor(trd.em / 60)))
+        array.set(bN, bi, array.get(bN, bi) + 1)
+        array.set(bR, bi, array.get(bR, bi) + rR)
+    xi = whyR == "Schluss" ? bar_index - 1 : bar_index
+    yy = whyR == "Schluss" ? (dR == 1 ? high[1] : low[1]) : (dR == 1 ? high : low)
+    label.new(xi, yy, whyR + " " + fmtR(rR) + "R", style = dR == 1 ? label.style_label_down : label.style_label_up, color = rR >= 0 ? color.new(color.teal, 20) : color.new(color.red, 20), textcolor = color.white, size = size.small)
+    alert("IG v5: Signal-Trade beendet (" + whyR + ", " + fmtR(rR) + "R) " + syminfo.ticker, alert.freq_once_per_bar_close)
+if not na(rZ) and time >= statFrom
+    stZ.book(rZ, whyZ == "Stopp" or (whyZ != "Einstand" and rZ < 0))
+if beR
+    alert("IG v5: Stop auf Einstand setzen " + syminfo.ticker + " bei " + fmtP(trd.e), alert.freq_once_per_bar_close)
+
+// 3) Tageszaehler zuruecksetzen (nach dem Verbuchen des Vortags)
+if newSess
+    sigToday  := 0
+    lossToday := 0
+    rToday    := 0.0
+    dayMoney  := 0.0
+
+nTrT   = math.max(sigToday, isToday ? realN : 0)
+nLoT   = math.max(lossToday, isToday ? realLoss : 0)
+// Signale und Alarme brauchen den Tagescheck NICHT (sonst verstummen sie ab Tag 2); GRUEN schon
+riskOkSig = dayBudget > 0 and riskEff > 0 and nTrT < maxSig and nLoT < maxLoss and not consHit
+riskOk    = dailyOk and riskOkSig
+gatesSig  = tfOk and atr > 0 and gateTime and riskOkSig
+gates     = gatesSig and dailyOk
+// Signale (und die Statistik in R) brauchen keine Groesse; GRUEN im Live-Betrieb schon (siehe greenL)
+readyL = gatesSig and filtL and trigL and extOkL
+readyS = gatesSig and filtS and trigS and extOkS
+
+// 4) Neues Signal: eine Lage gibt nur ein Signal, bis sie endet; neuer Ruecksetzer darf neu ausloesen
+var bool usedL = false
+var bool usedS = false
+if not readyL
+    usedL := false
+if not readyS
+    usedS := false
+newPbL = usePB and pbL and not pbL[1]
+newPbS = usePB and pbS and not pbS[1]
+canSig = trd.dir == 0 and pendDir == 0 and barstate.isconfirmed
+sigL = canSig and readyL and (not usedL or newPbL)
+sigS = canSig and readyS and (not usedS or newPbS) and not sigL
+// Muenzwurf an der Uhrzeit (gleich nach jedem Neuladen), nicht an bar_index
+seedT  = math.floor(time / 60000)
+rndDir = math.round(math.abs(math.sin(seedT * 12.9898 + 78.233)) * 43758.5453) % 2 == 0 ? 1 : -1
+
+if sigL or sigS
+    d    = sigL ? 1 : -1
+    dist = sigL ? distL : distS
+    q    = sigL ? qL : qS
+    isBo = sigL ? (useBO and boL) : (useBO and boS)
+    isNb = sigL ? (useNB and nbL) : (useNB and nbS)
+    kind = isBo ? "Ausbruch" : isNb ? "Noise-Band" : "Ruecksetzer"
+    pendDir  := d
+    pendDist := dist
+    pendQty  := q
+    pendRnd  := rndDir
+    pendCR   := costRFor(dist)
+    pendRM   := sizeKnown ? q * dist * pv : 0.0
+    sigToday += 1
+    if sigL
+        usedL := true
+        pbUsedU := tchUp
+        if isBo
+            boTakenL := true
+    else
+        usedS := true
+        pbUsedD := tchDn
+        if isBo
+            boTakenS := true
+    against = (d == 1 and bias <= -2) or (d == -1 and bias >= 2)
+    txt = (sigL ? "LONG " : "SHORT ") + kind + " (ungetestet)" + (against ? "\ngegen den Tages-Bias!" : "") + "\nEinstieg naechste Kerze\nStop ~" + fmtP(close - d * dist) + (useTP ? "\nZiel ~" + fmtP(close + d * rr * dist) : "\nAusstieg: Trail") + "\nGroesse " + (q > 0 ? fmtQ(q) : "unbekannt") + "\nZeitstopp " + str.tostring(maxHold) + " min"
+    label.new(bar_index, sigL ? low : high, txt, style = sigL ? label.style_label_up : label.style_label_down, color = sigL ? color.new(color.green, 10) : color.new(color.red, 10), textcolor = color.white, size = size.small)
+    alert("IG v5: " + (sigL ? "LONG " : "SHORT ") + kind + " " + syminfo.ticker + " ~" + fmtP(close) + " | Stop-Abstand " + fmtP(dist) + " | Groesse " + fmtQ(q) + (dailyOk ? "" : " (Tagescheck fehlt)"), alert.freq_once_per_bar_close)
+
+flatWarn = flatNow and not flatNow[1]
+if flatWarn
+    alert("IG v5: In " + str.tostring(math.round(minsLeft)) + " min Schluss - glattstellen, dann P&L ins Journal " + syminfo.ticker, alert.freq_once_per_bar_close)
+
+// ============================== Ampel ==============================
+running = trd.dir != 0 or pendDir != 0
+dirShow = not inSess ? 0 : filtL ? 1 : filtS ? -1 : cntL > cntS ? 1 : cntS > cntL ? -1 : 0
+sizeOkD = dirShow == 1 ? qL > 0 : dirShow == -1 ? qS > 0 : false
+greenL  = dailyOk and readyL and (not usedL or newPbL) and qL > 0
+greenS  = dailyOk and readyS and (not usedS or newPbS) and qS > 0
+// 3 = Trade laeuft, 2 = Gruen (Ausloeser da), 1 = Gelb (Sperren und Filter ok, warten), 0 = Rot
+amp = running ? 3 : (greenL or greenS) ? 2 : (gates and (filtL or filtS) and sizeOkD) ? 1 : 0
+
+// ============================== Zeichnen ==============================
+plot(inSess ? vwap : na, "VWAP", color = color.orange, linewidth = 2, style = plot.style_linebr, display = display.pane)
+plot(inSess and showBand1 ? vwap + vsd : na, "VWAP +1", color = color.new(color.orange, 60), style = plot.style_linebr, display = display.pane)
+plot(inSess and showBand1 ? vwap - vsd : na, "VWAP -1", color = color.new(color.orange, 60), style = plot.style_linebr, display = display.pane)
+plot(inSess and showBand2 ? vwap + 2 * vsd : na, "VWAP +2", color = color.new(color.orange, 78), style = plot.style_linebr, display = display.pane)
+plot(inSess and showBand2 ? vwap - 2 * vsd : na, "VWAP -2", color = color.new(color.orange, 78), style = plot.style_linebr, display = display.pane)
+
+plot(showOR and inSess and orValid ? orH : na, "OR Hoch", color = color.new(color.blue, orDone ? 0 : 60), style = plot.style_linebr, display = display.pane)
+plot(showOR and inSess and orValid ? orL : na, "OR Tief", color = color.new(color.blue, orDone ? 0 : 60), style = plot.style_linebr, display = display.pane)
+plot(showNoise and (useNB or trailOn) and inSess ? nbUB : na, "Noise-Band oben", color = color.new(color.fuchsia, 30), style = plot.style_linebr, display = display.pane)
+plot(showNoise and (useNB or trailOn) and inSess ? nbLB : na, "Noise-Band unten", color = color.new(color.fuchsia, 30), style = plot.style_linebr, display = display.pane)
+
+// Vortag, Vorwoche, Overnight, IB und runde Zahlen kommen aus dem gemeinsamen Marken-System (Abschnitt "Marken")
+plot(showEma ? emaF : na, "EMA schnell", color = color.new(color.aqua, 20), display = display.pane)
+plot(showEma ? emaS : na, "EMA langsam", color = color.new(color.purple, 30), display = display.pane)
+plot(showHtf ? hE : na, "Uebergeordneter EMA", color = color.new(color.gray, 0), linewidth = 2, style = plot.style_stepline, display = display.pane)
+
+
+plot(trd.dir != 0 ? trd.sl : na, "Signal-Stop", color = color.red, linewidth = 2, style = plot.style_linebr, display = display.pane)
+plot(trd.dir != 0 ? trd.tp : na, "Signal-Ziel", color = color.teal, linewidth = 2, style = plot.style_linebr, display = display.pane)
+plot(trd.dir != 0 ? trd.e : na, "Signal-Einstieg", color = color.new(color.gray, 30), style = plot.style_linebr, display = display.pane)
+plot(trd.dir != 0 ? trd.e + trd.dir * trd.risk : na, "+1R", color = color.new(color.teal, 65), style = plot.style_linebr, display = display.pane)
+
+bgcolor(showBg and inLunch ? color.new(color.gray, 90) : na, title = "Mittagsflaute")
+bgcolor(showBg and inSess and orValid and not orDone ? color.new(color.blue, 93) : na, title = "Opening Range laeuft")
+bgcolor(showBg and (newsBlock or newsSoon) ? color.new(color.yellow, 82) : na, title = "News-Sperre")
+bgcolor(showBg and inSess and dayBlocked ? color.new(color.gray, 80) : na, title = "Kein-Handel-Tag")
+bgcolor(showBg and inSess and orDone and not inLunch and minsLeft < minLeft ? color.new(color.red, 94) : na, title = "Zu spaet fuer neuen Trade")
+
+// ============================== Alarme (feste Texte) ==============================
+alertcondition(sigL, "Long-Signal", "IG v5: Long-Signal {{ticker}} bei {{close}}")
+alertcondition(sigS, "Short-Signal", "IG v5: Short-Signal {{ticker}} bei {{close}}")
+alertcondition(exitNow and barstate.isconfirmed, "Signal-Trade beendet", "IG v5: Signal-Trade beendet {{ticker}}")
+alertcondition(flatWarn, "Session-Ende", "IG v5: Session endet bald {{ticker}} - glattstellen")
+
+// ============================== Marken (alle Linien, ein Label je Cluster) ==============================
+// Nur auf der letzten Kerze gezeichnet (schnell). Jede Marke ist eine Linie an ihrem echten Preis (ln = false: nur im Label,
+// die Linie kommt schon als plot). Marken, die naeher beieinander liegen als tol, teilen sich EIN Label mit allen Namen.
+addLv(array<float> mps, array<string> mts, array<color> mcs, array<int> mxs, array<bool> mls, bool on, float mp, string mt, color mc, int mx0, bool ln) =>
+    if on and not na(mp)
+        array.push(mps, mp)
+        array.push(mts, mt)
+        array.push(mcs, mc)
+        array.push(mxs, na(mx0) or mx0 <= 0 ? time : mx0)
+        array.push(mls, ln)
+
+kName  = kTf == "60" ? "1h" : kTf == "240" ? "4h" : kTf == "360" ? "6h" : "12h"
+rngVis = ta.highest(high, 300) - ta.lowest(low, 300)
+var array<line>  lvLines  = array.new<line>()
+var array<label> lvLabels = array.new<label>()
+var string upTx = "-"
+var string dnTx = "-"
+if barstate.islast
+    for ml_ in lvLines
+        line.delete(ml_)
+    for mb_ in lvLabels
+        label.delete(mb_)
+    array.clear(lvLines)
+    array.clear(lvLabels)
+    mps = array.new<float>()
+    mts = array.new<string>()
+    mcs = array.new<color>()
+    mxs = array.new<int>()
+    mls = array.new<bool>()
+    addLv(mps, mts, mcs, mxs, mls, showSHL, asH, "Asien H", cAs, asT, true)
+    addLv(mps, mts, mcs, mxs, mls, showSHL, asL, "Asien T", cAs, asT, true)
+    addLv(mps, mts, mcs, mxs, mls, showSHL, lnH, "London H", cLn, lnT, true)
+    addLv(mps, mts, mcs, mxs, mls, showSHL, lnL, "London T", cLn, lnT, true)
+    addLv(mps, mts, mcs, mxs, mls, showSHL, nyH, "NY H", cNy, nyT, true)
+    addLv(mps, mts, mcs, mxs, mls, showSHL, nyL, "NY T", cNy, nyT, true)
+    addLv(mps, mts, mcs, mxs, mls, showDHL, tdHi, "Heute H", cDy, tdT, true)
+    addLv(mps, mts, mcs, mxs, mls, showDHL, tdLo, "Heute T", cDy, tdT, true)
+    addLv(mps, mts, mcs, mxs, mls, showDHL, pdH, "Vortag H", cPd, pdT, true)
+    addLv(mps, mts, mcs, mxs, mls, showDHL, pdL, "Vortag T", cPd, pdT, true)
+    addLv(mps, mts, mcs, mxs, mls, showDHL, inSess ? prevSessClose : lastC, "Schluss Vortag", cPd, openT, true)
+    addLv(mps, mts, mcs, mxs, mls, showDHL, wH, "Vorwoche H", cWk, wT, true)
+    addLv(mps, mts, mcs, mxs, mls, showDHL, wL, "Vorwoche T", cWk, wT, true)
+    addLv(mps, mts, mcs, mxs, mls, showKHL, pkH, kName + " H", cK, pkT, true)
+    addLv(mps, mts, mcs, mxs, mls, showKHL, pkL, kName + " T", cK, pkT, true)
+    addLv(mps, mts, mcs, mxs, mls, showON and inSess, onH, "Overnight H", cOn, openT, true)
+    addLv(mps, mts, mcs, mxs, mls, showON and inSess, onL, "Overnight T", cOn, openT, true)
+    addLv(mps, mts, mcs, mxs, mls, showIB and inSess and orValid, ibH, "IB H", cIb, openT, true)
+    addLv(mps, mts, mcs, mxs, mls, showIB and inSess and orValid, ibL, "IB T", cIb, openT, true)
+    addLv(mps, mts, mcs, mxs, mls, showRound, rUp, "Runde Zahl", cRn, 0, true)
+    addLv(mps, mts, mcs, mxs, mls, showRound, rDn, "Runde Zahl", cRn, 0, true)
+    // Nur im Label (Linie kommt aus dem plot): Opening Range und VWAP
+    addLv(mps, mts, mcs, mxs, mls, showOR and inSess and orValid, orH, "OR H", cOr, openT, false)
+    addLv(mps, mts, mcs, mxs, mls, showOR and inSess and orValid, orL, "OR T", cOr, openT, false)
+    addLv(mps, mts, mcs, mxs, mls, inSess, vwap, "VWAP", cVw, openT, false)
+    // Cluster: Abstand <= tol (mind. 0,15 ATR, 1/40 der Spanne der letzten 300 Kerzen, 2 Ticks)
+    mtol = math.max(0.15 * atr, nz(rngVis) / 40.0, 2 * syminfo.mintick)
+    midx = array.sort_indices(mps, order.ascending)
+    mn = array.size(midx)
+    float mUpP = na
+    float mDnP = na
+    upTx := "-"
+    dnTx := "-"
+    int mi = 0
+    while mi < mn
+        int mj = mi
+        bool mgo = true
+        while mgo and mj + 1 < mn
+            if array.get(mps, array.get(midx, mj + 1)) - array.get(mps, array.get(midx, mj)) <= mtol
+                mj += 1
+            else
+                mgo := false
+        string mtxt = ""
+        float mLastP = na
+        float mSumP = 0.0
+        for mq = mj to mi
+            mk  = array.get(midx, mq)
+            mpq = array.get(mps, mk)
+            mnm = array.get(mts, mk)
+            if array.get(mls, mk)
+                array.push(lvLines, line.new(array.get(mxs, mk), mpq, time, mpq, xloc = xloc.bar_time, extend = extend.right, color = color.new(array.get(mcs, mk), 10), style = line.style_dotted, width = 1))
+            mSame = not na(mLastP) and math.abs(mLastP - mpq) <= 2 * syminfo.mintick
+            mtxt := mtxt == "" ? mnm : mSame ? mtxt + " / " + mnm : mtxt + " " + fmtP(mLastP) + "  |  " + mnm
+            mLastP := mpq
+            mSumP += mpq
+            // Naechste Marken fuer die Tabelle (runde Zahlen zaehlen nicht, sie sind nur Hindernis/Ziel)
+            if not str.startswith(mnm, "Runde")
+                if mpq > close and (na(mUpP) or mpq < mUpP)
+                    mUpP := mpq
+                    upTx := mnm + " " + fmtP(mpq) + (atr > 0 ? " (+" + str.tostring((mpq - close) / atr, "0.0") + " ATR)" : "")
+                if mpq < close and (na(mDnP) or mpq > mDnP)
+                    mDnP := mpq
+                    dnTx := mnm + " " + fmtP(mpq) + (atr > 0 ? " (-" + str.tostring((close - mpq) / atr, "0.0") + " ATR)" : "")
+        mtxt := mtxt + " " + fmtP(mLastP)
+        mcnt = mj - mi + 1
+        mcol = mcnt == 1 ? array.get(mcs, array.get(midx, mi)) : color.new(fgC, 10)
+        array.push(lvLabels, label.new(bar_index + 3, mSumP / mcnt, mtxt, xloc = xloc.bar_index, style = label.style_label_left, color = color.new(color.black, 100), textcolor = mcol, size = size.small))
+        mi := mj + 1
+
+// ============================== Tabelle, Status, Vorschau ==============================
+tPos  = tblPos == T_TR ? position.top_right : tblPos == T_BR ? position.bottom_right : tblPos == T_TL ? position.top_left : position.bottom_left
+tSize = tblBig ? size.normal : size.small
+var table tb = table.new(tPos, 2, 30, bgcolor = tbBg, border_width = 1, border_color = tbBord)
+var label stLbl = na
+var box bxRisk = na
+var box bxRew  = na
+
+// Neutrale Zellen in der Textfarbe des Charts, farbige Zellen (Ampel, Bias, Druck, Haken) mit weisser Schrift
+cellT(int r, string a, string b, color bc, string tip) =>
+    table.cell(tb, 0, r, a, text_color = fgC, text_size = tSize, text_halign = text.align_left)
+    table.cell(tb, 1, r, b, text_color = na(bc) or color.t(bc) >= 90 ? fgC : color.white, bgcolor = bc, text_size = tSize, text_halign = text.align_left, tooltip = tip)
+
+cell(int r, string a, string b, color bc) =>
+    cellT(r, a, b, bc, "")
+
+chk(bool b) =>
+    b ? color.new(color.green, 40) : color.new(color.red, 50)
+
+if barstate.islast
+    table.clear(tb, 0, 0, 1, 29)
+    na0 = color.new(color.black, 100)
+    ampCol = amp == 3 ? color.new(color.blue, 10) : amp == 2 ? color.new(color.green, 10) : amp == 1 ? color.new(color.orange, 10) : color.new(color.red, 10)
+    ampTxt = amp == 3 ? "TRADE LAEUFT" : amp == 2 ? "GRUEN - Regeln erfuellt (ungetestet)" : amp == 1 ? "GELB - warten auf Ausloeser" : "ROT - Haende weg"
+    sgn = dirShow == -1 ? -1 : 1
+    cT = dirShow == -1 ? htfDn : htfUp
+    cD = dirShow == -1 ? dDn : dUp
+    cV = dirShow == -1 ? vDn : vUp
+    cX = dirShow == -1 ? extOkS : extOkL
+    cG = dirShow == -1 ? trigS : trigL
+    dist = dirShow == -1 ? distS : distL
+    q = dirShow == -1 ? qS : qL
+    bo = dirShow == -1 ? boS : boL
+    pb = dirShow == -1 ? pbS : pbL
+    nb = dirShow == -1 ? nbS : nbL
+    broken = dirShow == -1 ? lastDn : lastUp
+    both = brokeUp and brokeDn
+    usedD = dirShow == -1 ? usedS : usedL
+    consTrade = not na(consCap) and not consHit and rr * riskEff > consCap - pnlT
+
+    // Was fehlt? (hoechstens 3 Punkte anzeigen)
+    missArr = array.new<string>()
+    if not tfOk
+        array.push(missArr, chartOk ? "Zeiteinheit" : "Kerzenart")
+    if not dailyOk
+        array.push(missArr, "Tagescheck")
+    if not inSess
+        array.push(missArr, "Session")
+    else if not orDone
+        array.push(missArr, orValid ? "Opening Range" : "keine OR heute")
+    if dayBlocked
+        array.push(missArr, "Kein-Handel-Tag")
+    if inLunch
+        array.push(missArr, "Mittagsflaute")
+    if newsBlock or newsSoon
+        array.push(missArr, "News")
+    if inSess and orDone and minsLeft < minLeft
+        array.push(missArr, "zu spaet")
+    if atr <= 0
+        array.push(missArr, "ATR-Daten")
+    if dailyOk and not riskOk
+        array.push(missArr, "Risiko/Tageslimit")
+    if not sizeKnown
+        array.push(missArr, "Geldwert je Punkt")
+    if dirShow == 0
+        array.push(missArr, "Richtung")
+    else
+        if not cT
+            array.push(missArr, "1h-Trend")
+        if not cD
+            array.push(missArr, "Tagesrichtung")
+        if not cV
+            array.push(missArr, "VWAP-Seite")
+        if not adxOk
+            array.push(missArr, "ADX")
+        if not cX
+            array.push(missArr, "zu weit vom VWAP")
+        if not cG or usedD
+            array.push(missArr, "Ausloeser")
+        if sizeKnown and not sizeOkD
+            array.push(missArr, "Stop zu weit")
+    nMiss = array.size(missArr)
+    miss = nMiss == 0 ? "" : nMiss <= 3 ? array.join(missArr, ", ") : array.join(array.slice(missArr, 0, 3), ", ") + " +" + str.tostring(nMiss - 3)
+
+    // Hinweis
+    string hint = ""
+    if not chartOk
+        hint := "Nur normale Kerzen (kein Heikin Ashi, Renko ...) - dort keine Signale"
+    else if not tfOk
+        hint := "Nur 1-min- bis 1-h-Charts; beim Noise-Band muss das Raster ein Vielfaches der Zeiteinheit sein"
+    else if running
+        hint := pendDir != 0 ? "Signal: Einstieg zum Open der naechsten Kerze" : "Signal-Trade laeuft (" + str.tostring(math.round((time_close - trd.t0) / 60000.0)) + "/" + str.tostring(maxHold) + " min): Stop und Ziel stehen lassen" + (trd.be ? ", Stop auf Einstand" : "")
+    else if not dailyOk
+        hint := "Tagescheck fehlt: Datum (JJJJ-MM-TT), P&L, echte Trades, offenes Risiko eintragen"
+    else if not inSess
+        hint := "Ausserhalb der Session - nur beobachten"
+    else if dayBlocked
+        hint := "Kein-Handel-Tag laut Liste - nur beobachten"
+    else if not orValid
+        hint := "Chart beginnt mitten in der Session - heute keine Opening Range"
+    else if dayBudget <= 0
+        hint := "Tagesbudget aufgebraucht - Schluss fuer heute"
+    else if consHit
+        hint := "Konsistenz-Grenze erreicht - heute nichts mehr"
+    else if nLoT >= maxLoss
+        hint := str.tostring(nLoT) + " Verlust-Trades heute - Schluss fuer heute"
+    else if nTrT >= maxSig
+        hint := "Max. Trades erreicht - kein Overtrading"
+    else if flatNow
+        hint := "Gleich Schluss - alles glattstellen, nichts ueber Nacht"
+    else if newsBlock or newsSoon
+        hint := "News-Sperre - vor und nach Terminen nicht einsteigen"
+    else if not orDone
+        hint := "Opening Range laeuft noch - warten (" + str.tostring(math.ceil(orMin - minsIn)) + " min)"
+    else if inLunch
+        hint := "Mittagsflaute - keine neuen Trades"
+    else if minsLeft < minLeft
+        hint := "Unter " + str.tostring(minLeft) + " min bis Schluss - kein neuer 3-4-h-Trade"
+    else if atr <= 0
+        hint := "Keine ATR-Daten der Basis-Zeiteinheit - warten"
+    else if not sizeKnown
+        hint := "Groesse unbekannt: 'Geldwert je 1,0 Kursbewegung' beim Broker nachsehen und eintragen"
+    else if not adxOk
+        hint := "ADX zu schwach - kein Trendtag"
+    else if not (filtL or filtS)
+        hint := "Keine klare Richtung - abwarten"
+    else if not sizeOkD
+        hint := isFut and qMicro(dist) > 0 ? "Mini zu gross fuer dein Risiko - " + fmtQ(qMicro(dist)) + " Micro passen" : "Stop zu weit fuer dein Risiko - auslassen"
+    else if consTrade
+        hint := "Ziel dieses Trades (+" + fmtM(rr * riskEff) + ") ueber Konsistenz-Rest - kleiner handeln"
+    else if amp == 2
+        hint := "Regeln erfuellt (" + (dirShow == 1 ? "LONG" : "SHORT") + "): selbst pruefen, Stop setzen, Groesse laut Tabelle"
+    else if not cX
+        hint := "Zu weit vom VWAP - nicht hinterherlaufen, Ruecksetzer abwarten"
+    else if useNB
+        hint := "Richtung ok - warten, bis der Kurs zum Raster-Zeitpunkt ausserhalb des Noise-Bands schliesst"
+    else if both
+        hint := "Beide Seiten der OR gebrochen - unruhiger Tag, nur Ruecksetzer"
+    else if broken or usedD
+        hint := "Ausbruch vorbei - auf Ruecksetzer an EMA/VWAP warten"
+    else
+        hint := "Richtung ok - auf Ausbruch der Opening Range warten"
+    if not na(nextNewsMin) and nextNewsMin <= 60
+        hint := hint + "\nTermin in " + str.tostring(math.round(nextNewsMin)) + " min"
+    if not running and ((dirShow == 1 and bias <= -2) or (dirShow == -1 and bias >= 2))
+        hint := hint + "\nAchtung: Richtung gegen den Tages-Bias"
+    if inSess and not na(adrUsed) and adrUsed > 100 and not running
+        hint := hint + "\nTagesspanne schon " + str.tostring(adrUsed, "0") + " % der Tages-ATR"
+
+    // Stop / Ziel / Groesse: bei laufendem Trade die echten Werte des Trades
+    sl = trd.dir != 0 ? trd.sl : close - sgn * dist
+    tp = trd.dir != 0 ? trd.tp : useTP ? close + sgn * rr * dist : na
+    liveR = trd.dir != 0 ? (close - trd.e) * trd.dir / trd.risk : na
+    nLossLeft = riskEff > 0 ? math.floor(math.max(dayBudget, 0) / riskEff) : 0
+    leftTxt = inSess ? str.tostring(math.round(minsLeft)) + " min bis Schluss" : "ausserhalb"
+    newsTxt = not na(nextNewsMin) ? " | Termin in " + str.tostring(math.round(nextNewsMin)) + " min" : ""
+    cRnow = costRFor(dist)
+    costTxt = costPts > 0 or commLot > 0 ? " | Kosten " + str.tostring(cRnow * 100, "0") + " % vom Stop" : " | Kosten 0 eingetragen!"
+    eEnd = sessLenE - minLeft
+    lA = math.max(orMin, lunchA)
+    winTxt = eEnd <= orMin ? "keins - Restzeit-Regel zu streng" : (not useLunch or lA >= eEnd) ? hhmmTxt(orMin) + "-" + hhmmTxt(eEnd) : hhmmTxt(orMin) + "-" + hhmmTxt(lA) + (lunchB < eEnd ? ", " + hhmmTxt(lunchB) + "-" + hhmmTxt(eEnd) : "")
+    obstArr = array.new<string>()
+    if sgn == 1 and not na(tp) and not na(pdH) and pdH > close and pdH < tp
+        array.push(obstArr, "Vortageshoch " + fmtP(pdH))
+    if sgn == 1 and not na(tp) and not na(dHi) and dHi > close and dHi < tp
+        array.push(obstArr, "Tageshoch " + fmtP(dHi))
+    if sgn == -1 and not na(tp) and not na(pdL) and pdL < close and pdL > tp
+        array.push(obstArr, "Vortagestief " + fmtP(pdL))
+    if sgn == -1 and not na(tp) and not na(dLo) and dLo < close and dLo > tp
+        array.push(obstArr, "Tagestief " + fmtP(dLo))
+    if sgn == 1 and not na(tp) and not na(onH) and onH > close and onH < tp
+        array.push(obstArr, "Overnight-Hoch " + fmtP(onH))
+    if sgn == -1 and not na(tp) and not na(onL) and onL < close and onL > tp
+        array.push(obstArr, "Overnight-Tief " + fmtP(onL))
+    if sgn == 1 and not na(tp) and rUp > close and rUp < tp
+        array.push(obstArr, "Runde Zahl " + fmtP(rUp))
+    if sgn == -1 and not na(tp) and rDn < close and rDn > tp
+        array.push(obstArr, "Runde Zahl " + fmtP(rDn))
+    obstTxt = array.join(obstArr, ", ")
+    dayTxt = "Luecke " + (na(gapAtr) ? "-" : str.tostring(gapAtr, "0.0") + " ATR") + " | OR " + (orDone ? (orWide ? "breit" : "schmal") : "-") + " | Spanne " + (na(adrUsed) ? "-" : str.tostring(adrUsed, "0") + " %")
+    pfTxt = stR.gl > 0 ? str.tostring(stR.gw / stR.gl, "0.00") : stR.gw > 0 ? "nur Gewinner" : "-"
+    beHit = useTP ? 100.0 * (1.0 + cRnow) / (1.0 + rr) : na
+    statTxt = stR.n > 0 ? "N " + str.tostring(stR.n) + " | Treffer " + str.tostring(stR.wins * 100.0 / stR.n, "0") + " %" + (na(beHit) ? "" : " (Break-even ~" + str.tostring(beHit, "0") + " %)") + " | Schnitt " + fmtR(stR.sumR / stR.n) + "R | PF " + pfTxt : "noch keine Signale"
+    avgR = stR.n > 0 ? stR.sumR / stR.n : 0.0
+    avgZ = stZ.n > 0 ? stZ.sumR / stZ.n : 0.0
+    seD  = math.sqrt(math.pow(nz(seOf(stR)), 2) + math.pow(nz(seOf(stZ)), 2))
+    cmpTxt = stZ.n > 1 and stR.n > 1 ? "Zufall " + fmtR(avgZ) + "R | Vorsprung " + fmtR(avgR - avgZ) + " +-" + str.tostring(2 * seD, "0.00") + "R" + (math.abs(avgR - avgZ) < 2 * seD ? " = keine Aussage" : " (nur Chart, kein Test)") : "-"
+    string bTxt = ""
+    for i = 0 to 7
+        nI = array.get(bN, i)
+        if nI > 0
+            bTxt := bTxt + (bTxt == "" ? "" : " | ") + str.tostring(i + 1) + ".Std " + fmtR(array.get(bR, i) / nI) + "R (" + str.tostring(nI) + ")"
+    riskTxt = "MaxDD " + fmtR(stR.maxdd) + "R | Serie " + str.tostring(stR.maxStreak) + " | schlechtester Tag " + fmtM(worstDayMoney)
+    worstBad = -worstDayMoney > acct * propDayPct / 100.0
+    consTxt = consOn and consBase == C_TOT and totProf <= 0 ? "noch kein Gesamtgewinn - zaehlt bei Auszahlung" : na(consCap) ? "aus" : consHit ? "erreicht - heute Schluss" : "heute noch max +" + fmtM(consCap - pnlT) + (consTrade ? " | Ziel kuerzen" : "")
+    ddTxt = na(ddFloor) ? "aus" : "Grenze " + fmtM(ddFloor) + " | Abstand " + fmtM(ddRoomE) + " | je Trade max " + fmtM(math.max(riskCapDD, 0))
+    sizeTxt = sizeKnown ? fmtQ(q) + (maxQty > 0 and q >= maxQty ? " (Limit)" : "") : "Geldwert je Punkt fehlt"
+    if isFut and q == 0 and qMicro(dist) > 0
+        sizeTxt := "0 Mini | " + fmtQ(qMicro(dist)) + " Micro"
+    qBig = not isFut and sizeKnown and q > 50
+    sizeBad = pvWarn or qBig
+    if pvWarn
+        sizeTxt := "Geldwert " + str.tostring(pvOver, "#.##") + " passt nicht zu " + (isFxS ? "Forex" : str.startswith(tkU, "XAU") ? "Gold" : "Silber") + " (Standard " + str.tostring(pvAuto, "#.##") + ") - pruefen"
+    else if qBig
+        sizeTxt := "unplausibel gross - Geldwert pruefen"
+    // Druck jetzt: wer hat in der laufenden Session die Oberhand (VWAP = Durchschnittspreis aller Umsaetze, Session-Open)
+    pressUp = inSess and not na(vwap) and close > vwap and close > sOpen
+    pressDn = inSess and not na(vwap) and close < vwap and close < sOpen
+    prTx = not inSess ? "vor/nach deiner Session" + (na(gapAtr) ? "" : " | Luecke bis jetzt " + (gapAtr >= 0 ? "+" : "") + str.tostring(gapAtr, "0.00") + " Tages-ATR") : pressUp ? "KAEUFER vorn (ueber VWAP und Session-Open)" : pressDn ? "VERKAEUFER vorn (unter VWAP und Session-Open)" : "gemischt (zwischen VWAP und Session-Open)"
+    prCo = pressUp ? color.new(color.green, 40) : pressDn ? color.new(color.red, 40) : na0
+    // Zeit: welche grossen Sessions laufen gerade (Sa/So nie)
+    tNow = timenow
+    actS = (inWin("Asia/Tokyo", asA, asN, tNow) ? "Asien " : "") + (inWin("Europe/London", lnA, lnN, tNow) ? "London " : "") + (inWin("America/New_York", nyA, nyN, tNow) ? "New York " : "")
+    trigTxt = useNB ? (nb ? "Noise-Band gebrochen" : "Band " + fmtP(nbLB) + " / " + fmtP(nbUB)) : bo ? "Ausbruch (frisch)" : pb ? "Ruecksetzer" : usedD ? "verbraucht - warten" : broken ? "warten auf Ruecksetzer" : "warten auf Ausbruch"
+
+    int r = 0
+    cellT(r, "Intraday Guide v5.1 Full", ampTxt, ampCol, "MT5-Backtest 2015-2026, 7 Maerkte: Signale ohne Vorteil nach Kosten - nur als Filter/Risiko-Hilfe nutzen")
+    r += 1
+    cell(r, "Richtung", (dirShow == 1 ? "LONG" : dirShow == -1 ? "SHORT" : "unklar") + (miss == "" ? "" : " | fehlt: " + miss), na0)
+    r += 1
+    cell(r, "Tages-Bias (ungetestet)", biasTx + " (" + str.tostring(bias) + ") | Luecke " + sgnTx(bGap) + " Trend " + (trendOk ? sgnTx(bTrend) : "?") + " OR " + sgnTx(bOr) + (orDone ? "" : " | vorlaeufig") + (na(runRet) ? "" : " | seit Vortag " + fmtP(runRet)), biasCo)
+    r += 1
+    cell(r, "Druck jetzt", prTx, prCo)
+    r += 1
+    cell(r, "Naechste Marken", "oben: " + upTx + "\nunten: " + dnTx, na0)
+    r += 1
+    if not compact
+        cell(r, "1h-Trend", okTxt(cT), chk(cT))
+        r += 1
+        cell(r, "Tagesrichtung (" + (dayDir == D_RUN ? "laufend" : dayDir == D_OPEN ? "Eroeffnung" : dayDir == D_EMA ? "EMA" : "aus") + ", ungetestet)", okTxt(cD), chk(cD))
+        r += 1
+        cell(r, "Kurs auf richtiger VWAP-Seite", okTxt(cV), chk(cV))
+        r += 1
+        cell(r, "ADX (Basis)", str.tostring(nz(adxB), "0") + (useAdx ? (adxOk ? " ok" : " zu schwach") : " (nur Info)"), useAdx ? chk(adxOk) : na0)
+        r += 1
+        cell(r, "Ausloeser (" + entryMode + ")", trigTxt, chk(cG and not usedD))
+        r += 1
+        cell(r, "Abstand VWAP (ATR)", str.tostring(extAtr, "0.0") + (cX ? " ok" : " zu weit"), chk(cX))
+        r += 1
+        cell(r, "Zeitfenster", (gateTime ? "ok, " : "gesperrt, ") + leftTxt + newsTxt + " | " + (actS == "" ? "keine grosse Session offen" : "offen: " + actS), chk(gateTime))
+        r += 1
+        cell(r, "Einstiegsfenster heute", winTxt + " (" + tz + ")" + (preset == P_AUTO ? " (auto: " + (presetE == P_US ? "New York" : presetE == P_DE ? "DAX" : "London") + ")" : ""), na0)
+        r += 1
+        cell(r, "Tag (Info)", dayTxt, na0)
+        r += 1
+    cell(r, trd.dir != 0 ? "Trade: Stop / Ziel" : "Stop / Ziel (Vorschlag)", fmtP(sl) + " / " + (na(tp) ? "Trail" : fmtP(tp)), na0)
+    r += 1
+    if trd.dir != 0
+        cell(r, "Trade: Groesse / Live", fmtQ(trd.qty) + " | " + fmtR(liveR) + "R" + (trd.be ? " | Einstand" : ""), liveR >= 0 ? color.new(color.teal, 40) : color.new(color.red, 50))
+    else
+        cell(r, "Groesse / Risiko", sizeTxt + " / " + fmtM(riskEff) + " " + accCur + costTxt, q > 0 and not sizeBad ? na0 : color.new(color.red, 50))
+    r += 1
+    if not compact
+        cell(r, "Hindernis vor Ziel", obstTxt == "" ? "frei" : obstTxt, obstTxt == "" ? na0 : color.new(color.orange, 40))
+        r += 1
+    cell(r, "Tagesbudget", fmtM(math.max(dayBudget, 0)) + " = " + str.tostring(nLossLeft) + " Fehltrades | Prop-Rest " + fmtM(propRoom) + (dayStopPct >= propDayPct ? " | eigener Stopp nicht unter Prop-Limit!" : bufWarn ? " | Tagesstopp > 40 % des Puffers" : ""), chk(dayBudget > 0 and dayStopPct < propDayPct and not bufWarn))
+    r += 1
+    if not compact and ddMode != DD_OFF
+        cell(r, "Drawdown", ddTxt, not na(ddRoomE) and ddRoomE > 0 ? na0 : color.new(color.red, 40))
+        r += 1
+    if consOn and not compact
+        cell(r, "Konsistenz", consTxt, consHit or consTrade ? color.new(color.orange, 40) : na0)
+        r += 1
+    if not compact
+        cell(r, "Trades heute", str.tostring(nTrT) + "/" + str.tostring(maxSig) + " | Signale " + fmtR(rToday) + " R | Verluste " + str.tostring(nLoT) + "/" + str.tostring(maxLoss), na0)
+        r += 1
+    if showStat and not compact
+        cell(r, "Statistik Chart", statTxt + (costPts == 0 and commLot == 0 ? " | OHNE Kosten" : ""), costPts == 0 and commLot == 0 ? color.new(color.orange, 50) : na0)
+        r += 1
+        cell(r, "Vergleich Muenzwurf", cmpTxt, na0)
+        r += 1
+        cell(r, "Nach Einstiegsstunde", bTxt == "" ? "-" : bTxt, na0)
+        r += 1
+        cell(r, "Risiko Chart", riskTxt, worstBad ? color.new(color.red, 40) : na0)
+        r += 1
+    cell(r, "Hinweis", hint, ampCol)
+
+    // Status-Zeile direkt am Kurs (gut fuers Handy)
+    if not na(stLbl)
+        label.delete(stLbl)
+    if showStatus
+        stTxt = "Bias " + biasTx + " | " + (amp == 3 ? "LAEUFT" : amp == 2 ? "GRUEN" : amp == 1 ? "GELB" : "ROT") + " " + (dirShow == 1 ? "LONG" : dirShow == -1 ? "SHORT" : "-") + (miss == "" or amp == 3 ? "" : " | fehlt: " + miss) + (trd.dir != 0 ? " | " + fmtR(liveR) + "R" : q > 0 ? " | " + fmtQ(q) : "")
+        stLbl := label.new(bar_index + 2, close, stTxt, style = label.style_label_right, color = ampCol, textcolor = color.white, size = size.small)
+
+    // Vorschau-Kaesten: laufender Trade oder Vorschlag bei Gelb/Gruen
+    if not na(bxRisk)
+        box.delete(bxRisk)
+    if not na(bxRew)
+        box.delete(bxRew)
+    if showBox and (trd.dir != 0 or (amp >= 1 and amp <= 2 and dirShow != 0))
+        e0 = trd.dir != 0 ? trd.e : close
+        t1 = trd.dir != 0 ? trd.t0 : time
+        t2 = t1 + maxHold * 60000
+        bxRisk := box.new(t1, math.max(e0, sl), t2, math.min(e0, sl), xloc = xloc.bar_time, bgcolor = color.new(color.red, 85), border_color = color.new(color.red, 50))
+        if not na(tp)
+            bxRew := box.new(t1, math.max(e0, tp), t2, math.min(e0, tp), xloc = xloc.bar_time, bgcolor = color.new(color.teal, 85), border_color = color.new(color.teal, 50))
