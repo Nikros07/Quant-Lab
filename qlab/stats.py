@@ -1,10 +1,12 @@
-"""Statistik gegen Zufallstreffer: PSR, Deflated Sharpe, Bootstrap, PBO.
+"""Statistik gegen Zufallstreffer: PSR, Deflated Sharpe, Bootstrap, PBO, beta-gematchter Mix, Alpha-t.
 
 Referenzen (Formeln, nicht von mir erfunden):
 * Bailey & López de Prado (2012), "The Sharpe Ratio Efficient Frontier" — Probabilistic Sharpe Ratio.
 * Bailey & López de Prado (2014), "The Deflated Sharpe Ratio" — Mehrfachtest-Korrektur.
 * Bailey, Borwein, López de Prado, Zhu (2017), "The Probability of Backtest Overfitting" — CSCV/PBO.
 * Politis & Romano (1994), "The Stationary Bootstrap".
+* Newey & West (1987), "A Simple, Positive Semi-Definite, Heteroskedasticity and Autocorrelation Consistent
+  Covariance Matrix" — HAC-Standardfehler; Newey & West (1994) — Lag-Regel floor(4 (n/100)^(2/9)).
 Alle Sharpe-Werte hier sind **pro Periode (Tag)**, nicht annualisiert, sofern nicht anders genannt.
 """
 from __future__ import annotations
@@ -47,6 +49,63 @@ def deflated_sharpe(ret: pd.Series, n_trials: int, var_sr_trials: float, rf: pd.
         "psr_vs_zero": psr(sr, 0.0, len(r), float(r.skew()), float(r.kurt() + 3.0)),
         "n_trials": n_trials,
     }
+
+
+def _excess_pair(ret: pd.Series, bench: pd.Series, rf: pd.Series | None) -> tuple[pd.Series, pd.Series, pd.Series]:
+    """Gemeinsamer Zeitraum (beide Reihen mit Wert): Überrendite Strategie, Überrendite Benchmark, RF."""
+    df = pd.concat([ret, bench], axis=1, join="inner").dropna()
+    r = rf.reindex(df.index).fillna(0.0) if rf is not None else pd.Series(0.0, index=df.index)
+    return df.iloc[:, 0] - r, df.iloc[:, 1] - r, r
+
+
+def beta_matched_mix(ret: pd.Series, bench: pd.Series, rf: pd.Series | None = None) -> pd.Series:
+    """Beta-gematchter Mix: Tagesrenditen von β·Benchmark + (1−β)·risikoloser Zins.
+
+    β ist die OLS-Steigung (mit Achsenabschnitt) der Überrenditen ret − rf auf bench − rf über den gemeinsamen
+    Zeitraum. Der Mix trägt dasselbe Marktrisiko wie die Strategie; ihr mittlerer Vorsprung vor dem Mix ist
+    genau das Alpha aus `alpha_tstat`, dessen t-Wert ist also der Test gegen den Mix. β kommt aus der ganzen
+    Stichprobe (ex post): ein Vergleichsmaßstab, keine handelbare Strategie, ohne Kosten. Bei β > 0 hat der Mix
+    denselben Sharpe wie die Benchmark, denn seine Überrendite ist nur die mit β skalierte der Benchmark.
+    Ohne `rf` ist der risikolose Zins 0. β steht zusätzlich in `attrs["beta"]`.
+    """
+    y, x, r = _excess_pair(ret, bench, rf)
+    xc = x - x.mean()
+    sxx = float((xc ** 2).sum())
+    beta = float((xc * (y - y.mean())).sum()) / sxx if sxx > 0 else float("nan")
+    mix = (beta * (x + r) + (1.0 - beta) * r).rename("beta_mix")
+    mix.attrs["beta"] = beta
+    return mix
+
+
+def alpha_tstat(ret: pd.Series, bench: pd.Series, rf: pd.Series | None = None, lags: int | None = None) -> dict:
+    """Alpha gegen die Benchmark mit t-Wert nach Newey-West (Bartlett-Gewichte, ohne Kleinstichproben-Korrektur).
+
+    OLS über den gemeinsamen Zeitraum: (ret − rf) = α + β·(bench − rf) + e. Standardfehler mit der
+    Newey-West-Kovarianz, weil Tagesrenditen von Timing-Strategien autokorreliert und heteroskedastisch sind.
+    `lags` Standard: floor(4·(n/100)^(2/9)). `alpha_ann` = Tages-Alpha × 252; das ist nur die Skala, der t-Wert
+    hängt nicht davon ab. Rückgabe: alpha_ann, beta, t_nw, lags, n. Zu wenig Daten oder eine Benchmark ohne
+    Schwankung ergeben NaN.
+    """
+    y, x, _ = _excess_pair(ret, bench, rf)
+    n = len(y)
+    L = int(np.floor(4.0 * (n / 100.0) ** (2.0 / 9.0))) if lags is None else int(lags)
+    out = {"alpha_ann": float("nan"), "beta": float("nan"), "t_nw": float("nan"), "lags": L, "n": n}
+    xv, yv = x.to_numpy(float), y.to_numpy(float)
+    if n < 3 or float(np.var(xv)) <= 0:
+        return out
+    X = np.column_stack([np.ones(n), xv])
+    xtx_inv = np.linalg.inv(X.T @ X)
+    coef = xtx_inv @ (X.T @ yv)
+    u = X * (yv - X @ coef)[:, None]                       # Beiträge zur Score-Funktion je Tag
+    S = u.T @ u
+    for lag in range(1, min(L, n - 1) + 1):
+        g = u[lag:].T @ u[:-lag]
+        S += (1.0 - lag / (L + 1.0)) * (g + g.T)
+    var_a = float((xtx_inv @ S @ xtx_inv)[0, 0])
+    se = np.sqrt(var_a) if var_a > 0 else 0.0
+    out.update(alpha_ann=float(coef[0]) * 252, beta=float(coef[1]),
+               t_nw=float(coef[0]) / se if se > 0 else float("nan"))
+    return out
 
 
 def _stationary_idx(n: int, mean_block: float, rng: np.random.Generator) -> np.ndarray:
