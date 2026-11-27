@@ -2,6 +2,11 @@
 
 Chronologisch, neueste oben. Jeder Eintrag: was gemacht, was gemessen, was daraus folgt (auch Negatives).
 
+## 2026-11-24/27 — Runde 2: Pflicht-Kontrollen im Harness, Demo-Paket Trendfilter, Freigabe-Checkliste, Prüfberichte Indikatoren
+- C1 (Opus): `run_all.py` rechnet je Basislauf Zufalls-Einstiege (`p_random`, gleiche Investitionsquote und Wechselzahl, Monatsend-Raster bei Monatsstrategien), 1/N, Beta-gleichen Mix, Alpha-t (Newey-West) und den Sharpe der zweiten Ausführungsart; Kopfzeilen mit Zeitraum. Gegenprüfung (Opus) erst NO-GO, 3 Punkte nachgebessert; eine zweite Gegenprüfung lief wegen Limit nicht, Abnahme: 42 Tests mit -W error, Rauchtest, Prüfung der 3 Punkte.
+- C3 (Haiku): `docs/DEMO-TRENDFILTER.md` + `deploy/mt5/TrendFilter_MA12_v3_US500_D1_demo.set` (Phase 6, Start nur durch Nick). C4 (Sonnet): `docs/FREIGABE-CHECKLISTE.md` (Phase 7: 4 erfüllt, 11 teilweise, 5 offen, 3 entfällt).
+- Analyse-Welle Intraday Guide v5.1: 5 Prüfberichte `deploy/tradingview/review/2026-11-24_R1–R5` (94 Befunde, 3 hoch: Gold-Geldwert bei Einstufung als forex, Alarme nennen Größe trotz Geldwert-Warnung, Tabellen beider Versionen oben rechts). Code unverändert; Umsetzung offen (Firma nach Limit-Reset).
+
 ## 2026-11-23 — Orchestrate-Runde: Stand gesichert, Prüfstand-Lücken geschlossen, H-ID4 aufgesetzt
 - Basis-Commit `7766585` (lokal, kein Push) mit allen seit 2026-10-29 offenen Dateien (Intraday Guide v4/v5.1, IG-EAs v5/v6, MT5-Werkzeuge, H-ID1–H-ID4, research/intraday). Jeder Agent arbeitete in einem eigenen Git-Worktree (`Projekte/_wt/ql-<ID>`); übernommen wurde erst nach Prüfung per Merge.
 - Pine: alle 7 TrendFilter-Dateien mit dem TradingView-Compiler geprüft, 0 Fehler (vorher als „nie kompiliert“ geführt). Dashboard: 17 Inline-Warnungen behoben, jetzt 0/0. Werkzeug für den Check ohne Konto: `deploy/tradingview/tools/`.
@@ -20,7 +25,9 @@ Chronologisch, neueste oben. Jeder Eintrag: was gemacht, was gemessen, was darau
 - Anleitung aktualisiert: v5.1-Abschnitt, Hinweis auf den MT5-Backtest 2015–2026 (7 Märkte, kein Vorteil nach Kosten).
 
 ## 2026-11-10 — H-ID3: IG v6 Langzeit-Test (Sweep, Volumen, ADR, Marken)
-- Gebaut: IG_v6_EA.mq5 (v5 plus vier einzeln schaltbare Funktionen, alle standardmaessig AUS), Tooling make_ini_v6.py, un_v6.ps1, eval_v6.py, Gesamtlauf un_v6_tests.ps1. Kompiliert 0 errors.
+- Gebaut: IG_v6_EA.mq5 (v5 plus vier einzeln schaltbare Funktionen, alle standardmaessig AUS), Tooling make_ini_v6.py, 
+un_v6.ps1, eval_v6.py, Gesamtlauf 
+un_v6_tests.ps1. Kompiliert 0 errors.
 - Fix am Werkzeug: make_ini_v6.py kannte das Schluesselwort long nicht (haette abgestuerzt). Ergaenzt: Einlage 1.000.000 USD, InpAcct=100000.
 - Paritaet: v5 und v6 mit Standardwerten liefern identische Trade-Datei (446 Trades, −0,089 R). Test freigegeben.
 - In-Sample 2015–2022, 7 Maerkte: alle Varianten negativ. Kandidat f4 (Marken als Hindernis), R/Trade −0,069, t −5,52. Keine Kombination.

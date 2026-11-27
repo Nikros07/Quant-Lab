@@ -1,6 +1,6 @@
 # Orchestrate-Plan: Quant-Lab – Stand sichern, Prüfstand-Lücken schließen, H-ID4 aufsetzen
 
-Stand: 2026-11-23 · Planer: Opus 5.5 · Status: fertig (freigegeben von Nick am 2026-11-23, inkl. lokaler Commits, kein Push)
+Stand: 2026-11-24 · Planer: Opus 5.5 · Status: Runde 1 fertig, Runde 2 läuft (Runde 1 freigegeben von Nick am 2026-11-23, inkl. lokaler Commits, kein Push)
 
 Hauptordner: `C:\Users\spide\Desktop\Projekte\Quant-Lab`
 Worktrees: `C:\Users\spide\Desktop\Projekte\_wt\ql-<ID>` auf Branch `orch/<ID>`. Der Planer legt sie an. Jeder Worker arbeitet nur in seinem eigenen Worktree.
@@ -262,3 +262,102 @@ Die Ersparnis liegt unter der 25-%-Schwelle, weil die Rechenkerne laut Tabu-List
 - 2026-11-23 Welle 1: A1 (Sonnet) 129 passed, A2 (Haiku) 6 passed, Dateigrenzen sauber, gemergt. P1 Engine-Fix, P2 Register (113 Einträge), P3 Pick + erster Zwischenstand. Volle Suite 1206 passed (-W error). Agent-Tokens laut Meldung: A1 114 Tsd., A2 89 Tsd.
 - 2026-11-23 Welle 2: A3 (Haiku) 4 Dateien, Prüfbefehle grün, gemergt; README Zeile 48 vom Planer nachgezogen. Agent-Tokens A3 133 Tsd.
 - 2026-11-23 Abschluss: Engine-Vergleich aller 113 Läufe (`scripts/check_engine_fix.py`): nur `wml_volscaled_ff:static_w1` wesentlich (+2,39 Pp CAGR), sonst ≤ 0,042 Pp. Gesamtabnahme: pytest -W error 1206 passed; 10 Pine-Dateien 0 Fehler/0 Warnungen; Worktrees entfernt. Kein Push.
+
+---
+
+# Runde 2 (2026-11-24): Pflicht-Kontrollen, Demo-Paket Trendfilter, Freigabe-Checkliste
+
+Auftrag von Nick: „continue“ nach Runde 1. Erlaubt ist nur interne, umkehrbare Arbeit mit lokalen Commits. **Kein Push, kein Holdout-Test, kein Demo-Start**, das entscheidet Nick.
+
+Die Festlegungen von oben gelten weiter: Worktree `C:\Users\spide\Desktop\Projekte\_wt\ql-<ID>`, venv-Python, `-W error`, Git nur lesend. Die Dateien in der folgenden Tabelle gehören in Runde 2 der jeweiligen Aufgabe, auch wenn sie oben unter „Nicht anfassen“ stehen.
+
+| ID | Wer | Aufwand | Größe | Welle | Dateien (nur diese) | Status |
+|---|---|---|---|---|---|---|
+| C1 | opus | – | L | 1 | `qlab/controls.py`, `qlab/stats.py`, `scripts/run_all.py`, `tests/test_controls.py` (neu), `tests/test_stats.py` | läuft |
+| C3 | haiku | medium | M | 1 | `deploy/mt5/TrendFilter_MA12_v3_US500_D1_demo.set` (neu), `docs/DEMO-TRENDFILTER.md` (neu) | läuft |
+| C4 | sonnet | low | M | 1 | `docs/FREIGABE-CHECKLISTE.md` (neu) | läuft |
+| I2 | opus (Integrator) | – | M | 2 | Merges, `docs/LOGBUCH.md`, `docs/audits/UEBERSICHT.md`, `docs/ROADMAP.md`, `README.md`, diese Plan-Datei | offen |
+
+### C1: Pflicht-Kontrollen im Harness (Schwächen 2, 3, 6 in `docs/audits/UEBERSICHT.md`)
+
+- **Ziel:** `scripts/run_all.py` rechnet für jeden Basislauf die Abbruch-Kontrollen aus den Spezifikationen automatisch und weist sie im Bericht aus. Außerdem zeigt der Bericht die zweite Ausführungsart, und die Kopfzeilen nennen den Zeitraum der Benchmarks.
+- **Schnittstellen:** Die Namen sind fest. Details nach bestem Urteil, im Docstring begründen.
+  - `controls.random_exposure_matched(weights: pd.DataFrame, seed: int) -> pd.DataFrame`
+    - Zufalls-Einstiege, nur an den Signaldaten der Strategie.
+    - Gleiche Investitionsquote und gleiche Zahl von Wechseln, z. B. durch Permutation der investierten und nicht investierten Abschnitte.
+    - Kein Blick in die Zukunft, deterministisch je `seed`.
+  - `controls.equal_weight(panel, tickers: list[str], rebalance: str = "monthly") -> pd.DataFrame`
+    - Die 1/N-Kontrolle über die Ticker der Strategie. `fixed_mix` darf wiederverwendet werden.
+  - `stats.beta_matched_mix(ret: pd.Series, bench: pd.Series, rf: pd.Series | None = None) -> pd.Series`
+    - Tagesrenditen von β·Benchmark + (1−β)·risikolosem Zins.
+    - β per OLS über den gemeinsamen Zeitraum, aus Überrenditen.
+  - `stats.alpha_tstat(ret: pd.Series, bench: pd.Series, rf: pd.Series | None = None, lags: int | None = None) -> dict`
+    - Rückgabe mit den Schlüsseln `alpha_ann`, `beta`, `t_nw`, `lags` und `n`.
+    - OLS auf Überrenditen mit Newey-West-Standardfehlern. Standard für `lags`: `floor(4*(n/100)**(2/9))`.
+- **run_all.py:**
+  - Neue Spalten nur für Basisläufe (`variant == "base"`), sonst bleiben sie leer:
+    - `p_random`: Anteil der Zufallsläufe mit höherem Sharpe. Seeds 1..N über den neuen Schalter `--n-random`. Den Standardwert so wählen, dass ein voller Lauf aller Strategien höchstens etwa 30 Minuten länger dauert. Die Zeit messen und im Docstring nennen.
+    - `sharpe_1n`, `sharpe_betamix` und `alpha_t_nw`.
+  - Für alle Läufe zusätzlich `sharpe_other_exec`: der Sharpe mit der jeweils anderen Ausführungsart (`open` ↔ `close_next`).
+  - Die Kopfzeilen der Benchmarks bekommen „(ab JJJJ-MM)“.
+  - Die Spalten auch in die Markdown-Tabelle, wenn sie übersichtlich bleibt. Sonst nur in der CSV und in einem kurzen Zusatzabschnitt.
+- **Tests:** `tests/test_controls.py` neu, Erweiterungen in `tests/test_stats.py`. Bekannte Antworten auf synthetischen Daten:
+  - Zufalls-Einstiege halten Investitionsquote und Wechselzahl. Gleicher Seed ergibt dasselbe Ergebnis, ein anderer Seed ein anderes.
+  - 1/N summiert sich zu 1.
+  - Eine Reihe, die exakt 0,5·Benchmark + 0,5·rf ist, ergibt β = 0,5, und der Mix ist gleich der Reihe.
+  - `alpha_tstat`: ret = bench ergibt Alpha ≈ 0. ret = bench + c ergibt Alpha ≈ c·252 und ein großes t.
+- **Nicht tun:**
+  - Keine Strategie-Logik ändern, keine neuen Varianten.
+  - `qlab/engine.py` und `qlab/trials.py` nicht ändern.
+  - Smoke-Ausgaben in `results/` liegen lassen. Der Planer räumt auf.
+- **Fertig, wenn:**
+  - `<python> -m pytest tests/test_controls.py tests/test_stats.py tests/test_engine.py tests/test_trials.py -q -W error -p no:cacheprovider` ist grün.
+  - `<python> scripts/run_all.py --ids trend_ma12_us_equity_cash_etf --no-ledger --n-boot 50 --tag smoke_c1` läuft durch, und `results/summary_smoke_c1.csv` enthält die neuen Spalten.
+
+### C3: Demo-Paket Trendfilter (Phase 6, nur Vorbereitung)
+
+- **Ziel:** Nick kann einen MT5-Demo-Betriebstest des EA `TrendFilter_MA12_v3.mq5` (v3.10) auf dem D1-Chart von `US500` ohne Rückfragen starten und monatlich prüfen.
+- **Schritte:**
+  1. `deploy/mt5/TrendFilter_MA12_v3_US500_D1_demo.set` anlegen:
+     - Alle 21 `input`/`sinput`-Zeilen aus `deploy/mt5/TrendFilter_MA12_v3.mq5`, mit genau ihren Standardwerten aus dem Quelltext. Das ist Modus 0, wie in v2.
+     - Format wie in `deploy/mt5/make_set.py`: erste Zeile `; Kommentar`, Zahlen und bool als `Name=wert||wert||1||wert||N`, Texte als `Name=wert`, enum-Werte als Zahl.
+     - UTF-16 mit CRLF. Mit Python schreiben: `Path(...).write_text(text, encoding="utf-16")`.
+  2. `docs/DEMO-TRENDFILTER.md` anlegen, deutsch und einfach, mit diesen Abschnitten:
+     - **Zweck:** Betriebstest nach ROADMAP Phase 6, kein Renditetest. Das Tor ist bestanden nach 4–8 Wochen ohne Betriebsfehler und mit erklärbarer Abweichung zur Python-Referenz.
+     - **Start (nur Nick):** nummerierte Schritte:
+       1. Demokonto in MT5 öffnen.
+       2. Den EA aus `MQL5\Experts\QuantLab` auf den D1-Chart `US500` ziehen.
+       3. Die `.set` laden.
+       4. Algo-Trading einschalten.
+       5. Im Experten-Log prüfen, dass der EA läuft.
+     - **Monatliche Prüfung:** Am ersten Handelstag nach Monatsende das Signal aus dem EA-Log mit der Python-Referenz vergleichen. Den genauen Befehl aus dem Kopf von `scripts/compare_results.py` übernehmen.
+     - **Was als Betriebsfehler zählt:**
+       - Der EA lädt nicht.
+       - Eine Order wird abgelehnt.
+       - Das Signal weicht von der Referenz ab.
+       - Eine Order kommt doppelt.
+       - Der Stop sitzt falsch.
+       - Nach einem Neustart ist der Zustand verloren.
+     - **Ehrliche Grenzen:**
+       - Ein einzelner Markt hält die 20-%-Grenze nicht: MT5 US500 2012–2026 hatte 27 % Equity-Drawdown.
+       - Der belegte Verlustvorteil gilt für den 17-Märkte-Korb. Der bräuchte 17 Charts mit je 1/17 und ist nicht Teil dieses Tests.
+       - Echtes Geld gibt es nur nach `docs/FREIGABE-CHECKLISTE.md` und Nicks ausdrücklichem Ja.
+- **Nicht tun:** Keine Kontonummern oder Zugangsdaten eintragen. Den EA nicht ändern.
+- **Fertig, wenn:** Der folgende Befehl gibt `21 OK` aus:
+  ```
+  <python> -c "import re;from pathlib import Path;s=Path('deploy/mt5/TrendFilter_MA12_v3_US500_D1_demo.set').read_text(encoding='utf-16');m=Path('deploy/mt5/TrendFilter_MA12_v3.mq5').read_text(encoding='utf-8',errors='replace');n=re.findall(r'^\s*s?input\s+[\w ]+?\s+(\w+)\s*=',m,re.M);print(len(n),'OK' if all(k+'=' in s for k in n) else 'FEHLT')"
+  ```
+
+### C4: Freigabe-Checkliste (Phase 7)
+
+- **Ziel:** `docs/FREIGABE-CHECKLISTE.md` überträgt die Checkliste aus `C:\Users\spide\Desktop\Nick\1. Projects\MT5-Master-Strategy\04-Validierung-Vor-Live-Schaltung.md` auf den Trendfilter MA12: den Korb `base1x` und den Einzelmarkt US500. Die Quelle nur lesen.
+- **Schritte:**
+  1. Jeden Punkt der Quelle übernehmen und anpassen. Was nicht passt, als „entfällt (Grund)“ markieren.
+  2. Je Punkt einen Status setzen: erfüllt, teilweise, offen oder entfällt.
+  3. Je Punkt einen Beleg angeben: Datei und Abschnitt oder Logbuch-Datum. Belege nur aus `docs/HYPOTHESEN.md`, `docs/LOGBUCH.md`, `docs/STRATEGIE-TRENDFILTER.md`, `docs/audits/UEBERSICHT.md` und `docs/ROADMAP.md`.
+  4. Kopf der Datei:
+     - Nick entscheidet. Claude gibt keine Freigabe und keine Anlageberatung.
+     - Stand 2026-11-24.
+     - Kurzfazit: wie viele Punkte erfüllt, teilweise oder offen sind.
+- **Nicht tun:** Nichts als „erfüllt“ markieren, wenn kein Beleg dasteht. Keine Zahlen erfinden. Die Quelle nicht ändern.
+- **Fertig, wenn:** Jede Status-Zeile hat einen Beleg oder einen Grund. Prüfen mit `grep -c` auf die Statuswörter und einer Sichtprüfung der Tabelle.
