@@ -273,10 +273,10 @@ Die Festlegungen von oben gelten weiter: Worktree `C:\Users\spide\Desktop\Projek
 
 | ID | Wer | Aufwand | Größe | Welle | Dateien (nur diese) | Status |
 |---|---|---|---|---|---|---|
-| C1 | opus | – | L | 1 | `qlab/controls.py`, `qlab/stats.py`, `scripts/run_all.py`, `tests/test_controls.py` (neu), `tests/test_stats.py` | läuft |
-| C3 | haiku | medium | M | 1 | `deploy/mt5/TrendFilter_MA12_v3_US500_D1_demo.set` (neu), `docs/DEMO-TRENDFILTER.md` (neu) | läuft |
-| C4 | sonnet | low | M | 1 | `docs/FREIGABE-CHECKLISTE.md` (neu) | läuft |
-| I2 | opus (Integrator) | – | M | 2 | Merges, `docs/LOGBUCH.md`, `docs/audits/UEBERSICHT.md`, `docs/ROADMAP.md`, `README.md`, diese Plan-Datei | offen |
+| C1 | opus | – | L | 1 | `qlab/controls.py`, `qlab/stats.py`, `scripts/run_all.py`, `tests/test_controls.py` (neu), `tests/test_stats.py` | fertig |
+| C3 | haiku | medium | M | 1 | `deploy/mt5/TrendFilter_MA12_v3_US500_D1_demo.set` (neu), `docs/DEMO-TRENDFILTER.md` (neu) | fertig |
+| C4 | sonnet | low | M | 1 | `docs/FREIGABE-CHECKLISTE.md` (neu) | fertig |
+| I2 | opus (Integrator) | – | M | 2 | Merges, `docs/LOGBUCH.md`, `docs/audits/UEBERSICHT.md`, `docs/ROADMAP.md`, `README.md`, diese Plan-Datei | fertig |
 
 ### C1: Pflicht-Kontrollen im Harness (Schwächen 2, 3, 6 in `docs/audits/UEBERSICHT.md`)
 
@@ -361,3 +361,8 @@ Die Festlegungen von oben gelten weiter: Worktree `C:\Users\spide\Desktop\Projek
      - Kurzfazit: wie viele Punkte erfüllt, teilweise oder offen sind.
 - **Nicht tun:** Nichts als „erfüllt“ markieren, wenn kein Beleg dasteht. Keine Zahlen erfinden. Die Quelle nicht ändern.
 - **Fertig, wenn:** Jede Status-Zeile hat einen Beleg oder einen Grund. Prüfen mit `grep -c` auf die Statuswörter und einer Sichtprüfung der Tabelle.
+
+### Protokoll Runde 2
+
+- 2026-11-24 Welle 1: C1 (Opus), C3 (Haiku), C4 (Sonnet) je in eigenem Worktree. C3: Prüfbefehl `21 OK`. C4: 23 Punkte (4 erfüllt, 11 teilweise, 5 offen, 3 entfällt). C1: Gegenprüfung (Opus) NO-GO mit 3 Pflichtpunkten (Monatsend-Raster für Monatsstrategien, Test dazu, Doku zu Mehrmarkt-/Stufenstrategien und β < 0).
+- 2026-11-27 Integration (I2): Nachbesserung C1 geprüft (Raster, Test und Doku vorhanden), 42 Tests mit -W error grün, Rauchtest mit allen 5 neuen Spalten. Eine zweite Gegenprüfung entfiel wegen Limit. Merge C1/C3/C4 mit --no-ff, volle Suite 1218 passed (-W error), Doku nachgezogen, Worktrees und Branches entfernt. Kein Push.

@@ -41,8 +41,8 @@ Die Strategie hatte in 10 von 31 Jahren ein Minus (S&P 500 und MSCI World je 9),
 |---|---|
 | `qlab/` | Prüfstand: Daten, Engine, Kennzahlen, Kalender, Kontrollen |
 | `strategies/`, `scripts/` | Strategiemodule, Audits, Härtetests und Hypothesen-Läufe H5–H21 |
-| `tests/` | 1206 Tests (pytest, Stand 2026-11-23) |
-| `docs/` | Hypothesenregister, Logbuch ([`LOGBUCH.md`](docs/LOGBUCH.md)), Strategiebericht ([`STRATEGIE-TRENDFILTER.md`](docs/STRATEGIE-TRENDFILTER.md)), Audits |
+| `tests/` | 1218 Tests (pytest, Stand 2026-11-27) |
+| `docs/` | Hypothesenregister, Logbuch ([`LOGBUCH.md`](docs/LOGBUCH.md)), Strategiebericht ([`STRATEGIE-TRENDFILTER.md`](docs/STRATEGIE-TRENDFILTER.md)), Audits, Demo-Anleitung ([`DEMO-TRENDFILTER.md`](docs/DEMO-TRENDFILTER.md)), Freigabe-Checkliste ([`FREIGABE-CHECKLISTE.md`](docs/FREIGABE-CHECKLISTE.md)) |
 | `research/` | Literatur- und Repo-Recherche (Rohdaten) |
 | `results/` | Ergebnisdateien der Läufe |
 | `deploy/tradingview/` | Pine Script v6: Strategie (v1.2, v2, v3 mit Zonen und Fair Value Gaps; TradingView-Compiler 0 Fehler, 2026-11-23), Plus, Alarm, 17-Märkte-Dashboard |
