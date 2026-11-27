@@ -55,6 +55,56 @@ def test_pbo_noise_is_near_half_and_skill_is_low():
     assert stats.pbo_cscv(skill)["pbo"] < 0.1
 
 
+def _bench_rf(n: int = 1500, seed: int = 4):
+    rng = np.random.default_rng(seed)
+    idx = pd.bdate_range("2010", periods=n)
+    bench = pd.Series(rng.normal(0.0004, 0.01, n), index=idx)
+    rf = pd.Series(rng.uniform(0.0, 0.0002, n), index=idx)
+    return bench, rf, rng
+
+
+def test_beta_matched_mix_recovers_half_benchmark_half_rf():
+    bench, rf, _ = _bench_rf()
+    ret = 0.5 * bench + 0.5 * rf                        # Überrendite = 0,5 · Überrendite der Benchmark
+    mix = stats.beta_matched_mix(ret, bench, rf=rf)
+    assert mix.attrs["beta"] == pytest.approx(0.5, abs=1e-12)
+    assert mix.index.equals(ret.index)
+    np.testing.assert_allclose(mix.to_numpy(), ret.to_numpy(), rtol=0, atol=1e-15)
+
+
+def test_alpha_tstat_identical_series_has_no_alpha():
+    bench, rf, _ = _bench_rf()
+    out = stats.alpha_tstat(bench.copy(), bench, rf=rf)
+    assert set(out) == {"alpha_ann", "beta", "t_nw", "lags", "n"}
+    assert out["alpha_ann"] == pytest.approx(0.0, abs=1e-12)
+    assert out["beta"] == pytest.approx(1.0, abs=1e-12)
+    assert out["n"] == 1500 and out["lags"] == 7          # floor(4 * 15 ** (2/9)) = floor(7.30)
+
+
+def test_alpha_tstat_finds_constant_daily_alpha():
+    bench, rf, rng = _bench_rf()
+    c = 0.0004
+    ret = bench + c + pd.Series(rng.normal(0.0, 1e-4, len(bench)), index=bench.index)
+    out = stats.alpha_tstat(ret, bench, rf=rf)
+    # Standardfehler des Tages-Alphas etwa 1e-4 / sqrt(1500) = 2,6e-6, also t um 150 und Alpha auf 2 % genau
+    assert out["alpha_ann"] == pytest.approx(c * 252, rel=0.02)
+    assert out["beta"] == pytest.approx(1.0, abs=0.01)
+    assert out["t_nw"] > 50
+    assert stats.alpha_tstat(ret, bench)["alpha_ann"] == pytest.approx(c * 252, rel=0.02)   # ohne rf
+
+
+def test_alpha_tstat_newey_west_widens_error_for_autocorrelated_residuals():
+    bench, rf, rng = _bench_rf(3000, seed=6)
+    e = np.zeros(3000)
+    shocks = rng.normal(0.0, 0.002, 3000)
+    for i in range(1, 3000):                            # AR(1) mit phi = 0,8: langfristige Varianz 9-mal so groß
+        e[i] = 0.8 * e[i - 1] + shocks[i]
+    ret = bench + 0.001 + pd.Series(e, index=bench.index)   # t mit 20 Lags um 5, ohne Lags um 16
+    t0 = stats.alpha_tstat(ret, bench, rf=rf, lags=0)["t_nw"]
+    t20 = stats.alpha_tstat(ret, bench, rf=rf, lags=20)["t_nw"]
+    assert 0 < t20 < t0 / 2
+
+
 def test_summarize_constant_growth():
     idx = pd.bdate_range("2015", periods=504)
     r = pd.Series(0.0004, index=idx)

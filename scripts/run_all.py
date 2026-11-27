@@ -7,6 +7,28 @@ Aufruf (aus Projektwurzel):
 
 Der Holdout wird ohne --final nie geladen (Daten werden vor dem Backtest abgeschnitten).
 Jede Öffnung des Holdouts wird in results/holdout_log.json protokolliert.
+
+Pflicht-Kontrollen (Audit-Schwächen 2, 3 und 6, seit 2026-11-24), als Spalten in summary_<tag>.csv:
+    sharpe_other_exec  alle Läufe: Sharpe mit der anderen Ausführungsart (open <-> close_next, bei close: open)
+    p_random           Basisläufe: Anteil der Zufalls-Einstiege (qlab.controls.random_exposure_matched, Seeds
+                       1..--n-random) mit mindestens so hohem Sharpe (Gleichstand zählt gegen die Strategie);
+                       leer, wenn die Strategie nach dem ersten Einstieg nie aussteigt (nichts zu verlosen).
+                       Verlost wird nur, ob überhaupt investiert ist. Bei Mehrtitel- oder gestuften Strategien
+                       bleiben Titelauswahl und Gewichtsstufen die der Strategie, p prüft dann nur das Timing der
+                       Cash-Phasen. Die sind teils kurz (Auswahlzeitraum, Stand 2026-11-24): faber_gtaa 3 von 193
+                       Monaten draußen, bond_composite_3sig_longonly 8 %, trend_ma12_bond_substitute_etf 7 %.
+    sharpe_1n          Basisläufe: 1/N über die Ticker, die die Strategie je gewichtet (qlab.controls.equal_weight)
+    sharpe_betamix     Basisläufe: beta-gematchter Mix aus Benchmark und RF (qlab.stats.beta_matched_mix). Sein
+                       Sharpe ist bei β > 0 der Sharpe der Benchmark, bei β < 0 der negative, auch bei β nahe 0.
+                       Das betrifft im Auswahlzeitraum (Stand 2026-11-24) 6 Basisläufe mit Werten von −0,39 bis
+                       −0,51; Maßstab ist dort alpha_t_nw.
+    alpha_t_nw         Basisläufe: t-Wert des Alphas gegen die Benchmark, Newey-West (qlab.stats.alpha_tstat)
+Die Kontrollen laufen mit denselben Kosten und derselben Ausführung und werden im selben Fenster bewertet wie der
+Lauf. Sie zählen nicht als Versuche (kein Eintrag im Versuchs-Register). Die Kopfzeilen der Benchmarks nennen ihren
+Startmonat, weil Strategiefenster oft kürzer sind.
+Laufzeit der Kontrollen (gemessen 2026-11-24, alle 34 Strategien, 113 Läufe, 17 Strategien mit Ausstiegen): ohne
+Zufalls-Einstiege 1,1 min, mit 80 je Basislauf 36,4 min, also etwa 26 s je Seed. Standard --n-random 60: rund 28 min
+zusätzlich zu einem vollen Lauf, Auflösung von p_random 1/60. Die Zeit wächst linear mit --n-random.
 """
 from __future__ import annotations
 
@@ -33,6 +55,8 @@ HOLDOUT_START = "2023-01-01"
 COMMON_START = "2004-01-01"      # gemeinsames Fenster für Vergleich/PBO
 RESULTS = ROOT / "results"
 RESULTS.mkdir(exist_ok=True)
+N_RANDOM = 60                    # Zufalls-Einstiege je Basislauf: rund 28 min für alle Strategien (Modulkopf)
+OTHER_EXEC = {"open": "close_next", "close_next": "open", "close": "open"}
 
 
 def fmt_pct(x, d=1):
@@ -41,6 +65,45 @@ def fmt_pct(x, d=1):
 
 def fmt_num(x, d=2):
     return "–" if x is None or not np.isfinite(x) else f"{x:.{d}f}"
+
+
+def sharpe_ann(ret: pd.Series, rf: pd.Series) -> float:
+    """Annualisierter Sharpe der Überrendite, dieselbe Formel wie metrics.summarize (Perioden je Kalenderjahr)."""
+    r = ret.dropna()
+    if len(r) < 30:
+        return float("nan")
+    ex = r - rf.reindex(r.index).fillna(0.0)
+    sd = float(ex.std(ddof=1))
+    return float(ex.mean()) / sd * float(np.sqrt(metrics.periods_per_year(r.index))) if sd > 0 else float("nan")
+
+
+def control_backtests(panel: Panel, w: pd.DataFrame, cost: CostModel, exec_mode: str, rf: pd.Series,
+                      first: pd.Timestamp, sr: float, n_random: int) -> dict:
+    """Kontrollen mit eigenem Backtest für einen Basislauf (Audit-Schwäche 2): Zufalls-Einstiege und 1/N.
+
+    Gleiches Panel, gleiche Kosten, gleiche Ausführung; bewertet ab dem ersten Signal der Strategie (`first`)
+    wie der Lauf selbst. `sr` ist dessen Sharpe nach `sharpe_ann`.
+    """
+    out = {"p_random": float("nan"), "sharpe_1n": float("nan")}
+    sig = w.dropna(how="all").fillna(0.0)
+    inv = sig.abs().sum(axis=1) > 1e-12
+    timing = bool(inv.any()) and bool((~inv.loc[inv.idxmax():]).any())   # nach dem ersten Einstieg je draußen
+    if timing and n_random > 0 and np.isfinite(sr):
+        wd = w.reindex(panel.close.index)   # alle Handelstage als mögliche Termine; das Raster wählt die Kontrolle
+        sub = panel.slice(first)            # gleiche Renditen ab `first`, die Engine rechnet relativ zum NAV
+        srs = []
+        for seed in range(1, n_random + 1):
+            b = run_backtest(sub, controls.random_exposure_matched(wd, seed), cost=cost, exec_mode=exec_mode, rf=rf)
+            srs.append(sharpe_ann(b.ret.loc[first:], b.rf.loc[first:]))
+        srs = np.array(srs)
+        srs = srs[np.isfinite(srs)]
+        if len(srs):
+            out["p_random"] = float(np.mean(srs >= sr - 1e-12))
+    traded = [c for c in sig.columns if (sig[c].abs() > 1e-12).any()]
+    if traded:
+        b = run_backtest(panel, controls.equal_weight(panel, traded), cost=cost, exec_mode=exec_mode, rf=rf)
+        out["sharpe_1n"] = sharpe_ann(b.ret.loc[first:], b.rf.loc[first:])
+    return out
 
 
 def build_benchmarks(end: str | None, exec_mode: str):
@@ -83,6 +146,8 @@ def main():
     ap.add_argument("--n-boot", type=int, default=1000)
     ap.add_argument("--no-ledger", action="store_true",
                     help="Läufe NICHT ins Versuchs-Register results/trials_ledger.csv eintragen (nur für Rauchtests)")
+    ap.add_argument("--n-random", type=int, default=N_RANDOM,
+                    help="Zufalls-Einstiege je Basislauf (Seeds 1..N) für p_random; 0 = aus")
     args = ap.parse_args()
 
     tag = args.tag or ("final" if args.final else "is")
@@ -105,6 +170,7 @@ def main():
     runs: list[dict] = []
     errors: list[str] = []
     ret_store: dict[str, pd.Series] = {}
+    t_ctrl = 0.0                     # Rechenzeit der Pflicht-Kontrollen (Sekunden)
 
     for sid in ids:
         mod = mods[sid]
@@ -133,9 +199,17 @@ def main():
                 ret = res.ret.loc[first:]
                 key = sid if vn == "base" else f"{sid}:{vn}"
                 ret_store[key] = ret
+                t0 = time.perf_counter()
+                # Audit-Schwäche 3: jeden Lauf auch mit der anderen Ausführungsart rechnen
+                res_o = run_backtest(panel, w, cost=cost, exec_mode=OTHER_EXEC[args.exec], rf=rf)
+                ctrl = {"sharpe_other_exec": sharpe_ann(res_o.ret.loc[first:], res_o.rf.loc[first:])}
+                if vn == "base":   # Audit-Schwäche 2: Abbruch-Kontrollen der Spezifikationen
+                    ctrl.update(control_backtests(panel, w, cost, args.exec, rf, first,
+                                                  sharpe_ann(ret, res.rf.loc[first:]), args.n_random))
+                t_ctrl += time.perf_counter() - t0
                 runs.append({"key": key, "id": sid, "variant": vn, "family": spec.get("family", ""),
                              "name": spec["name"], "res": res, "res_t": res_t, "first": first, "causal_ok": causal_ok,
-                             "causal_msg": causal_msg, "skipped": res.skipped_orders})
+                             "causal_msg": causal_msg, "skipped": res.skipped_orders, "ctrl": ctrl})
             print(f"  ok  {sid} ({len(variants)} Läufe)")
         except Exception as exc:  # nicht verschlucken: im Bericht ausweisen
             errors.append(f"{sid}: {exc}")
@@ -183,6 +257,14 @@ def main():
         dsr = stats.deflated_sharpe(ret, n_trials, var_sr, rf=rf)
         boot = stats.bootstrap_sharpe_diff(ret, spy_r, rf=rf, n_boot=args.n_boot)
         roll = metrics.rolling_window_table(ret, spy_r)
+        ctrl = r["ctrl"]
+        if r["variant"] == "base":   # beta-gematchter Mix und Alpha-t gegen dieselbe Benchmark wie oben
+            t0 = time.perf_counter()
+            sh_mix = sharpe_ann(stats.beta_matched_mix(ret, spy_r, rf=rf), rf)
+            t_nw = stats.alpha_tstat(ret, spy_r, rf=rf)["t_nw"]
+            t_ctrl += time.perf_counter() - t0
+        else:
+            sh_mix = t_nw = float("nan")
         row = {
             "key": r["key"], "family": r["family"], "variant": r["variant"], "start": str(first.date()), "bench": bn,
             "years": s["years"], "cagr": s["cagr"], "vol": s["vol"], "sharpe": s["sharpe"], "max_dd": s["max_dd"],
@@ -198,6 +280,8 @@ def main():
             "spy_cagr_at": spy_st["cagr"], "spy_sharpe_at": spy_st["sharpe"],
             "tax_drag_py": s["cagr"] - st["cagr"],
             "causal_ok": r["causal_ok"], "skipped_orders": r["skipped"],
+            "sharpe_other_exec": ctrl["sharpe_other_exec"], "p_random": ctrl.get("p_random", float("nan")),
+            "sharpe_1n": ctrl.get("sharpe_1n", float("nan")), "sharpe_betamix": sh_mix, "alpha_t_nw": t_nw,
         }
         if args.final:
             h = ret.loc[HOLDOUT_START:]
@@ -228,8 +312,9 @@ def main():
               f"PBO (gemeinsames Fenster ab {COMMON_START}, {pbo.get('n_strategies', 0)} Läufe): **{fmt_num(pbo.get('pbo'))}**.\n")
     md.append("Kosten sind enthalten (5 bps pro Seite Standard), Steuern NICHT. Benchmarks: SPY Buy&Hold, 60/40 (SPY/IEF).\n")
     for k, b in benches.items():
-        bs = metrics.summarize(b.ret.loc[b.ret.ne(0).idxmax():], b.rf)
-        md.append(f"- **{k}**: CAGR {fmt_pct(bs['cagr'])}, Vol {fmt_pct(bs['vol'])}, Sharpe {fmt_num(bs['sharpe'])}, MaxDD {fmt_pct(bs['max_dd'])}")
+        b0 = b.ret.ne(0).idxmax()
+        bs = metrics.summarize(b.ret.loc[b0:], b.rf)
+        md.append(f"- **{k}** (ab {b0:%Y-%m}): CAGR {fmt_pct(bs['cagr'])}, Vol {fmt_pct(bs['vol'])}, Sharpe {fmt_num(bs['sharpe'])}, MaxDD {fmt_pct(bs['max_dd'])}")
     md.append("\n## Rangliste nach Sharpe\n")
     md.append("| Lauf | Fam. | ab | Jahre | CAGR | Vol | Sharpe | MaxDD | ΔSharpe vs SPY (90%-KI) | p | 5J-Fenster>SPY | DSR | Umsatz/J | Kosten/J |")
     md.append("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
@@ -248,6 +333,25 @@ def main():
         md.append("| {k} | {a} | {b} | {c} | {d} | {e} | {f} |".format(
             k=x["key"], a=fmt_pct(x["cagr"]), b=fmt_pct(x["cagr_at"]), c=fmt_pct(x["tax_drag_py"], 2), d=fmt_num(x["sharpe_at"]),
             e=fmt_pct(x["spy_cagr_at"]), f=fmt_pct(x["cagr_at"] - x["spy_cagr_at"])))
+    other = OTHER_EXEC[args.exec]
+    md.append("")
+    md.append("## Pflicht-Kontrollen (Basisläufe)")
+    md.append("")
+    md.append(f"Zufalls-Einstiege: {args.n_random} Läufe je Strategie mit gleicher Investitionsquote und gleicher Zahl von "
+              "Ein- und Ausstiegen an zufälligen Terminen; p = Anteil mit mindestens so hohem Sharpe, leer bei Strategien "
+              "ohne Ausstieg. Verlost wird nur, ob überhaupt investiert ist: Bei Mehrtitel- oder gestuften Strategien "
+              "bleiben Titelauswahl und Gewichtsstufen die der Strategie, p prüft dann nur das Timing der Cash-Phasen. "
+              "1/N: gleich gewichtet über die gehandelten Ticker, monatlich. β-Mix: β·Benchmark + (1−β)·RF "
+              "mit β aus Überrenditen (bei β > 0 hat er den Sharpe der Benchmark, bei β < 0 den negativen; dort ist "
+              "Alpha-t der Maßstab). Alpha-t: gegen die Benchmark, "
+              f"Newey-West. Den Sharpe mit Ausführung `{other}` hat die CSV für alle Läufe (`sharpe_other_exec`).")
+    md.append("")
+    md.append(f"| Lauf | Bench | Sharpe | Sharpe {other} | p Zufall | Sharpe 1/N | Sharpe β-Mix | Alpha-t (NW) |")
+    md.append("|---|---|---|---|---|---|---|---|")
+    for _, x in df[df["variant"] == "base"].iterrows():
+        md.append("| {k} | {b} | {s} | {o} | {p} | {n} | {m} | {t} |".format(
+            k=x["key"], b=x["bench"], s=fmt_num(x["sharpe"]), o=fmt_num(x["sharpe_other_exec"]), p=fmt_num(x["p_random"]),
+            n=fmt_num(x["sharpe_1n"]), m=fmt_num(x["sharpe_betamix"]), t=fmt_num(x["alpha_t_nw"])))
     bad = df[df["causal_ok"] == False]  # noqa: E712
     if len(bad):
         md.append("\n## ⚠ Kausalitätstest verletzt (Ergebnisse unbrauchbar bis behoben)\n")
@@ -276,7 +380,8 @@ def main():
         print("Plot übersprungen:", exc)
 
     print("\n" + "\n".join(md[:12]))
-    print(f"\nGeschrieben: results/SUMMARY_{tag}.md, summary_{tag}.csv")
+    print(f"\nPflicht-Kontrollen: {t_ctrl / 60:.1f} min Rechenzeit ({args.n_random} Zufalls-Einstiege je Basislauf)")
+    print(f"Geschrieben: results/SUMMARY_{tag}.md, summary_{tag}.csv")
 
 
 if __name__ == "__main__":
