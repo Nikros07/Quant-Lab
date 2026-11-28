@@ -59,6 +59,13 @@ const string PR_T50 = "Topstep Combine 50K"
 const string PR_T100 = "Topstep Combine 100K"
 const string PR_T150 = "Topstep Combine 150K"
 const string PR_TR  = "Tradeify Growth 50K"
+const string PR_MP50 = "MFFU Pro 50K"
+const string PR_MP100 = "MFFU Pro 100K"
+const string PR_MP150 = "MFFU Pro 150K"
+const string PR_MR25 = "MFFU Rapid EOD 25K"
+const string PR_MR50 = "MFFU Rapid EOD 50K"
+const string PR_FN  = "FundedNext Stellar 2-Step"
+const string PR_E8  = "E8 Pro"
 
 const string TD_5 = "Mo-Fr"
 const string TD_6 = "Mo-Sa"
@@ -140,7 +147,7 @@ costPts  = input.float(0.0, "Spread + Slippage je Trade (in Kurs-Einheiten)", mi
 commLot  = input.float(0.0, "Gebuehr je Lot/Kontrakt hin und zurueck (Kontowaehrung)", minval = 0, group = G_R, display = display.none)
 statFrom = input.time(timestamp("01 Jan 2000 00:00 +0000"), "Statistik ab Datum", group = G_R, tooltip = "Einstellungen auf aelteren Daten waehlen, ab diesem Datum pruefen.", display = display.none)
 
-profSel = input.string(PR_OWN, "Prop-Profil", options = [PR_OWN, PR_F2, PR_F1, PR_T50, PR_T100, PR_T150, PR_TR], group = G_P, tooltip = "Eigene Regeln (Standard): deine Eingaben in Gruppe 7 bis 9 gelten. Ein Profil ersetzt nur Tageslimit, Drawdown-Art und -Betrag sowie Konsistenz (an/aus, Prozent). USD-Betraege gelten als Betrag; passt das Konto nicht zur Profilgroesse, kommt die Warnung. Stand 11/2026 - Regeln pruefen.", display = display.none)
+profSel = input.string(PR_OWN, "Prop-Profil", options = [PR_OWN, PR_F2, PR_F1, PR_T50, PR_T100, PR_T150, PR_TR, PR_MP50, PR_MP100, PR_MP150, PR_MR25, PR_MR50, PR_FN, PR_E8], group = G_P, tooltip = "Eigene Regeln (Standard): deine Eingaben in Gruppe 7 bis 9 gelten. Ein Profil ersetzt nur Tageslimit, Drawdown-Art und -Betrag sowie Konsistenz (an/aus, Prozent). USD-Betraege gelten als Betrag; passt das Konto nicht zur Profilgroesse, kommt die Warnung. Stand 11/2026 - Regeln pruefen.", display = display.none)
 profDll = input.bool(true, "Topstep: Tageslimit des Profils anwenden", group = G_P, tooltip = "Das Tageslimit ist bei Topstep optional (bei TopstepX entfaellt es). Aus = nur das Drawdown-Limit zaehlt.", display = display.none)
 
 acct       = input.float(100000.0, "Kontogroesse laut Prop-Firm (Startkapital)", minval = 1, group = G_A, display = display.none)
@@ -746,15 +753,18 @@ gateTime = inSess and orDone and not inLunch and minsLeft >= minLeft and not new
 // Prop-Profil (Stand 11/2026): setzt nur Tageslimit, Drawdown-Art und -Betrag, Konsistenz. USD-Betraege gelten als Betrag.
 profOn   = profSel != PR_OWN
 profTop  = profSel == PR_T50 or profSel == PR_T100 or profSel == PR_T150
-profUsd  = profTop or profSel == PR_TR
-profSize = profSel == PR_T50 ? 50000.0 : profSel == PR_T100 ? 100000.0 : profSel == PR_T150 ? 150000.0 : profSel == PR_TR ? 50000.0 : na
-profDay  = profSel == PR_T50 ? 1000.0 : profSel == PR_T100 ? 2000.0 : profSel == PR_T150 ? 3000.0 : profSel == PR_TR ? 1250.0 : na
-profDd   = profSel == PR_T50 ? 2000.0 : profSel == PR_T100 ? 3000.0 : profSel == PR_T150 ? 4500.0 : profSel == PR_TR ? 2000.0 : na
-propDayE = not profOn ? propDayPct : profSel == PR_F2 ? 5.0 : profSel == PR_F1 ? 3.0 : profTop and not profDll ? 100.0 : profDay / acct * 100.0
-ddModeE  = not profOn ? ddMode : profSel == PR_F2 ? DD_ST : DD_EOD
-ddAmtE   = not profOn ? ddAmt : profUsd ? profDd : acct * 0.10
-consOnE  = not profOn ? consOn : profSel != PR_F2
-consPctE = not profOn ? consPct : profSel == PR_F1 ? 50.0 : profTop ? 55.0 : profSel == PR_TR ? 35.0 : consPct
+profMp   = profSel == PR_MP50 or profSel == PR_MP100 or profSel == PR_MP150
+profMr   = profSel == PR_MR25 or profSel == PR_MR50
+profUsd  = profTop or profSel == PR_TR or profMp or profMr
+profNoDay = (profTop and not profDll) or profMp
+profSize = profSel == PR_T50 ? 50000.0 : profSel == PR_T100 ? 100000.0 : profSel == PR_T150 ? 150000.0 : profSel == PR_TR ? 50000.0 : profSel == PR_MP50 ? 50000.0 : profSel == PR_MP100 ? 100000.0 : profSel == PR_MP150 ? 150000.0 : profSel == PR_MR25 ? 25000.0 : profSel == PR_MR50 ? 50000.0 : na
+profDay  = profSel == PR_T50 ? 1000.0 : profSel == PR_T100 ? 2000.0 : profSel == PR_T150 ? 3000.0 : profSel == PR_TR ? 1250.0 : profSel == PR_MR25 ? 500.0 : profSel == PR_MR50 ? 1000.0 : na
+profDd   = profSel == PR_T50 ? 2000.0 : profSel == PR_T100 ? 3000.0 : profSel == PR_T150 ? 4500.0 : profSel == PR_TR ? 2000.0 : profSel == PR_MP50 ? 2000.0 : profSel == PR_MP100 ? 3000.0 : profSel == PR_MP150 ? 4500.0 : profSel == PR_MR25 ? 1000.0 : profSel == PR_MR50 ? 2000.0 : na
+propDayE = not profOn ? propDayPct : profSel == PR_F2 ? 5.0 : profSel == PR_F1 ? 3.0 : profSel == PR_FN ? 5.0 : profSel == PR_E8 ? 2.5 : profNoDay ? 100.0 : profDay / acct * 100.0
+ddModeE  = not profOn ? ddMode : profSel == PR_F2 or profSel == PR_FN or profSel == PR_E8 ? DD_ST : DD_EOD
+ddAmtE   = not profOn ? ddAmt : profUsd ? profDd : profSel == PR_E8 ? acct * 0.08 : acct * 0.10
+consOnE  = not profOn ? consOn : profSel != PR_F2 and profSel != PR_FN and profSel != PR_E8
+consPctE = not profOn ? consPct : profSel == PR_F1 ? 50.0 : profTop ? 55.0 : profSel == PR_TR ? 35.0 : profMp ? 50.0 : profMr ? 30.0 : consPct
 profMis  = profUsd and (acct != profSize or accCur != "USD")
 
 // Equity = Kontostand bei Tagesbeginn + Heute realisiert + Offener G/V jetzt. Puffer = Equity - Offenes Risiko - Grenze.
@@ -1566,8 +1576,8 @@ if barstate.islast
         r += 1
     if not compact and profOn
         profDdTxt = ddModeE == DD_OFF ? "aus" : (ddModeE == DD_ST ? "statisch " : ddModeE == DD_EOD ? "trailing Tagesschluss " : "trailing intraday ") + fmtM(ddAmtE) + " " + accCur
-        profRst = profSel == PR_F2 or profSel == PR_F1 ? "Reset 00:00 Europe/Prague" : profSel == PR_TR ? "Reset unklar (18:00 America/New_York, nur Zweitquelle)" : "Reset 17:00 America/Chicago (unsicher)"
-        cell(r, "Prop-Profil", profSel + " | Tageslimit " + (profTop and not profDll ? "aus" : str.tostring(propDayE, "0.##") + " %") + " | Drawdown " + profDdTxt + " | Konsistenz " + (consOnE ? str.tostring(consPctE, "0.##") + " %" : "keine") + " | " + profRst + " | Stand 11/2026 - Regeln pruefen", profMis ? color.new(color.orange, 40) : na0)
+        profRst = profSel == PR_F2 or profSel == PR_F1 ? "Reset 00:00 Europe/Prague" : profMp ? "Reset unklar" : profMr ? "Reset 18:00 America/New_York" : profSel == PR_FN ? "Reset 00:00 Serverzeit GMT+2/GMT+3" : profSel == PR_E8 ? "Reset 00:00 Serverzeit, Zone unklar" : profSel == PR_TR ? "Reset unklar (18:00 America/New_York, nur Zweitquelle)" : "Reset 17:00 America/Chicago (unsicher)"
+        cell(r, "Prop-Profil", profSel + " | Tageslimit " + (profNoDay ? "aus" : str.tostring(propDayE, "0.##") + " %" + (profMr ? " (weich, Pause)" : profSel == PR_FN ? " (Tagesgewinn hebt das Limit an - pruefen)" : "")) + " | Drawdown " + profDdTxt + " | Konsistenz " + (consOnE ? str.tostring(consPctE, "0.##") + " %" + (profMp or profMr ? " (Eval)" : "") : "keine") + " | " + profRst + " | Stand 11/2026 - Regeln pruefen", profMis ? color.new(color.orange, 40) : na0)
         r += 1
     if consOnE and not compact
         cell(r, "Konsistenz", consTxt, consHit or consTrade or consBad ? color.new(color.orange, 40) : na0)

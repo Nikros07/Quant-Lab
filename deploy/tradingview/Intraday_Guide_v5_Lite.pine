@@ -437,7 +437,13 @@ f_alertText(bool isLong, string kind, float px, float dist, float q, string why,
 
 [qSz, whySz] = f_sizeInfo(distA)
 // Micro-Hinweis bei Mini-Futures (NQ, ES, YM, RTY), wenn der Mini nicht passt
-microQ  = isMini and sizeKnown and not pvWarn and distA > 0 and riskEff > 0 and qSz == 0 ? math.floor(riskEff / ((distA + costPts) * pv / 10.0 + commLot) + 1e-9) : 0.0
+float microQ = 0.0
+if isMini and sizeKnown and not pvWarn and distA > 0 and riskEff > 0 and qSz == 0
+    microQ := math.floor(riskEff / ((distA + costPts) * pv / 10.0 + commLot) + 1e-9)
+    if maxQty > 0
+        microQ := math.min(microQ, maxQty)
+    if maxLev > 0 and close * pv / 10.0 > 0
+        microQ := math.min(microQ, math.floor(maxLev * acct / (close * pv / 10.0)))
 microNm = syminfo.root == "RTY" ? "M2K" : "M" + syminfo.root
 sizeOk  = qSz > 0 or microQ > 0
 bigQ    = sizeKnown and not isFut and qSz > 50
@@ -455,7 +461,6 @@ var int   pend = 0
 var float pendD = na
 var int   sigToday  = 0
 var int   lossToday = 0
-var float dayR      = 0.0
 
 if pend != 0
     if inSess and not newSess and not flatNow
@@ -488,7 +493,6 @@ if tDir != 0
         exitR := exitR - costPts / rk
         if exitR < 0
             lossToday += 1
-        dayR += exitR
         if showSig
             label.new(exitWhy == "Schluss" ? bar_index - 1 : bar_index, tDir == 1 ? high : low, exitWhy + " " + (exitR >= 0 ? "+" : "") + str.tostring(exitR, "0.0") + "R", style = tDir == 1 ? label.style_label_down : label.style_label_up, color = exitR >= 0 ? color.new(color.teal, 30) : color.new(color.red, 30), textcolor = color.white, size = size.tiny)
         exitMsg = (exitWhy == "Stopp" ? "Signal-Stopp erreicht (virtuell)" : exitWhy == "Ziel" ? "Signal-Ziel erreicht (virtuell)" : "Signal-Trade beendet (" + exitWhy + ", virtuell)") + " " + syminfo.ticker + " " + (exitR >= 0 ? "+" : "") + str.tostring(exitR, "0.0") + "R"
@@ -501,7 +505,6 @@ if tDir != 0
 if newSess
     sigToday  := 0
     lossToday := 0
-    dayR      := 0.0
 
 // Tagesverlust-Grenze (G5, W4): nur der eingetragene echte Wert "Heute realisiert"
 dayHit = dayLossPct > 0 and realToday <= -(acct * dayLossPct / 100.0)

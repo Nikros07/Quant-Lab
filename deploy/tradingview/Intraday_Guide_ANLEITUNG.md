@@ -5,7 +5,7 @@ Dateien (Pine v6, Indikator), Stand 2026-11-28 (Lite und Full = v5.2):
 - `Intraday_Guide_v5_Full.pine` – **alles**: zusätzlich Tagescheck fürs Prop-Konto, News-Sperre, Drawdown-Grenze, Konsistenz-Hinweis, Prop-Profile, Noise-Band, Statistik mit Münzwurf-Vergleich, viele Marken (106 Eingaben in 12 Gruppen).
 - `Intraday_Guide_v4.pine` – Vorgänger, bleibt als Rückfall.
 
-**Geprüft:** Beide Dateien kompilieren im TradingView-Compiler mit 0 Fehlern und 0 Warnungen (Stand nach Welle 1 der Überarbeitung). Das ist **kein** Test am Chart: Schau bitte selbst, ob Tabelle und Linien auf deinem Gerät gut lesbar sind (Handy, heller und dunkler Hintergrund).
+**Geprüft:** Beide Dateien kompilieren im TradingView-Compiler mit 0 Fehlern und 0 Warnungen (Stand 2026-11-28, nach Welle 2). Das ist **kein** Test am Chart: Schau bitte selbst, ob Tabelle und Linien auf deinem Gerät gut lesbar sind (Handy, heller und dunkler Hintergrund).
 **Backtest:** MT5-Backtest 2015–2026 auf 7 Märkten zeigt **keinen Vorteil der Signale nach Kosten**. Nutze die Signale daher als Filter oder Risiko-Hilfe, nicht als Handelsbefehl.
 **Keine Anlageberatung.** Grundlage: `research/intraday/R1`–`R10` und der Recherche-Bericht `review/2026-11-28_R6_recherche.md`.
 
@@ -52,7 +52,7 @@ Du kannst beide gleichzeitig auf einen Chart legen, zum Beispiel Full zum Überw
 4. **Warnung:** alle Hinweise in einer Zeile (siehe „Warnungen“). „-“ heißt: keine Warnung.
 5. **Naechste Marken:** die nächste Marke über und unter dem Kurs.
 6. **Stop / Ziel**
-7. **Groesse / Risiko:** bei Futures mit Micro-Hinweis, wenn kein Mini passt.
+7. **Groesse / Risiko:** bei Futures mit Micro-Hinweis („Micro moeglich: n (MNQ …)“), wenn kein Mini passt. Die Micro-Zahl beachtet jetzt **Max. Lots** und **Max. Hebel**: Sie wird auf beide Grenzen gekappt.
 8. **Zeit:** welche großen Sessions offen sind und wie viele Minuten deine Session noch hat.
 9. **Heute:** Signale und Verluste gegen das Tageslimit; bei aktiver Tagesverlust-Grenze auch „Heute realisiert“.
 
@@ -146,9 +146,18 @@ Nur **Full**. Eingabe **„Prop-Profil“** in Gruppe „7a Prop-Profil“, Stan
 | FTMO 1-Step | 3 % | 10 %, trailing Tagesschluss | 50 % |
 | Topstep Combine 50K / 100K / 150K | 1.000 / 2.000 / 3.000 USD | 2.000 / 3.000 / 4.500 USD, trailing Tagesschluss | 55 % |
 | Tradeify Growth 50K | 1.250 USD | 2.000 USD, trailing Tagesschluss | 35 % (Funded) |
+| MFFU Pro 50K / 100K / 150K | keines (Tageslimit-Prüfung aus) | 2.000 / 3.000 / 4.500 USD, trailing Tagesschluss | 50 % (nur Evaluation) |
+| MFFU Rapid EOD 25K / 50K | 500 / 1.000 USD, weich (Pause) | 1.000 / 2.000 USD, trailing Tagesschluss | 30 % (nur Evaluation) |
+| FundedNext Stellar 2-Step | 5 % | 10 %, statisch | keine |
+| E8 Pro | 2,5 % | 8 %, statisch | keine |
 
-- Weitere Programme (Apex, Take Profit Trader, MyFundedFutures, FundedNext, E8, The5ers, FundingPips) sind **nicht** enthalten, weil ihre Werte in der Recherche unklar blieben. Nutze dafür „Eigene Regeln“.
-- **USD-Beträge** (Topstep, Tradeify) werden über dein Konto in Prozent umgerechnet. Passt „Kontogroesse laut Prop-Firm (Startkapital)“ oder die Währung nicht zur Profilgröße (50K/100K/150K, USD), zeigt die Warnzeile **„Konto passt nicht zum Profil“**.
+Die Namen in der Optionsliste lauten genau: „MFFU Pro 50K“, „MFFU Pro 100K“, „MFFU Pro 150K“, „MFFU Rapid EOD 25K“, „MFFU Rapid EOD 50K“, „FundedNext Stellar 2-Step“, „E8 Pro“.
+
+- **FundedNext:** Ein Tagesgewinn hebt das Tageslimit an (Beispiel 100K: 2.000 Gewinn = 7.000 Limit, nach dem Reset wieder 5 %). Das Profil rechnet nur mit 5 % vom Startkapital, die Tabelle sagt „Tagesgewinn hebt das Limit an - pruefen“. Prüfe das echte Limit im Dashboard.
+- **MFFU:** Die Konsistenz-Regel gilt nur in der Evaluation (Tabelle: „(Eval)“), nicht in der Funded-Phase. Pro hat bewusst kein Tageslimit. Rapid hat ein weiches Tageslimit (Pause). Die Reset-Uhrzeit von Pro ist unklar, Rapid EOD: 18:00 America/New_York. Rapid 50K in der Funded-Phase ist nicht abgedeckt (Tageslimit nicht belegt).
+- **E8:** Die Zeitzone der Serverzeit (Reset 00:00) ist unklar. Der Tagesverlust von 2,5 % ist offiziell belegt, andere Quellen nennen 2 % oder 4 %; prüfe deinen Vertrag.
+- Weitere Programme (Apex, Take Profit Trader, The5ers, FundingPips, andere MFFU-Programme) sind **nicht** enthalten, weil ihre Werte in der Recherche unklar blieben. Nutze dafür „Eigene Regeln“.
+- **USD-Beträge** (Topstep, Tradeify, MFFU) werden über dein Konto in Prozent umgerechnet. Passt „Kontogroesse laut Prop-Firm (Startkapital)“ oder die Währung nicht zur Profilgröße (50K/100K/150K, USD), zeigt die Warnzeile **„Konto passt nicht zum Profil“**.
 - **Topstep: Tageslimit des Profils anwenden** (Eingabe, Standard an): Das Tageslimit ist bei Topstep optional, bei TopstepX entfällt es. Aus = nur das Drawdown-Limit zählt.
 - Die Tabellenzeile **„Prop-Profil“** zeigt Profil, wirksame Werte, Reset-Zeit und Zeitzone als Text und „Stand 11/2026 - Regeln pruefen“. Reset-Zeit: FTMO 00:00 Europe/Prague; Topstep „17:00 America/Chicago (unsicher)“, Tradeify „Reset unklar (18:00 America/New_York, nur Zweitquelle)“ – nur Text, es wird damit nichts gerechnet.
 - Bei den Trailing-Profilen führst du den höchsten Stand selbst über „Hoechster Stand fuer Trailing (vom Prop-Dashboard)“ (ohne Eintrag gilt der Kontostand bei Tagesbeginn). Die Sperre am Startsaldo folgt der Eingabe „Lock“, nicht dem Profil.
@@ -187,6 +196,8 @@ Die Zeile „Warnung“ nennt, je nach Lage:
 - **Geldwert:** Metalle vor Forex; Silber ohne eigenen Eintrag = keine Größe (Geldwert pruefen), Gold 100 mit Hinweis.
 - **Größe:** eine Funktion für Tabelle, Label und Alarm; Grund statt Zahl; kein GRÜN ohne sicheren Geldwert; Hebel-Hinweis (Max. Hebel 30).
 - **Lite neu:** Max. Lots, Gebühr je Lot, Tagesverlust-Grenze mit „Heute realisiert“, News-Pause, Handelstage, früher Schluss, Warnzeile (9 Zeilen), Tabelle unten rechts, schnellere Stopp-/Ziel-Alarme.
-- **Full neu:** Prop-Profil (FTMO 2-Step/1-Step, Topstep 50K/100K/150K, Tradeify Growth 50K), Equity-Rechnung mit „Offener G/V jetzt“, Konsistenz als Hinweis mit „heute hoechstens +X“, Handelstage, früher Schluss heute, Kompakt-Modus mit Grund, Diagnose-Zeile, „Markt nicht erkannt“, ausgefallener Einstieg verbraucht keinen Tages-Trade.
+- **Full neu:** Prop-Profil (FTMO 2-Step/1-Step, Topstep 50K/100K/150K, Tradeify Growth 50K, MFFU Pro 50K/100K/150K, MFFU Rapid EOD 25K/50K, FundedNext Stellar 2-Step, E8 Pro), Equity-Rechnung mit „Offener G/V jetzt“, Konsistenz als Hinweis mit „heute hoechstens +X“, Handelstage, früher Schluss heute, Kompakt-Modus mit Grund, Diagnose-Zeile, „Markt nicht erkannt“, ausgefallener Einstieg verbraucht keinen Tages-Trade.
+- **Lite:** Micro-Hinweis beachtet jetzt Max. Lots und Max. Hebel.
+- **Compiler:** Stand 2026-11-28: beide Dateien im TradingView-Compiler 0 Fehler, 0 Warnungen.
 - **Anleitung:** Zeilen-/Gruppenzahlen mit dem Code abgeglichen, Abschnitte „Prop-Profile“ und „Lite und Full auf einem Chart“ neu, Farb-Aussage präzisiert.
 - Signal-Logik unverändert.
