@@ -1,0 +1,30 @@
+CS	0	23:14:27.004	127.0.0.1	login (build 6361)
+CS	0	23:14:27.013	Network	9148 bytes of account info loaded
+CS	0	23:14:27.013	Network	1478 bytes of tester parameters loaded
+CS	0	23:14:27.013	Network	10948 bytes of input parameters loaded
+CS	0	23:14:27.046	Network	51396 bytes of symbols list loaded (13188 symbols)
+CS	0	23:14:27.046	Tester	expert file added: Experts\QuantLab\TrendFilter_MA12_v3.ex5. 55196 bytes loaded
+CS	0	23:14:27.049	Tester	13996 Mb available, 174 blocks set for ticks generating
+CS	0	23:14:27.049	Tester	initial deposit 100.00 USD, leverage 1:100
+--- Treffer ---
+CS	0	23:14:27.089	Tester	  InpFixedLots=5.0
+CS	0	23:14:27.127	TrendFilter_MA12_v3 (US500,D1)	2021.01.01 00:00:00   Symboldaten US500: DIGITS=2 CONTRACT_SIZE=1.00 SWAP_MODE=2 SWAP_LONG=-0.3100 SWAP_SHORT=-0.2600 VOLUME_MIN=0.1000 VOLUME_STEP=0.1000
+CS	0	23:14:27.169	TrendFilter_MA12_v3 (US500,D1)	2021.01.04 01:00:00   Signal US500: Monatsschluss 3731.60 >= MA12 3217.88 -> LONG | Position: keine
+CS	0	23:14:27.169	Trade	2021.01.04 01:00:00   market buy 5 US500 (3760.30 / 3760.90 / 3760.30)
+CS	0	23:14:27.169	Trades	2021.01.04 01:00:00   deal #2 buy 5 US500 at 3760.90 done (based on order #2)
+CS	0	23:14:27.169	Trade	2021.01.04 01:00:00   deal performed [#2 buy 5 US500 at 3760.90]
+CS	0	23:14:27.169	Trade	2021.01.04 01:00:00   order performed buy 5 at 3760.90 [#2 buy 5 US500 at 3760.90]
+CS	0	23:14:27.170	TrendFilter_MA12_v3 (US500,D1)	2021.01.04 01:00:00   CTrade::OrderSend: market buy 5.00 US500 [done at 3760.90]
+CS	0	23:14:27.170	TrendFilter_MA12_v3 (US500,D1)	2021.01.04 01:00:00   LONG eröffnet: 5.00 Lots @ 3760.90 (Gewicht 1.00, Vol 13.5 %)
+CS	0	23:14:27.171	Trades	2021.01.05 01:00:00   deal #3 sell 5 US500 at 3699.70 done (based on order #3)
+CS	0	23:14:27.171	Trade	2021.01.05 01:00:00   deal performed [#3 sell 5 US500 at 3699.70]
+CS	0	23:14:27.171	Trade	2021.01.05 01:00:00   order performed sell 5 at 3699.70 [#3 sell 5 US500 at 3699.70]
+--- Ende ---
+CS	0	23:14:27.173	Tester	168 Mb memory used including 0.94 Mb of history data, 64 Mb of tick data
+CS	0	23:14:27.173	Tester	log file "C:\Users\spide\AppData\Roaming\MetaQuotes\Tester\E2545764F63985F1684C30ACC04A8B31\Agent-127.0.0.1-3000\logs\20261129.log" written
+CS	0	23:14:27.173	Tester	test Experts\QuantLab\TrendFilter_MA12_v3.ex5 on US500,Daily thread finished
+CS	0	23:14:27.274	127.0.0.1	tester forced to close
+CS	0	23:14:27.277	127.0.0.1	prepare for shutdown
+CS	0	23:14:27.277	127.0.0.1	stop immediately
+CS	0	23:14:27.277	127.0.0.1	shutdown finished
+CS	0	23:14:27.510	Server	MetaTester 5 stopped

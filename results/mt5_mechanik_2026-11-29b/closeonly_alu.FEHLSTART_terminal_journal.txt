@@ -1,0 +1,2 @@
+RK	0	23:15:04.934	Tester	automatic testing started
+MN	0	23:15:06.169	Tester	last test passed with result "some error after pass finished" in 0:00:00.000

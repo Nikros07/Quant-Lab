@@ -1,0 +1,25 @@
+CS	0	23:12:03.296	127.0.0.1	login (build 6316)
+CS	0	23:12:03.306	Network	9148 bytes of account info loaded
+CS	0	23:12:03.306	Network	1478 bytes of tester parameters loaded
+CS	0	23:12:03.306	Network	196 bytes of input parameters loaded
+CS	0	23:12:03.336	Network	51396 bytes of symbols list loaded (13188 symbols)
+CS	0	23:12:03.336	Tester	expert file added: Experts\QuantLab\QL_ProbeSymbols2.ex5. 7997 bytes loaded
+CS	0	23:12:03.337	Tester	14444 Mb available, 180 blocks set for ticks generating
+CS	0	23:12:03.337	Tester	initial deposit 100000.00 USD, leverage 1:100
+--- Treffer ---
+CS	0	23:12:03.474	QL_ProbeSymbols2 (US500,D1)	2021.01.01 00:00:00   PROBE2 total=13188
+CS	0	23:12:03.603	QL_ProbeSymbols2 (US500,D1)	2021.01.01 00:00:00   PROBE2 C ALUMINIUM mode=3 fill=1 vmin=0.010 vmax=10.00
+CS	0	23:12:03.728	QL_ProbeSymbols2 (US500,D1)	2021.01.01 00:00:00   PROBE2 S AUDHKD day=1 quote=00:00-00:00 trade=00:02-23:59 diff=120 s vmin=0.010 vmax=100.00 fill=1
+CS	0	23:12:03.728	QL_ProbeSymbols2 (US500,D1)	2021.01.01 00:00:00   PROBE2 S AUDHUF day=1 quote=00:00-00:00 trade=00:02-23:59 diff=120 s vmin=0.010 vmax=100.00 fill=1
+CS	0	23:12:03.729	QL_ProbeSymbols2 (US500,D1)	2021.01.01 00:00:00   PROBE2 F AUDSEK mode=4 fill=0 vmin=0.010 vmax=100.00
+CS	0	23:12:03.732	QL_ProbeSymbols2 (US500,D1)	2021.01.01 00:00:00   PROBE2 S AUDTHB day=1 quote=00:00-00:00 trade=00:02-23:59 diff=120 s vmin=0.010 vmax=100.00 fill=1
+CS	0	23:12:03.793	QL_ProbeSymbols2 (US500,D1)	2021.01.01 00:00:00   PROBE2 ende S=3 F=1 C=1
+--- Ende ---
+CS	0	23:12:03.794	Tester	test Experts\QuantLab\QL_ProbeSymbols2.ex5 on US500,Daily thread finished
+CS	0	23:12:03.794	127.0.0.1	shutdown finished
+CS	0	23:12:04.004	Tester	free cached memory
+CS	0	23:12:06.162	127.0.0.1	login (build 6316)
+CS	0	23:12:06.223	127.0.0.1	tester forced to close
+CS	0	23:12:06.223	127.0.0.1	stop immediately
+CS	0	23:12:06.223	127.0.0.1	shutdown finished
+CS	0	23:12:06.489	Server	MetaTester 5 stopped

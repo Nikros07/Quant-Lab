@@ -1,0 +1,93 @@
+CS	0	23:13:36.616	127.0.0.1	login (build 6361)
+CS	0	23:13:36.639	Network	9148 bytes of account info loaded
+CS	0	23:13:36.639	Network	1478 bytes of tester parameters loaded
+CS	0	23:13:36.639	Network	10948 bytes of input parameters loaded
+CS	0	23:13:36.668	Network	51396 bytes of symbols list loaded (13188 symbols)
+CS	0	23:13:36.668	Tester	expert file added: Experts\QuantLab\TrendFilter_MA12_v3.ex5. 55196 bytes loaded
+CS	0	23:13:36.669	Tester	14102 Mb available, 176 blocks set for ticks generating
+CS	0	23:13:36.669	Tester	initial deposit 100000.00 USD, leverage 1:100
+--- Treffer ---
+CS	0	23:13:36.745	Tester	  InpFixedLots=1.0
+CS	0	23:13:36.753	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.10.01 00:00:00   Symboldaten AUDHKD: DIGITS=5 CONTRACT_SIZE=100000.00 SWAP_MODE=1 SWAP_LONG=0.0000 SWAP_SHORT=0.0000 VOLUME_MIN=0.0100 VOLUME_STEP=0.0100
+CS	0	23:13:36.785	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.10.01 00:01:00   Signal AUDHKD: Monatsschluss 5.63 < MA12 5.81 -> FLAT | Position: keine
+CS	0	23:13:36.794	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.10.04 00:01:00   Signal AUDHKD: Monatsschluss 5.63 < MA12 5.81 -> FLAT | Position: keine
+CS	0	23:13:36.795	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.10.05 00:01:30   Signal AUDHKD: Monatsschluss 5.63 < MA12 5.81 -> FLAT | Position: keine
+CS	0	23:13:36.796	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.10.06 00:01:00   Signal AUDHKD: Monatsschluss 5.63 < MA12 5.81 -> FLAT | Position: keine
+CS	0	23:13:36.797	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.10.07 00:01:00   Signal AUDHKD: Monatsschluss 5.63 < MA12 5.81 -> FLAT | Position: keine
+CS	0	23:13:36.797	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.10.08 00:01:00   Signal AUDHKD: Monatsschluss 5.63 < MA12 5.81 -> FLAT | Position: keine
+CS	0	23:13:36.800	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.10.11 00:01:00   Signal AUDHKD: Monatsschluss 5.63 < MA12 5.81 -> FLAT | Position: keine
+CS	0	23:13:36.801	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.10.12 00:01:00   Signal AUDHKD: Monatsschluss 5.63 < MA12 5.81 -> FLAT | Position: keine
+CS	0	23:13:36.801	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.10.13 00:01:00   Signal AUDHKD: Monatsschluss 5.63 < MA12 5.81 -> FLAT | Position: keine
+CS	0	23:13:36.802	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.10.14 00:01:00   Signal AUDHKD: Monatsschluss 5.63 < MA12 5.81 -> FLAT | Position: keine
+CS	0	23:13:36.802	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.10.15 00:01:00   Signal AUDHKD: Monatsschluss 5.63 < MA12 5.81 -> FLAT | Position: keine
+CS	0	23:13:36.803	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.10.18 00:01:30   Signal AUDHKD: Monatsschluss 5.63 < MA12 5.81 -> FLAT | Position: keine
+CS	0	23:13:36.803	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.10.19 00:01:00   Signal AUDHKD: Monatsschluss 5.63 < MA12 5.81 -> FLAT | Position: keine
+CS	0	23:13:36.804	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.10.20 00:01:00   Signal AUDHKD: Monatsschluss 5.63 < MA12 5.81 -> FLAT | Position: keine
+CS	0	23:13:36.804	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.10.21 00:01:00   Signal AUDHKD: Monatsschluss 5.63 < MA12 5.81 -> FLAT | Position: keine
+CS	0	23:13:36.805	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.10.22 00:01:00   Signal AUDHKD: Monatsschluss 5.63 < MA12 5.81 -> FLAT | Position: keine
+CS	0	23:13:36.805	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.10.25 00:01:00   Signal AUDHKD: Monatsschluss 5.63 < MA12 5.81 -> FLAT | Position: keine
+CS	0	23:13:36.806	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.10.26 00:01:00   Signal AUDHKD: Monatsschluss 5.63 < MA12 5.81 -> FLAT | Position: keine
+CS	0	23:13:36.807	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.10.27 00:01:30   Signal AUDHKD: Monatsschluss 5.63 < MA12 5.81 -> FLAT | Position: keine
+CS	0	23:13:36.807	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.10.28 00:01:30   Signal AUDHKD: Monatsschluss 5.63 < MA12 5.81 -> FLAT | Position: keine
+CS	0	23:13:36.808	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.10.29 00:01:00   Signal AUDHKD: Monatsschluss 5.63 < MA12 5.81 -> FLAT | Position: keine
+CS	0	23:13:36.808	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.11.01 00:01:30   Signal AUDHKD: Monatsschluss 5.85 >= MA12 5.85 -> LONG | Position: keine
+CS	2	23:13:36.895	Trades	2021.11.01 00:01:30   failed market buy 1 AUDHKD [Market closed]
+CS	0	23:13:36.895	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.11.01 00:01:30   CTrade::OrderSend: market buy 1.00 AUDHKD [market closed]
+CS	0	23:13:36.895	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.11.01 00:01:30   Kauf fehlgeschlagen: 10018 market closed
+CS	0	23:13:36.903	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.11.01 00:07:00   Signal AUDHKD: Monatsschluss 5.85 >= MA12 5.85 -> LONG | Position: keine
+CS	0	23:13:36.903	Trade	2021.11.01 00:07:00   market buy 1 AUDHKD (5.84442 / 5.84455 / 5.84442)
+CS	0	23:13:37.008	Trades	2021.11.01 00:07:00   deal #2 buy 1 AUDHKD at 5.84455 done (based on order #2)
+CS	0	23:13:37.008	Trade	2021.11.01 00:07:00   deal performed [#2 buy 1 AUDHKD at 5.84455]
+CS	0	23:13:37.008	Trade	2021.11.01 00:07:00   order performed buy 1 at 5.84455 [#2 buy 1 AUDHKD at 5.84455]
+CS	0	23:13:37.008	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.11.01 00:07:00   CTrade::OrderSend: market buy 1.00 AUDHKD [done at 5.84455]
+CS	0	23:13:37.008	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.11.01 00:07:00   LONG eröffnet: 1.00 Lots @ 5.84 (Gewicht 1.00, Vol 7.3 %)
+CS	0	23:13:37.017	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.11.02 00:01:30   Signal AUDHKD: Monatsschluss 5.85 >= MA12 5.85 -> LONG | Position: long
+CS	0	23:13:37.018	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.11.03 00:01:30   Signal AUDHKD: Monatsschluss 5.85 >= MA12 5.85 -> LONG | Position: long
+CS	0	23:13:37.020	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.11.04 00:01:00   Signal AUDHKD: Monatsschluss 5.85 >= MA12 5.85 -> LONG | Position: long
+CS	0	23:13:37.022	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.11.05 00:01:00   Signal AUDHKD: Monatsschluss 5.85 >= MA12 5.85 -> LONG | Position: long
+CS	0	23:13:37.024	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.11.08 00:01:00   Signal AUDHKD: Monatsschluss 5.85 >= MA12 5.85 -> LONG | Position: long
+CS	0	23:13:37.026	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.11.09 00:01:00   Signal AUDHKD: Monatsschluss 5.85 >= MA12 5.85 -> LONG | Position: long
+CS	0	23:13:37.028	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.11.10 00:01:00   Signal AUDHKD: Monatsschluss 5.85 >= MA12 5.85 -> LONG | Position: long
+CS	0	23:13:37.030	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.11.11 00:01:30   Signal AUDHKD: Monatsschluss 5.85 >= MA12 5.85 -> LONG | Position: long
+CS	0	23:13:37.034	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.11.12 00:01:00   Signal AUDHKD: Monatsschluss 5.85 >= MA12 5.85 -> LONG | Position: long
+CS	0	23:13:37.036	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.11.15 00:01:00   Signal AUDHKD: Monatsschluss 5.85 >= MA12 5.85 -> LONG | Position: long
+CS	0	23:13:37.037	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.11.16 00:01:00   Signal AUDHKD: Monatsschluss 5.85 >= MA12 5.85 -> LONG | Position: long
+CS	0	23:13:37.039	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.11.17 00:01:00   Signal AUDHKD: Monatsschluss 5.85 >= MA12 5.85 -> LONG | Position: long
+CS	0	23:13:37.042	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.11.18 00:01:00   Signal AUDHKD: Monatsschluss 5.85 >= MA12 5.85 -> LONG | Position: long
+CS	0	23:13:37.043	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.11.19 00:01:00   Signal AUDHKD: Monatsschluss 5.85 >= MA12 5.85 -> LONG | Position: long
+CS	0	23:13:37.045	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.11.22 00:01:00   Signal AUDHKD: Monatsschluss 5.85 >= MA12 5.85 -> LONG | Position: long
+CS	0	23:13:37.046	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.11.23 00:01:00   Signal AUDHKD: Monatsschluss 5.85 >= MA12 5.85 -> LONG | Position: long
+CS	0	23:13:37.051	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.11.24 00:01:00   Signal AUDHKD: Monatsschluss 5.85 >= MA12 5.85 -> LONG | Position: long
+CS	0	23:13:37.053	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.11.25 00:01:00   Signal AUDHKD: Monatsschluss 5.85 >= MA12 5.85 -> LONG | Position: long
+CS	0	23:13:37.056	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.11.26 00:01:30   Signal AUDHKD: Monatsschluss 5.85 >= MA12 5.85 -> LONG | Position: long
+CS	0	23:13:37.058	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.11.29 00:01:00   Signal AUDHKD: Monatsschluss 5.85 >= MA12 5.85 -> LONG | Position: long
+CS	0	23:13:37.059	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.11.30 00:01:00   Signal AUDHKD: Monatsschluss 5.85 >= MA12 5.85 -> LONG | Position: long
+CS	0	23:13:37.061	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.12.01 00:01:30   Signal AUDHKD: Monatsschluss 5.56 < MA12 5.83 -> FLAT | Position: long
+CS	2	23:13:37.061	Trades	2021.12.01 00:01:30   failed market sell 1 AUDHKD, close #2 buy 1 AUDHKD 5.84455 [Market closed]
+CS	0	23:13:37.061	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.12.01 00:01:30   CTrade::OrderSend: market sell 1.00 position #2 AUDHKD [market closed]
+CS	0	23:13:37.061	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.12.01 00:01:30   Schließen fehlgeschlagen: 10018 market closed
+CS	0	23:13:37.062	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.12.01 00:06:59   Signal AUDHKD: Monatsschluss 5.56 < MA12 5.83 -> FLAT | Position: long
+CS	0	23:13:37.062	Trade	2021.12.01 00:06:59   market sell 1 AUDHKD, close #2 (5.55656 / 5.55697 / 5.55656)
+CS	0	23:13:37.062	Trades	2021.12.01 00:06:59   deal #3 sell 1 AUDHKD at 5.55656 done (based on order #3)
+CS	0	23:13:37.062	Trade	2021.12.01 00:06:59   deal performed [#3 sell 1 AUDHKD at 5.55656]
+CS	0	23:13:37.062	Trade	2021.12.01 00:06:59   order performed sell 1 at 5.55656 [#3 sell 1 AUDHKD at 5.55656]
+CS	0	23:13:37.062	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.12.01 00:06:59   CTrade::OrderSend: market sell 1.00 position #2 AUDHKD [done at 5.55656]
+CS	0	23:13:37.062	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.12.01 00:06:59   Position geschlossen (Signal FLAT) @ 5.56
+CS	0	23:13:37.077	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.12.02 00:01:00   Signal AUDHKD: Monatsschluss 5.56 < MA12 5.83 -> FLAT | Position: keine
+CS	0	23:13:37.078	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.12.03 00:01:00   Signal AUDHKD: Monatsschluss 5.56 < MA12 5.83 -> FLAT | Position: keine
+CS	0	23:13:37.079	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.12.06 00:01:30   Signal AUDHKD: Monatsschluss 5.56 < MA12 5.83 -> FLAT | Position: keine
+CS	0	23:13:37.081	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.12.07 00:01:00   Signal AUDHKD: Monatsschluss 5.56 < MA12 5.83 -> FLAT | Position: keine
+CS	0	23:13:37.084	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.12.08 00:01:00   Signal AUDHKD: Monatsschluss 5.56 < MA12 5.83 -> FLAT | Position: keine
+CS	0	23:13:37.086	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.12.09 00:01:00   Signal AUDHKD: Monatsschluss 5.56 < MA12 5.83 -> FLAT | Position: keine
+CS	0	23:13:37.087	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.12.10 00:01:00   Signal AUDHKD: Monatsschluss 5.56 < MA12 5.83 -> FLAT | Position: keine
+CS	0	23:13:37.088	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.12.13 00:01:00   Signal AUDHKD: Monatsschluss 5.56 < MA12 5.83 -> FLAT | Position: keine
+CS	0	23:13:37.089	TrendFilter_MA12_v3 (AUDHKD,D1)	2021.12.14 00:01:00   Signal AUDHKD: Monatsschluss 5.56 < MA12 5.83 -> FLAT | Position: keine
+--- Ende ---
+CS	0	23:13:37.092	Tester	199 Mb memory used including 0.94 Mb of history data, 64 Mb of tick data
+CS	0	23:13:37.092	Tester	log file "C:\Users\spide\AppData\Roaming\MetaQuotes\Tester\E2545764F63985F1684C30ACC04A8B31\Agent-127.0.0.1-3000\logs\20261129.log" written
+CS	0	23:13:37.092	Tester	test Experts\QuantLab\TrendFilter_MA12_v3.ex5 on AUDHKD,Daily thread finished
+CS	0	23:13:37.311	127.0.0.1	tester forced to close
+CS	0	23:13:37.312	127.0.0.1	prepare for shutdown
+CS	0	23:13:37.312	127.0.0.1	stop immediately
+CS	0	23:13:37.312	127.0.0.1	shutdown finished
+CS	0	23:13:37.557	Server	MetaTester 5 stopped

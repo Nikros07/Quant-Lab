@@ -1,0 +1,120 @@
+CS	0	23:14:48.778	127.0.0.1	login (build 6361)
+CS	0	23:14:48.803	Network	9148 bytes of account info loaded
+CS	0	23:14:48.803	Network	1478 bytes of tester parameters loaded
+CS	0	23:14:48.803	Network	10948 bytes of input parameters loaded
+CS	0	23:14:48.850	Network	51396 bytes of symbols list loaded (13188 symbols)
+CS	0	23:14:48.850	Tester	expert file added: Experts\QuantLab\TrendFilter_MA12_v3.ex5. 55196 bytes loaded
+CS	0	23:14:48.852	Tester	14029 Mb available, 175 blocks set for ticks generating
+CS	0	23:14:48.852	Tester	initial deposit 100.00 USD, leverage 1:100
+--- Treffer ---
+CS	0	23:14:48.899	Tester	  InpFixedLots=50.0
+CS	0	23:14:48.910	TrendFilter_MA12_v3 (US500,D1)	2021.01.01 00:00:00   Symboldaten US500: DIGITS=2 CONTRACT_SIZE=1.00 SWAP_MODE=2 SWAP_LONG=-0.3100 SWAP_SHORT=-0.2600 VOLUME_MIN=0.1000 VOLUME_STEP=0.1000
+CS	0	23:14:48.943	TrendFilter_MA12_v3 (US500,D1)	2021.01.04 01:00:00   Signal US500: Monatsschluss 3731.60 >= MA12 3217.88 -> LONG | Position: keine
+CS	0	23:14:48.943	TrendFilter_MA12_v3 (US500,D1)	2021.01.04 01:00:00   Nicht genug freie Margin (940.23 nötig) – Kauf übersprungen
+CS	0	23:14:48.944	TrendFilter_MA12_v3 (US500,D1)	2021.01.05 01:00:00   Signal US500: Monatsschluss 3731.60 >= MA12 3217.88 -> LONG | Position: keine
+CS	0	23:14:48.944	TrendFilter_MA12_v3 (US500,D1)	2021.01.05 01:00:00   Nicht genug freie Margin (925.08 nötig) – Kauf übersprungen
+CS	0	23:14:48.945	TrendFilter_MA12_v3 (US500,D1)	2021.01.06 01:00:00   Signal US500: Monatsschluss 3731.60 >= MA12 3217.88 -> LONG | Position: keine
+CS	0	23:14:48.945	TrendFilter_MA12_v3 (US500,D1)	2021.01.06 01:00:00   Nicht genug freie Margin (931.83 nötig) – Kauf übersprungen
+CS	0	23:14:48.945	TrendFilter_MA12_v3 (US500,D1)	2021.01.07 01:00:00   Signal US500: Monatsschluss 3731.60 >= MA12 3217.88 -> LONG | Position: keine
+CS	0	23:14:48.945	TrendFilter_MA12_v3 (US500,D1)	2021.01.07 01:00:00   Nicht genug freie Margin (940.25 nötig) – Kauf übersprungen
+CS	0	23:14:48.946	TrendFilter_MA12_v3 (US500,D1)	2021.01.08 01:00:00   Signal US500: Monatsschluss 3731.60 >= MA12 3217.88 -> LONG | Position: keine
+CS	0	23:14:48.946	TrendFilter_MA12_v3 (US500,D1)	2021.01.08 01:00:00   Nicht genug freie Margin (951.28 nötig) – Kauf übersprungen
+CS	0	23:14:48.947	TrendFilter_MA12_v3 (US500,D1)	2021.01.11 01:00:00   Signal US500: Monatsschluss 3731.60 >= MA12 3217.88 -> LONG | Position: keine
+CS	0	23:14:48.947	TrendFilter_MA12_v3 (US500,D1)	2021.01.11 01:00:00   Nicht genug freie Margin (956.65 nötig) – Kauf übersprungen
+CS	0	23:14:48.949	TrendFilter_MA12_v3 (US500,D1)	2021.01.12 01:00:00   Signal US500: Monatsschluss 3731.60 >= MA12 3217.88 -> LONG | Position: keine
+CS	0	23:14:48.949	TrendFilter_MA12_v3 (US500,D1)	2021.01.12 01:00:00   Nicht genug freie Margin (950.83 nötig) – Kauf übersprungen
+CS	0	23:14:48.950	TrendFilter_MA12_v3 (US500,D1)	2021.01.13 01:00:00   Signal US500: Monatsschluss 3731.60 >= MA12 3217.88 -> LONG | Position: keine
+CS	0	23:14:48.950	TrendFilter_MA12_v3 (US500,D1)	2021.01.13 01:00:00   Nicht genug freie Margin (950.38 nötig) – Kauf übersprungen
+CS	0	23:14:48.950	TrendFilter_MA12_v3 (US500,D1)	2021.01.14 01:00:00   Signal US500: Monatsschluss 3731.60 >= MA12 3217.88 -> LONG | Position: keine
+CS	0	23:14:48.950	TrendFilter_MA12_v3 (US500,D1)	2021.01.14 01:00:00   Nicht genug freie Margin (953.90 nötig) – Kauf übersprungen
+CS	0	23:14:48.952	TrendFilter_MA12_v3 (US500,D1)	2021.01.15 01:00:00   Signal US500: Monatsschluss 3731.60 >= MA12 3217.88 -> LONG | Position: keine
+CS	0	23:14:48.952	TrendFilter_MA12_v3 (US500,D1)	2021.01.15 01:00:00   Nicht genug freie Margin (949.95 nötig) – Kauf übersprungen
+CS	0	23:14:48.952	TrendFilter_MA12_v3 (US500,D1)	2021.01.18 01:00:00   Signal US500: Monatsschluss 3731.60 >= MA12 3217.88 -> LONG | Position: keine
+CS	0	23:14:48.952	TrendFilter_MA12_v3 (US500,D1)	2021.01.18 01:00:00   Nicht genug freie Margin (939.35 nötig) – Kauf übersprungen
+CS	0	23:14:48.953	TrendFilter_MA12_v3 (US500,D1)	2021.01.19 01:00:00   Signal US500: Monatsschluss 3731.60 >= MA12 3217.88 -> LONG | Position: keine
+CS	0	23:14:48.953	TrendFilter_MA12_v3 (US500,D1)	2021.01.19 01:00:00   Nicht genug freie Margin (944.13 nötig) – Kauf übersprungen
+CS	0	23:14:48.953	TrendFilter_MA12_v3 (US500,D1)	2021.01.20 01:00:00   Signal US500: Monatsschluss 3731.60 >= MA12 3217.88 -> LONG | Position: keine
+CS	0	23:14:48.953	TrendFilter_MA12_v3 (US500,D1)	2021.01.20 01:00:00   Nicht genug freie Margin (950.88 nötig) – Kauf übersprungen
+CS	0	23:14:48.954	TrendFilter_MA12_v3 (US500,D1)	2021.01.21 01:00:00   Signal US500: Monatsschluss 3731.60 >= MA12 3217.88 -> LONG | Position: keine
+CS	0	23:14:48.954	TrendFilter_MA12_v3 (US500,D1)	2021.01.21 01:00:00   Nicht genug freie Margin (962.45 nötig) – Kauf übersprungen
+CS	0	23:14:48.956	TrendFilter_MA12_v3 (US500,D1)	2021.01.22 01:00:00   Signal US500: Monatsschluss 3731.60 >= MA12 3217.88 -> LONG | Position: keine
+CS	0	23:14:48.956	TrendFilter_MA12_v3 (US500,D1)	2021.01.22 01:00:00   Nicht genug freie Margin (963.90 nötig) – Kauf übersprungen
+CS	0	23:14:48.957	TrendFilter_MA12_v3 (US500,D1)	2021.01.25 01:00:00   Signal US500: Monatsschluss 3731.60 >= MA12 3217.88 -> LONG | Position: keine
+CS	0	23:14:48.957	TrendFilter_MA12_v3 (US500,D1)	2021.01.25 01:00:00   Nicht genug freie Margin (960.73 nötig) – Kauf übersprungen
+CS	0	23:14:48.957	TrendFilter_MA12_v3 (US500,D1)	2021.01.26 01:00:00   Signal US500: Monatsschluss 3731.60 >= MA12 3217.88 -> LONG | Position: keine
+CS	0	23:14:48.957	TrendFilter_MA12_v3 (US500,D1)	2021.01.26 01:00:00   Nicht genug freie Margin (963.58 nötig) – Kauf übersprungen
+CS	0	23:14:48.958	TrendFilter_MA12_v3 (US500,D1)	2021.01.27 01:00:00   Signal US500: Monatsschluss 3731.60 >= MA12 3217.88 -> LONG | Position: keine
+CS	0	23:14:48.958	TrendFilter_MA12_v3 (US500,D1)	2021.01.27 01:00:00   Nicht genug freie Margin (963.98 nötig) – Kauf übersprungen
+CS	0	23:14:48.958	TrendFilter_MA12_v3 (US500,D1)	2021.01.28 01:00:00   Signal US500: Monatsschluss 3731.60 >= MA12 3217.88 -> LONG | Position: keine
+CS	0	23:14:48.958	TrendFilter_MA12_v3 (US500,D1)	2021.01.28 01:00:00   Nicht genug freie Margin (935.98 nötig) – Kauf übersprungen
+CS	0	23:14:48.959	TrendFilter_MA12_v3 (US500,D1)	2021.01.29 01:00:00   Signal US500: Monatsschluss 3731.60 >= MA12 3217.88 -> LONG | Position: keine
+CS	0	23:14:48.959	TrendFilter_MA12_v3 (US500,D1)	2021.01.29 01:00:00   Nicht genug freie Margin (943.95 nötig) – Kauf übersprungen
+CS	0	23:14:48.960	TrendFilter_MA12_v3 (US500,D1)	2021.02.01 01:00:00   Signal US500: Monatsschluss 3703.60 >= MA12 3257.51 -> LONG | Position: keine
+CS	0	23:14:48.960	TrendFilter_MA12_v3 (US500,D1)	2021.02.01 01:00:00   Nicht genug freie Margin (924.28 nötig) – Kauf übersprungen
+CS	0	23:14:48.967	TrendFilter_MA12_v3 (US500,D1)	2021.02.02 01:00:00   Signal US500: Monatsschluss 3703.60 >= MA12 3257.51 -> LONG | Position: keine
+CS	0	23:14:48.967	TrendFilter_MA12_v3 (US500,D1)	2021.02.02 01:00:00   Nicht genug freie Margin (943.15 nötig) – Kauf übersprungen
+CS	0	23:14:48.968	TrendFilter_MA12_v3 (US500,D1)	2021.02.03 01:00:00   Signal US500: Monatsschluss 3703.60 >= MA12 3257.51 -> LONG | Position: keine
+CS	0	23:14:48.968	TrendFilter_MA12_v3 (US500,D1)	2021.02.03 01:00:00   Nicht genug freie Margin (959.83 nötig) – Kauf übersprungen
+CS	0	23:14:48.968	TrendFilter_MA12_v3 (US500,D1)	2021.02.04 01:00:00   Signal US500: Monatsschluss 3703.60 >= MA12 3257.51 -> LONG | Position: keine
+CS	0	23:14:48.968	TrendFilter_MA12_v3 (US500,D1)	2021.02.04 01:00:00   Nicht genug freie Margin (960.38 nötig) – Kauf übersprungen
+CS	0	23:14:48.969	TrendFilter_MA12_v3 (US500,D1)	2021.02.05 01:00:00   Signal US500: Monatsschluss 3703.60 >= MA12 3257.51 -> LONG | Position: keine
+CS	0	23:14:48.969	TrendFilter_MA12_v3 (US500,D1)	2021.02.05 01:00:00   Nicht genug freie Margin (968.45 nötig) – Kauf übersprungen
+CS	0	23:14:48.970	TrendFilter_MA12_v3 (US500,D1)	2021.02.08 01:00:00   Signal US500: Monatsschluss 3703.60 >= MA12 3257.51 -> LONG | Position: keine
+CS	0	23:14:48.970	TrendFilter_MA12_v3 (US500,D1)	2021.02.08 01:00:00   Nicht genug freie Margin (973.48 nötig) – Kauf übersprungen
+CS	0	23:14:48.971	TrendFilter_MA12_v3 (US500,D1)	2021.02.09 01:00:00   Signal US500: Monatsschluss 3703.60 >= MA12 3257.51 -> LONG | Position: keine
+CS	0	23:14:48.971	TrendFilter_MA12_v3 (US500,D1)	2021.02.09 01:00:00   Nicht genug freie Margin (979.85 nötig) – Kauf übersprungen
+CS	0	23:14:48.971	TrendFilter_MA12_v3 (US500,D1)	2021.02.10 01:00:00   Signal US500: Monatsschluss 3703.60 >= MA12 3257.51 -> LONG | Position: keine
+CS	0	23:14:48.971	TrendFilter_MA12_v3 (US500,D1)	2021.02.10 01:00:00   Nicht genug freie Margin (979.68 nötig) – Kauf übersprungen
+CS	0	23:14:48.972	TrendFilter_MA12_v3 (US500,D1)	2021.02.11 01:00:00   Signal US500: Monatsschluss 3703.60 >= MA12 3257.51 -> LONG | Position: keine
+CS	0	23:14:48.972	TrendFilter_MA12_v3 (US500,D1)	2021.02.11 01:00:00   Nicht genug freie Margin (978.28 nötig) – Kauf übersprungen
+CS	0	23:14:48.973	TrendFilter_MA12_v3 (US500,D1)	2021.02.12 01:00:00   Signal US500: Monatsschluss 3703.60 >= MA12 3257.51 -> LONG | Position: keine
+CS	0	23:14:48.973	TrendFilter_MA12_v3 (US500,D1)	2021.02.12 01:00:00   Nicht genug freie Margin (977.60 nötig) – Kauf übersprungen
+CS	0	23:14:48.973	TrendFilter_MA12_v3 (US500,D1)	2021.02.15 01:00:00   Signal US500: Monatsschluss 3703.60 >= MA12 3257.51 -> LONG | Position: keine
+CS	0	23:14:48.973	TrendFilter_MA12_v3 (US500,D1)	2021.02.15 01:00:00   Nicht genug freie Margin (985.65 nötig) – Kauf übersprungen
+CS	0	23:14:48.973	TrendFilter_MA12_v3 (US500,D1)	2021.02.16 01:00:00   Signal US500: Monatsschluss 3703.60 >= MA12 3257.51 -> LONG | Position: keine
+CS	0	23:14:48.973	TrendFilter_MA12_v3 (US500,D1)	2021.02.16 01:00:00   Nicht genug freie Margin (988.98 nötig) – Kauf übersprungen
+CS	0	23:14:48.974	TrendFilter_MA12_v3 (US500,D1)	2021.02.17 01:00:00   Signal US500: Monatsschluss 3703.60 >= MA12 3257.51 -> LONG | Position: keine
+CS	0	23:14:48.974	TrendFilter_MA12_v3 (US500,D1)	2021.02.17 01:00:00   Nicht genug freie Margin (983.58 nötig) – Kauf übersprungen
+CS	0	23:14:48.975	TrendFilter_MA12_v3 (US500,D1)	2021.02.18 01:00:00   Signal US500: Monatsschluss 3703.60 >= MA12 3257.51 -> LONG | Position: keine
+CS	0	23:14:48.975	TrendFilter_MA12_v3 (US500,D1)	2021.02.18 01:00:00   Nicht genug freie Margin (982.60 nötig) – Kauf übersprungen
+CS	0	23:14:48.975	TrendFilter_MA12_v3 (US500,D1)	2021.02.19 01:00:00   Signal US500: Monatsschluss 3703.60 >= MA12 3257.51 -> LONG | Position: keine
+CS	0	23:14:48.975	TrendFilter_MA12_v3 (US500,D1)	2021.02.19 01:00:00   Nicht genug freie Margin (978.48 nötig) – Kauf übersprungen
+CS	0	23:14:48.976	TrendFilter_MA12_v3 (US500,D1)	2021.02.22 01:00:00   Signal US500: Monatsschluss 3703.60 >= MA12 3257.51 -> LONG | Position: keine
+CS	0	23:14:48.976	TrendFilter_MA12_v3 (US500,D1)	2021.02.22 01:00:00   Nicht genug freie Margin (978.13 nötig) – Kauf übersprungen
+CS	0	23:14:48.976	TrendFilter_MA12_v3 (US500,D1)	2021.02.23 01:00:00   Signal US500: Monatsschluss 3703.60 >= MA12 3257.51 -> LONG | Position: keine
+CS	0	23:14:48.976	TrendFilter_MA12_v3 (US500,D1)	2021.02.23 01:00:00   Nicht genug freie Margin (970.80 nötig) – Kauf übersprungen
+CS	0	23:14:48.977	TrendFilter_MA12_v3 (US500,D1)	2021.02.24 01:00:00   Signal US500: Monatsschluss 3703.60 >= MA12 3257.51 -> LONG | Position: keine
+CS	0	23:14:48.977	TrendFilter_MA12_v3 (US500,D1)	2021.02.24 01:00:00   Nicht genug freie Margin (970.25 nötig) – Kauf übersprungen
+CS	0	23:14:48.977	TrendFilter_MA12_v3 (US500,D1)	2021.02.25 01:00:00   Signal US500: Monatsschluss 3703.60 >= MA12 3257.51 -> LONG | Position: keine
+CS	0	23:14:48.977	TrendFilter_MA12_v3 (US500,D1)	2021.02.25 01:00:00   Nicht genug freie Margin (981.53 nötig) – Kauf übersprungen
+CS	0	23:14:48.978	TrendFilter_MA12_v3 (US500,D1)	2021.02.26 01:00:00   Signal US500: Monatsschluss 3703.60 >= MA12 3257.51 -> LONG | Position: keine
+CS	0	23:14:48.978	TrendFilter_MA12_v3 (US500,D1)	2021.02.26 01:00:00   Nicht genug freie Margin (956.48 nötig) – Kauf übersprungen
+CS	0	23:14:48.978	TrendFilter_MA12_v3 (US500,D1)	2021.03.01 01:00:00   Signal US500: Monatsschluss 3811.50 >= MA12 3326.03 -> LONG | Position: keine
+CS	0	23:14:48.978	TrendFilter_MA12_v3 (US500,D1)	2021.03.01 01:00:00   Nicht genug freie Margin (955.10 nötig) – Kauf übersprungen
+CS	0	23:14:48.995	TrendFilter_MA12_v3 (US500,D1)	2021.03.02 01:00:00   Signal US500: Monatsschluss 3811.50 >= MA12 3326.03 -> LONG | Position: keine
+CS	0	23:14:48.995	TrendFilter_MA12_v3 (US500,D1)	2021.03.02 01:00:00   Nicht genug freie Margin (976.68 nötig) – Kauf übersprungen
+CS	0	23:14:48.996	TrendFilter_MA12_v3 (US500,D1)	2021.03.03 01:00:00   Signal US500: Monatsschluss 3811.50 >= MA12 3326.03 -> LONG | Position: keine
+CS	0	23:14:48.996	TrendFilter_MA12_v3 (US500,D1)	2021.03.03 01:00:00   Nicht genug freie Margin (968.05 nötig) – Kauf übersprungen
+CS	0	23:14:48.997	TrendFilter_MA12_v3 (US500,D1)	2021.03.04 01:00:00   Signal US500: Monatsschluss 3811.50 >= MA12 3326.03 -> LONG | Position: keine
+CS	0	23:14:48.997	TrendFilter_MA12_v3 (US500,D1)	2021.03.04 01:00:00   Nicht genug freie Margin (954.85 nötig) – Kauf übersprungen
+CS	0	23:14:48.998	TrendFilter_MA12_v3 (US500,D1)	2021.03.05 01:00:00   Signal US500: Monatsschluss 3811.50 >= MA12 3326.03 -> LONG | Position: keine
+CS	0	23:14:48.998	TrendFilter_MA12_v3 (US500,D1)	2021.03.05 01:00:00   Nicht genug freie Margin (941.70 nötig) – Kauf übersprungen
+CS	0	23:14:49.000	TrendFilter_MA12_v3 (US500,D1)	2021.03.08 01:00:00   Signal US500: Monatsschluss 3811.50 >= MA12 3326.03 -> LONG | Position: keine
+CS	0	23:14:49.000	TrendFilter_MA12_v3 (US500,D1)	2021.03.08 01:00:00   Nicht genug freie Margin (964.98 nötig) – Kauf übersprungen
+CS	0	23:14:49.001	TrendFilter_MA12_v3 (US500,D1)	2021.03.09 01:00:00   Signal US500: Monatsschluss 3811.50 >= MA12 3326.03 -> LONG | Position: keine
+CS	0	23:14:49.002	TrendFilter_MA12_v3 (US500,D1)	2021.03.09 01:00:00   Nicht genug freie Margin (958.43 nötig) – Kauf übersprungen
+CS	0	23:14:49.003	TrendFilter_MA12_v3 (US500,D1)	2021.03.10 01:00:00   Signal US500: Monatsschluss 3811.50 >= MA12 3326.03 -> LONG | Position: keine
+CS	0	23:14:49.003	TrendFilter_MA12_v3 (US500,D1)	2021.03.10 01:00:00   Nicht genug freie Margin (969.48 nötig) – Kauf übersprungen
+CS	0	23:14:49.004	TrendFilter_MA12_v3 (US500,D1)	2021.03.11 01:00:00   Signal US500: Monatsschluss 3811.50 >= MA12 3326.03 -> LONG | Position: keine
+CS	0	23:14:49.004	TrendFilter_MA12_v3 (US500,D1)	2021.03.11 01:00:00   Nicht genug freie Margin (977.50 nötig) – Kauf übersprungen
+CS	0	23:14:49.005	TrendFilter_MA12_v3 (US500,D1)	2021.03.12 01:00:00   Signal US500: Monatsschluss 3811.50 >= MA12 3326.03 -> LONG | Position: keine
+CS	0	23:14:49.005	TrendFilter_MA12_v3 (US500,D1)	2021.03.12 01:00:00   Nicht genug freie Margin (984.78 nötig) – Kauf übersprungen
+--- Ende ---
+CS	0	23:14:49.006	Tester	163 Mb memory used including 0.94 Mb of history data, 64 Mb of tick data
+CS	0	23:14:49.006	Tester	log file "C:\Users\spide\AppData\Roaming\MetaQuotes\Tester\E2545764F63985F1684C30ACC04A8B31\Agent-127.0.0.1-3000\logs\20261129.log" written
+CS	0	23:14:49.007	Tester	test Experts\QuantLab\TrendFilter_MA12_v3.ex5 on US500,Daily thread finished
+CS	0	23:14:49.037	127.0.0.1	tester forced to close
+CS	0	23:14:49.037	127.0.0.1	prepare for shutdown
+CS	0	23:14:49.037	127.0.0.1	stop immediately
+CS	0	23:14:49.037	127.0.0.1	shutdown finished
+CS	0	23:14:49.269	Server	MetaTester 5 stopped

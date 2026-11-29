@@ -1,0 +1,25 @@
+# EA-Schutzpfade, Teil 3: MT5-Strategietester, nur Mechanik, echte Ablehnung (2026-11-29, Welle B)
+
+EA `deploy/mt5/TrendFilter_MA12_v3.mq5` v3.10, unveraendert. D1, Modell 1, Hebel 1:100, MetaQuotes-Demo, ini UTF-16 (`mk.py` = eigene Kopie der ini-Erzeugung, Format wie `deploy/mt5/make_ini.py`/Teil 2). Alle Dateien: `results/mt5_mechanik_2026-11-29b/`. Fenster alle 2021/2022 (vor Holdout). Berichtet werden nur Log-Zeilen und Anzahlen, keine Gewinne oder Drawdowns.
+Laeufe: 7 von 8, jeder unter 25 s. Hinweis: Beim ersten Start installierte MT5 ein Live-Update (Build 6316 auf 6361) und startete sich mit der ini neu; der Lauf `sitz_audhkd_v1` entstand danach (zu wenig Historie, siehe Pfad 5).
+
+Zugang zur echten Ablehnung: Die neue Probe `QL_ProbeSymbols2.mq5` (liest nur Symboleigenschaften, handelt nicht) fand Symbole, deren **Handelssitzung 2 Minuten nach der Kurssitzung beginnt** (AUDHKD, AUDHUF, AUDTHB: Kurs 00:00, Handel ab 00:02), AUDSEK mit **Fuellmodus 0** (kein FOK/IOC erlaubt) und ALUMINIUM (nur Schliessen). Der Tester setzt diese Beschraenkungen real um.
+
+| # | Pfad | Erwartung | Beleg | bestanden |
+|---|---|---|---|---|
+| 1 | Ablehnung, dann Wiederholung, genau ein Kauf (AUDHKD, Handelssitzung noch zu, `InpFixedLots=1`, 2021.10.01-12.15) | Erster Kauf abgelehnt, Wiederholung nach mindestens 300 s, danach genau ein Kauf, spaeter kein zweiter | `sitz_audhkd.log.txt`: `2021.11.01 00:01:30 Kauf fehlgeschlagen: 10018 market closed`; `00:07:00 Signal ... LONG`, `deal #2 buy 1 AUDHKD at 5.84455`, `LONG eröffnet: 1.00 Lots`. Abstand 330 s. Danach 11 Folgetage `Position: long`, kein weiteres `LONG eröffnet` (Zaehler: 1). Am Ende FLAT-Signale, das ist Strategie, nicht Thema. | ja |
+| 2 | Dauerhafte Ablehnung: Drosselung und Erschoepfung (AUDSEK, Fuellmodus 0, 2022.01.01-03.15) | Wiederholung nur im Abstand >= 300 s, Erschoepfungsmeldung, am naechsten Tag neuer Versuch, nie ein Kauf | `fill0_audsek.log.txt`: `Kauf fehlgeschlagen: 10030 invalid fill`; 51 Tage mit je 13 Fehlversuchen (Auswertung `gaps.py`: kleinster Abstand 300,0 s), 51 mal `Wiederholversuche für Tagesbalken ... aufgebraucht`, 0 `LONG eröffnet`. Beispiel 2022.01.03: 01:11:30, 01:16:40, ... 02:13:59, dann Erschoepfung. | ja, mit Abweichung (Pfad 3) |
+| 3 | Zaehlung "hoechstens 12 je Tag" | 12 Versuche | **13** Kaufversuche je Tag: 1 Erstversuch + 12 Wiederholungen. In `ScheduleRetry` (Z. 776-792) wird erst beim 13. Fehlschlag `> RETRY_MAX` erreicht. Gleiches in `sitz_audhkd_v1_zuwenigdaten.log.txt` (13 Zeilen 00:01 bis 01:01, dann Erschoepfung). Kein Fehler im Schutz, aber die Beschreibung ("hoechstens 12 Versuche") stimmt wörtlich nur als "12 Wiederholungen". Nick entscheidet, ob Text oder Konstante angepasst wird (EA nicht geaendert). | Abweichung vom Wortlaut |
+| 4 | Margin-Pfad (Frage A): Konto 100 USD, US500, `InpFixedLots=50` | Kauf uebersprungen, keine Wiederholung, naechster Tag neuer Versuch | `margin_us500.log.txt`: 50 Signaltage, 50 mal `Nicht genug freie Margin (940.23 nötig) – Kauf übersprungen` (je Tag genau eine), 0 `Kauf fehlgeschlagen`, 0 `LONG eröffnet`. | ja (Frage A bestaetigt: kein Retry, taeglich neu) |
+| 4b | Vorversuch Margin mit 5 Lots | Ablehnung | `margin_us500_5lots_gefuellt.log.txt`: 5 Lots @ 3760.90 wurden gefuellt (Margin unter 100 USD, Tester-Margin fuer US500 offenbar ~1,9 % des Wertes); erst 50 Lots (940 USD) loest den Pfad aus. Der Tester beendete danach per Stop-out (Verkauf am Folgetag, Tester-Mechanik). | Vorversuch, kein Pfad |
+| 5 | Zu wenig Monatsdaten (nebenbei) | Gleiche Drosselung | `sitz_audhkd_v1_zuwenigdaten.log.txt`: `Zu wenig Monatsdaten ... 5 von 12`, 13 Versuche im Abstand 5 min (00:01 bis 01:01), dann `aufgebraucht`, naechster Tag neu. Tester-Zeitstempel zeigen 5:00 bis 5:50 min Abstand (naechster Tick nach Ablauf). | ja |
+| 6 | ALUMINIUM `SYMBOL_TRADE_MODE=3` (nur Schliessen), Fenster 2022 | `Kauf fehlgeschlagen: 10044` | Tester startete wieder nicht (`some error after pass finished`, `closeonly_alu.FEHLSTART_terminal_journal.txt`; ini `closeonly_alu.ini`). Pfad nicht geprueft, ersetzt durch 1 und 2. | nein, nicht geprueft |
+
+Nicht beweisbar im Tester: Schliessen schlaegt fehl (Signal FLAT), nur im Demo-Betrieb (Prueplan Schritt 3, Zeile 3).
+
+Wichtigste Befunde
+- Echte Ablehnung (10018 Markt zu, 10030 ungueltiger Fuellmodus) erzwungen; Wiederholung gedrosselt (>= 300 s), nach Wegfall der Beschraenkung genau ein Kauf, danach keine Doppelorder.
+- Margin- und Lot-0-Pfad: keine Wiederholung, einmal je Tag (Frage A im Tester bestaetigt).
+- Off-by-one der Zaehlung: 13 Versuche je Tag statt 12 (siehe Pfad 3).
+
+Dateien: `QL_ProbeSymbols2.mq5`, `compile_probe2.log`, `probe2.log.txt`, `mk.py`, `ex.py` (Log kuerzen), `gaps.py` (Abstaende), je Lauf `*.log.txt` und `*.ini` (ausser `sitz_audhkd_v1_zuwenigdaten`, dessen ini fehlt) (alle unter 200 KB). MT5 ist nach dem letzten Lauf geschlossen (ShutdownTerminal=1) und muss von Nick wieder gestartet werden. Hilfs-EA liegt zusaetzlich in `Experts\QuantLab` des MT5-Ordners.

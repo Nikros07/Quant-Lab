@@ -2,6 +2,11 @@
 
 Chronologisch, neueste oben. Jeder Eintrag: was gemacht, was gemessen, was daraus folgt (auch Negatives).
 
+## 2026-11-29 (abends) — Runde 3 Welle B: EA-Wiederholung nach Ablehnung im MT5-Tester
+- Nur Mechanik, Fenster 2021–2022 (vor dem Holdout), EA unverändert. Bericht `results/EA_MECHANIK_2026-11-29b.md`, Logs gekürzt in `results/mt5_mechanik_2026-11-29b/`. Unabhängige Auszählung bestätigt alle Zahlen.
+- Bestanden: Ablehnung mit späterem Erfolg (AUDHKD, 10018 market closed, 330 s später genau ein Kauf); dauerhafte Ablehnung (AUDSEK, 10030) mit Abstand ≥ 300 s und Erschöpfungsmeldung, nie ein Kauf; Margin zu klein (US500, 100 USD, 50 Lots): Kauf übersprungen, keine Wiederholung.
+- Abweichung vom Wortlaut: Es sind 13 Versuche je Tag (1 Erstversuch + 12 Wiederholungen), nicht 12. Der Schutz wirkt; ob Text oder Konstante angepasst wird, entscheidet Nick. Nicht prüfbar im Tester: Modus „nur Schließen“ (10044), Schließen schlägt fehl, Neustart. Diese bleiben im Demo-Prüfplan.
+
 ## 2026-11-29 — Runde 3 Welle A: Deflated Sharpe und PBO für den Korb, EA-Lot-Pfad, Indikator-Hinweise, Skill pine-check
 - Vorab festgelegt und committet vor jeder Rechnung: `results/PREREG_basket_dsr_pbo_2026-11-29.md` (Zählregel, zwei Varianzen, n-Sensitivität, Schwellen).
 - Versuchszahl: 144 = 113 Register + 20 Korb-Varianten aus Einzelskripten (`results/trials_backfill.csv`) + 11 nur gezählte (`results/trials_manual.csv`). Das Register selbst ist unverändert.
