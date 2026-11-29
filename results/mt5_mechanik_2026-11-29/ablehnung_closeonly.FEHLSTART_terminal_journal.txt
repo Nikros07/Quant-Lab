@@ -1,0 +1,34 @@
+OQ	0	17:28:15.590	Network	'5057780738': previous successful authorization performed from 92.209.15.92 on 2026.11.29 18:28:14
+GP	0	17:28:15.767	Network	'5057780738': terminal synchronized with MetaQuotes Ltd.: 2 positions, 0 orders, 13207 symbols, 0 spreads
+PN	0	17:28:15.767	Network	'5057780738': trading has been enabled, demo account - hedging mode
+PR	0	17:28:15.767	Network	'5057780738': balance management has been disabled - demo account
+OJ	0	17:28:16.752	AutoTesting	ALUMINIUM: 22% history downloaded
+CR	0	17:28:17.080	AutoTesting	ALUMINIUM: 30% history downloaded
+OJ	0	17:28:17.517	AutoTesting	ALUMINIUM: 42% history downloaded
+RR	0	17:28:17.953	AutoTesting	ALUMINIUM: 52% history downloaded
+RJ	0	17:28:18.389	AutoTesting	ALUMINIUM: 61% history downloaded
+IR	0	17:28:18.936	AutoTesting	ALUMINIUM: 71% history downloaded
+LJ	0	17:28:19.483	AutoTesting	ALUMINIUM: 81% history downloaded
+FS	0	17:28:19.920	AutoTesting	ALUMINIUM: 90% history downloaded
+CF	0	17:28:21.709	Tester	last test passed with result "some error after pass finished" in 0:00:00.000
+NH	0	17:28:23.758	Terminal	exit with code 0
+CJ	0	17:28:24.569	Network	'5057780738': disconnected from MetaQuotes-Demo
+EG	0	17:28:24.624	Terminal	stopped with 0
+QF	0	17:28:24.649	Terminal	shutdown with 0
+NP	0	17:28:41.967	Startup	successfully initialized from start config "C:\Users\spide\Desktop\Projekte\Quant-Lab\results\mt5_mechanik_2026-11-29\ablehnung_closeonly.ini"
+QF	0	17:28:42.029	Terminal	MetaTrader 5 x64 build 6316 started for MetaQuotes Ltd.
+LN	0	17:28:42.030	Terminal	Windows 11 build 26300, 8 x Intel Core Ultra 7 258V, AVX2, 12 / 31 Gb memory, 337 / 930 Gb disk, UAC, GMT+1
+OQ	0	17:28:42.030	Terminal	C:\Users\spide\AppData\Roaming\MetaQuotes\Terminal\E2545764F63985F1684C30ACC04A8B31
+DM	0	17:28:42.030	Terminal	launched with C:\Users\spide\Desktop\Projekte\Quant-Lab\results\mt5_mechanik_2026-11-29\ablehnung_closeonly.ini
+CL	0	17:28:42.032	MCP	started on 127.0.0.1:22346
+QI	0	17:28:44.774	Network	'5057780738': authorized on MetaQuotes-Demo through Access Point EU 3 (ping: 21.29 ms, build 6361)
+JG	0	17:28:44.774	Network	'5057780738': previous successful authorization performed from 92.209.15.92 on 2026.11.29 18:28:15
+IE	0	17:28:44.970	Network	'5057780738': terminal synchronized with MetaQuotes Ltd.: 2 positions, 0 orders, 13207 symbols, 0 spreads
+FH	0	17:28:44.970	Network	'5057780738': trading has been enabled, demo account - hedging mode
+RL	0	17:28:44.970	Network	'5057780738': balance management has been disabled - demo account
+FO	0	17:28:45.332	Tester	automatic testing started
+CK	0	17:28:46.656	Tester	last test passed with result "some error after pass finished" in 0:00:00.000
+FO	0	17:28:49.091	Terminal	exit with code 0
+NF	0	17:28:49.099	Network	'5057780738': disconnected from MetaQuotes-Demo
+OR	0	17:28:49.157	Terminal	stopped with 0
+LI	0	17:28:49.278	Terminal	shutdown with 0

@@ -1,0 +1,21 @@
+recorded_at,hypothesis,strategy,variant,sharpe,n_obs,source
+2026-11-29T00:00:00Z,H10,basket_ma12,iv_filter,0.036058582807736925,7985,backfill results/H10_basket_returns.csv iv_filter
+2026-11-29T00:00:00Z,H11,basket_ma12,base1x,0.03948347837519302,8046,backfill results/H11_basket_returns.csv base1x
+2026-11-29T00:00:00Z,H11,basket_ma12,vt15_cap15,0.03367159157575011,8046,backfill results/H11_basket_returns.csv vt15_cap15
+2026-11-29T00:00:00Z,H11,basket_ma12,vt15_cap10,0.03564968914604599,8046,backfill results/H11_basket_returns.csv vt15_cap10
+2026-11-29T00:00:00Z,H11,basket_ma12,trail,0.027724876647785647,8046,backfill results/H11_basket_returns.csv trail
+2026-11-29T00:00:00Z,H11,basket_ma12,trail_rr,0.02611132556376139,8046,backfill results/H11_basket_returns.csv trail_rr
+2026-11-29T00:00:00Z,H11,basket_ma12,stress,0.03225184893420114,8046,backfill results/H11_basket_returns.csv stress
+2026-11-29T00:00:00Z,H12,basket_ma12,vt20_cap10,0.03601652783797298,8046,backfill results/H12_basket_returns.csv vt20_cap10
+2026-11-29T00:00:00Z,H12,basket_ma12,vt25_cap10,0.03701495263163155,8046,backfill results/H12_basket_returns.csv vt25_cap10
+2026-11-29T00:00:00Z,H12,basket_ma12,ens3,0.04075459808869795,8046,backfill results/H12_basket_returns.csv ens3
+2026-11-29T00:00:00Z,H12,basket_ma12,ens3_vt20,0.03657707108501973,8046,backfill results/H12_basket_returns.csv ens3_vt20
+2026-11-29T00:00:00Z,H13,basket_ma12,chand,0.03472539856264856,8046,backfill results/H13_basket_returns.csv chand
+2026-11-29T00:00:00Z,H13,basket_ma12,chand_ratchet,0.029967220615612685,8046,backfill results/H13_basket_returns.csv chand_ratchet
+2026-11-29T00:00:00Z,H13,basket_ma12,steps,0.033547271782624524,8046,backfill results/H13_basket_returns.csv steps
+2026-11-29T00:00:00Z,H16,basket_ma12,phi00-phi20 (Gruppe Median),0.03860933966645862,8043,backfill results/H16_basket_returns.csv phi00..tranche21
+2026-11-29T00:00:00Z,H19,basket_ma12,sr_stop,0.038093836576797754,8046,backfill results/H19_basket_returns.csv sr_stop
+2026-11-29T00:00:00Z,H19,basket_ma12,sr_trail,0.027768566984855483,8046,backfill results/H19_basket_returns.csv sr_trail
+2026-11-29T00:00:00Z,H20,basket_ma12,tranche4,0.038280233216796536,8043,backfill results/H20_basket_returns.csv tranche4
+2026-11-29T00:00:00Z,H21,basket_ma12,fvg_stop,0.03813073100263837,8046,backfill results/H21_basket_returns.csv fvg_stop
+2026-11-29T00:00:00Z,H21,basket_ma12,fvg_trail,0.015791783920813523,8046,backfill results/H21_basket_returns.csv fvg_trail

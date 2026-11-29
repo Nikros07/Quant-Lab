@@ -1,0 +1,158 @@
+### C:/Users/spide/AppData/Roaming/MetaQuotes/Tester/E2545764F63985F1684C30ACC04A8B31\Agent-127.0.0.1-3000\logs\20261129.log
+CS	0	17:26:24.338	Startup	MetaTester 5 build 6316, 10 Nov 2026
+CS	0	17:26:24.343	Startup	Windows 11 build 26300, 8 x Intel Core Ultra 7 258V, AVX2, 12 / 31 Gb memory, 337 / 930 Gb disk, UAC, GMT+1
+CS	0	17:26:24.350	Server	MetaTester 5 started on 127.0.0.1:3000
+CS	0	17:26:24.352	Startup	cloud network mode is off
+CS	0	17:26:24.352	Startup	initialization finished
+CS	0	17:26:24.707	127.0.0.1	login (build 6316)
+CS	0	17:26:24.727	Network	9148 bytes of account info loaded
+CS	0	17:26:24.727	Network	1478 bytes of tester parameters loaded
+CS	0	17:26:24.727	Network	10948 bytes of input parameters loaded
+CS	0	17:26:24.752	Network	51480 bytes of symbols list loaded (13207 symbols)
+CS	0	17:26:24.753	Tester	expert file added: Experts\QuantLab\TrendFilter_MA12_v3.ex5. 55196 bytes loaded
+CS	0	17:26:24.756	Tester	12560 Mb available, 156 blocks set for ticks generating
+CS	0	17:26:24.756	Tester	initial deposit 100000.00 USD, leverage 1:100
+CS	0	17:26:24.757	Tester	successfully initialized
+CS	0	17:26:24.757	Network	118 Kb of total initialization data received
+CS	0	17:26:24.757	Tester	Intel Core Ultra 7 258V, 32304 MB
+CS	0	17:26:24.771	Symbols	US500: symbol to be synchronized
+CS	0	17:26:24.772	Symbols	US500: symbol synchronized, 3760 bytes of symbol info received
+CS	0	17:26:24.790	History	US500: load 25 bytes of history data to synchronize in 0:00:00.009
+CS	0	17:26:24.790	History	US500: history synchronized from 2012.08.06 to 2026.10.30
+CS	0	17:26:24.827	History	US500,Daily: history cache allocated for 344 bars and contains 259 bars from 2020.01.02 00:00 to 2020.12.31 00:00
+CS	0	17:26:24.827	History	US500,Daily: history begins from 2020.01.02 00:00
+CS	0	17:26:24.833	Tester	US500,Daily (MetaQuotes-Demo): 1 minutes OHLC ticks generating
+CS	0	17:26:24.833	Tester	US500,Daily: testing of Experts\QuantLab\TrendFilter_MA12_v3.ex5 from 2021.01.01 00:00 to 2021.04.30 00:00 started with inputs:
+CS	0	17:26:24.833	Tester	  InpSymbol=
+CS	0	17:26:24.833	Tester	  InpMaMonths=12
+CS	0	17:26:24.833	Tester	  InpExposure=1.0
+CS	0	17:26:24.833	Tester	  InpFixedLots=0.001
+CS	0	17:26:24.833	Tester	  InpMagic=20261013
+CS	0	17:26:24.833	Tester	  InpSlippage=30
+CS	0	17:26:24.833	Tester	  InpTradingOn=true
+CS	0	17:26:24.833	Tester	  InpLogCsv=true
+CS	0	17:26:24.833	Tester	  InpUseVol=false
+CS	0	17:26:24.833	Tester	  InpTargetVol=15.0
+CS	0	17:26:24.833	Tester	  InpMaxLev=1.0
+CS	0	17:26:24.833	Tester	  InpUseTrail=false
+CS	0	17:26:24.833	Tester	  InpTrailMode=1
+CS	0	17:26:24.833	Tester	  InpTrailMult=2.0
+CS	0	17:26:24.833	Tester	  InpUseRR=false
+CS	0	17:26:24.833	Tester	  InpRR=3.0
+CS	0	17:26:24.833	Tester	  InpStopMode=0
+CS	0	17:26:24.833	Tester	  InpPivotK=10
+CS	0	17:26:24.833	Tester	  InpZoneBuf=0.5
+CS	0	17:26:24.833	Tester	  InpZoneLookback=120
+CS	0	17:26:24.833	Tester	  InpDrawZones=false
+CS	0	17:26:24.858	TrendFilter_MA12_v3 (US500,D1)	2021.01.01 00:00:00   Symboldaten US500: DIGITS=2 CONTRACT_SIZE=1.00 SWAP_MODE=2 SWAP_LONG=-0.3100 SWAP_SHORT=-0.2600 VOLUME_MIN=0.1000 VOLUME_STEP=0.1000
+CS	0	17:26:24.858	TrendFilter_MA12_v3 (US500,D1)	2021.01.01 00:00:00   Hinweis: Long-Swap/Finanzierung beachten – bei Index-CFDs können die Haltekosten den Vorteil der Strategie auffressen.
+CS	0	17:26:24.858	TrendFilter_MA12_v3 (US500,D1)	2021.01.01 00:00:00   TrendFilter_MA12 v3.10 gestartet: US500, MA=12 Monate, Exposure=1.00, Handel=AN | Vol=aus Trail=aus RR=aus Stop=0 PivotK=10 Buf=0.50 LB=120
+CS	0	17:26:24.974	History	US500,Monthly: history cache allocated for 17 bars and contains 12 bars from 2020.01.01 00:00 to 2020.12.01 00:00
+CS	0	17:26:24.974	History	US500,Monthly: 1 bar from 2021.01.01 00:00 added
+CS	0	17:26:24.974	History	US500,Monthly: history begins from 2020.01.01 00:00
+CS	0	17:26:24.975	TrendFilter_MA12_v3 (US500,D1)	2021.01.04 01:00:00   Signal US500: Monatsschluss 3731.60 >= MA12 3217.88 -> LONG | Position: keine
+CS	0	17:26:24.975	Trade	2021.01.04 01:00:00   market buy 0.1 US500 (3760.30 / 3760.90 / 3760.30)
+CS	0	17:26:24.975	Trades	2021.01.04 01:00:00   deal #2 buy 0.1 US500 at 3760.90 done (based on order #2)
+CS	0	17:26:24.975	Trade	2021.01.04 01:00:00   deal performed [#2 buy 0.1 US500 at 3760.90]
+CS	0	17:26:24.975	Trade	2021.01.04 01:00:00   order performed buy 0.1 at 3760.90 [#2 buy 0.1 US500 at 3760.90]
+CS	0	17:26:24.975	TrendFilter_MA12_v3 (US500,D1)	2021.01.04 01:00:00   CTrade::OrderSend: market buy 0.10 US500 [done at 3760.90]
+CS	0	17:26:24.975	TrendFilter_MA12_v3 (US500,D1)	2021.01.04 01:00:00   LONG eröffnet: 0.10 Lots @ 3760.90 (Gewicht 1.00, Vol 13.5 %)
+CS	0	17:26:24.979	TrendFilter_MA12_v3 (US500,D1)	2021.01.05 01:00:00   Signal US500: Monatsschluss 3731.60 >= MA12 3217.88 -> LONG | Position: long
+CS	0	17:26:24.990	TrendFilter_MA12_v3 (US500,D1)	2021.01.06 01:00:00   Signal US500: Monatsschluss 3731.60 >= MA12 3217.88 -> LONG | Position: long
+CS	0	17:26:24.993	TrendFilter_MA12_v3 (US500,D1)	2021.01.07 01:00:00   Signal US500: Monatsschluss 3731.60 >= MA12 3217.88 -> LONG | Position: long
+CS	0	17:26:24.998	TrendFilter_MA12_v3 (US500,D1)	2021.01.08 01:00:00   Signal US500: Monatsschluss 3731.60 >= MA12 3217.88 -> LONG | Position: long
+CS	0	17:26:25.003	TrendFilter_MA12_v3 (US500,D1)	2021.01.11 01:00:00   Signal US500: Monatsschluss 3731.60 >= MA12 3217.88 -> LONG | Position: long
+CS	0	17:26:25.006	TrendFilter_MA12_v3 (US500,D1)	2021.01.12 01:00:00   Signal US500: Monatsschluss 3731.60 >= MA12 3217.88 -> LONG | Position: long
+CS	0	17:26:25.008	TrendFilter_MA12_v3 (US500,D1)	2021.01.13 01:00:00   Signal US500: Monatsschluss 3731.60 >= MA12 3217.88 -> LONG | Position: long
+CS	0	17:26:25.010	TrendFilter_MA12_v3 (US500,D1)	2021.01.14 01:00:00   Signal US500: Monatsschluss 3731.60 >= MA12 3217.88 -> LONG | Position: long
+CS	0	17:26:25.014	TrendFilter_MA12_v3 (US500,D1)	2021.01.15 01:00:00   Signal US500: Monatsschluss 3731.60 >= MA12 3217.88 -> LONG | Position: long
+CS	0	17:26:25.016	TrendFilter_MA12_v3 (US500,D1)	2021.01.18 01:00:00   Signal US500: Monatsschluss 3731.60 >= MA12 3217.88 -> LONG | Position: long
+CS	0	17:26:25.017	TrendFilter_MA12_v3 (US500,D1)	2021.01.19 01:00:00   Signal US500: Monatsschluss 3731.60 >= MA12 3217.88 -> LONG | Position: long
+CS	0	17:26:25.021	TrendFilter_MA12_v3 (US500,D1)	2021.01.20 01:00:00   Signal US500: Monatsschluss 3731.60 >= MA12 3217.88 -> LONG | Position: long
+CS	0	17:26:25.024	TrendFilter_MA12_v3 (US500,D1)	2021.01.21 01:00:00   Signal US500: Monatsschluss 3731.60 >= MA12 3217.88 -> LONG | Position: long
+CS	0	17:26:25.026	TrendFilter_MA12_v3 (US500,D1)	2021.01.22 01:00:00   Signal US500: Monatsschluss 3731.60 >= MA12 3217.88 -> LONG | Position: long
+CS	0	17:26:25.031	TrendFilter_MA12_v3 (US500,D1)	2021.01.25 01:00:00   Signal US500: Monatsschluss 3731.60 >= MA12 3217.88 -> LONG | Position: long
+CS	0	17:26:25.034	TrendFilter_MA12_v3 (US500,D1)	2021.01.26 01:00:00   Signal US500: Monatsschluss 3731.60 >= MA12 3217.88 -> LONG | Position: long
+CS	0	17:26:25.035	TrendFilter_MA12_v3 (US500,D1)	2021.01.27 01:00:00   Signal US500: Monatsschluss 3731.60 >= MA12 3217.88 -> LONG | Position: long
+CS	0	17:26:25.038	TrendFilter_MA12_v3 (US500,D1)	2021.01.28 01:00:00   Signal US500: Monatsschluss 3731.60 >= MA12 3217.88 -> LONG | Position: long
+CS	0	17:26:25.041	TrendFilter_MA12_v3 (US500,D1)	2021.01.29 01:00:00   Signal US500: Monatsschluss 3731.60 >= MA12 3217.88 -> LONG | Position: long
+CS	0	17:26:25.042	TrendFilter_MA12_v3 (US500,D1)	2021.02.01 01:00:00   Signal US500: Monatsschluss 3703.60 >= MA12 3257.51 -> LONG | Position: long
+CS	0	17:26:25.046	TrendFilter_MA12_v3 (US500,D1)	2021.02.02 01:00:00   Signal US500: Monatsschluss 3703.60 >= MA12 3257.51 -> LONG | Position: long
+CS	0	17:26:25.048	TrendFilter_MA12_v3 (US500,D1)	2021.02.03 01:00:00   Signal US500: Monatsschluss 3703.60 >= MA12 3257.51 -> LONG | Position: long
+CS	0	17:26:25.051	TrendFilter_MA12_v3 (US500,D1)	2021.02.04 01:00:00   Signal US500: Monatsschluss 3703.60 >= MA12 3257.51 -> LONG | Position: long
+CS	0	17:26:25.052	TrendFilter_MA12_v3 (US500,D1)	2021.02.05 01:00:00   Signal US500: Monatsschluss 3703.60 >= MA12 3257.51 -> LONG | Position: long
+CS	0	17:26:25.053	TrendFilter_MA12_v3 (US500,D1)	2021.02.08 01:00:00   Signal US500: Monatsschluss 3703.60 >= MA12 3257.51 -> LONG | Position: long
+CS	0	17:26:25.056	TrendFilter_MA12_v3 (US500,D1)	2021.02.09 01:00:00   Signal US500: Monatsschluss 3703.60 >= MA12 3257.51 -> LONG | Position: long
+CS	0	17:26:25.058	TrendFilter_MA12_v3 (US500,D1)	2021.02.10 01:00:00   Signal US500: Monatsschluss 3703.60 >= MA12 3257.51 -> LONG | Position: long
+CS	0	17:26:25.059	TrendFilter_MA12_v3 (US500,D1)	2021.02.11 01:00:00   Signal US500: Monatsschluss 3703.60 >= MA12 3257.51 -> LONG | Position: long
+CS	0	17:26:25.063	TrendFilter_MA12_v3 (US500,D1)	2021.02.12 01:00:00   Signal US500: Monatsschluss 3703.60 >= MA12 3257.51 -> LONG | Position: long
+CS	0	17:26:25.065	TrendFilter_MA12_v3 (US500,D1)	2021.02.15 01:00:00   Signal US500: Monatsschluss 3703.60 >= MA12 3257.51 -> LONG | Position: long
+CS	0	17:26:25.066	TrendFilter_MA12_v3 (US500,D1)	2021.02.16 01:00:00   Signal US500: Monatsschluss 3703.60 >= MA12 3257.51 -> LONG | Position: long
+CS	0	17:26:25.070	TrendFilter_MA12_v3 (US500,D1)	2021.02.17 01:00:00   Signal US500: Monatsschluss 3703.60 >= MA12 3257.51 -> LONG | Position: long
+CS	0	17:26:25.072	TrendFilter_MA12_v3 (US500,D1)	2021.02.18 01:00:00   Signal US500: Monatsschluss 3703.60 >= MA12 3257.51 -> LONG | Position: long
+CS	0	17:26:25.074	TrendFilter_MA12_v3 (US500,D1)	2021.02.19 01:00:00   Signal US500: Monatsschluss 3703.60 >= MA12 3257.51 -> LONG | Position: long
+CS	0	17:26:25.076	TrendFilter_MA12_v3 (US500,D1)	2021.02.22 01:00:00   Signal US500: Monatsschluss 3703.60 >= MA12 3257.51 -> LONG | Position: long
+CS	0	17:26:25.078	TrendFilter_MA12_v3 (US500,D1)	2021.02.23 01:00:00   Signal US500: Monatsschluss 3703.60 >= MA12 3257.51 -> LONG | Position: long
+CS	0	17:26:25.081	TrendFilter_MA12_v3 (US500,D1)	2021.02.24 01:00:00   Signal US500: Monatsschluss 3703.60 >= MA12 3257.51 -> LONG | Position: long
+CS	0	17:26:25.083	TrendFilter_MA12_v3 (US500,D1)	2021.02.25 01:00:00   Signal US500: Monatsschluss 3703.60 >= MA12 3257.51 -> LONG | Position: long
+CS	0	17:26:25.086	TrendFilter_MA12_v3 (US500,D1)	2021.02.26 01:00:00   Signal US500: Monatsschluss 3703.60 >= MA12 3257.51 -> LONG | Position: long
+CS	0	17:26:25.087	TrendFilter_MA12_v3 (US500,D1)	2021.03.01 01:00:00   Signal US500: Monatsschluss 3811.50 >= MA12 3326.03 -> LONG | Position: long
+CS	0	17:26:25.091	TrendFilter_MA12_v3 (US500,D1)	2021.03.02 01:00:00   Signal US500: Monatsschluss 3811.50 >= MA12 3326.03 -> LONG | Position: long
+CS	0	17:26:25.093	TrendFilter_MA12_v3 (US500,D1)	2021.03.03 01:00:00   Signal US500: Monatsschluss 3811.50 >= MA12 3326.03 -> LONG | Position: long
+CS	0	17:26:25.095	TrendFilter_MA12_v3 (US500,D1)	2021.03.04 01:00:00   Signal US500: Monatsschluss 3811.50 >= MA12 3326.03 -> LONG | Position: long
+CS	0	17:26:25.097	TrendFilter_MA12_v3 (US500,D1)	2021.03.05 01:00:00   Signal US500: Monatsschluss 3811.50 >= MA12 3326.03 -> LONG | Position: long
+CS	0	17:26:25.098	TrendFilter_MA12_v3 (US500,D1)	2021.03.08 01:00:00   Signal US500: Monatsschluss 3811.50 >= MA12 3326.03 -> LONG | Position: long
+CS	0	17:26:25.100	TrendFilter_MA12_v3 (US500,D1)	2021.03.09 01:00:00   Signal US500: Monatsschluss 3811.50 >= MA12 3326.03 -> LONG | Position: long
+CS	0	17:26:25.102	TrendFilter_MA12_v3 (US500,D1)	2021.03.10 01:00:00   Signal US500: Monatsschluss 3811.50 >= MA12 3326.03 -> LONG | Position: long
+CS	0	17:26:25.107	TrendFilter_MA12_v3 (US500,D1)	2021.03.11 01:00:00   Signal US500: Monatsschluss 3811.50 >= MA12 3326.03 -> LONG | Position: long
+CS	0	17:26:25.109	TrendFilter_MA12_v3 (US500,D1)	2021.03.12 01:00:00   Signal US500: Monatsschluss 3811.50 >= MA12 3326.03 -> LONG | Position: long
+CS	0	17:26:25.112	TrendFilter_MA12_v3 (US500,D1)	2021.03.15 01:00:00   Signal US500: Monatsschluss 3811.50 >= MA12 3326.03 -> LONG | Position: long
+CS	0	17:26:25.114	TrendFilter_MA12_v3 (US500,D1)	2021.03.16 01:00:00   Signal US500: Monatsschluss 3811.50 >= MA12 3326.03 -> LONG | Position: long
+CS	0	17:26:25.115	TrendFilter_MA12_v3 (US500,D1)	2021.03.17 01:01:00   Signal US500: Monatsschluss 3811.50 >= MA12 3326.03 -> LONG | Position: long
+CS	0	17:26:25.117	TrendFilter_MA12_v3 (US500,D1)	2021.03.18 01:00:00   Signal US500: Monatsschluss 3811.50 >= MA12 3326.03 -> LONG | Position: long
+CS	0	17:26:25.120	TrendFilter_MA12_v3 (US500,D1)	2021.03.19 01:00:00   Signal US500: Monatsschluss 3811.50 >= MA12 3326.03 -> LONG | Position: long
+CS	0	17:26:25.121	TrendFilter_MA12_v3 (US500,D1)	2021.03.22 01:00:00   Signal US500: Monatsschluss 3811.50 >= MA12 3326.03 -> LONG | Position: long
+CS	0	17:26:25.124	TrendFilter_MA12_v3 (US500,D1)	2021.03.23 01:00:00   Signal US500: Monatsschluss 3811.50 >= MA12 3326.03 -> LONG | Position: long
+CS	0	17:26:25.126	TrendFilter_MA12_v3 (US500,D1)	2021.03.24 01:00:00   Signal US500: Monatsschluss 3811.50 >= MA12 3326.03 -> LONG | Position: long
+CS	0	17:26:25.128	TrendFilter_MA12_v3 (US500,D1)	2021.03.25 01:00:00   Signal US500: Monatsschluss 3811.50 >= MA12 3326.03 -> LONG | Position: long
+CS	0	17:26:25.131	TrendFilter_MA12_v3 (US500,D1)	2021.03.26 01:00:00   Signal US500: Monatsschluss 3811.50 >= MA12 3326.03 -> LONG | Position: long
+CS	0	17:26:25.133	TrendFilter_MA12_v3 (US500,D1)	2021.03.29 01:00:00   Signal US500: Monatsschluss 3811.50 >= MA12 3326.03 -> LONG | Position: long
+CS	0	17:26:25.135	TrendFilter_MA12_v3 (US500,D1)	2021.03.30 01:00:00   Signal US500: Monatsschluss 3811.50 >= MA12 3326.03 -> LONG | Position: long
+CS	0	17:26:25.137	TrendFilter_MA12_v3 (US500,D1)	2021.03.31 01:00:00   Signal US500: Monatsschluss 3811.50 >= MA12 3326.03 -> LONG | Position: long
+CS	0	17:26:25.138	TrendFilter_MA12_v3 (US500,D1)	2021.04.01 01:00:00   Signal US500: Monatsschluss 3975.90 >= MA12 3442.67 -> LONG | Position: long
+CS	0	17:26:25.143	TrendFilter_MA12_v3 (US500,D1)	2021.04.02 01:00:00   Signal US500: Monatsschluss 3975.90 >= MA12 3442.67 -> LONG | Position: long
+CS	0	17:26:25.144	TrendFilter_MA12_v3 (US500,D1)	2021.04.05 01:00:00   Signal US500: Monatsschluss 3975.90 >= MA12 3442.67 -> LONG | Position: long
+CS	0	17:26:25.148	TrendFilter_MA12_v3 (US500,D1)	2021.04.06 01:00:00   Signal US500: Monatsschluss 3975.90 >= MA12 3442.67 -> LONG | Position: long
+CS	0	17:26:25.150	TrendFilter_MA12_v3 (US500,D1)	2021.04.07 01:00:00   Signal US500: Monatsschluss 3975.90 >= MA12 3442.67 -> LONG | Position: long
+CS	0	17:26:25.151	TrendFilter_MA12_v3 (US500,D1)	2021.04.08 01:00:00   Signal US500: Monatsschluss 3975.90 >= MA12 3442.67 -> LONG | Position: long
+CS	0	17:26:25.153	TrendFilter_MA12_v3 (US500,D1)	2021.04.09 01:00:30   Signal US500: Monatsschluss 3975.90 >= MA12 3442.67 -> LONG | Position: long
+CS	0	17:26:25.154	TrendFilter_MA12_v3 (US500,D1)	2021.04.12 01:00:00   Signal US500: Monatsschluss 3975.90 >= MA12 3442.67 -> LONG | Position: long
+CS	0	17:26:25.157	TrendFilter_MA12_v3 (US500,D1)	2021.04.13 01:00:00   Signal US500: Monatsschluss 3975.90 >= MA12 3442.67 -> LONG | Position: long
+CS	0	17:26:25.158	TrendFilter_MA12_v3 (US500,D1)	2021.04.14 01:00:00   Signal US500: Monatsschluss 3975.90 >= MA12 3442.67 -> LONG | Position: long
+CS	0	17:26:25.161	TrendFilter_MA12_v3 (US500,D1)	2021.04.15 01:00:00   Signal US500: Monatsschluss 3975.90 >= MA12 3442.67 -> LONG | Position: long
+CS	0	17:26:25.163	TrendFilter_MA12_v3 (US500,D1)	2021.04.16 01:00:00   Signal US500: Monatsschluss 3975.90 >= MA12 3442.67 -> LONG | Position: long
+CS	0	17:26:25.166	TrendFilter_MA12_v3 (US500,D1)	2021.04.19 01:00:00   Signal US500: Monatsschluss 3975.90 >= MA12 3442.67 -> LONG | Position: long
+CS	0	17:26:25.167	TrendFilter_MA12_v3 (US500,D1)	2021.04.20 01:00:00   Signal US500: Monatsschluss 3975.90 >= MA12 3442.67 -> LONG | Position: long
+CS	0	17:26:25.170	TrendFilter_MA12_v3 (US500,D1)	2021.04.21 01:00:00   Signal US500: Monatsschluss 3975.90 >= MA12 3442.67 -> LONG | Position: long
+CS	0	17:26:25.172	TrendFilter_MA12_v3 (US500,D1)	2021.04.22 01:00:00   Signal US500: Monatsschluss 3975.90 >= MA12 3442.67 -> LONG | Position: long
+CS	0	17:26:25.174	TrendFilter_MA12_v3 (US500,D1)	2021.04.23 01:00:00   Signal US500: Monatsschluss 3975.90 >= MA12 3442.67 -> LONG | Position: long
+CS	0	17:26:25.176	TrendFilter_MA12_v3 (US500,D1)	2021.04.26 01:00:00   Signal US500: Monatsschluss 3975.90 >= MA12 3442.67 -> LONG | Position: long
+CS	0	17:26:25.180	TrendFilter_MA12_v3 (US500,D1)	2021.04.27 01:00:00   Signal US500: Monatsschluss 3975.90 >= MA12 3442.67 -> LONG | Position: long
+CS	0	17:26:25.182	TrendFilter_MA12_v3 (US500,D1)	2021.04.28 01:00:00   Signal US500: Monatsschluss 3975.90 >= MA12 3442.67 -> LONG | Position: long
+CS	0	17:26:25.183	TrendFilter_MA12_v3 (US500,D1)	2021.04.29 01:00:00   Signal US500: Monatsschluss 3975.90 >= MA12 3442.67 -> LONG | Position: long
+CS	0	17:26:25.185	Trade	2021.04.29 23:59:59   position closed due end of test at 4207.90 [#2 buy 0.1 US500 3760.90]
+CS	0	17:26:25.185	Trades	2021.04.29 23:59:59   deal #3 sell 0.1 US500 at 4207.90 done (based on order #3)
+CS	0	17:26:25.185	Trade	2021.04.29 23:59:59   deal performed [#3 sell 0.1 US500 at 4207.90]
+CS	0	17:26:25.185	Trade	2021.04.29 23:59:59   order performed sell 0.1 at 4207.90 [#3 sell 0.1 US500 at 4207.90]
+CS	0	17:26:25.185	Tester	final balance 100041.25 USD
+CS	0	17:26:25.185	Tester	OnTester result 1.675467099919082
+CS	0	17:26:25.186	Tester	US500,Daily: 440698 ticks, 84 bars generated. Environment synchronized in 0:00:00.060. Test passed in 0:00:00.419 (including ticks preprocessing 0:00:00.031).
+CS	0	17:26:25.187	Tester	US500,Daily: total time from login to stop testing 0:00:00.479 (including 0:00:00.060 for history data synchronization)
+CS	0	17:26:25.187	Tester	95 Mb memory used including 0.94 Mb of history data, 64 Mb of tick data
+CS	0	17:26:25.187	Tester	log file "C:\Users\spide\AppData\Roaming\MetaQuotes\Tester\E2545764F63985F1684C30ACC04A8B31\Agent-127.0.0.1-3000\logs\20261129.log" written
+CS	0	17:26:25.187	Tester	test Experts\QuantLab\TrendFilter_MA12_v3.ex5 on US500,Daily thread finished
+CS	0	17:26:25.367	127.0.0.1	tester forced to close
+CS	0	17:26:25.368	127.0.0.1	prepare for shutdown
+CS	0	17:26:25.368	127.0.0.1	stop immediately
+CS	0	17:26:25.368	127.0.0.1	shutdown finished
+CS	0	17:26:25.582	Server	MetaTester 5 stopped

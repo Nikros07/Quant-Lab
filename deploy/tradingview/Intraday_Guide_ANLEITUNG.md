@@ -183,8 +183,20 @@ Die Zeile „Warnung“ nennt, je nach Lage:
 - **Lite zusätzlich:** Silber-Hinweis, Metall-Hinweis „Geldwert 100 je Lot angenommen, beim Broker pruefen“, „Groesse ueber 50 - Geldwert pruefen“, „Spread 0 eingetragen - Ergebnis zu gut“, „News-Pause: Minuten 60-99 ungueltig - Fenster ignoriert“, „Heute realisiert eintragen“.
 - **Full zusätzlich:** „Konto passt nicht zum Profil“, „Groesse unplausibel gross“, „Tages-Eingaben ohne Datum“, „Tagesstopp nicht unter Prop-Limit“, „Tagesstopp ueber 40 % des Puffers“, „Konsistenz-Regel verletzt“. Der Silber-Hinweis steht in Full im Grund, der Gold-Hinweis („Geldwert 100 je Lot angenommen …“) in der Diagnose-Zeile.
 
+## Kleine Hinweise zu Eigenheiten
+Das sind Verhalten, keine Fehler. Am Code ändert sich dadurch nichts.
+- **Alte Historie (R2-4, R1-7):** Die 5-min-Daten, aus denen Session, OR, VWAP und Signale entstehen, reichen auf vielen Konten nur Wochen bis wenige Monate zurück. Auf 1-h-Charts sind ältere Tage deshalb leer oder unvollständig, und die letzte, noch laufende Stunde ist nur eine halbe Kerze. Prüfe Statistik und ältere Tage nur auf 5 oder 15 min.
+- **1 h bei Session-Ende zur halben Stunde (R2-5):** London und DAX enden um 16:30 (bzw. 17:30). Die letzte 1-h-Kerze läuft über das Ende hinaus. Die Tabelle zeigt dann „ausserhalb deiner Session“, und ein offener Signal-Trade endet dort als „Zeit“. Harmlos. Für die letzte Stunde nimm den 15-min-Chart.
+- **Eigene Session über die Zeitumstellung (R1-9, R2-7):** Wählst du „Eigene Session“ über Mitternacht (z. B. 1800–1700) und läuft sie über den Tag der Zeitumstellung, kann der Session-Beginn an diesem einen Tag um eine Stunde falsch liegen. Die fertigen Sessions („Markt / Session“) sind davon nicht betroffen. An solchen Tagen die Linien nachprüfen.
+- **Alarme: nur ein Weg (R1-18):** Richte pro Indikator **entweder** „Beliebiger alert()-Aufruf“ **oder** die festen Bedingungen („Long-Signal“, „Short-Signal“ …) ein, nie beides. Sonst kommt jedes Signal doppelt. Der alert()-Weg trägt den vollen Text mit Stop und Größe.
+- **Lite am Handy (R5-7):** Lite hat keinen Kompakt-Modus. Es gibt nur den Schalter „Grosse Tabellenschrift (Handy)“. Wer die Tabelle knapp will, nimmt Full mit „Tabelle kompakt (Handy)“.
+- **Eigener Tagesstopp und Prop-Restbudget sind zwei getrennte Rechnungen (R4-8):** Der **eigene Tagesstopp** („Eigener Tagesstopp (%)“) zählt nur Verluste: Ein Gewinn am Tag vergrößert dieses Budget nicht, es soll dich nach einem guten Start nicht zum Nachlegen verleiten. Das **Prop-Restbudget** („Prop-Rest“ in der Zeile „Tagesbudget“, aus „Tageslimit der Prop-Firm (%)“ bzw. Profil) rechnet dagegen mit der echten Tages-Equity, Gewinne und Verluste. Das kleinere von beiden gilt als Tagesbudget.
+- **Konsistenz zählt Geschlossenes (R4-10):** „Heute hoechstens +X“ und der Konsistenz-Hinweis nutzen den **realisierten** Tagesgewinn. Ein offener Gewinn zählt erst, wenn du schließt. Wer kurz vor Schluss einen großen offenen Gewinn hat, rechnet ihn selbst dazu.
+- **Bezug des Tageslimits (R4-7):** Das Tageslimit wird immer vom **Startkapital** gerechnet (Eingabe „Kontogroesse laut Prop-Firm (Startkapital)“). Manche Firmen messen vom Kontostand oder von der Equity bei Tagesbeginn (bei FundedNext steigt das Limit nach einem Gewinntag). Dann weicht das Limit der Tabelle ab: Nimm den Wert aus dem Dashboard der Firma und stell „Eigener Tagesstopp (%)“ vorsichtig darunter. Eine Eingabe, die den Bezug des Tageslimits wählt, gibt es bisher nicht (die Eingabe „Bezug“ in Gruppe 9 gilt nur für die Konsistenz).
+- **Kosten in R bei Micro (R4-11):** Die Kosten-Angabe in R (Gebühr und Spread) wird mit dem Geldwert des **Mini-Kontrakts** gerechnet. Zeigt die Tabelle eine Micro-Größe (MNQ, MES …), sind die Kosten in R dort eher zu klein dargestellt. Die Größe selbst ist davon nicht betroffen. Rechne Gebühr je Micro-Kontrakt bei Bedarf selbst nach.
+
 ## Bekannte Grenzen
-- **Kein Backtest, kein belegter Vorteil.** Die Chart-Statistik ist In-Sample.
+- **Kein belegter Vorteil** (der MT5-Backtest zeigt keinen Vorteil nach Kosten). Die Chart-Statistik ist In-Sample.
 - Auf 1-h-Charts reicht die 5-min-Historie nur für die letzten Wochen bis Monate.
 - Frühschluss-Tage: Full über Liste und „Frueher Schluss heute“, Lite nur über „Frueher Schluss heute“ (nur der heutige Tag).
 - Pine kennt keinen Wirtschaftskalender: Alle News-Zeiten trägst du selbst ein.
@@ -200,4 +212,5 @@ Die Zeile „Warnung“ nennt, je nach Lage:
 - **Lite:** Micro-Hinweis beachtet jetzt Max. Lots und Max. Hebel.
 - **Compiler:** Stand 2026-11-28: beide Dateien im TradingView-Compiler 0 Fehler, 0 Warnungen.
 - **Anleitung:** Zeilen-/Gruppenzahlen mit dem Code abgeglichen, Abschnitte „Prop-Profile“ und „Lite und Full auf einem Chart“ neu, Farb-Aussage präzisiert.
+- **Runde 3:** Abschnitt „Kleine Hinweise zu Eigenheiten“ (R1-7, R1-9, R1-18, R2-4, R2-5, R2-7, R4-7, R4-8, R4-10, R4-11, R5-7) und neue `CHART-PRUEFLISTE_v52.md` für den Test am Chart.
 - Signal-Logik unverändert.

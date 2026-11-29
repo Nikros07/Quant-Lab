@@ -1,0 +1,16 @@
+art,lauf,varianz,n_versuche,var_sr,sr_daily,sr_annual,sr0_annual,psr_vs_zero,wert,n_tage,einordnung,n_splits,median_logit
+DSR,Haupt-n,a Register+Nachtrag,144,0.000136186,0.0394835,0.626781,0.492096,0.999769,0.774145,8046,nicht bestanden,,
+DSR,Haupt-n,b nur Korb,144,3.51192e-05,0.0394835,0.626781,0.249894,0.999769,0.982393,8046,bestanden,,
+DSR,n=137,a Register+Nachtrag,137,0.000136186,0.0394835,0.626781,0.488967,0.999769,0.779365,8046,nicht bestanden,,
+DSR,n=137,b nur Korb,137,3.51192e-05,0.0394835,0.626781,0.248305,0.999769,0.982775,8046,bestanden,,
+DSR,n=170,a Register+Nachtrag,170,0.000136186,0.0394835,0.626781,0.502401,0.999769,0.756467,8046,nicht bestanden,,
+DSR,n=170,b nur Korb,170,3.51192e-05,0.0394835,0.626781,0.255127,0.999769,0.981083,8046,bestanden,,
+DSR,n=190,a Register+Nachtrag,190,0.000136186,0.0394835,0.626781,0.509209,0.999769,0.744391,8046,nicht bestanden,,
+DSR,n=190,b nur Korb,190,3.51192e-05,0.0394835,0.626781,0.258584,0.999769,0.980173,8046,bestanden,,
+DSR,n=250,a Register+Nachtrag,250,0.000136186,0.0394835,0.626781,0.52569,0.999769,0.713914,8046,nicht bestanden,,
+DSR,n=250,b nur Korb,250,3.51192e-05,0.0394835,0.626781,0.266953,0.999769,0.977815,8046,bestanden,,
+DSR,H16 als 21 Versuche,a Register+Nachtrag,164,0.000136186,0.0394835,0.626781,0.500186,0.999769,0.76033,8046,nicht bestanden,,
+DSR,H16 als 21 Versuche,b nur Korb,164,3.51192e-05,0.0394835,0.626781,0.254002,0.999769,0.981372,8046,bestanden,,
+PBO,"PBO Lauf 1: 16 Scheiben, alle",,41,,,,,,0.387413,7985,maessig,12870,0.287682
+PBO,"PBO Lauf 2: 16 Scheiben, ohne phi*/tranche*",,18,,,,,,0.137918,7985,gering,12870,1.32176
+PBO,"PBO Lauf 3: 8 Scheiben, alle",,41,,,,,,0.414286,7985,maessig,70,0.143183

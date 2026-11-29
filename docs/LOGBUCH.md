@@ -2,6 +2,15 @@
 
 Chronologisch, neueste oben. Jeder Eintrag: was gemacht, was gemessen, was daraus folgt (auch Negatives).
 
+## 2026-11-29 — Runde 3 Welle A: Deflated Sharpe und PBO für den Korb, EA-Lot-Pfad, Indikator-Hinweise, Skill pine-check
+- Vorab festgelegt und committet vor jeder Rechnung: `results/PREREG_basket_dsr_pbo_2026-11-29.md` (Zählregel, zwei Varianzen, n-Sensitivität, Schwellen).
+- Versuchszahl: 144 = 113 Register + 20 Korb-Varianten aus Einzelskripten (`results/trials_backfill.csv`) + 11 nur gezählte (`results/trials_manual.csv`). Das Register selbst ist unverändert.
+- **Deflated Sharpe base1x (1991–2022, Sharpe 0,63):** mit der Varianz über alle Versuche 0,77 (nicht bestanden), mit der Varianz nur der Korb-Varianten 0,98 (bestanden). Das gilt für jedes n von 137 bis 250, die Einordnung hängt nur an der Varianz-Variante. **PBO (CSCV):** 0,39 (mäßig) mit allen 41 Spalten; ohne die 22 fast gleichen Entscheidungstag-Varianten 0,14 (gering); mit 8 Scheiben 0,41. Ehrliche Lesart: Der Renditevorteil ist weiter nicht sicher belegt. Welche Varianz für das Tor 6.8 gilt, entscheidet Nick.
+- Zwei unabhängige Nachrechnungen mit eigenem Code bestätigen alle Zahlen bis zur 6. Stelle. Holdout nicht berührt (letztes Datum 2022-12-30).
+- EA v3.10: Lot-Pfad als Python-Nachbau (`scripts/check_ea_lot_path.py`, 19 Tests). MT5-Tester (nur Mechanik, 2021): Lot-Minimum bestanden (kein Kauf, keine doppelte Order); Ablehnung mit Wiederholung im Tester nicht auslösbar. Demo-Prüfplan mit 6 Entscheidungsfragen für Nick: `docs/DEMO-PRUEFPLAN-EA.md`.
+- Intraday Guide: 9 Hinweise in der Anleitung, Befund-Liste aktualisiert, Chart-Prüfliste `deploy/tradingview/CHART-PRUEFLISTE_v52.md`; Pine-Dateien per Hash unverändert, Compiler 0/0. Neuer Skill `pine-check` (Compiler-Check in einem Ablauf), erster Lauf erfolgreich.
+- Tests: 1250 passed (-W error).
+
 ## 2026-11-28 — Intraday Guide v5.2 (Lite + Full): Prüfbefunde abgearbeitet, Prop-Profile, Deep Research
 - Grundlage: Prüfberichte R1–R5 (94 Befunde) und Recherche R6/R6b (Prop-Regeln, Geldwerte, Pine v6, jedes Thema mit unabhängigem Faktencheck). Ausgeführt als Workflow mit 25 Sonnet-Einsätzen in 3 Wellen plus Nachrecherche; jede Welle mit Vier-Augen-Prüfung, Kompilieren durch die Hauptsitzung.
 - Ergebnis: Alle 3 hohen und 29 mittleren Befunde umgesetzt oder begründet abgelehnt (`deploy/tradingview/review/2026-11-28_befunde_v52.md`). Geldwert: Metalle vor Forex, Silber ohne eigenen Eintrag nur GELB, keine Größe bei unsicherem Geldwert, eine Größenfunktion für Tabelle und Alarme. Grenzen rechnen gegen Equity (Tagesbeginn + realisiert + offen, minus offenes Risiko bis Stop). Full: Prop-Profile (FTMO 2-Step/1-Step, Topstep 50K/100K/150K, Tradeify Growth 50K, MFFU Pro 50K/100K/150K, MFFU Rapid EOD 25K/50K, FundedNext Stellar 2-Step, E8 Pro; Stand 11/2026), Wochentags-Sperre, Kompakt-Modus fürs Handy, Konsistenz als Hinweis. Lite: News-Pause, Tageslimit am echten Konto, Max-Lots, Gebühr, Tabelle unten rechts.
