@@ -2,6 +2,14 @@
 
 Chronologisch, neueste oben. Jeder Eintrag: was gemacht, was gemessen, was daraus folgt (auch Negatives).
 
+## 2026-11-30 — Runde 3 Welle C: EA v3.11 (Fragen B–E behoben), Regression gleich, Entscheidungen unter Delegation
+- Nick hat die offenen Entscheidungen an die Geschäftsführung gegeben („mach so wie du denkst“). Entschieden: DSR für Tor 6.8 mit der vorsichtigen Varianz (alle 144 Versuche) → 0,77, **nicht bestanden**; der Renditevorteil bleibt unbelegt. EA: A und F bleiben, B–E behoben. 12/13: nur der Text wird korrigiert (1 + 12 Wiederholungen). Nick kann alles zurückdrehen; das finale Ja in Phase 7 bleibt bei ihm.
+- EA `deploy/mt5/TrendFilter_MA12_v3.mq5` v3.11: B gescheiterter SL wird vorgemerkt und nur per Änderung wiederholt (alle 5 Min, höchstens 12 je Tag, keine zweite Order); C TP zu nah wird weggelassen, SL allein gesetzt; D feste Lots unter dem Minimum mit mehr als 125 % Abstand → kein Kauf; E Lot-Rundung nach Lot-Schritt. Keine neuen Eingaben, `.set` unverändert. MetaEditor 0 Fehler, 0 Warnungen. Änderungen: `results/EA_v311_aenderungen.md`.
+- Regression US500 D1 2012–2022 (vor dem Holdout): v3.10 und v3.11 mit denselben 16 Deals und demselben Endsaldo, von der GF unabhängig nachverglichen. Modell 2 statt Modell 1, weil Modell 1 im Tester ab 2017 hing. Mechanik D im Tester bestanden (0 Deals). B, C und E im Tester nicht auslösbar, bleiben im Demo-Prüfplan.
+- Gegenprüfung: keine Blocker. Neu offen (Frage G): Nach einem Neustart wird ein fehlender SL nicht wieder vorgemerkt; nur relevant bei eingeschalteten Stops (Standard aus). Freeze-Level nicht vorab geprüft.
+- Python-Nachbau `scripts/check_ea_lot_path.py` nachgezogen (D, E), 22 Lot-Tests. Tests gesamt: 1253 passed (-W error).
+- Hilfsdateien des Testlaufs liegen noch im MT5-Ordner `MQL5\Experts\QuantLab` (`TrendFilter_MA12_v310ref`, `QL_ProbeStep`, `v311_compile.log`); harmlos, kann Nick löschen. MT5 muss Nick neu starten, damit die neue `.ex5` aktiv ist.
+
 ## 2026-11-29 (abends) — Runde 3 Welle B: EA-Wiederholung nach Ablehnung im MT5-Tester
 - Nur Mechanik, Fenster 2021–2022 (vor dem Holdout), EA unverändert. Bericht `results/EA_MECHANIK_2026-11-29b.md`, Logs gekürzt in `results/mt5_mechanik_2026-11-29b/`. Unabhängige Auszählung bestätigt alle Zahlen.
 - Bestanden: Ablehnung mit späterem Erfolg (AUDHKD, 10018 market closed, 330 s später genau ein Kauf); dauerhafte Ablehnung (AUDSEK, 10030) mit Abstand ≥ 300 s und Erschöpfungsmeldung, nie ein Kauf; Margin zu klein (US500, 100 USD, 50 Lots): Kauf übersprungen, keine Wiederholung.

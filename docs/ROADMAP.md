@@ -3,7 +3,7 @@
 Prinzip: jede Phase endet mit einem Tor. Ohne bestandenes Tor kein nächster Schritt.
 Aufwand ist grob; lieber langsam und sauber.
 
-## Stand 2026-11-27
+## Stand 2026-11-30
 Die Häkchen unten wurden nicht gepflegt; maßgeblich ist dieser Block.
 - Phase 0 – erledigt: eigener Prüfstand `qlab/` (Daten-Cache, Engine, Kennzahlen) mit Tests; Eye-of-Horus nicht übernommen.
 - Phase 1 – erledigt: Kosten und Steuer, Pflicht-Konkurrenten, Deflated Sharpe, PBO, Bootstrap, Holdout ab 2023, Kausalitätstest. Offene Schwächen: `docs/audits/UEBERSICHT.md`.
@@ -11,8 +11,8 @@ Die Häkchen unten wurden nicht gepflegt; maßgeblich ist dieser Block.
 - Phase 3/4 – getestet: H1–H21 und P1–P4 (Tagesstrategien), H-ID1–H-ID3 (Intraday, MT5). Kein belegter Vorteil nach Kosten. Offen: H-ID4 (USDJPY-Vorwärtstest bis 2027-05-01).
 - Phase 5 – teilweise: Prüfblock P1 (Placebo, Bootstrap, Timing-Luck, Marktauswahl), Prop-Monte-Carlo `deploy/mt5/IG_PropMC.mq5`. Holdout-Test von `ens3` nur mit Nicks Freigabe.
 - Prüfstand: Die Pflicht-Kontrollen (Zufalls-Einstiege, 1/N, Beta-Mix, Alpha-t mit Newey-West, zweite Ausführungsart) rechnet `scripts/run_all.py` seit 2026-11-27 für jeden Basislauf.
-- Phase 6 – nicht gestartet: Alpaca-Bot geparkt (2026-10-20, Nick nutzt MT5 und TradingView). EA `deploy/mt5/TrendFilter_MA12_v3.mq5` (v3.10) und die Pine-Skripte liegen bereit. Einen Demo-Lauf startet nur Nick. Demo-Paket seit 2026-11-27: `docs/DEMO-TRENDFILTER.md` und `deploy/mt5/TrendFilter_MA12_v3_US500_D1_demo.set` (US500 D1, Betriebstest 4–8 Wochen).
-- Phase 7 – offen. Checkliste `docs/FREIGABE-CHECKLISTE.md` (Stand 2026-11-24: 4 erfüllt, 11 teilweise, 5 offen, 3 entfällt). Die Freigabe gibt nur Nick.
+- Phase 6 – nicht gestartet: Alpaca-Bot geparkt (2026-10-20, Nick nutzt MT5 und TradingView). EA `deploy/mt5/TrendFilter_MA12_v3.mq5` (v3.11, Demo-Prüfplan `docs/DEMO-PRUEFPLAN-EA.md`) und die Pine-Skripte liegen bereit. Einen Demo-Lauf startet nur Nick. Demo-Paket seit 2026-11-27: `docs/DEMO-TRENDFILTER.md` und `deploy/mt5/TrendFilter_MA12_v3_US500_D1_demo.set` (US500 D1, Betriebstest 4–8 Wochen).
+- Phase 7 – offen. Checkliste `docs/FREIGABE-CHECKLISTE.md` (Stand 2026-11-24: 4 erfüllt, 11 teilweise, 5 offen, 3 entfällt). Tor 6.8 seit 2026-11-30 nicht bestanden (DSR 0,77, vorsichtige Lesart), der Renditevorteil ist nicht belegt. Die Freigabe gibt nur Nick.
 - Entscheidungen: (1) Startkapital offen. (2) Märkte: MT5 (CFD) und TradingView, Prediction Markets nicht verfolgt. (3) Name und Repo: Quant-Lab, privates Repo `Nikros07/Quant-Lab` (2026-10-26). (4) Risiko: Nick nannte max. etwa 20 % Verlust (2026-10-23). (5) Zeit pro Woche offen.
 
 ## Phase 0 — Fundament (Woche 1)

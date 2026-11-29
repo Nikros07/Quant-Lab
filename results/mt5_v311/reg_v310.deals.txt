@@ -1,0 +1,26 @@
+RI	0	00:20:53.436	Core 1	  InpStopMode=0
+JQ	0	00:20:53.436	Core 1	2012.12.25 00:00:00   TrendFilter_MA12 v3.10 gestartet: US500, MA=12 Monate, Exposure=1.00, Handel=AN | Vol=aus Trail=aus RR=aus Stop=0 PivotK=10 Buf=0.50 LB=120
+IJ	0	00:20:53.436	Core 1	2013.08.01 00:00:00   deal #2 buy 5.9 US500 at 1690.22 done (based on order #2)
+RO	0	00:20:53.436	Core 1	2015.09.01 00:00:00   deal #3 sell 5.9 US500 at 1968.80 done (based on order #3)
+PJ	0	00:20:53.436	Core 1	2015.09.01 00:00:00   Position geschlossen (Signal FLAT) @ 1968.80
+KN	0	00:20:53.436	Core 1	2015.11.02 00:00:00   deal #4 buy 4.9 US500 at 2079.62 done (based on order #4)
+JQ	0	00:20:53.436	Core 1	2016.01.04 00:00:00   deal #5 sell 4.9 US500 at 2045.60 done (based on order #5)
+GI	0	00:20:53.436	Core 1	2016.01.04 00:00:00   Position geschlossen (Signal FLAT) @ 2045.60
+NE	0	00:20:53.436	Core 1	2016.04.01 00:00:00   deal #6 buy 4.8 US500 at 2060.62 done (based on order #6)
+KE	0	00:20:53.436	Core 1	2018.11.01 00:00:00   deal #7 sell 4.8 US500 at 2705.70 done (based on order #7)
+MM	0	00:20:53.436	Core 1	2018.11.01 00:00:00   Position geschlossen (Signal FLAT) @ 2705.70
+KP	0	00:20:53.436	Core 1	2018.12.03 00:00:00   deal #8 buy 4.1 US500 at 2797.60 done (based on order #8)
+MG	0	00:20:53.436	Core 1	2019.01.02 00:00:00   deal #9 sell 4.1 US500 at 2507.10 done (based on order #9)
+DR	0	00:20:53.436	Core 1	2019.01.02 00:00:00   Position geschlossen (Signal FLAT) @ 2507.10
+MG	0	00:20:53.436	Core 1	2019.03.01 00:00:00   deal #10 buy 3.7 US500 at 2785.70 done (based on order #10)
+CP	0	00:20:53.436	Core 1	2019.06.03 00:00:00   deal #11 sell 3.7 US500 at 2742.90 done (based on order #11)
+GK	0	00:20:53.436	Core 1	2019.06.03 00:00:00   Position geschlossen (Signal FLAT) @ 2742.90
+GG	0	00:20:53.436	Core 1	2019.07.01 00:00:00   deal #12 buy 3.4 US500 at 2967.00 done (based on order #12)
+EI	0	00:20:53.436	Core 1	2020.03.02 00:00:00   deal #13 sell 3.4 US500 at 2912.90 done (based on order #13)
+PS	0	00:20:53.436	Core 1	2020.03.02 00:00:00   Position geschlossen (Signal FLAT) @ 2912.90
+HN	0	00:20:53.436	Core 1	2020.06.01 00:00:00   deal #14 buy 3.2 US500 at 3027.40 done (based on order #14)
+HK	0	00:20:53.436	Core 1	2022.03.01 00:00:00   deal #15 sell 3.2 US500 at 4371.40 done (based on order #15)
+GF	0	00:20:53.436	Core 1	2022.03.01 00:00:00   Position geschlossen (Signal FLAT) @ 4371.40
+KK	0	00:20:53.436	Core 1	2022.04.01 00:00:00   deal #16 buy 2.9 US500 at 4547.10 done (based on order #16)
+PK	0	00:20:53.436	Core 1	2022.05.02 00:00:00   deal #17 sell 2.9 US500 at 4139.50 done (based on order #17)
+IF	0	00:20:53.436	Core 1	2022.05.02 00:00:00   Position geschlossen (Signal FLAT) @ 4139.50

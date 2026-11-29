@@ -74,8 +74,21 @@
 //|  weichen von den Lab-Tests H19-H21 ab (Tiefs statt Schlusskurse,  |
 //|  Pivot einen Tag später, ATR als True Range) und bleiben AUS.     |
 //+------------------------------------------------------------------+
+//| Änderungen v3.11 (Signal, Monats-Takt und Sizing im Normalfall    |
+//| UNVERÄNDERT; Fixes aus Demo-Prüfplan Fragen B-E, 2026-11-29):     |
+//|  - B: Wird der SL nach erfolgreichem Kauf nicht gesetzt (Stop-    |
+//|    Level, Ablehnung), erneuter Versuch gedrosselt (alle 5 Min,    |
+//|    höchstens 12 je Tag, eigener Zähler), nur PositionModify, nie  |
+//|    eine zweite Order                                              |
+//|  - C: TP wird gegen das Stop-Level vorgeprüft; passt er nicht,    |
+//|    wird der SL allein gesetzt und der TP weggelassen              |
+//|  - D: InpFixedLots: gleicher 125%-Schutz wie bei Exposure (Minimum|
+//|    über 125 % der festen Lots -> kein Kauf)                       |
+//|  - E: Lot-Rundung nach den Stellen von SYMBOL_VOLUME_STEP statt   |
+//|    fest 2 Stellen                                                 |
+//+------------------------------------------------------------------+
 #property copyright "Quant-Lab"
-#property version   "3.10"
+#property version   "3.11"
 #property description "Monatlicher 12-Monats-Trendfilter: Index long oder flat (v3 mit optionalen Stops und Zonen)."
 
 #include <Trade\Trade.mqh>
@@ -119,6 +132,12 @@ const int RETRY_MAX     = 12;            // v3.10: höchstens 12 Versuche je Tag
 datetime g_retryAt    = 0;               // frühester Zeitpunkt des nächsten Versuchs (0 = kein Wiederholungsstatus)
 datetime g_retryBar   = 0;               // Tagesbalken, für den Versuche gezählt werden
 int      g_retryCount = 0;
+bool     g_slPending  = false;           // v3.11: SL nach Kauf nicht gesetzt, Wiederholung läuft (nur PositionModify)
+double   g_slWantSl   = 0.0;
+double   g_slWantTp   = 0.0;
+datetime g_slRetryAt  = 0;
+datetime g_slBar      = 0;
+int      g_slCount    = 0;                // eigener Zähler je Tagesbalken
 
 void RestoreState();                     // Prototyp (Definition unten)
 
@@ -165,7 +184,7 @@ int OnInit()
    g_trade.SetExpertMagicNumber(InpMagic);
    g_trade.SetDeviationInPoints(InpSlippage);
    g_trade.SetAsyncMode(false);
-   PrintFormat("TrendFilter_MA12 v3.10 gestartet: %s, MA=%d Monate, Exposure=%.2f, Handel=%s | Vol=%s Trail=%s RR=%s Stop=%d PivotK=%d Buf=%.2f LB=%d",
+   PrintFormat("TrendFilter_MA12 v3.11 gestartet: %s, MA=%d Monate, Exposure=%.2f, Handel=%s | Vol=%s Trail=%s RR=%s Stop=%d PivotK=%d Buf=%.2f LB=%d",
                g_sym, InpMaMonths, InpExposure, InpTradingOn ? "AN" : "AUS (nur Signal)",
                InpUseVol ? "AN" : "aus", InpUseTrail ? "AN" : "aus", InpUseRR ? "AN" : "aus",
                InpStopMode, InpPivotK, InpZoneBuf, InpZoneLookback);
@@ -594,9 +613,13 @@ int MonthKey(const datetime t)
 //+------------------------------------------------------------------+
 //| Stop und Ziel auf alle Positionen des EA setzen (0 = keine Marke)|
 //+------------------------------------------------------------------+
-void ApplySlTp(const double sl, const double tp)
+//| v3.11: Rückgabe false = ein SL (sl > 0) konnte nicht gesetzt      |
+//| werden; dann wird die gedrosselte Wiederholung (B) vorgemerkt.    |
+//+------------------------------------------------------------------+
+bool ApplySlTp(const double sl, const double tp)
   {
    int digits = (int)SymbolInfoInteger(g_sym, SYMBOL_DIGITS);
+   bool ok = true;
    for(int i = PositionsTotal() - 1; i >= 0; i--)
      {
       ulong t = PositionGetTicket(i);
@@ -605,18 +628,71 @@ void ApplySlTp(const double sl, const double tp)
       double nsl = (sl > 0.0) ? NormalizeDouble(sl, digits) : 0.0;
       double ntp = (tp > 0.0) ? NormalizeDouble(tp, digits) : 0.0;
       double point = SymbolInfoDouble(g_sym, SYMBOL_POINT);
+      double minDist = (double)SymbolInfoInteger(g_sym, SYMBOL_TRADE_STOPS_LEVEL) * point;
+      if(ntp > 0.0 && ntp < SymbolInfoDouble(g_sym, SYMBOL_BID) + minDist)
+        {
+         // v3.11 (C): TP verletzt das Stop-Level -> SL allein setzen, TP weglassen
+         PrintFormat("TP %.2f liegt innerhalb des Stop-Levels (%.2f über Bid nötig) - TP weggelassen, SL allein gesetzt", ntp, minDist);
+         ntp = 0.0;
+        }
       if(point > 0.0 && MathAbs(PositionGetDouble(POSITION_SL) - nsl) < 0.5 * point &&
          MathAbs(PositionGetDouble(POSITION_TP) - ntp) < 0.5 * point)
          continue;                                // v3.10: unverändert, keine Änderungsanfrage
-      double minDist = (double)SymbolInfoInteger(g_sym, SYMBOL_TRADE_STOPS_LEVEL) * point;
       if(nsl > 0.0 && nsl > SymbolInfoDouble(g_sym, SYMBOL_BID) - minDist)
         {
          PrintFormat("SL %.2f liegt innerhalb des Stop-Levels (%.2f unter Bid nötig) - nicht gesetzt", nsl, minDist);
+         ok = false;
          continue;
         }
       if(!g_trade.PositionModify(t, nsl, ntp))
+        {
          PrintFormat("SL/TP setzen fehlgeschlagen: %d %s", g_trade.ResultRetcode(), g_trade.ResultRetcodeDescription());
+         if(nsl > 0.0)
+            ok = false;
+        }
      }
+   if(ok)
+      g_slPending = false;
+   else if(sl > 0.0)
+     {
+      g_slWantSl = sl;                            // v3.11 (B): jüngsten Wunsch merken
+      g_slWantTp = tp;
+      if(!g_slPending)
+        {
+         g_slPending = true;
+         g_slBar = iTime(g_sym, PERIOD_D1, 0);
+         g_slCount = 0;
+         g_slRetryAt = TimeCurrent() + RETRY_SECONDS;
+         PrintFormat("SL %.2f nicht gesetzt - Wiederholung alle %d s, höchstens %d je Tag (keine zweite Order)", sl, RETRY_SECONDS, RETRY_MAX);
+        }
+     }
+   return ok;
+  }
+
+//+------------------------------------------------------------------+
+//| v3.11 (B): gedrosselte Wiederholung des SL; nur PositionModify.   |
+//+------------------------------------------------------------------+
+void RetryPendingSl()
+  {
+   if(!g_slPending || TimeCurrent() < g_slRetryAt)
+      return;
+   datetime bar = iTime(g_sym, PERIOD_D1, 0);
+   if(bar != g_slBar)
+     {
+      g_slBar = bar;
+      g_slCount = 0;
+     }
+   g_slCount++;
+   if(g_slCount > RETRY_MAX)
+     {
+      PrintFormat("SL-Wiederholungen für Tagesbalken %s aufgebraucht - nächster Versuch am nächsten Tag", TimeToString(bar));
+      g_slRetryAt = bar + 86400;
+      return;
+     }
+   PrintFormat("SL-Wiederholung %d/%d: SL %.2f", g_slCount, RETRY_MAX, g_slWantSl);
+   g_slRetryAt = TimeCurrent() + RETRY_SECONDS;
+   if(ApplySlTp(g_slWantSl, g_slWantTp))
+      Print("SL nach Wiederholung gesetzt");
   }
 
 //+------------------------------------------------------------------+
@@ -699,6 +775,24 @@ void RestoreState()
   }
 
 //+------------------------------------------------------------------+
+//| v3.11 (E): Nachkommastellen des Lot-Schritts (0.001 -> 3, 0.1 -> 1,|
+//| 1 -> 0). Schritt <= 0: wie bisher 2 Stellen.                      |
+//+------------------------------------------------------------------+
+int LotDigits(const double vstep)
+  {
+   if(vstep <= 0.0)
+      return 2;
+   int d = 0;
+   double s = vstep;
+   while(d < 8 && MathAbs(s - MathRound(s)) > 1e-9)
+     {
+      s *= 10.0;
+      d++;
+     }
+   return d;
+  }
+
+//+------------------------------------------------------------------+
 //| Lotgröße so, dass Nominalwert ~ Exposure * Kontostand            |
 //+------------------------------------------------------------------+
 double CalcLots(const double weight)
@@ -729,8 +823,15 @@ double CalcLots(const double weight)
                   vmin, 100.0 * vmin * notionalPerLot / MathMax(targetNominal, 1e-9), targetNominal);
       return 0.0;                                   // v3.10: kein versteckter Hebel bei kleinem Konto
      }
+   if(InpFixedLots > 0.0 && lots < vmin && vmin > 1.25 * InpFixedLots + 1e-12)
+     {
+      // v3.11 (D): gleicher 125%-Schutz wie bei Exposure, Soll = feste Lots
+      PrintFormat("Feste Lots %.4f unter Mindestlot %.4f (%.0f %% des Solls) - kein Kauf",
+                  InpFixedLots, vmin, 100.0 * vmin / InpFixedLots);
+      return 0.0;
+     }
    lots = MathMax(vmin, MathMin(vmax, lots));
-   return NormalizeDouble(lots, 2);
+   return NormalizeDouble(lots, LotDigits(vstep));   // v3.11 (E): Stellen des Lot-Schritts
   }
 
 //+------------------------------------------------------------------+
@@ -794,6 +895,7 @@ void ScheduleRetry(const datetime bar)
 //+------------------------------------------------------------------+
 void OnTick()
   {
+   RetryPendingSl();                                // v3.11 (B): gedrosselte SL-Wiederholung, unabhängig vom Tagesbalken-Takt
    // höchstens einmal pro neuem Tagesbalken prüfen; das Signal ändert sich nur an Monatsgrenzen
    datetime bar = iTime(g_sym, PERIOD_D1, 0);
    if(bar == 0 || bar == g_lastBar)

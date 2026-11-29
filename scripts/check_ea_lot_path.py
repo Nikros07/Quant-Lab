@@ -1,9 +1,9 @@
-"""Python-Nachbau der Lot-Rechnung des EA TrendFilter_MA12_v3.mq5 (CalcLots, v3.10).
+"""Python-Nachbau der Lot-Rechnung des EA TrendFilter_MA12_v3.mq5 (CalcLots, v3.11).
 
 Zweck: Grenzfaelle der Lotgroesse ohne MT5 pruefen (Rundung auf Lot-Schritt,
 Mindest-/Hoechstlot, Verhalten unter dem Minimum). Reine Nachbildung, kein
 Handel, keine Broker-Anbindung. Die Zeilenangaben beziehen sich auf
-deploy/mt5/TrendFilter_MA12_v3.mq5 (Stand v3.10).
+deploy/mt5/TrendFilter_MA12_v3.mq5 (Stand v3.11; Zeilen ungefaehr, nach v3.11 verschoben).
 
 Aufruf als Skript: gibt ein paar Beispielfaelle aus.
 """
@@ -31,6 +31,18 @@ def normalize_double(x: float, digits: int) -> float:
     return math.copysign(math.floor(abs(x) * f + 0.5) / f, x)
 
 
+def lot_digits(vstep: float) -> int:
+    """Nachbau LotDigits (v3.11, E): Nachkommastellen des Lot-Schritts; Schritt <= 0 -> 2."""
+    if vstep <= 0.0:
+        return 2
+    d = 0
+    x = vstep
+    while d < 8 and abs(x - round(x)) > 1e-9:
+        x *= 10.0
+        d += 1
+    return d
+
+
 def calc_lots(
     spec: SymbolSpec,
     equity: float,
@@ -56,8 +68,11 @@ def calc_lots(
     # Z. 726: unter Minimum und Minimum > 125 % des Solls -> kein Kauf (nur ohne Fixed Lots)
     if fixed_lots <= 0.0 and lots < vmin and vmin * notional_per_lot > 1.25 * target_nominal:
         return 0.0                                             # Z. 730
-    lots = max(vmin, min(vmax, lots))                          # Z. 732 (sonst Aufrunden auf Minimum)
-    return normalize_double(lots, 2)                           # Z. 733
+    # v3.11 (D): feste Lots unter Minimum und Minimum > 125 % der festen Lots -> kein Kauf
+    if fixed_lots > 0.0 and lots < vmin and vmin > 1.25 * fixed_lots + 1e-12:
+        return 0.0
+    lots = max(vmin, min(vmax, lots))                          # sonst Aufrunden auf Minimum
+    return normalize_double(lots, lot_digits(vstep))           # v3.11 (E): Stellen des Lot-Schritts
 
 
 if __name__ == "__main__":

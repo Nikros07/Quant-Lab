@@ -1,4 +1,4 @@
-# Demo-Prüfplan EA TrendFilter_MA12 v3.10 (nur Demokonto)
+# Demo-Prüfplan EA TrendFilter_MA12 v3.11 (nur Demokonto)
 
 Zweck: Die Schutzpfade des EA (`deploy/mt5/TrendFilter_MA12_v3.mq5`) einmal real im **Demokonto** auslösen. Kein echtes Geld, keine Anlageberatung. Zeilenangaben beziehen sich auf die `.mq5`-Datei.
 Die Lot-Rechnung ist vorab ohne MT5 geprüft: `scripts/check_ea_lot_path.py`, `tests/test_ea_lot_path.py`.
@@ -31,8 +31,8 @@ Ziel: Verhalten, wenn SL oder TP zu nah am Kurs liegt.
 
 | Fall | Erwartet | Log-Zeile |
 |---|---|---|
-| SL näher als Stop-Level | SL wird nicht gesetzt, Position bleibt offen (ohne Stop) | `SL <x> liegt innerhalb des Stop-Levels (<y> unter Bid nötig) - nicht gesetzt` |
-| TP näher als Stop-Level | Siehe Entscheidungsfrage C: Der EA prüft den TP nicht selbst, die Änderung kann der Broker ablehnen | erwartet: `SL/TP setzen fehlgeschlagen: <Code> <Text>` (so zu beobachten) |
+| SL näher als Stop-Level | SL wird nicht gesetzt, seit v3.11 vorgemerkt und alle 5 Min nur per Änderung wiederholt (höchstens 12 je Tag, keine zweite Order) | `SL <x> liegt innerhalb des Stop-Levels ...`, dann `SL <x> nicht gesetzt - Wiederholung alle 300 s ...`, `SL-Wiederholung <i>/12: SL <x>`, bei Erfolg `SL nach Wiederholung gesetzt` |
+| TP näher als Stop-Level | Seit v3.11: TP wird weggelassen, SL allein gesetzt | `TP <x> liegt innerhalb des Stop-Levels (<y> über Bid nötig) - TP weggelassen, SL allein gesetzt` |
 | SL/TP unverändert am Folgetag | Keine Änderungsanfrage | keine `PositionModify`-Zeile (Z. 608-610) |
 
 ## Schritt 3: Ablehnung und Wiederholung
@@ -41,11 +41,11 @@ Ziel: Order wird abgelehnt (z. B. Markt geschlossen, `InpTradingOn` mit zu groß
 
 | Aktion | Erwartet | Log-Zeile |
 |---|---|---|
-| Signal LONG, Kauf wird abgelehnt | Wiederholung frühestens nach 5 Minuten, höchstens 12 Versuche je Tagesbalken | `Kauf fehlgeschlagen: <Code> <Text>` im Abstand von mindestens 5 Minuten |
-| 12 Versuche aufgebraucht | Bis zum nächsten Tag kein weiterer Versuch | `Wiederholversuche für Tagesbalken <Zeit> aufgebraucht - bis zum nächsten Tag keine weiteren Versuche` |
+| Signal LONG, Kauf wird abgelehnt | Wiederholung frühestens nach 5 Minuten: 1 Erstversuch + höchstens 12 Wiederholungen = 13 Versuche je Tagesbalken (im Tester belegt, Welle B) | `Kauf fehlgeschlagen: <Code> <Text>` im Abstand von mindestens 5 Minuten |
+| 12 Wiederholungen aufgebraucht | Bis zum nächsten Tag kein weiterer Versuch | `Wiederholversuche für Tagesbalken <Zeit> aufgebraucht - bis zum nächsten Tag keine weiteren Versuche` |
 | Schließen schlägt fehl (Signal FLAT) | gleiche Drosselung | `Schließen fehlgeschlagen: <Code> <Text>` |
 | Zu wenig freie Margin | Kauf übersprungen, **keine Wiederholung** (siehe Frage A) | `Nicht genug freie Margin (<x> nötig) – Kauf übersprungen` |
-| Konto zu klein für Mindestlot (mehr als 125 % des Solls) | Kein Kauf, keine Wiederholung | `Konto zu klein: Mindestlot ...` dann `Lotgröße 0 – Kauf übersprungen` |
+| Konto zu klein für Mindestlot (mehr als 125 % des Solls), seit v3.11 auch bei `InpFixedLots` | Kein Kauf, keine Wiederholung (im Tester belegt, Welle C) | `Konto zu klein: Mindestlot ...` dann `Lotgröße 0 – Kauf übersprungen` |
 
 ## Schritt 4: Keine doppelte Order
 
@@ -57,7 +57,7 @@ Ziel: Order wird abgelehnt (z. B. Markt geschlossen, `InpTradingOn` mit zu groß
 
 Hinweis: Auf Hedging-Konten zählt `FindPosition` mehrere Tickets zusammen (Z. 623-642); die Prüfung „nur eine Position“ gilt dort für den Normalbetrieb.
 
-## Auffälligkeiten aus dem Code: Entscheidungsfragen für Nick (kein Fix vorgenommen)
+## Auffälligkeiten aus dem Code: Entscheidungsfragen (Stand v3.10, Antworten unten)
 
 - **A: Margin-Ablehnung ohne Wiederholung.** Bei zu wenig freier Margin (Z. 856-862) und bei Lot 0 (Z. 849-853) kehrt der EA zurück, ohne `ScheduleRetry`. Der Tagesbalken ist als erledigt markiert, es folgt erst am nächsten Tag ein neuer Versuch. Im Monatssystem heißt das: ein Tag Verzug, kein Dauerversuch. Soll das so bleiben (kein Order-Spam) oder soll auch hier gedrosselt wiederholt werden?
 - **B: Fehlgeschlagene Stop-Anfrage nach erfolgreichem Kauf.** Wird der SL beim Einstieg wegen Stop-Level nicht gesetzt oder abgelehnt (Z. 617-618, 612-616), bleibt die Position ohne Stop und es gibt keine Wiederholung am selben Tag. Mit Trailing wird es am Folgetag erneut versucht, ohne Trailing nicht. Ist „Position ohne Stop bis zum nächsten Tag“ akzeptabel?
@@ -65,3 +65,24 @@ Hinweis: Auf Hedging-Konten zählt `FindPosition` mehrere Tickets zusammen (Z. 6
 - **D: Lot-Schutz gilt nicht bei `InpFixedLots`.** Feste Lots unter dem Broker-Minimum werden still auf das Minimum angehoben (Z. 726, 732); der 25-%-Schutz greift nur bei Exposure-Rechnung. Gewollt? (Im Test `test_fixed_lots_umgehen_25_prozent_schutz` festgehalten.)
 - **E: Lot-Rundung auf 2 Nachkommastellen.** `NormalizeDouble(lots, 2)` (Z. 733) würde bei einem Broker mit Lot-Schritt 0,001 Stellen abschneiden. Für US500 wohl ohne Folge, vor Brokerwahl prüfen.
 - **F: Wiederherstellung nach Neustart.** Die Monatssperre nach Stop wird nur für den **laufenden** Monat aus der Historie gelesen (Z. 675-698). Ein Neustart im Folgemonat startet ohne Sperre, was gewollt ist; relevant nur, falls der Broker Historie kürzt.
+
+## Entscheidungen und Stand v3.11 (2026-11-30)
+
+Entschieden von der Geschäftsführung unter Nicks Delegation („mach so wie du denkst“). Nick kann jede Entscheidung zurückdrehen.
+
+| Frage | Entscheidung | Stand |
+|---|---|---|
+| A Margin ohne Wiederholung | bleibt so | Ein Tag Verzug statt Order-Spam; im Tester belegt (Welle B). |
+| B SL nach Kauf gescheitert | behoben in v3.11 | SL wird vorgemerkt und nur per `PositionModify` wiederholt. Nicht im Tester auslösbar, hier in Schritt 2 prüfen. |
+| C TP ohne Vorprüfung | behoben in v3.11 | TP zu nah: wird weggelassen, SL allein gesetzt. Nicht im Tester auslösbar, Schritt 2. |
+| D Fixed Lots ohne Schutz | behoben in v3.11 | Mindestlot über 125 % der festen Lots: kein Kauf. Im Tester belegt (0,001 bei Minimum 0,1: 0 Deals). |
+| E Rundung auf 2 Stellen | behoben in v3.11 | Stellen aus dem Lot-Schritt. Python-Nachbau mit Tests; Tester-Lauf mit Lot-Schritt 0,001 offen (kein passendes Symbol bekannt). |
+| F Neustart, nur laufender Monat | bleibt so | Gewollt. |
+| 12 oder 13 Versuche | Text korrigiert, EA bleibt | 1 Erstversuch + 12 Wiederholungen. |
+
+Regression: v3.10 und v3.11 auf US500 D1 2012–2022 liefern dieselben 16 Deals (Zeit, Richtung, Volumen, Preis) und denselben Endsaldo (`results/EA_v311_regression.md`, `results/mt5_v311/`). Lauf im Modell 2 (Eröffnungskurse), weil Modell 1 im Tester ab 2017 hing; der EA wertet nur den Tagesbalken aus.
+
+### Neu aus der Gegenprüfung (offen, für Nick)
+
+- **G: Neustart bei Position ohne SL.** Die SL-Vormerkung aus B lebt nur im Speicher. Startet der EA neu, während eine Position ohne SL offen ist, wird keine Wiederholung vorgemerkt. Bei `InpStopMode` 2 oder 4 (fester Stop nur beim Einstieg) bliebe die Position dann ohne SL; bei 3, 5 und Trailing kommt der SL am nächsten Tagesbalken. Standard ist `InpStopMode = 0` (kein Stop), dort ohne Folge. Prüfen in Schritt 1 nur, wenn Stops eingeschaltet werden. Vor einem Betrieb mit Stops beheben.
+- **Freeze-Level** (`SYMBOL_TRADE_FREEZE_LEVEL`) wird nicht vorab geprüft. Eine Ablehnung deswegen fängt die SL-Wiederholung auf. Bei der Brokerwahl ansehen.

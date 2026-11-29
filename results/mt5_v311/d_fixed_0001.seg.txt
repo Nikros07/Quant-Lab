@@ -1,0 +1,26 @@
+FF	0	00:22:05.919	Core 1	initialization finished
+FO	0	00:22:05.919	Core 1	login (build 6361)
+FK	0	00:22:05.919	Core 1	9148 bytes of account info loaded
+DM	0	00:22:05.919	Core 1	1478 bytes of tester parameters loaded
+IH	0	00:22:05.919	Core 1	10948 bytes of input parameters loaded
+GM	0	00:22:05.919	Core 1	51396 bytes of symbols list loaded (13188 symbols)
+HJ	0	00:22:05.919	Core 1	expert file added: Experts\QuantLab\TrendFilter_MA12_v3.ex5. 56988 bytes loaded
+HH	0	00:22:05.919	Core 1	19514 Mb available, 243 blocks set for ticks generating
+FR	0	00:22:05.919	Core 1	initial deposit 100000.00 USD, leverage 1:100
+KJ	0	00:22:05.919	Core 1	successfully initialized
+PO	0	00:22:05.919	Core 1	120 Kb of total initialization data received
+HH	0	00:22:05.919	Core 1	Intel Core Ultra 7 258V, 32304 MB
+...
+NR	0	00:22:05.919	Core 1	2021.01.04 01:00:00   Feste Lots 0.0010 unter Mindestlot 0.1000 (10000 % des Solls) - kein Kauf
+OK	0	00:22:05.919	Core 1	2021.01.05 01:00:00   Feste Lots 0.0010 unter Mindestlot 0.1000 (10000 % des Solls) - kein Kauf
+PP	0	00:22:05.919	Core 1	2021.01.06 01:00:00   Feste Lots 0.0010 unter Mindestlot 0.1000 (10000 % des Solls) - kein Kauf
+KQ	0	00:22:05.919	Core 1	2021.03.12 01:00:00   Feste Lots 0.0010 unter Mindestlot 0.1000 (10000 % des Solls) - kein Kauf
+Zaehlung Feste-Lots-Zeilen: 50, deal-Zeilen: 0
+MK	0	00:22:05.919	Core 1	final balance 100000.00 USD
+CS	0	00:22:05.919	Core 1	OnTester result 0
+EI	0	00:22:05.919	Core 1	US500,Daily: 266435 ticks, 50 bars generated. Environment synchronized in 0:00:00.044. Test passed in 0:00:00.097.
+JI	0	00:22:05.919	Core 1	US500,Daily: total time from login to stop testing 0:00:00.141 (including 0:00:00.044 for history data synchronization)
+DE	0	00:22:05.919	Core 1	163 Mb memory used including 0.94 Mb of history data, 64 Mb of tick data
+OH	0	00:22:05.919	Core 1	log file "C:\Users\spide\AppData\Roaming\MetaQuotes\Tester\E2545764F63985F1684C30ACC04A8B31\Agent-127.0.0.1-3000\logs\20261130.log" written
+DG	0	00:22:05.939	Tester	automatic testing finished
+FM	0	00:22:05.940	Core 1	connection closed

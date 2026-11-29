@@ -86,9 +86,31 @@ def test_gewicht_und_exposure_skalieren():
     assert m.calc_lots(spec(), equity=10_000.0, weight=1.0, exposure=0.5) == pytest.approx(5.0)
 
 
-def test_fixed_lots_umgehen_25_prozent_schutz():
-    # Auffaelligkeit: Fixed Lots unter Minimum werden still auf Minimum angehoben
-    assert m.calc_lots(spec(vmin=0.1, vstep=0.1), equity=1.0, fixed_lots=0.03) == pytest.approx(0.1)
+def test_fixed_lots_unter_minimum_schutz_v311():
+    # v3.11 (D): feste Lots 0.03, Minimum 0.1 = 333 % -> kein Kauf
+    assert m.calc_lots(spec(vmin=0.1, vstep=0.1), equity=1.0, fixed_lots=0.03) == 0.0
+    # Befund aus dem Tester: 0.001 bei Minimum 0.1 -> kein Kauf
+    assert m.calc_lots(spec(vmin=0.1, vstep=0.1), equity=1.0, fixed_lots=0.001) == 0.0
+
+
+def test_fixed_lots_knapp_unter_minimum_aufrunden_erlaubt():
+    # 0.09 -> Minimum 0.1 = 111 % -> 0.1 ; 0.08 -> genau 125 % -> noch erlaubt ; 0.079 -> 126.6 % -> kein Kauf
+    assert m.calc_lots(spec(vmin=0.1, vstep=0.1), equity=1.0, fixed_lots=0.09) == pytest.approx(0.1)
+    assert m.calc_lots(spec(vmin=0.1, vstep=0.1), equity=1.0, fixed_lots=0.08) == pytest.approx(0.1)
+    assert m.calc_lots(spec(vmin=0.1, vstep=0.1), equity=1.0, fixed_lots=0.079) == 0.0
+
+
+def test_lot_schritt_0_001():
+    # E: Schritt 0.001 -> 3 Stellen, nicht auf 2 gerundet
+    s3 = spec(vmin=0.001, vstep=0.001)
+    assert m.lot_digits(0.001) == 3
+    assert m.calc_lots(s3, equity=1234.0) == pytest.approx(1.234)
+    assert m.calc_lots(s3, equity=1.0, fixed_lots=0.0057) == pytest.approx(0.005)
+    assert m.calc_lots(s3, equity=0.0, fixed_lots=0.123) == pytest.approx(0.123)
+
+
+def test_lot_digits():
+    assert [m.lot_digits(x) for x in (1.0, 0.1, 0.01, 0.001, 0.05, 0.0)] == [0, 1, 2, 3, 2, 2]
 
 
 def test_fixed_lots_rundet_ab_und_kappt():
