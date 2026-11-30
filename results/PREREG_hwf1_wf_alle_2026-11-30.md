@@ -1,7 +1,8 @@
-# Vorab-Festlegung H23: Einheitlicher Walk-forward-Prüflauf aller Strategien
+# Vorab-Festlegung H-WF1: Einheitlicher Walk-forward-Prüflauf aller Strategien
 
 Festgelegt am 2026-11-30 (ca. 21:20 UTC), **bevor** ein Walk-forward, ein Test-p-Wert, Ulcer oder CDaR einer Strategie
 gerechnet wurde. Bekannt sind nur die Zahlen aus früheren `run_all`-Läufen (Volllauf bis 2022, `results/SUMMARY_is.md`).
+Nachtrag 21:05 UTC, weiterhin vor jedem Lauf: Kennung von H23 in **H-WF1** umbenannt (parallele Threads vergeben Nummern), Inhalt unverändert.
 Das Ergebnis wird unverändert berichtet. Keine Festlegung unten wird nachträglich angepasst, keine Teilmenge ausgewählt.
 Keine Anlageberatung; über echtes Geld entscheidet nur Nick.
 
@@ -36,7 +37,7 @@ einheitlichen Walk-forward-Prüfung mit Embargo und Mehrfachtest-Korrektur stand
 CAGR, Vol, Sharpe (Überrendite, annualisiert, `metrics.summarize`), MaxDD, Calmar, **Ulcer-Index**, **CDaR 5 %**,
 Martin-Ratio (`qlab.riskmetrics`), längste Unterwasser-Phase (Tage). Dazu `median_test_rank` und `decay` des Walk-forward
 (nur aussagekräftig bei mehr als einer Variante), Deflated Sharpe der OOS-Reihe mit Versuchszahl und Sharpe-Streuung aus dem
-Versuchs-Register (nach Eintrag der H23-Zeilen) und das 95-%-Perzentil des MaxDD im stationären Block-Bootstrap der OOS-Reihe
+Versuchs-Register (nach Eintrag der H-WF1-Zeilen) und das 95-%-Perzentil des MaxDD im stationären Block-Bootstrap der OOS-Reihe
 (`qlab.montecarlo.analyse_returns`, Horizont 2520 Tage, 5000 Pfade, Blocklänge 21, Seed 23).
 
 ## Tests und Mehrfachtest-Korrektur
@@ -59,7 +60,7 @@ Haupt-Rangliste nach OOS-Sharpe. Daneben Rang nach Martin-Ratio und nach Ulcer (
 keine wird weggelassen. Benchmarks stehen als eigene Zeilen dabei (nur beschreibend, nicht in den Tests).
 
 ## Versuchs-Register
-Je gültiger Strategie genau ein Eintrag in `results/trials_ledger.csv`: Hypothese `H23`, Variante `wf_oos`,
+Je gültiger Strategie genau ein Eintrag in `results/trials_ledger.csv`: Hypothese `H-WF1`, Variante `wf_oos`,
 Tages-Sharpe der OOS-Reihe, Quelle `wf_all`. Das sind bis zu 34 zusätzliche Versuche, auch wenn sie stark mit den
 bisherigen `run_all`-Einträgen korrelieren (konservativ: lieber zu viele Versuche zählen).
 
@@ -70,5 +71,5 @@ bisherigen `run_all`-Einträgen korrelieren (konservativ: lieber zu viele Versuc
 - `median_test_rank` bei Strategien mit Varianten um 0,5 (Auswahl unter Varianten bringt nichts).
 
 ## Ablage
-`scripts/check_h23_wf_all.py`, `tests/test_h23_wf_all.py`, `results/H23_wf_all.csv`, `results/H23_wf_folds.csv`,
-`results/SUMMARY_h23_wf_all.md`, Eintrag H23 in `docs/HYPOTHESEN.md`, Bericht in `docs/LOGBUCH.md`.
+`scripts/check_hwf1_wf_all.py`, `tests/test_hwf1_wf_all.py`, `results/HWF1_wf_all.csv`, `results/HWF1_wf_folds.csv`,
+`results/SUMMARY_hwf1_wf_all.md`, Eintrag H-WF1 in `docs/HYPOTHESEN.md`, Bericht in `docs/LOGBUCH.md`.

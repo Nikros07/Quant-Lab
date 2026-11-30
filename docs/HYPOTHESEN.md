@@ -195,16 +195,16 @@ Auftrag von Nick: "check alles", volle Agenten-Welle. Das sind Diagnosen der bes
 - Status: NICHT BESTANDEN. FVG-Stop und FVG-Trail bleiben Schalter (AUS) im EA (`InpStopMode` 4 und 5). Der feste FVG-Stop löst im MT5-Test (2021–2026) nie aus; der FVG-Trail ist schlechter als die Basis.
 
 
-### H23 — Einheitlicher Walk-forward-Prüflauf aller 34 Strategien (Auftrag 2026-11-30, VOR dem Lauf eingetragen)
+### H-WF1 — Einheitlicher Walk-forward-Prüflauf aller 34 Strategien (Auftrag 2026-11-30, VOR dem Lauf eingetragen)
 - Datum eingetragen: 2026-11-30, bevor ein Walk-forward, p-Wert, Ulcer oder CDaR einer Strategie gerechnet wurde.
 - Idee: Alle registrierten Strategien mit base und vorab festgelegten Varianten durch denselben Walk-forward (5 Folds, Training wachsend ab 50 %, 21 Tage Embargo), Auswahl der Variante nur im Training, Messung nur im Test. Danach Mehrfachtest-Korrektur über alle Strategien.
 - Daten: wie `run_all.py`, gekürzt auf 2022-12-31. Holdout ab 2023 bleibt zu.
 - Konkurrenten: SPY bzw. US-Gesamtmarkt (French) auf denselben Testtagen.
 - Tests: F1 Sharpe-Vorsprung (Bootstrap), F2 Alpha (Newey-West), je einseitig, Holm α = 0,05 maßgeblich, BH q = 0,10 nur Screening.
 - Einstufung: Edge-Kandidat = Holm in F1 und F2 + Sharpe > Benchmark + DSR ≥ 0,95. Sicherer Halter = Ulcer ≤ 0,5 × Benchmark, Sharpe ≥ Benchmark − 0,10, CAGR > 0, Bootstrap-p95-MaxDD (10 J.) < 25 %.
-- Anzahl Versuche: je Strategie ein Eintrag `H23/wf_oos` im Versuchs-Register (bis 34).
+- Anzahl Versuche: je Strategie ein Eintrag `H-WF1/wf_oos` im Versuchs-Register (bis 34).
 - Erwartung: 0 Edge-Kandidaten, 3–8 sichere Halter.
-- Volle Festlegung: `results/PREREG_h23_wf_alle_2026-11-30.md`.
+- Volle Festlegung: `results/PREREG_hwf1_wf_alle_2026-11-30.md`.
 - Ergebnis: (nach dem Lauf)
 - Status: offen
 
