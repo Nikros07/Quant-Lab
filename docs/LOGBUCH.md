@@ -2,6 +2,13 @@
 
 Chronologisch, neueste oben. Jeder Eintrag: was gemacht, was gemessen, was daraus folgt (auch Negatives).
 
+## 2026-11-30 (Runde 6) — H-MA: Makro-Regime-Allokation à la Apex Capital, genetisch optimiert: kein Vorteil
+- Auftrag (Evelin): langfristige Mehrsymbol-Strategie, die auch andere Daten als Kurse nutzt, alle Faktoren genetisch optimieren, alles testen. Vorab registriert als H-MA1–4.
+- Gebaut: `qlab/genetic.py` (GA, deterministisch, zählt jedes bewertete Genom), `strategies/_macro_regime.py` (7 Merkmale aus Yahoo: Zinskurve, VIX-Struktur, VIX, Kreditspanne, Dollar, Kupfer/Gold, Trend; 8 ETFs + Cash; NO TRADE erreichbar), `scripts/run_macro_regime.py` (GA nur im Training, Walk-forward 4 × 2 Jahre, Engine mit Steuer, DSR, PBO, Bootstrap, Zufallskontrollen, Monte-Carlo). 7 neue Tests (GA-Optimum, Determinismus, Kausalität, NO TRADE, kein Hebel, Schnellbewerter ≈ Engine).
+- Ergebnis OOS 2015–2022 nach Steuer, Median über 5 Seeds: A Sharpe 0,49 / CAGR 6,5 % / MaxDD −18 %; SPY 0,48 / 8,6 % / −34 %. Makro hilft nicht belegbar (p = 0,11), DSR ≤ 0,66, Zufallstiming gleich gut. Alle Erfolgskriterien verfehlt, Holdout bleibt zu.
+- Lehre: Die Apex-Idee (viele Datenquellen, viel Optimierung) liefert im Training Sharpe > 1, im Test Marktniveau. Das einzig Stabile ist weniger Drawdown, und das liefert der einfache Trendfilter-Korb schon.
+- FRED/CFTC aus der Cloud gesperrt; Ersatz über Yahoo (^TNX, ^IRX, ^VIX3M, DX-Y.NYB, HG=F/GC=F, LQD/IEF).
+
 ## 2026-11-30 (Runde 5) — Prüfstand ergänzt: Bausteine aus NEMI und paperbot übernommen
 - Nur Ergänzungen, keine bestehende Formel geändert (paralleles Rechenfehler-Audit). Neue Module, jeweils mit Herkunft im Kopf:
   - `qlab/multitest.py`: Bonferroni (aus paperbot), Holm, Benjamini-Hochberg, Holm-korrigierte p-Werte.

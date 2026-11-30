@@ -456,3 +456,9 @@ Auftrag von Evelin: langfristige Mehrsymbol-Strategie, die wie Apex Capital auch
 - Vorgehen: Exakt dasselbe Skript mit 4 weiteren Seeds (Offset 1..4). Keine Auswahl unter Seeds; berichtet werden Median und Spannweite aller 5 Läufe.
 - Kriterium: Liegt der Median-Sharpe von A nach Steuer über alle 5 Seeds unter dem von SPY, oder streut A über die Seeds um mehr als 0,3 Sharpe, gilt das Ergebnis des ersten Laufs als Zufallstreffer des GA.
 - Zählt als 5 × 13 GA-Läufe für die Versuchszahl.
+
+- **Ergebnis H-MA1–4 (2026-11-30, nach dem Lauf ergänzt):** Details `results/SUMMARY_h-ma_macro_regime.md`.
+  H-MA1 widerlegt (A−B p = 0,11, in 2 von 5 Seeds B besser). H-MA2 nur im ersten Seed bestanden, 2 von 5 Seeds. H-MA3 Edge widerlegt
+  (DSR 0,36–0,66, p_random bis 0,70), H-MA3 sicher widerlegt (MaxDD −23 % > −20 %, Bootstrap-p95 32–40 %). H-MA4: Median-Sharpe A 0,49 ≈ SPY 0,48.
+  Versuche: 5 Seeds × ~7 860 Genome = ~39 300 bewertete Genome; Ledger enthält 61 Zeilen (GA-Sieger je Fold/Modell/Seed + fester Trendfilter).
+  Holdout NICHT geöffnet. Status: **widerlegt**.
