@@ -427,3 +427,43 @@ Anlass: Die unabhängige Prüfung V5 meldet, dass `tp.basket` Tage mit weniger a
   - Pflichtvergleich: Münzwurf-Perzentil (100 Startwerte, `InpDirMode=1`, gleiche Eingaben, gleiches Fenster). Es wird berichtet, ist aber kein zusätzliches Kriterium.
   - Pick: In-Sample 2025-11-01 bis 2026-11-01, Raster 288 (`GRID_WFO`), höchster In-Sample-t (`wfo_pick.py`), berechnet am 2026-11-23. Danach `deploy/mt5/IG_USDJPY_HID4.set`, Auswertung mit `deploy/mt5/hid4_forward.ps1`.
 - Status: **offen**. Kein Live-Geld, nur MetaQuotes-Demo. Nichts wird gehandelt, bevor der Demo-Lauf vom Nutzer bestätigt ist.
+
+## Prüfblock KR — Langfristige Krypto-Regeln (2026-11-30, VOR jedem Lauf eingetragen)
+Auftrag: Abteilung Krypto (Evelin/Koordinator, 2026-11-30). Neue, langfristige Ansätze für BTC/ETH und einen Top-10-Korb, nur freie Daten. Der Holdout ab 2023-01-01 bleibt zu: das Skript schneidet alle Daten hart bei 2022-12-31 ab.
+
+Gemeinsame Regeln für H-KR1 bis H-KR5:
+- Daten: Coin Metrics Community-CSV (`github.com/coinmetrics/data`, Abruf 2026-11-30): `PriceUSD` (Referenzkurs Tagesende UTC), `CapMVRVCur`, `CapMrktCurUSD`. Binance-Funding, CoinGecko usw. sind in der Cloud gesperrt; Funding ist zudem erst ab 2019-09 da (zu kurz) und in `research/families/crypto.md` 4.6 schon beschrieben. Daher kein Funding-Test.
+- Ausführung: Signal mit dem Kurs von Tag t, Handel zum Kurs von Tag t+1 (Engine `close_next`, Panel mit open = close). On-Chain-Werte zusätzlich um einen Tag verzögert (Veröffentlichungslag).
+- Kosten 20 bp je Seite, Stress 50 bp. Cash zum Fama-French-RF, auf Kalendertage umgerechnet (Audit-Befund 5 zum 7-Tage-Index berücksichtigt).
+- Fenster A (BTC/ETH): 2016-06-01 bis 2022-12-31. Fenster B (nur BTC, lang): 2011-06-01 bis 2022-12-31.
+- Messlatten: (R1) Buy&Hold desselben Universums; (R2) das bestehende Trend-Ensemble SMA(20,50,100,200) Long/Flat auf denselben Coins (`crypto_trend_ens_btc_eth`, hier auf denselben Daten nachgebaut). Eine neue Regel zählt nur, wenn sie R2 schlägt, sonst bringt sie nichts Neues.
+- Bestanden nur, wenn ALLE gelten: (1) Netto-Sharpe (20 bp) ≥ R2 + 0,10 und > R1; (2) Bootstrap-p (Sharpe-Differenz gegen R2, Block 21) < 0,10; (3) MaxDD mindestens 20 Pp kleiner als R1; (4) bei 50 bp Sharpe weiter > R1; (5) schlägt ≥ 90 von 100 Zufalls-Kontrollen mit gleicher Investitionsquote (`random_exposure_matched`); (6) Deflated Sharpe ≥ 0,90 mit der Versuchszahl des Registers. Sonst **verworfen**. Erfüllt eine Regel (1)–(5), aber nicht (6): **beobachten**, kein Pine/MQL5.
+- Jede Variante wird mit Präfix H-KR in `results/trials_ledger.csv` gezählt. Robustheits-Zeilen werden nur berichtet, nicht ausgewählt.
+
+### H-KR1 — On-Chain-Bewertung (MVRV) als Ausstiegssignal für BTC
+- Idee: MVRV = Marktwert / realisierter Wert (Kaufkurs aller Coins). Sehr hohe Werte zeigen eine Überhitzung (viele Halter weit im Gewinn). Die Regel nutzt nur die eigene Vergangenheit, keine aus dem Chart abgelesenen Schwellen.
+- Regel a (`mvrv_gate`): 100 % BTC; raus in Cash, wenn MVRV ≥ 95-%-Perzentil seiner gesamten bisherigen Historie (expandierend, mindestens 730 Tage); wieder rein, wenn MVRV ≤ Median dieser Historie. Regel b (`ens_x_mvrv`): Ensemble-Gewicht (R2) × (0 solange Regel a „raus“ meldet, sonst 1).
+- Erwartung: weniger Drawdown als B&H, aber späte Wiedereinstiege. Sharpe etwa gleich R2. Ich erwarte **verworfen** (nur 4 Spitzen 2011–2021).
+- Fenster B (BTC 2011–2022) und Fenster A.
+
+### H-KR2 — Halving-Zyklus als Kalender-Regime für BTC
+- Idee: Angebotsschock alle ca. 4 Jahre. Halving-Termine sind Monate vorher aus der Blockhöhe bekannt (kein Blick in die Zukunft): 2012-11-28, 2016-07-09, 2020-05-11, nächster ca. 2024-04.
+- Regel a (`halving_window`): BTC 100 % von 365 Tagen vor bis 540 Tage nach einem Halving, sonst Cash. Regel b (`ens_x_halving`): Ensemble-Gewicht × Halving-Fenster.
+- Ehrlicher Hinweis vorab: Die Fenster-Längen stammen aus einer öffentlichen Erzählung, die genau an diesen drei Zyklen abgelesen wurde. Ein gutes Ergebnis in-sample ist deshalb kein Beleg. H-KR2 kann höchstens **beobachten** erreichen, nie „bestanden“.
+- Erwartung: in-sample hübsch, aber nur 3 Zyklen. Fenster B.
+
+### H-KR3 — Trend mit Volatilitäts-Ziel (BTC/ETH)
+- Regel (`ens_voltarget`): je Coin Gewicht = 0,5 × Ensemble-Signal × min(1, 40 % / σ30), σ30 = annualisierte Vol der letzten 30 Tage (Kalendertage, √365). BTC-Variante (`ens_voltarget_btc`): 1,0 × Signal × min(1, 40 %/σ30) auf Fenster B.
+- Erwartung: Sharpe +0,05 bis +0,15 gegen R2, kleinerer MaxDD, weniger Rendite. Vorab-Vermutung: **verworfen**, weil H11/H22 im ETF-Korb zeigten, dass Vol-Skalierung kaum mehr bringt als einfaches Skalieren.
+
+### H-KR4 — Rotation BTC / ETH / Cash (Dual Momentum, wöchentlich)
+- Regel (`rot60`): jeden Sonntag (Kurs Sonntag, Handel Montag) die 60-Tage-Rendite von BTC und ETH; 100 % in den Stärkeren, wenn dessen 60-Tage-Rendite > 0, sonst Cash. Robustheit (nur berichtet): 30, 90, 120 Tage.
+- Erwartung: mehr Rendite in ETH-Phasen (2017, 2021), aber mehr Drawdown als R2 durch volle Konzentration. **verworfen** erwartet.
+
+### H-KR5 — Top-10-Korb zeitpunktgenau mit Trendfilter
+- Universum: alle Nicht-Stablecoins der Coin-Metrics-Community-Liste mit Marktkapitalisierung (btc, eth, xrp, ltc, bch, ada, xlm, neo, xem, dash, eos, etc, xmr, trx, bnb, doge, link). Monatsende: die 10 größten nach `CapMrktCurUSD` mit mindestens 90 Tagen Kurs. Restliche Verzerrung: die Liste enthält nur Coins, die Coin Metrics heute noch führt (z. B. fehlt IOTA); das begünstigt den Korb.
+- Regel (`top10_trend`): je Coin 1/10 × Ensemble-Signal (SMA 20/50/100/200), Gewichte jeden Sonntag neu, Korb jedes Monatsende neu. R1 hier: Top-10 gleichgewichtet ohne Filter (monatlich). Zusätzlich Pflicht: muss auch R2 auf BTC/ETH schlagen (sonst lohnt die Breite nicht).
+- Erwartung: Filter senkt den Drawdown des Korbs stark, aber Altcoins haben höhere Vol und tiefere Crashs als BTC/ETH: Sharpe unter R2 → **verworfen**.
+- Fenster A.
+
+Nicht geprüft (bewusst): Funding-Regime (Daten gesperrt, zu kurz), Fear&Greed (gesperrt, erst ab 2018), Steuer nach §23 EStG (Haltefrist) — als nächste Idee notiert, falls etwas besteht.
