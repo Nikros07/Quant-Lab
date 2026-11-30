@@ -2,6 +2,17 @@
 
 Chronologisch, neueste oben. Jeder Eintrag: was gemacht, was gemessen, was daraus folgt (auch Negatives).
 
+## 2026-11-30 (Abteilung Krypto) — Prüfblock KR: langfristige Krypto-Regeln (H-KR1 bis H-KR5)
+- Vorab festgelegt (Commit c3fb985), dann `scripts/check_crypto_kr.py` (Coin-Metrics-Community-Daten über GitHub, hart bis 2022-12-31 abgeschnitten, Handel zum Kurs t+1, 20 bp, Kausalitätsprüfung aller Regeln bestanden). Tests `tests/test_check_crypto_kr.py`: 17 grün.
+- Ehrlich: Der erste Lauf war ein Probelauf ohne Register und ohne Zufalls-Kontrollen; der offizielle Lauf (`--n-ctrl 100`) wurde wegen Budget nach 6 von 10 Regeln abgebrochen (6 Zeilen im Register). Regeln wurden nach dem Probelauf nicht geändert, nur ein Testfehler im Test selbst behoben.
+- Messlatte R2 = bestehendes SMA-Ensemble. Ergebnis (Netto-Sharpe / MaxDD, R2 in Klammern):
+  - H-KR1 MVRV-Ausstieg: 1,15 / −93 % (1,54 / −66 %) und mit Ensemble 1,56 (gleich R2) → **verworfen**.
+  - H-KR2 Halving-Fenster: 1,71 / −71 %, mit Ensemble 1,76 / −66 % (ΔSharpe +0,22, p 0,05) → höchstens **beobachten** (vorab: Erzählung an genau diesen 3 Zyklen abgelesen); Zufalls-Kontrolle noch offen.
+  - H-KR3 Vol-Ziel 40 %: BTC/ETH 1,73 / −40 % (1,71 / −53 %), ΔSharpe +0,02 → **verworfen**; nur BTC 2011–2022: 1,79 / −43 % (1,54 / −66 %), ΔSharpe +0,25, p 0,05 → Kriterien 1–4 erfüllt, **Zufalls-Kontrolle (5) offen**. DSR ist mit der ETF-Varianz des Registers ohne Aussage (1,00).
+  - H-KR4 Rotation BTC/ETH/Cash: 1,27 / −79 % → **verworfen**.
+  - H-KR5 Top-10-Korb mit Trend: 1,80 / −65 % (R2 1,71 / −53 %), ΔSharpe +0,09, p 0,37 → **verworfen** (Korb hat zudem Survivorship-Vorteil).
+- Nächster Schritt: offiziellen Lauf vollständig fahren (`.venv/bin/python scripts/check_crypto_kr.py --n-ctrl 100`, Register dedupliziert). Nur wenn H-KR3-BTC die Zufalls-Kontrolle besteht: Halbzeiten prüfen (Vorteil evtl. nur 2011–2015, Mt.-Gox-Ära mit unrealistischen 20 bp) und erst dann Pine-Entwurf. Holdout ab 2023 bleibt zu.
+
 ## 2026-11-30 (Runde 4) — EA v3.12, P5 Drawdown-Perzentile, Phase-7-Faktenblatt
 - EA v3.12: Frage G behoben (nach Neustart wird ein fehlender SL neu bestimmt, nur per Änderung, mit gedrosselter Wiedervorlage, falls Daten fehlen), Mindestabstand = max(Stop-Level, Freeze-Level), Bid ≤ 0 verschiebt SL/TP auf den nächsten Tick, Lotdifferenz beim Umschichten nach Lot-Schritt gerundet. MetaEditor 0/0. MT5-Regression gegen v3.11 deal-gleich in allen Läufen: Standard Modell 2 2012–2022 (16 Deals), Modell 1 2012–2016 (6 Deals), Stop-Modus 3 + Trail Modell 1 2021–2022 (8 Deals). Gegenprüfung ohne Blocker. Bekannt (Demo-Prüfplan): ein neu bestimmter Stop kann höher liegen als der ursprüngliche (M2). `results/EA_v312_aenderungen.md`, `results/EA_v312_regression.md`.
 - P5 (vorab festgelegt, Commit c9f6236): Block-Bootstrap des MaxDD für `base1x`, Haupt-Variante B, 10 000 Pfade. Volle Länge (32 Jahre): Schaden p50 21 %, p95 30–31 %, p99 35–38 %, 55–59 % der Pfade schlechter als −20 %. 10 Jahre: p50 16 %, p95 25–26 %, p99 31–32 %, 21–23 % der Pfade schlechter als −20 %. Buy & Hold zum Vergleich p95 rund 59–61 % (volle Länge). Nachrechnung mit eigenem Code: alle 32 Zellen gleich. **Folge:** Nicks Grenze von 20 % hält nicht verlässlich; der historische Wert 16 % ist ein günstiger Pfad (Checkliste 3.3). `results/SUMMARY_p5_dd_perzentile.md`.

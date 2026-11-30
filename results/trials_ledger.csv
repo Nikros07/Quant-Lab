@@ -112,3 +112,11 @@ recorded_at,hypothesis,strategy,variant,sharpe,n_obs,source
 2026-11-23T10:29:27Z,run_all,xtsmom_us_switch_longcash_etf,base,0.028868839370562366,4890,run_all audited_2026-11-23
 2026-11-23T10:29:27Z,run_all,xtsmom_us_switch_longcash_etf,skip1,0.029007867473749015,4890,run_all audited_2026-11-23
 2026-11-23T10:29:27Z,run_all,xtsmom_us_switch_longcash_etf,tlt,0.026782503725999853,4890,run_all audited_2026-11-23
+2026-11-30T21:12:24Z,H-KR1,mvrv_gate,2011-2022,0.06030710387631733,4232,check_crypto_kr
+2026-11-30T21:12:26Z,H-KR1,ens_x_mvrv,2011-2022,0.0816059654210069,4232,check_crypto_kr
+2026-11-30T21:12:26Z,H-KR1,mvrv_gate,2016-2022,0.05511343494525469,2405,check_crypto_kr
+2026-11-30T21:12:27Z,H-KR1,ens_x_mvrv,2016-2022,0.07616862074919391,2405,check_crypto_kr
+2026-11-30T21:12:29Z,H-KR2,halving_window,2011-2022,0.08945779588739719,4232,check_crypto_kr
+2026-11-30T21:12:30Z,H-KR2,ens_x_halving,2011-2022,0.092183364744618,4232,check_crypto_kr
+2026-11-30T21:13:02Z,H-KR3,ens_voltarget,2016-2022,0.09039649890121246,2405,check_crypto_kr
+2026-11-30T21:13:03Z,H-KR3,ens_voltarget_btc,2011-2022,0.09369999997950075,4232,check_crypto_kr
