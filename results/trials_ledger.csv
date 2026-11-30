@@ -112,3 +112,10 @@ recorded_at,hypothesis,strategy,variant,sharpe,n_obs,source
 2026-11-23T10:29:27Z,run_all,xtsmom_us_switch_longcash_etf,base,0.028868839370562366,4890,run_all audited_2026-11-23
 2026-11-23T10:29:27Z,run_all,xtsmom_us_switch_longcash_etf,skip1,0.029007867473749015,4890,run_all audited_2026-11-23
 2026-11-23T10:29:27Z,run_all,xtsmom_us_switch_longcash_etf,tlt,0.026782503725999853,4890,run_all audited_2026-11-23
+2026-11-30T20:47:18Z,H22,dd20_basket_overlay,scale80,0.05688013720330106,8046,check_h22_dd20 2026-11-30
+2026-11-30T20:47:18Z,H22,dd20_basket_overlay,scale70,0.05688013720330108,8046,check_h22_dd20 2026-11-30
+2026-11-30T20:47:18Z,H22,dd20_basket_overlay,scale60,0.05688013720330107,8046,check_h22_dd20 2026-11-30
+2026-11-30T20:47:18Z,H22,dd20_basket_overlay,bvt6,0.05949598188969897,8046,check_h22_dd20 2026-11-30
+2026-11-30T20:47:18Z,H22,dd20_basket_overlay,bvt8,0.05866165658413075,8046,check_h22_dd20 2026-11-30
+2026-11-30T20:47:18Z,H22,dd20_basket_overlay,bvt10,0.05711187129847968,8046,check_h22_dd20 2026-11-30
+2026-11-30T20:47:18Z,H22,dd20_basket_overlay,ens3_bvt8,0.05962455124749648,8046,check_h22_dd20 2026-11-30

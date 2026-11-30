@@ -427,3 +427,10 @@ Anlass: Die unabhängige Prüfung V5 meldet, dass `tp.basket` Tage mit weniger a
   - Pflichtvergleich: Münzwurf-Perzentil (100 Startwerte, `InpDirMode=1`, gleiche Eingaben, gleiches Fenster). Es wird berichtet, ist aber kein zusätzliches Kriterium.
   - Pick: In-Sample 2025-11-01 bis 2026-11-01, Raster 288 (`GRID_WFO`), höchster In-Sample-t (`wfo_pick.py`), berechnet am 2026-11-23. Danach `deploy/mt5/IG_USDJPY_HID4.set`, Auswertung mit `deploy/mt5/hid4_forward.ps1`.
 - Status: **offen**. Kein Live-Geld, nur MetaQuotes-Demo. Nichts wird gehandelt, bevor der Demo-Lauf vom Nutzer bestätigt ist.
+
+### H22 — 20-%-Drawdown-Grenze: p95 des Bootstrap-MaxDD unter 20 % (Auftrag 2026-11-30)
+- Datum eingetragen: 2026-11-30 (VOR dem Lauf), Vorab-Festlegung vollständig in `results/PREREG_h22_dd20_2026-11-30.md`. Anlass: P5 zeigt für `base1x` p95 des MaxDD bei ca. 30 % (Vollhorizont), Nicks Grenze ist 20 %.
+- Hypothese: Positionsgröße oder Vol-Targeting senkt p95 unter 20 %, ohne mehr als 2 Pp CAGR und ohne Sharpe-Einbuße über 10 %.
+- Kriterium: (a) p95 < 20 % bei L = 21 und 63 im Vollhorizont, (b) p95 < 20 % (10 Jahre) in beiden Hälften, (c) CAGR >= base1x − 2,0 Pp, (d) Sharpe >= 0,9 x base1x. Holdout ab 2023 zu. 7 neue Varianten, alle im Versuchs-Register.
+- Ergebnis (2026-11-30, `scripts/check_h22_dd20.py`, `results/H22_dd20.csv`, `results/SUMMARY_h22_dd20.md`): keine Variante erfüllt (a)–(d). Nur `scale60` (konstant 60 % investiert) kommt im Vollhorizont an 20 % (p95 20,3 % bei L = 21 und 19,4 % bei L = 63), verfehlt (a) knapp und kostet 2,9 Pp CAGR (4,40 % statt 7,30 %). Vol-Targeting auf Korb-Ebene (`bvt6` p95 22,7 / 22,3 %, CAGR 5,31 %) und die bekannten Reihen (`ens3` 29,9 / 28,2 %, `vt15_cap10` 27,0 / 25,6 %) bleiben klar darüber.
+- Status: NICHT BESTANDEN. Ehrliche Lesart: die Streuung (p95 ~30 %) kommt aus langen Folgen mittlerer Verluste, die Vol-Targeting kaum dämpft; nur Verkleinern der Position wirkt, etwa linear, und kostet Rendite im selben Maß. Entscheidung für Nick: Grenze als Perzentil-Aussage anders setzen (z. B. p95 < 25 % ⇒ Gewicht ca. 0,8) oder Rendite opfern.

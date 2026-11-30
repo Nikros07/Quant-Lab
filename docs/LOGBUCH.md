@@ -250,3 +250,8 @@ un_v6_tests.ps1. Kompiliert 0 errors.
 - Kernbefund: Bausteine reichen, aber bisher kein Setup mit belegtem Vorteil. Prüfstand ist der wertvollste Bestand.
 - `CLAUDE.md`, `docs/ROADMAP.md`, `docs/HYPOTHESEN.md` angelegt. Noch kein Code.
 - Nächster Schritt: Nick beantwortet die offenen Entscheidungen (ROADMAP, Ende), dann Phase 0.
+
+## 2026-11-30 — H22: 20-%-Drawdown-Grenze per Bootstrap-p95 nicht erreichbar ohne hohen Renditeverlust
+- Auftrag: Varianten finden, die p95 des Bootstrap-MaxDD (`base1x`: ca. 30 %) unter 20 % bringen, ohne Holdout ab 2023 zu verbrauchen. Vorab-Festlegung `results/PREREG_h22_dd20_2026-11-30.md`, dann `scripts/check_h22_dd20.py` (5 Tests). Holdout und `holdout_log.json` nicht berührt.
+- 13 Varianten, 10 000 Pfade, L = 21 und 63. Keine erfüllt alle Kriterien. Konstantes Gewicht 0,6 kommt auf p95 ca. 20 % (CAGR 4,4 % statt 7,3 %); Gewicht 0,7: p95 ca. 22–23 %, CAGR 5,1 %. Korb-Vol-Ziel 6 %: p95 ca. 22–23 %, CAGR 5,3 %. Vol-Targeting ist bei gleicher Rendite nicht besser als einfache Skalierung.
+- Annahmen: Cash-Rendite 0 (konservativ, mit US-RF wäre die CAGR der skalierten Varianten etwas höher), 5 bp Zusatzkosten je Seite bei Gewichtswechsel, Overlays nur auf der fertigen Korb-Reihe (Korb-Gewichtung je Markt nicht neu gerechnet, H10 hat Inverse-Vol schon getestet). 7 neue Versuche im Versuchs-Register unter H22.
