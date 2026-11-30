@@ -427,3 +427,68 @@ Anlass: Die unabhängige Prüfung V5 meldet, dass `tp.basket` Tage mit weniger a
   - Pflichtvergleich: Münzwurf-Perzentil (100 Startwerte, `InpDirMode=1`, gleiche Eingaben, gleiches Fenster). Es wird berichtet, ist aber kein zusätzliches Kriterium.
   - Pick: In-Sample 2025-11-01 bis 2026-11-01, Raster 288 (`GRID_WFO`), höchster In-Sample-t (`wfo_pick.py`), berechnet am 2026-11-23. Danach `deploy/mt5/IG_USDJPY_HID4.set`, Auswertung mit `deploy/mt5/hid4_forward.ps1`.
 - Status: **offen**. Kein Live-Geld, nur MetaQuotes-Demo. Nichts wird gehandelt, bevor der Demo-Lauf vom Nutzer bestätigt ist.
+
+---
+
+## Block 2026-11-30: fünf neue Signalquellen (H22–H26)
+
+Eingetragen am 2026-11-30, **vor** dem Bau der Module und vor jedem Lauf. Auftrag: 3–5 gut begründete Hypothesen, die sich klar von den verworfenen unterscheiden (kein Trend-, Momentum-, Low-Vol-, Vol-Target-, Kalender-Fenster-, Kurz-Umkehr- oder Put-Write-Ansatz), Test nur bis 2022-12-31, Holdout bleibt zu.
+
+Ehrlicher Hinweis zum Vorwissen: Ich kenne die Marktgeschichte (2000, 2008, 2020, 2022) und die Papers. Die Regeln unten stammen aus den Papers bzw. sind vorab fest übersetzt, nicht aus diesen Daten gewählt. Trotzdem ist kein Test auf Daten vor 2023 „unberührt“. Drei der Ideen standen 2026-10-12 auf der Liste „nicht ausgewählt, ungetestet“ (`research/strategie-kandidaten.json`): `vrp_equity_timing_btz`, `same_month_seasonality_industry`, `htv_industry_leads_market_combo`. Nicht wieder aufgenommen wird `term_spread_recession_filter`, weil der eigene Vorab-Check dort schon negativ war.
+
+**Gemeinsame Regeln für H22–H26**
+- Lauf: `scripts/run_all.py --ids <5 Module> --tag h22_h26` (Ausführung Eröffnung bzw. Folgeschluss bei French-Daten, Kosten 5 bp je Seite, Auswahlzeitraum bis 2022-12-31). Jeder Lauf geht ins Versuchs-Register (`results/trials_ledger.csv`). Zusatzprüfungen in `scripts/check_h22_h26.py` (Hälften, doppelte Kosten).
+- Bewertet wird **nur die Basis** jeder Hypothese. Varianten (je höchstens 2, unten fest) werden berichtet und gezählt, aber nicht ausgewählt.
+- **Bestanden** nur, wenn alle fünf gelten:
+  1. Deflated Sharpe ≥ 0,95 (projektweite Versuchszahl aus dem Register)
+  2. Alpha-t gegen die Benchmark (Newey-West, `alpha_t_nw`) ≥ 2,0
+  3. Sharpe minus Sharpe des beta-gematchten Mix > 0 in **beiden** Hälften des Testzeitraums
+  4. bei doppelten Kosten (`--cost-mult 2`) Alpha-t ≥ 1,65, und Sharpe mit der anderen Ausführungsart ≥ 80 % der Basis
+  5. `p_random` ≤ 0,05, wo der Harness ihn berechnet (Timing-Strategien)
+- Sonst **verworfen**. Zusätzlich berichtet (kein Kriterium): MaxDD, CAGR nach Steuer, Korrelation der Investitionsquote mit dem MA12-Trendfilter, damit ein reiner Drawdown-Schutz sichtbar wird.
+- Erwartung gesamt: eher keine bestanden. Mit rund 130 projektweiten Versuchen braucht ein DSR von 0,95 über 30–70 Jahre etwa Sharpe 0,6–0,9 über dem Zufall. Geschätzte Chance, dass mindestens eine besteht: unter 15 %.
+
+### H22 — Varianzrisikoprämie als Aktien-Timing (Bollerslev/Tauchen/Zhou 2009)
+- Idee: Ist die implizite Varianz (VIX²) hoch gegenüber der zuletzt realisierten, ist die Risikoprämie hoch und die Aktienrendite der Folgemonate höher. Ist realisierte Varianz höher als implizite (laufender Crash), eher draußen bleiben.
+- Mechanismus: Anleger zahlen für Absicherung gegen Varianz; die Differenz IV−RV misst die zeitvariable Risikoaversion (BTZ 2009, RFS 22(11): Quartals-R² 4–7 %, t 2,3–2,9, nur In-Sample 1990–2007). Das ist kein Trend- und kein Vol-Target-Signal: es vergleicht Erwartung mit Realität.
+- Daten: SPY (Yahoo, ab 1993), ^VIX (ab 1990). Test 1996–2022 (ab 36 Monatsenden Vorlauf).
+- Regel (Monatsende t): VRP_t = (VIX_t/100)² − 252·Mittel(r²) der letzten 21 SPY-Log-Tagesrenditen bis einschließlich t. Long SPY 100 %, wenn VRP_t > Median aller VRP-Monatsendwerte bis einschließlich t (mindestens 36), sonst Cash. Handel Eröffnung t+1.
+- Varianten (fest): `pos` long, wenn VRP_t > 0 (keine geschätzte Schwelle); `half` 50 % statt Cash unter dem Median.
+- Benchmark: SPY Buy&Hold, beta-gematchter Mix, Zufalls-Einstiege.
+- Erwartung: Sharpe etwa SPY, Alpha-t unter 2. BTZ warnen selbst, dass die Wirkung an modellfreier IV und Hochfrequenz-RV hängt; der Tagesdaten-Proxy ist schwächer.
+
+### H23 — Gleicher-Kalendermonat-Saisonalität der Branchen (Keloharju/Linnainmaa/Nyberg 2016, Heston/Sadka 2008)
+- Idee: Branchen, die in einem Kalendermonat über 20 Jahre im Mittel stark waren, sind in diesem Monat wieder stark.
+- Mechanismus: wiederkehrende Nachfrage- und Cashflow-Muster (Steuer-, Dividenden-, Bilanztermine, saisonales Geschäft) erzeugen saisonale erwartete Renditen. Keloharju et al.: in vielen Anlageklassen, aber 2003–2011 schwächer (Composite t 1,75). Querschnitt, kein Markt-Timing.
+- Daten: Ken French 17 Branchen, täglich, value-weighted, ab 1926-07 (nicht handelbar, Forschungsfassung). Erstes Signal nach 20 Jahren Vorlauf (Mitte 1946), Test bis 2022.
+- Regel (Monatsende t, Zielmonat m = Folgemonat): S_i = Mittel der Renditen von Branche i in den 20 vorigen Kalendermonaten m (k = 1..20 Jahre zurück, alle 20 müssen da sein). Long die 2 besten (je +0,5), Short die 2 schlechtesten (je −0,5). Handel Schluss t+1 (French-Daten haben keine Eröffnung). Leihgebühr Engine-Standard 0,5 % p. a.
+- Varianten (fest): `long_only` Top 2 je 0,5 (Vergleich 1/N über 17); `n4` Top 4 / Bottom 4 je ±0,25.
+- Benchmark: Null (Long-Short), Markt über Alpha-t; Long-only gegen 1/N (`sharpe_1n`).
+- Erwartung: vor 1990 positiv, danach schwach; nach Kosten (fast 100 % Monatsumschlag) Alpha-t eher unter 2.
+
+### H24 — Absorptionsquote: Anstieg der Branchen-Gleichläufigkeit als Fragilitätswarnung (Kritzman/Li/Page/Rigobon 2011)
+- Idee: Erklären wenige Hauptkomponenten plötzlich viel mehr der Branchenvarianz, ist der Markt eng gekoppelt und anfällig; Aktien reduzieren. Fällt die Kopplung, aufstocken.
+- Mechanismus: Bei hoher Kopplung breiten sich Schocks schneller und breiter aus (Kritzman et al., J. Portfolio Mgmt 37(4): vor den meisten großen Rückgängen stieg die Absorptionsquote). Strukturmaß aus der Kovarianz, kein Kurstrend.
+- Daten: Ken French 30 Branchen täglich ab 1926-07 und Gesamtmarkt (Mkt−RF+RF). Test ab dem ersten vollen Signal (ca. 1929) bis 2022.
+- Regel (täglich): Kovarianz der 30 Branchen über die letzten 500 Tage, exponentiell gewichtet (Halbwertszeit 250 Tage). AR = Anteil der Varianz in den 6 größten Eigenwerten (1/5 der Branchen). ΔAR = (Mittel AR der letzten 15 Tage − Mittel AR der letzten 252 Tage) / Std AR der letzten 252 Tage. Gewicht Markt: 1,0 bei ΔAR ≤ −1, 0,0 bei ΔAR ≥ +1, sonst 0,5. Zeilen nur bei Zustandswechsel. Handel Schluss t+1. (Paper: 50/50 Aktien/Anleihen als Mitte; hier Cash statt Anleihen, weil keine lange Anleihenreihe täglich vorliegt.)
+- Varianten (fest): `binary` 1,0 außer bei ΔAR ≥ +1 (dann 0); `bands15` Schwellen ±1,5 statt ±1.
+- Benchmark: konstanter Mix mit gleicher mittlerer Quote (beta-gematchter Mix), Zufalls-Einstiege, Markt.
+- Erwartung: kleinerer Drawdown als der Markt, Alpha-t eher unter 2.
+
+### H25 — Hohe mittlere Korrelation sagt höhere Marktrendite voraus (Pollet/Wilson 2010)
+- Idee: Gegenthese zu H24 auf demselben Datensatz. Pollet/Wilson (JFE 97(3)) zeigen: die mittlere Korrelation der Aktien ist ein positiver Prädiktor der künftigen Marktrendite, weil sie das nicht beobachtbare aggregierte Risiko misst; die Varianz einzelner Titel nicht.
+- Mechanismus: Steigt das systematische Risiko, steigt die geforderte Rendite. Hohe Korrelation = mehr Risiko = höhere Prämie (Level, nicht Veränderung wie in H24).
+- Daten: Ken French 30 Branchen täglich und Gesamtmarkt ab 1926-07 (Proxy: Branchen statt Einzelaktien, im Paper größte 500 Aktien). Test ab 120 Monatsenden Vorlauf (ca. 1937) bis 2022.
+- Regel (Monatsende t): ρ̄_t = Mittel aller paarweisen Korrelationen der 30 Branchen-Tagesrenditen der letzten 63 Handelstage. Long Markt 100 %, wenn ρ̄_t > Median aller ρ̄-Monatsendwerte bis t (mindestens 120), sonst Cash. Handel Schluss t+1.
+- Varianten (fest): `half` 50 % statt Cash; `w21` Fenster 21 Tage (Paper-nah: innerhalb des Monats).
+- Benchmark: wie H24.
+- Erwartung: Alpha-t unter 2; mit Branchen statt Aktien ist das Signal verwässert. Bestehen H24 **und** H25, ist das ein Warnsignal für Überanpassung, keine Bestätigung.
+
+### H26 — Branchen führen den Markt: Kombinationsprognose (Hong/Torous/Valkanov 2007, Rapach/Strauss/Zhou 2010)
+- Idee: Einige Branchen nehmen Nachrichten über die Wirtschaft früher auf; ihre Vormonatsrendite sagt die Marktrendite voraus. Viele schwache Einzelprognosen werden gemittelt (Kombination statt Auswahl, gegen Data-Snooping).
+- Mechanismus: langsame Informationsdiffusion zwischen Märkten mit begrenzter Aufmerksamkeit (HTV, JFE 83(2)); Mittelwert-Kombination ist out-of-sample robuster als jede Einzelregression (RSZ 2010, RFS 23(2)). Kritik: Tse 2015 findet nur 1–7 von 48 Branchen signifikant.
+- Daten: Ken French 30 Branchen täglich (zu Monatsrenditen verkettet), Markt, RF, ab 1926-07. Erstes Signal nach 240 Monaten (ca. 1946), Test bis 2022.
+- Regel (Monatsende t): je Branche j OLS über alle bisherigen Monate s (s+1 ≤ t): Markt-Überrendite(s+1) = a_j + b_j · Branchen-Überrendite_j(s). Prognose f_j = a_j + b_j · Überrendite_j(t). F = Mittel über alle 30 f_j. Gewicht w = F / (3 · σ²), σ² = Varianz der monatlichen Markt-Überrendite der letzten 60 Monate, begrenzt auf [0, 1] (Rapach-Standard γ = 3, ohne Hebel). Handel Schluss t+1.
+- Varianten (fest): `sign` 100 % wenn F > 0, sonst Cash; `above_hm` 100 % wenn F > historischer Mittelwert der Markt-Überrendite (gleiche Stichprobe), sonst Cash (prüft, ob die Branchen über den Durchschnitt hinaus informieren).
+- Benchmark: beta-gematchter Mix, Markt, Zufalls-Einstiege (Varianten).
+- Erwartung: Gewicht fast immer nahe 1 (Prämie positiv), deshalb Basis ≈ Markt; `above_hm` zeigt die eigentliche Information. Alpha-t eher unter 2.
