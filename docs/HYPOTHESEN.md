@@ -427,3 +427,11 @@ Anlass: Die unabhängige Prüfung V5 meldet, dass `tp.basket` Tage mit weniger a
   - Pflichtvergleich: Münzwurf-Perzentil (100 Startwerte, `InpDirMode=1`, gleiche Eingaben, gleiches Fenster). Es wird berichtet, ist aber kein zusätzliches Kriterium.
   - Pick: In-Sample 2025-11-01 bis 2026-11-01, Raster 288 (`GRID_WFO`), höchster In-Sample-t (`wfo_pick.py`), berechnet am 2026-11-23. Danach `deploy/mt5/IG_USDJPY_HID4.set`, Auswertung mit `deploy/mt5/hid4_forward.ps1`.
 - Status: **offen**. Kein Live-Geld, nur MetaQuotes-Demo. Nichts wird gehandelt, bevor der Demo-Lauf vom Nutzer bestätigt ist.
+
+### H-RK — Risikosteuerung des MA12-Korbs: Fractional Kelly, CVaR-Budget, Cluster-Limit, Drawdown-Bremse (2026-11-30)
+- Datum eingetragen: 2026-11-30, vor jeder Rechnung. Volle Vorab-Festlegung: `results/PREREG_hrk_risk_portfolio_2026-11-30.md`.
+- Frage: Schlägt eine der 5 Varianten (`rk_kelly`, `rk_cvar`, `rk_cluster`, `rk_dd`, `rk_alle`) die einfache Skalierung Gewicht 0,7 bei gleichem mittleren Investitionsgrad (0,70 auf 1991–2006 kalibriert, bewertet 2007–2022)?
+- Regeln (alle): p95-MaxDD H2 ≥ 1 Pp besser als `scale70`, CAGR H2 ≥ `scale70` − 0,3 Pp, Sharpe H2 ≥ `scale70`, p95-MaxDD gesamt < 25 %, Sharpe H2 über 95-%-Perzentil von 200 Zufallsportfolios.
+- Abbruch: keine Variante erfüllt alles → verworfen, Gewicht 0,7 bleibt. Holdout ab 2023 bleibt zu.
+- Erwartung: eher Ablehnung (Chance ca. 20 %).
+- Status: **offen**
