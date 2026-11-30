@@ -166,3 +166,11 @@ recorded_at,hypothesis,strategy,variant,sharpe,n_obs,source
 2026-11-30T21:06:32Z,H-WF1,wml_volscaled_ff,wf_oos,0.02838084516898939,12064,wf_all
 2026-11-30T21:06:32Z,H-WF1,xtsmom_us_switch_longcash,wf_oos,0.030737497350455296,5180,wf_all
 2026-11-30T21:06:32Z,H-WF1,xtsmom_us_switch_longcash_etf,wf_oos,0.006928134552256672,2340,wf_all
+2026-11-30T21:12:24Z,H-KR1,mvrv_gate,2011-2022,0.06030710387631733,4232,check_crypto_kr
+2026-11-30T21:12:26Z,H-KR1,ens_x_mvrv,2011-2022,0.0816059654210069,4232,check_crypto_kr
+2026-11-30T21:12:26Z,H-KR1,mvrv_gate,2016-2022,0.05511343494525469,2405,check_crypto_kr
+2026-11-30T21:12:27Z,H-KR1,ens_x_mvrv,2016-2022,0.07616862074919391,2405,check_crypto_kr
+2026-11-30T21:12:29Z,H-KR2,halving_window,2011-2022,0.08945779588739719,4232,check_crypto_kr
+2026-11-30T21:12:30Z,H-KR2,ens_x_halving,2011-2022,0.092183364744618,4232,check_crypto_kr
+2026-11-30T21:13:02Z,H-KR3,ens_voltarget,2016-2022,0.09039649890121246,2405,check_crypto_kr
+2026-11-30T21:13:03Z,H-KR3,ens_voltarget_btc,2011-2022,0.09369999997950075,4232,check_crypto_kr
