@@ -538,3 +538,42 @@ Lesart:
 - **H29 und H30** (gegensätzliche Korrelations-Thesen): beide verlieren gegen den Mix gleicher Quote. Branchen-Korrelation trägt hier keine verwertbare Information.
 - **H27**: unter SPY in beiden Hälften; der Tagesdaten-Proxy der VRP liefert kein Timing.
 - Status: H27–H31 **verworfen**. Holdout bleibt zu (keiner hat das Auswahl-Tor bestanden).
+
+## Anti-Algorithmus-Batterie H-AA1–H-AA7 (2026-11-30, VOR jedem Lauf eingetragen)
+Volle Vorab-Festlegung mit Regeln, Kriterien K1–K5, Kosten, Konkurrenten und Erwartungen: `results/PREREG_aa_anti_algo_2026-11-30.md`. Eigene IDs (AA statt H), weil ein paralleler Thread H22–H26 belegt. Holdout ab 2023 bleibt zu. 15 neue Varianten, Deflated Sharpe mit 164 Versuchen.
+
+Gemeinsames Kriterium (Hauptvariante, alle fünf): K1 Alpha-t (Newey-West) ≥ 2,0 nach Kosten; K2 p_random ≤ 0,05 (200 Zufalls-Timings); K3 Alpha > 0 in ≥ 2 von 3 Teilzeiträumen; K4 Deflated Sharpe ≥ 0,95; K5 nach Steuer besser als Buy&Hold (Überlagerungen) bzw. Nach-Steuer-Rendite über Cash > 0 (Ereignisregeln). Alle = bestanden; K1+K2 = Hinweis; sonst widerlegt.
+
+### H-AA1 — Front-Running des Monatsend-Rebalancings von Pensions-/Mischfonds
+- Datum eingetragen: 2026-11-30 (VOR dem Test). Signal G = Monatsrendite SPY − VUSTX bis 5 Handelstage vor Monatsende; letzte 5 Tage SPY −1 bei G > 0, +1 bei G ≤ 0 (H-AA1-LS, Haupt); H-AA1-LC: Cash statt short. Mechanismus: Harvey/Mazzoleni/Melone 2025. Erwartung ca. 10 %.
+- Status: offen
+
+### H-AA2 — Woche nach dem monatlichen Optionsverfall (Gamma-Entpinnung)
+- Datum eingetragen: 2026-11-30 (VOR dem Test). SPY long, 5 Handelstage nach dem dritten Freitag Cash (H-AA2-M, Haupt); H-AA2-Q nur Quartalsverfall. Erwartung ca. 5 %.
+- Status: offen
+
+### H-AA3 — CTA-Crowding-Umkehr
+- Datum eingetragen: 2026-11-30 (VOR dem Test). CTA-Proxy = Mittel der Vorzeichen der 21/63/126/252-Tage-Renditen; fällt er um ≥ 0,5, 10 Tage long (H-AA3-L, Haupt, 17 Korb-Märkte, je 1/17); H-AA3-LS zusätzlich short nach Anstieg ≥ 0,5. Erwartung ca. 10 %.
+- Status: offen
+
+### H-AA4 — Stop-Hunt-Fade (falscher Bruch des 20-Tage-Tiefs)
+- Datum eingetragen: 2026-11-30 (VOR dem Test). Low unter 20-Tage-Tief, Schluss wieder darüber → 5 Tage long (H-AA4-L, Haupt, 25 ETFs, je 1/25); H-AA4-LS zusätzlich Spiegelbild short. Erwartung ca. 15 %.
+- Status: offen
+
+### H-AA5 — Front-Running der Volatilitäts-Ziel-Fonds
+- Datum eingetragen: 2026-11-30 (VOR dem Test). E = min(1,5; 10 %/σ21), F = ΔE; bei |F| ≥ 0,10 zwei Tage SPY in Richtung F (H-AA5-LS, Haupt); H-AA5-LC: zwei Tage Cash nach F ≤ −0,10. Erwartung ca. 10 %.
+- Status: offen
+
+### H-AA6 — Nacht-Halter (Aktien verdienen nachts)
+- Datum eingetragen: 2026-11-30 (VOR dem Test). SPY Schlussauktion kaufen, Eröffnung verkaufen (H-AA6-N, Haupt, Kriterium bei 2 bp je Seite, berichtet 1/5/10 bp); H-AA6-D Gegenprobe tagsüber; H-AA6-M über SPY/QQQ/DIA/IWM. Erwartung ca. 15 %.
+- Status: offen
+
+### H-AA7 — Mondphasen (Kuriosum, Negativ-Kontrolle)
+- Datum eingetragen: 2026-11-30 (VOR dem Test). SPY long ±7 Kalendertage um Neumond (Meeus), sonst Cash (H-AA7-S, Haupt); H-AA7-M auf 17 Korb-Märkten. Erwartung unter 5 %.
+- Status: offen
+
+### H-AA8 — Pensions-Rebalancing nur Kauf-Seite (nachgereicht nach H-AA1, Test nur auf frischen Daten)
+- Datum eingetragen: 2026-11-30, NACH dem H-AA1-Lauf, VOR jeder Rechnung auf den Testdaten. Herkunft und volle Regeln: `results/PREREG_aa_anti_algo_2026-11-30.md`, Abschnitt H-AA8.
+- Regel: G ≤ 0 (Aktien im Monat schwächer als Anleihen) → letzte 5 Handelstage long, sonst Cash.
+- Entscheidender Test A: 1986-06 bis 1993-02 mit VFINX/VUSTX (von keinem AA-Lauf berührt). A1 Spread G≤0 minus G>0 > 0 mit Welch einseitig p ≤ 0,10; A2 Überrendite über Cash nach 10 bp > 0. Beides = auf Vorperiode bestätigt (Holdout 2023+ nur mit Nicks Freigabe), sonst widerlegt. 1993–2022 nur beschreibend.
+- Status: offen
