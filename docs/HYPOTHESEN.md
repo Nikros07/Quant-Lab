@@ -450,3 +450,9 @@ Auftrag von Evelin: langfristige Mehrsymbol-Strategie, die wie Apex Capital auch
 - Holdout ab 2023 wird NUR geöffnet, wenn Erfolgsfall 1 oder 2 erfüllt ist, und dann einmal, mit Eintrag in results/holdout_log.json.
 - Abbruchkriterium: keiner der beiden Fälle erfüllt → kein MT5-Export, Ergebnis „widerlegt" eintragen.
 - Anzahl Varianten: 3 Modelle × 4 Folds × GA-Genome (genaue Zahl wird nach dem Lauf eingetragen) + 1 fester Trendfilter.
+
+### H-MA4 — Seed-Stabilität des GA-Verfahrens (beschreibend, eingetragen 2026-11-30 22:45 MEZ nach dem ersten Lauf, VOR den Wiederholungen)
+- Anlass: Erster Lauf (Seed 20261130) ergab A nach Steuer Sharpe 0,49 vs. B 0,16. Frage: Ist das Verfahren stabil oder hängt es am Zufall des GA?
+- Vorgehen: Exakt dasselbe Skript mit 4 weiteren Seeds (Offset 1..4). Keine Auswahl unter Seeds; berichtet werden Median und Spannweite aller 5 Läufe.
+- Kriterium: Liegt der Median-Sharpe von A nach Steuer über alle 5 Seeds unter dem von SPY, oder streut A über die Seeds um mehr als 0,3 Sharpe, gilt das Ergebnis des ersten Laufs als Zufallstreffer des GA.
+- Zählt als 5 × 13 GA-Läufe für die Versuchszahl.
