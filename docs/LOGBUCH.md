@@ -2,6 +2,17 @@
 
 Chronologisch, neueste oben. Jeder Eintrag: was gemacht, was gemessen, was daraus folgt (auch Negatives).
 
+## 2026-11-30 (Runde 6) — H-WF1: alle Strategien durch denselben Walk-forward, Holm-Korrektur, Ulcer/CDaR
+- Vorab festgelegt (Commits fa0aa79, 63e39c2, vor jedem Lauf): `results/PREREG_hwf1_wf_alle_2026-11-30.md`. Je Strategie base + vorab festgelegte Varianten, 5 Folds, Training wachsend ab 50 %, 21 Handelstage Embargo, Auswahl nur im Training. OOS-Reihe gegen SPY bzw. US-Gesamtmarkt auf denselben Tagen. Holdout ab 2023 nicht geladen (Skript bricht sonst ab).
+- Gerechnet: 32 von 34 Strategien. `bond_composite_3sig_longonly(_etf)` fehlen: Shiller-Datei (img1.wsimg.com) ist aus der Cloud gesperrt, ein Daten-Cache liegt nicht im Repo. Alle anderen Daten frisch aus Yahoo und Ken French (Cloud, 2026-11-30).
+- Ergebnis: **0 Edge-Kandidaten** (wie erwartet). Sharpe-Vorsprung vor der Benchmark: nach Holm 0 von 32, auch im BH-Screening 0. Alpha (Newey-West): nach Holm 2 (`lowvol_defensive_longonly`, `sector_etf_top3_12m`), BH 5. Alle 5 laufen auf nicht handelbaren Langzeitreihen (French, Index vor 1993); jede ETF-Version davon hat keinen Vorteil (z. B. `sector_etf_top3_12m_etf` Sharpe 0,48 gegen 0,65, `tom_spy_m2_p3_etf` 0,26 gegen 0,48).
+- Messfehler gefunden: Strategien mit French-Monatsrenditen auf Tagesraster haben gegen die tägliche Benchmark ein Tages-Beta von fast 0 (`lowvol_defensive_longonly` 0,01, monatlich 0,64). Nachtrag mit Monatsrenditen (nicht Teil der Einstufung): Alpha-t sinkt dort von 3,55 auf 2,45, die anderen bleiben ähnlich.
+- **Sichere Halter nach Vorab-Regel: 2.** `tom_spy_m2_p3` (Index ab 1972, OOS 8,0 % gegen 10,0 %, Ulcer 4,4 % gegen 14,7 %, p95-MaxDD 21 %) — aber die ETF-Version besteht nicht. `index_etf_ibs_rsi2_longonly` (OOS 2008–2022 3,7 % gegen 10,7 % p. a., MaxDD −16 % gegen −47 %, p95-MaxDD 21 %) — hält Geld ruhig, verdient aber 7 Pp. weniger als der Markt und hat 23 Umschläge pro Jahr (Steuer). Kein Trendfilter besteht die Regel: `trend_ma12_*_etf` haben p95-MaxDD 29–50 %.
+- Walk-forward-Auswahl unter den Varianten bringt nichts: mittlerer Testrang 0,51 über 31 Strategien mit Varianten (0,5 = Zufall).
+- Versuchs-Register: 32 Einträge `H-WF1/wf_oos`, jetzt 145 Versuche. Zweiter Lauf identisch (Abweichung 0,0).
+- Dateien: `scripts/check_hwf1_wf_all.py`, `tests/test_hwf1_wf_all.py` (8 Tests, Selbsttest findet eingebauten Vorteil und keinen in Rauschen), `results/HWF1_wf_all.csv`, `results/HWF1_wf_folds.csv`, `results/SUMMARY_hwf1_wf_all.md`.
+- Folgerung: Der Befund bleibt „kein Edge“. Für Erfolgsfall 2 bleibt der Trendfilter-Korb (base1x, Gewicht 0,7) der Kandidat; keine Einzelstrategie hier ersetzt ihn.
+
 ## 2026-11-30 (Runde 5) — Prüfstand ergänzt: Bausteine aus NEMI und paperbot übernommen
 - Nur Ergänzungen, keine bestehende Formel geändert (paralleles Rechenfehler-Audit). Neue Module, jeweils mit Herkunft im Kopf:
   - `qlab/multitest.py`: Bonferroni (aus paperbot), Holm, Benjamini-Hochberg, Holm-korrigierte p-Werte.

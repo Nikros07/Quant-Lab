@@ -194,6 +194,20 @@ Auftrag von Nick: "check alles", volle Agenten-Welle. Das sind Diagnosen der bes
   - Hinweis (Auslegung des Agenten): Der Lauf hat 17 Preis-Caches in `data_cache/` aktualisiert (der S&P-Cache beginnt jetzt 1960 statt 1990). Das Ergebnis der 17-Märkte-Zahlen ist davon unberührt (Zeitraum bis 2022-12-30, `base1x` reproduziert die bekannten Werte), alle 1147 Tests laufen.
 - Status: NICHT BESTANDEN. FVG-Stop und FVG-Trail bleiben Schalter (AUS) im EA (`InpStopMode` 4 und 5). Der feste FVG-Stop löst im MT5-Test (2021–2026) nie aus; der FVG-Trail ist schlechter als die Basis.
 
+
+### H-WF1 — Einheitlicher Walk-forward-Prüflauf aller 34 Strategien (Auftrag 2026-11-30, VOR dem Lauf eingetragen)
+- Datum eingetragen: 2026-11-30, bevor ein Walk-forward, p-Wert, Ulcer oder CDaR einer Strategie gerechnet wurde.
+- Idee: Alle registrierten Strategien mit base und vorab festgelegten Varianten durch denselben Walk-forward (5 Folds, Training wachsend ab 50 %, 21 Tage Embargo), Auswahl der Variante nur im Training, Messung nur im Test. Danach Mehrfachtest-Korrektur über alle Strategien.
+- Daten: wie `run_all.py`, gekürzt auf 2022-12-31. Holdout ab 2023 bleibt zu.
+- Konkurrenten: SPY bzw. US-Gesamtmarkt (French) auf denselben Testtagen.
+- Tests: F1 Sharpe-Vorsprung (Bootstrap), F2 Alpha (Newey-West), je einseitig, Holm α = 0,05 maßgeblich, BH q = 0,10 nur Screening.
+- Einstufung: Edge-Kandidat = Holm in F1 und F2 + Sharpe > Benchmark + DSR ≥ 0,95. Sicherer Halter = Ulcer ≤ 0,5 × Benchmark, Sharpe ≥ Benchmark − 0,10, CAGR > 0, Bootstrap-p95-MaxDD (10 J.) < 25 %.
+- Anzahl Versuche: je Strategie ein Eintrag `H-WF1/wf_oos` im Versuchs-Register (bis 34).
+- Erwartung: 0 Edge-Kandidaten, 3–8 sichere Halter.
+- Volle Festlegung: `results/PREREG_hwf1_wf_alle_2026-11-30.md`.
+- Ergebnis (2026-11-30, `results/SUMMARY_hwf1_wf_all.md`): 32 von 34 gerechnet (2 Anleihen-Strategien ohne Shiller-Daten). Edge-Kandidaten 0. F1 nach Holm 0, F2 nach Holm 2 (nur nicht handelbare French-Reihen). Sichere Halter 2: `tom_spy_m2_p3` (Index, ETF-Version besteht nicht) und `index_etf_ibs_rsi2_longonly` (Rendite 7 Pp. unter dem Markt). Mittlerer Walk-forward-Testrang 0,51.
+- Status: **kein Edge bestätigt**; Erwartung (0 Edge) getroffen, sichere Halter weniger als erwartet (2 statt 3–8).
+
 ## Prüfblock P2 (2026-10-27, VOR dem Lauf eingetragen): Messfehler-Check des Korbs nach der Verifikation V5
 Anlass: Die unabhängige Prüfung V5 meldet, dass `tp.basket` Tage mit weniger als 8 offenen Märkten verwirft (darunter 765 Wochenenden, an denen nur BTC handelt) und dadurch deren Renditen verloren gehen, und dass BTC (erst ab 2015 im Korb) etwa 0,9 Pp CAGR beiträgt. Das sind Messfragen, keine neue Strategie: Es gibt keine Auswahl und keine Parameter. Behauptungen des Prüfers (CAGR 7,55 %, MaxDD −15,79 %, UPI 1,118 gefaltet; CAGR 6,40 %, UPI 0,942 ohne BTC) sind noch nicht von mir nachgerechnet.
 
