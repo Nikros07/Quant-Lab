@@ -427,3 +427,36 @@ Anlass: Die unabhängige Prüfung V5 meldet, dass `tp.basket` Tage mit weniger a
   - Pflichtvergleich: Münzwurf-Perzentil (100 Startwerte, `InpDirMode=1`, gleiche Eingaben, gleiches Fenster). Es wird berichtet, ist aber kein zusätzliches Kriterium.
   - Pick: In-Sample 2025-11-01 bis 2026-11-01, Raster 288 (`GRID_WFO`), höchster In-Sample-t (`wfo_pick.py`), berechnet am 2026-11-23. Danach `deploy/mt5/IG_USDJPY_HID4.set`, Auswertung mit `deploy/mt5/hid4_forward.ps1`.
 - Status: **offen**. Kein Live-Geld, nur MetaQuotes-Demo. Nichts wird gehandelt, bevor der Demo-Lauf vom Nutzer bestätigt ist.
+
+## Anti-Algorithmus-Batterie AA1–AA7 (2026-11-30, VOR jedem Lauf eingetragen)
+Volle Vorab-Festlegung mit Regeln, Kriterien K1–K5, Kosten, Konkurrenten und Erwartungen: `results/PREREG_aa_anti_algo_2026-11-30.md`. Eigene IDs (AA statt H), weil ein paralleler Thread H22–H26 belegt. Holdout ab 2023 bleibt zu. 15 neue Varianten, Deflated Sharpe mit 164 Versuchen.
+
+Gemeinsames Kriterium (Hauptvariante, alle fünf): K1 Alpha-t (Newey-West) ≥ 2,0 nach Kosten; K2 p_random ≤ 0,05 (200 Zufalls-Timings); K3 Alpha > 0 in ≥ 2 von 3 Teilzeiträumen; K4 Deflated Sharpe ≥ 0,95; K5 nach Steuer besser als Buy&Hold (Überlagerungen) bzw. Nach-Steuer-Rendite über Cash > 0 (Ereignisregeln). Alle = bestanden; K1+K2 = Hinweis; sonst widerlegt.
+
+### AA1 — Front-Running des Monatsend-Rebalancings von Pensions-/Mischfonds
+- Datum eingetragen: 2026-11-30 (VOR dem Test). Signal G = Monatsrendite SPY − VUSTX bis 5 Handelstage vor Monatsende; letzte 5 Tage SPY −1 bei G > 0, +1 bei G ≤ 0 (AA1-LS, Haupt); AA1-LC: Cash statt short. Mechanismus: Harvey/Mazzoleni/Melone 2025. Erwartung ca. 10 %.
+- Status: offen
+
+### AA2 — Woche nach dem monatlichen Optionsverfall (Gamma-Entpinnung)
+- Datum eingetragen: 2026-11-30 (VOR dem Test). SPY long, 5 Handelstage nach dem dritten Freitag Cash (AA2-M, Haupt); AA2-Q nur Quartalsverfall. Erwartung ca. 5 %.
+- Status: offen
+
+### AA3 — CTA-Crowding-Umkehr
+- Datum eingetragen: 2026-11-30 (VOR dem Test). CTA-Proxy = Mittel der Vorzeichen der 21/63/126/252-Tage-Renditen; fällt er um ≥ 0,5, 10 Tage long (AA3-L, Haupt, 17 Korb-Märkte, je 1/17); AA3-LS zusätzlich short nach Anstieg ≥ 0,5. Erwartung ca. 10 %.
+- Status: offen
+
+### AA4 — Stop-Hunt-Fade (falscher Bruch des 20-Tage-Tiefs)
+- Datum eingetragen: 2026-11-30 (VOR dem Test). Low unter 20-Tage-Tief, Schluss wieder darüber → 5 Tage long (AA4-L, Haupt, 25 ETFs, je 1/25); AA4-LS zusätzlich Spiegelbild short. Erwartung ca. 15 %.
+- Status: offen
+
+### AA5 — Front-Running der Volatilitäts-Ziel-Fonds
+- Datum eingetragen: 2026-11-30 (VOR dem Test). E = min(1,5; 10 %/σ21), F = ΔE; bei |F| ≥ 0,10 zwei Tage SPY in Richtung F (AA5-LS, Haupt); AA5-LC: zwei Tage Cash nach F ≤ −0,10. Erwartung ca. 10 %.
+- Status: offen
+
+### AA6 — Nacht-Halter (Aktien verdienen nachts)
+- Datum eingetragen: 2026-11-30 (VOR dem Test). SPY Schlussauktion kaufen, Eröffnung verkaufen (AA6-N, Haupt, Kriterium bei 2 bp je Seite, berichtet 1/5/10 bp); AA6-D Gegenprobe tagsüber; AA6-M über SPY/QQQ/DIA/IWM. Erwartung ca. 15 %.
+- Status: offen
+
+### AA7 — Mondphasen (Kuriosum, Negativ-Kontrolle)
+- Datum eingetragen: 2026-11-30 (VOR dem Test). SPY long ±7 Kalendertage um Neumond (Meeus), sonst Cash (AA7-S, Haupt); AA7-M auf 17 Korb-Märkten. Erwartung unter 5 %.
+- Status: offen
