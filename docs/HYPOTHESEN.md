@@ -427,3 +427,26 @@ Anlass: Die unabhängige Prüfung V5 meldet, dass `tp.basket` Tage mit weniger a
   - Pflichtvergleich: Münzwurf-Perzentil (100 Startwerte, `InpDirMode=1`, gleiche Eingaben, gleiches Fenster). Es wird berichtet, ist aber kein zusätzliches Kriterium.
   - Pick: In-Sample 2025-11-01 bis 2026-11-01, Raster 288 (`GRID_WFO`), höchster In-Sample-t (`wfo_pick.py`), berechnet am 2026-11-23. Danach `deploy/mt5/IG_USDJPY_HID4.set`, Auswertung mit `deploy/mt5/hid4_forward.ps1`.
 - Status: **offen**. Kein Live-Geld, nur MetaQuotes-Demo. Nichts wird gehandelt, bevor der Demo-Lauf vom Nutzer bestätigt ist.
+
+## Block H-MA (2026-11-30, VOR jedem Lauf eingetragen): Makro-Regime-Allokation mit genetischer Optimierung
+Auftrag von Evelin: langfristige Mehrsymbol-Strategie, die wie Apex Capital auch andere Daten als Kurse nutzt, alle Faktoren per genetischer Optimierung anpassen, alles testen. Saubere Version: deterministischer Code, keine LLM-Zahlen.
+
+### H-MA1 — Bringen freie Makrodaten etwas über den reinen Trendfilter hinaus?
+- Datum eingetragen: 2026-11-30, 22:20 MEZ (VOR dem Lauf; Code für Strategie und GA wird erst danach geschrieben)
+- Idee: Monatliche Allokation über 8 ETFs (SPY, QQQ, EFA, EEM, DBC = Risiko; IEF, TLT, GLD = Schutz; sonst Cash). Ein Risiko-Score aus 7 Merkmalen entscheidet Risiko-an / Mischzone / Schutz: Zinskurve (^TNX − ^IRX), VIX-Laufzeitstruktur (^VIX3M/^VIX), VIX-Niveau, Kreditspanne (LQD/IEF gegen 6-Monats-Schnitt), Dollar (DX-Y.NYB, steigend = schlecht), Kupfer/Gold (HG=F/GC=F), Aktientrend (SPY gegen SMA L). Im Risiko-Modus: Top-k Risiko-ETFs nach Momentum, optional nur über eigenem SMA. Im Schutz-Modus: Schutz-ETFs über eigenem SMA, optional Anleihen raus bei steigenden Zinsen; nichts im Aufwärtstrend = Cash (NO TRADE).
+- Mechanismus: Makro-Stress (inverse Kurve, VIX-Backwardation, weitende Kreditspannen, starker Dollar, fallendes Kupfer/Gold) läuft Aktien-Drawdowns oft voraus oder begleitet sie; ein reiner Preis-Trendfilter reagiert erst nach Kursverlusten. Gegenargument: Makro-Timing ist in der Literatur schwach und instabil (Goyal & Welch 2008).
+- Daten: Yahoo (angepasst), Signale 2003-2022, gehandelt 2007-01 bis 2022-12 (Entwicklungszeit). Holdout ab 2023-01-01 bleibt zu (siehe H-MA3). FRED/CFTC aus der Cloud gesperrt, daher Yahoo-Ersatzreihen.
+- Kosten: 5 bp je Seite, Handel zur Eröffnung des nächsten Tages (Engine), Cash mit Fama-French-RF verzinst; Abgeltungsteuer im Endvergleich.
+- Verfahren: genetischer Algorithmus (Population 40, 15 Generationen, fester Seed) NUR im Trainingsfenster; Walk-forward verankert, 4 Testfenster à 2 Jahre (2015-16, 17-18, 19-20, 21-22). Dasselbe Verfahren für drei Modelle: A = Makro + Trend (alle 7 Gewichte frei), B = nur Trend (Makrogewichte fest 0), C = nur Makro (Trendgewicht fest 0).
+- Konkurrenten: B (nur Trend), fester Trendfilter ohne Optimierung (L=10, θ=0, alle Risiko-ETFs mit Einzelfilter), SPY Buy&Hold, 60/40 SPY/IEF, gleichgewichtete 8 ETFs, 200 Zufallsportfolios mit gleicher Investitionsquote (random_exposure_matched).
+- Kriterium H-MA1 bestanden, wenn: OOS-Sharpe(A) > OOS-Sharpe(B) UND Bootstrap-p (A minus B) < 0,05. Sonst: „Makrodaten bringen nichts Belegbares über den Trend hinaus."
+
+### H-MA2 — Hilft die genetische Optimierung gegenüber festen Parametern?
+- Kriterium bestanden, wenn: OOS-Sharpe(A) > Sharpe des festen Trendfilters UND mittlerer Test-Rang der GA-Wahl in der Endpopulation > 0,5 in mindestens 3 von 4 Fenstern. Sonst: „GA passt nur Rauschen an."
+
+### H-MA3 — Belegter Vorteil (Erfolgsfall 1) oder sicheres Portfolio (Erfolgsfall 2)?
+- Erfolgsfall 1 (Edge): Deflated Sharpe ≥ 0,95 auf der zusammengesetzten OOS-Reihe von A, mit n_trials = alle verschieden bewerteten Genome aller GA-Läufe (ehrlich, wird groß) und Streuung aus diesen Genomen; PBO (CSCV, 16 Blöcke) über eine Stichprobe von 50 Genomen der Entwicklungszeit < 0,3; OOS-Sharpe nach Steuer > SPY Buy&Hold nach Steuer.
+- Erfolgsfall 2 (sicher): OOS-MaxDD höchstens 60 % des SPY-MaxDD, Sharpe nicht mehr als 0,1 unter SPY, Bootstrap-p95-MaxDD (10 Jahre) < 25 %.
+- Holdout ab 2023 wird NUR geöffnet, wenn Erfolgsfall 1 oder 2 erfüllt ist, und dann einmal, mit Eintrag in results/holdout_log.json.
+- Abbruchkriterium: keiner der beiden Fälle erfüllt → kein MT5-Export, Ergebnis „widerlegt" eintragen.
+- Anzahl Varianten: 3 Modelle × 4 Folds × GA-Genome (genaue Zahl wird nach dem Lauf eingetragen) + 1 fester Trendfilter.
