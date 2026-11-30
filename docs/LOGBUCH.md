@@ -30,7 +30,7 @@ Chronologisch, neueste oben. Jeder Eintrag: was gemacht, was gemessen, was darau
 - Neuer Test `tests/test_pine_gleichlauf.py`: GEMEINSAM-Blöcke in Lite und Full gleich (R3-10, bisher „später“) plus Quelltext-Checks der neuen Befunde.
 - `CHART-PRUEFLISTE_v52.md` korrigiert: Full erlaubt bewusst 1 min; „Konto passt nicht zum Profil“ kommt nur bei USD-Profilen (Topstep, Tradeify, MFFU), bei FTMO (Prozent) nie; Drawdown-Anzeige als Betrag. Neuer Abschnitt E.
 - Tests: 1275 passed. Grundlage: Chart-Prüfung vom selben Abend (`/mnt/project-files/intraday-guide/CHART-PRUEFUNG_v52_2026-11-30.md`).
-- Offen: Full brach einmal auch auf 1 h ab (nach Einstellungsänderung); Ursache nicht belegt, Prüfpunkt mit Pine-Profiler in der Prüfliste. Nebenbefund: Geldwert gilt je Indikator, nicht je Symbol (Warnung fängt es ab).
+- Nachtest im TradingView-Gratis-Plan (Branch, zweiter Thread): Lite und Full kompilieren 0/0, 4 h ohne Abbruch, Ampel unter der Kopfzeile lesbar, Tabelle deckend, „Lot“ sichtbar. Weiter offen: Full auf Gold 1 h am Zeitlimit (Profiler im Gratis-Plan nicht nutzbar). Darauf: `calc_bars_count` (Eingabe „Basis-Historie“, Standard 8000) für die 5-min-/15-min-Abfragen, Ampel auf 4 h nennt die Zeiteinheit statt „Tagescheck fehlt“. Lite unten links überlappt bei ~620 px noch leicht mit Full: Anleitung rät dort zu Full kompakt. Nebenbefund: Geldwert gilt je Indikator, nicht je Symbol (Warnung fängt es ab).
 - **Nicht geprüft:** TradingView-Compiler und Chart (kein Zugang aus der Cloud). Ob das Zeitlimit auf 4 h damit wirklich weg ist, ist vermutet (Ursache: 5-min-Abfrage über die ganze 4-h-Historie) und steht in der Prüfliste.
 
 ## 2026-11-30 (abends) — Papier-Korb MA12 per GitHub Actions

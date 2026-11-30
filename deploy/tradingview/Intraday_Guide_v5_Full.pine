@@ -130,6 +130,7 @@ dayDir  = input.string(D_RUN, "Tagesrichtung", options = [D_RUN, D_OPEN, D_EMA, 
 fastMin = input.int(45, "Schneller EMA (Minuten, auch Ruecksetzer-Linie)", minval = 2, group = G_T, display = display.none)
 slowMin = input.int(105, "Langsamer EMA (Minuten)", minval = 4, group = G_T, display = display.none)
 baseTf  = input.timeframe("15", "Basis fuer ATR und ADX", group = G_T, display = display.none)
+coreCap = input.int(8000, "Basis-Historie (Kerzen der 5-min-/15-min-Abfrage)", minval = 1000, maxval = 50000, step = 1000, group = G_T, tooltip = "Begrenzt die Rechenlast: Full brach auf Gold 1 h in TradingView Gratis am Zeitlimit ab (Chart-Check 2026-11-30). 8000 x 5 min = gut 4 Wochen rund um die Uhr, reicht fuer das Noise-Band (14 Tage). Aeltere Chart-Kerzen bekommen keine Signale und zaehlen nicht in der Statistik. Hoeher nur mit bezahltem Plan.", display = display.none)
 useAdx  = input.bool(false, "ADX als Sperre (ohne Beleg)", group = G_T, display = display.none)
 useBias = input.bool(false, "Nicht gegen den Tages-Bias handeln (ungetestet)", group = G_T, tooltip = "Bias = Luecke + Tagestrend + Richtung der ersten 30 min (R8). Fuer 3-4 h nicht belegt; Standard nur Anzeige.", display = display.none)
 adxThr  = input.float(20.0, "ADX mindestens", minval = 0, group = G_T, display = display.none)
@@ -512,7 +513,7 @@ f_core() =>
         tdL := math.min(tdL, low)
     [openT, inS, vw, math.sqrt(math.max(nz(vv), 0.0)), oH, oL, oC, oD, oOk, oW, iH, iL, dH, dL, sO, pC, lastC, onH, onL, bUp, bDn, tUp, tDn, tcU, tcD, eF, eS, aH, aL, aT, lH, lL, lT, yH, yL, yT, tdH, tdL, tdT]
 
-[openT, inS, vwap, vsd, orH, orL, orLastC, orDone0, orValid, orWide, ibH, ibL, dHi, dLo, sOpen, prevSessClose, lastC, onH, onL, brokeUp, brokeDn, boTUp, boTDn, tchUp, tchDn, emaF, emaS, asH, asL, asT, lnH, lnL, lnT, nyH, nyL, nyT, tdHi, tdLo, tdT] = request.security(syminfo.tickerid, coreTf, f_core())
+[openT, inS, vwap, vsd, orH, orL, orLastC, orDone0, orValid, orWide, ibH, ibL, dHi, dLo, sOpen, prevSessClose, lastC, onH, onL, brokeUp, brokeDn, boTUp, boTDn, tchUp, tchDn, emaF, emaS, asH, asL, asT, lnH, lnL, lnT, nyH, nyL, nyT, tdHi, tdLo, tdT] = request.security(syminfo.tickerid, coreTf, f_core(), calc_bars_count = coreCap)
 
 inSessRaw = inS
 sessOpenT = openT
@@ -623,8 +624,8 @@ newsSoon = not na(nextNewsMin) and nextNewsMin - tfMin < newsBuf
 baseTfE = tfAllow ? baseTf : timeframe.period
 baseLow = timeframe.in_seconds(baseTfE) <= timeframe.in_seconds()
 htfEff  = timeframe.in_seconds(htfTf) < timeframe.in_seconds() ? timeframe.period : htfTf
-[atrLo, adxLo] = request.security(syminfo.tickerid, baseTfE, f_baseNow(), lookahead = barmerge.lookahead_off)
-[atrHi, adxHi] = request.security(syminfo.tickerid, baseTfE, f_base(), lookahead = barmerge.lookahead_on)
+[atrLo, adxLo] = request.security(syminfo.tickerid, baseTfE, f_baseNow(), lookahead = barmerge.lookahead_off, calc_bars_count = coreCap)
+[atrHi, adxHi] = request.security(syminfo.tickerid, baseTfE, f_base(), lookahead = barmerge.lookahead_on, calc_bars_count = coreCap)
 atrB = baseLow ? atrLo : atrHi
 adxB = baseLow ? adxLo : adxHi
 [hE, hE2] = request.security(syminfo.tickerid, htfEff, [ta.ema(close, htfLen)[1], ta.ema(close, htfLen)[2]], lookahead = barmerge.lookahead_on)
@@ -1311,7 +1312,7 @@ if barstate.islast
     na0 = color.new(color.black, 100)
     ampCol = amp == 3 ? color.new(color.blue, 10) : amp == 2 ? color.new(color.green, 10) : amp == 1 ? color.new(color.orange, 10) : color.new(color.red, 10)
     mktClosed = not wdOkF(dayofweek(timenow, tz))
-    ampTxt = amp == 3 ? "TRADE LAEUFT" : amp == 2 ? "GRUEN - Regeln erfuellt (ungetestet)" : amp == 1 ? (pvBad or mktUnk or levL or levS ? "GELB - nicht GRUEN, Warnung beachten" : "GELB - warten auf Ausloeser") : mktClosed ? "ROT - Markt geschlossen" : not dailyOk ? "ROT - Tagescheck fehlt (Gruppe 7)" : "ROT - Haende weg"
+    ampTxt = amp == 3 ? "TRADE LAEUFT" : amp == 2 ? "GRUEN - Regeln erfuellt (ungetestet)" : amp == 1 ? (pvBad or mktUnk or levL or levS ? "GELB - nicht GRUEN, Warnung beachten" : "GELB - warten auf Ausloeser") : mktClosed ? "ROT - Markt geschlossen" : not chartOk ? "ROT - nur normale Kerzen" : not tfOk ? "ROT - Zeiteinheit (1 min bis 1 h)" : not dailyOk ? "ROT - Tagescheck fehlt (Gruppe 7)" : "ROT - Haende weg"
     sgn = dirShow == -1 ? -1 : 1
     cT = dirShow == -1 ? htfDn : htfUp
     cD = dirShow == -1 ? dDn : dUp
