@@ -1,4 +1,4 @@
-"""H25 — Hohe mittlere Korrelation -> höhere Marktrendite (Pollet/Wilson 2010). Vorab festgelegt in docs/HYPOTHESEN.md.
+"""H30 — Hohe mittlere Korrelation -> höhere Marktrendite (Pollet/Wilson 2010). Vorab festgelegt in docs/HYPOTHESEN.md.
 
 Daten: Ken French 30 Branchen täglich + Gesamtmarkt (MKT), ab 1926-07 (Proxy: Branchen statt Einzelaktien).
 Regel (Monatsende t): ρ̄_t = Mittel aller paarweisen Korrelationen der Branchen-Tagesrenditen der letzten `window`
@@ -17,7 +17,7 @@ MIN_MONTHS = 120
 
 SPEC = {
     "id": "avg_correlation_pollet_wilson",
-    "name": "H25 Mittlere Branchen-Korrelation (über Median) als Markt-Timing, French 30",
+    "name": "H30 Mittlere Branchen-Korrelation (über Median) als Markt-Timing, French 30",
     "family": "structure_timing",
     "tickers": [],
     "start": "1926-07-01",

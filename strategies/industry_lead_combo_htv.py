@@ -1,4 +1,4 @@
-"""H26 — Branchen führen den Markt, Mittelwert-Kombination (Hong/Torous/Valkanov 2007; Rapach/Strauss/Zhou 2010).
+"""H31 — Branchen führen den Markt, Mittelwert-Kombination (Hong/Torous/Valkanov 2007; Rapach/Strauss/Zhou 2010).
 Vorab festgelegt in docs/HYPOTHESEN.md.
 
 Daten: Ken French 30 Branchen täglich (zu Monatsrenditen verkettet), MKT, RF (als Index RFIDX), ab 1926-07.
@@ -23,7 +23,7 @@ VAR_MONTHS = 60
 
 SPEC = {
     "id": "industry_lead_combo_htv",
-    "name": "H26 Branchen-Vorlauf, Kombinationsprognose der Marktrendite (French 30)",
+    "name": "H31 Branchen-Vorlauf, Kombinationsprognose der Marktrendite (French 30)",
     "family": "predictive_combo",
     "tickers": [],
     "start": "1926-07-01",

@@ -1,4 +1,4 @@
-"""H23 — Gleicher-Kalendermonat-Saisonalität der Branchen (Keloharju/Linnainmaa/Nyberg 2016; Heston/Sadka 2008).
+"""H28 — Gleicher-Kalendermonat-Saisonalität der Branchen (Keloharju/Linnainmaa/Nyberg 2016; Heston/Sadka 2008).
 Vorab festgelegt in docs/HYPOTHESEN.md.
 
 Universum: Ken French 17 Branchen, täglich, value-weighted, ab 1926-07 (Forschungsfassung, nicht handelbar).
@@ -20,7 +20,7 @@ LOOKBACK_YEARS = 20
 
 SPEC = {
     "id": "industry_seasonality_klm",
-    "name": "H23 Branchen-Saisonalität gleicher Kalendermonat (French 17, Long-Short 2/2)",
+    "name": "H28 Branchen-Saisonalität gleicher Kalendermonat (French 17, Long-Short 2/2)",
     "family": "seasonality_xs",
     "tickers": [],                       # Panel aus load()
     "start": "1926-07-01",

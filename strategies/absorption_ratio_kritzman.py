@@ -1,4 +1,4 @@
-"""H24 — Absorptionsquote (Kritzman/Li/Page/Rigobon 2011): steigende Branchen-Kopplung -> Aktien reduzieren.
+"""H29 — Absorptionsquote (Kritzman/Li/Page/Rigobon 2011): steigende Branchen-Kopplung -> Aktien reduzieren.
 Vorab festgelegt in docs/HYPOTHESEN.md.
 
 Daten: Ken French 30 Branchen täglich + Gesamtmarkt (MKT), ab 1926-07. Panel mit open == close: Handel Schluss t+1.
@@ -22,7 +22,7 @@ SHORT, LONG = 15, 252
 
 SPEC = {
     "id": "absorption_ratio_kritzman",
-    "name": "H24 Absorptionsquote (Shift ±1σ) als Markt-Timing, French 30 Branchen",
+    "name": "H29 Absorptionsquote (Shift ±1σ) als Markt-Timing, French 30 Branchen",
     "family": "structure_timing",
     "tickers": [],
     "start": "1926-07-01",

@@ -1,4 +1,4 @@
-# Backtest-Ergebnis `h22_h26` (bis 2022-12-31, Ausführung: open, Kosten ×1.0)
+# Backtest-Ergebnis `h27_h31` (bis 2022-12-31, Ausführung: open, Kosten ×1.0)
 
 Läufe in diesem Aufruf: 15. Versuche für den Deflated Sharpe (projektweit, Versuchs-Register): **128**. Streuung der Tages-Sharpe über alle Läufe: 1.43e-04. PBO (gemeinsames Fenster ab 2004-01-01, 15 Läufe): **0.79**.
 

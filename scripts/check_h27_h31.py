@@ -1,11 +1,11 @@
-"""Zusatzprüfungen H22–H26 (vorab festgelegt in docs/HYPOTHESEN.md, Block 2026-11-30), nur bis 2022-12-31.
+"""Zusatzprüfungen H27–H31 (vorab festgelegt in docs/HYPOTHESEN.md, Block 2026-11-30), nur bis 2022-12-31.
 
 Je Basislauf:
   * Kriterium 3: Sharpe minus Sharpe des beta-gematchten Mix in beiden Hälften des Testzeitraums
     (Hälften nach Kalenderzeit, ab erstem Signal; β je Hälfte neu geschätzt).
   * beschreibend: Korrelation der Investitionsquote am Monatsende mit dem MA12-Trendfilter auf demselben Markt
     (Preis > Mittel der letzten 12 Monatsend-Preise), MaxDD von Strategie und Markt im selben Fenster.
-Benchmark: SPY (H22) bzw. French-Gesamtmarkt (H23–H26). Ergebnis: results/H22_H26_checks.csv.
+Benchmark: SPY (H27) bzw. French-Gesamtmarkt (H28–H31). Ergebnis: results/H27_H31_checks.csv.
 Der Holdout wird nie geladen (Daten werden vor jeder Rechnung bei IS_END abgeschnitten).
 """
 from __future__ import annotations
@@ -83,7 +83,7 @@ def main() -> None:
         row["maxdd_bench"] = float(metrics.drawdown((1 + bench).cumprod()).min())
         rows.append(row)
         print({k: (round(v, 3) if isinstance(v, float) else v) for k, v in row.items()})
-    pd.DataFrame(rows).to_csv(ROOT / "results" / "H22_H26_checks.csv", index=False)
+    pd.DataFrame(rows).to_csv(ROOT / "results" / "H27_H31_checks.csv", index=False)
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-"""H22 — Varianzrisikoprämie als Aktien-Timing (Bollerslev/Tauchen/Zhou 2009). Vorab festgelegt in docs/HYPOTHESEN.md.
+"""H27 — Varianzrisikoprämie als Aktien-Timing (Bollerslev/Tauchen/Zhou 2009). Vorab festgelegt in docs/HYPOTHESEN.md.
 
 Regel (Monatsende t, nur Tage mit SPY-Kurs):
     RV²_t  = 252 · Mittel(r²) der letzten 21 SPY-Log-Tagesrenditen bis einschließlich t
@@ -21,7 +21,7 @@ RV_DAYS = 21
 
 SPEC = {
     "id": "vrp_timing_btz",
-    "name": "H22 Varianzrisikoprämie (VIX² − RV²) als SPY-Timing",
+    "name": "H27 Varianzrisikoprämie (VIX² − RV²) als SPY-Timing",
     "family": "volpremium_timing",
     "tickers": [SPY, VIX],
     "start": "1990-01-01",

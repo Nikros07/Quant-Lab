@@ -2,10 +2,10 @@
 
 Chronologisch, neueste oben. Jeder Eintrag: was gemacht, was gemessen, was daraus folgt (auch Negatives).
 
-## 2026-11-30 (Runde 5) — fünf neue Signalquellen H22–H26 getestet, alle verworfen
-- Vorab festgelegt (Commit 022e49c, vor Bau und Lauf): H22 Varianzrisikoprämie VIX²−RV² (BTZ 2009), H23 Branchen-Saisonalität gleicher Kalendermonat (Keloharju et al. 2016, French 17, Long-Short), H24 Absorptionsquote (Kritzman et al. 2011, French 30), H25 mittlere Korrelation (Pollet/Wilson 2010), H26 Branchen-Vorlauf als Kombinationsprognose (Hong/Torous/Valkanov 2007, Rapach/Strauss/Zhou 2010). Je 2 feste Varianten, 15 Versuche, Register jetzt 128.
-- Neue Module `strategies/vrp_timing_btz.py`, `industry_seasonality_klm.py`, `absorption_ratio_kritzman.py`, `avg_correlation_pollet_wilson.py`, `industry_lead_combo_htv.py`, Helfer `_french_panel.py`, Tests `tests/test_h22_h26.py` (16, Handrechnung + Kausalität aller Varianten). Prüfskript `scripts/check_h22_h26.py`.
-- Ergebnis (bis 2022): keine besteht. Nächster Kandidat H26: Sharpe 0,57 gegen Markt 0,51, Alpha-t 2,1, p_random < 1/60, MaxDD −35 % gegen −55 %, aber DSR 0,72 und Vorteil nur 1946–1984 (danach Alpha-t 0,7). H23 Saisonalität nur vor 1985. H22, H24, H25 schlechter als der Mix gleicher Quote. Details: `docs/HYPOTHESEN.md` (Ergebnis H22–H26), `results/SUMMARY_h22_h26.md`.
+## 2026-11-30 (Runde 5) — fünf neue Signalquellen H27–H31 getestet, alle verworfen
+- Vorab festgelegt (Commit 022e49c, vor Bau und Lauf): H27 Varianzrisikoprämie VIX²−RV² (BTZ 2009), H28 Branchen-Saisonalität gleicher Kalendermonat (Keloharju et al. 2016, French 17, Long-Short), H29 Absorptionsquote (Kritzman et al. 2011, French 30), H30 mittlere Korrelation (Pollet/Wilson 2010), H31 Branchen-Vorlauf als Kombinationsprognose (Hong/Torous/Valkanov 2007, Rapach/Strauss/Zhou 2010). Je 2 feste Varianten, 15 Versuche, Register jetzt 128.
+- Neue Module `strategies/vrp_timing_btz.py`, `industry_seasonality_klm.py`, `absorption_ratio_kritzman.py`, `avg_correlation_pollet_wilson.py`, `industry_lead_combo_htv.py`, Helfer `_french_panel.py`, Tests `tests/test_h27_h31.py` (16, Handrechnung + Kausalität aller Varianten). Prüfskript `scripts/check_h27_h31.py`.
+- Ergebnis (bis 2022): keine besteht. Nächster Kandidat H31: Sharpe 0,57 gegen Markt 0,51, Alpha-t 2,1, p_random < 1/60, MaxDD −35 % gegen −55 %, aber DSR 0,72 und Vorteil nur 1946–1984 (danach Alpha-t 0,7). H28 Saisonalität nur vor 1985. H27, H29, H30 schlechter als der Mix gleicher Quote. Details: `docs/HYPOTHESEN.md` (Ergebnis H27–H31), `results/SUMMARY_h27_h31.md`.
 - Folge: kein neuer Edge. Befund bleibt: langsame Signale schützen vor Drawdown, bringen keine belegte Mehrrendite. Holdout nicht geöffnet.
 - Umgebung: Cloud-Sitzung brauchte Freigabe für Yahoo (query1/query2.finance.yahoo.com, fc/guce.yahoo.com) und Ken French (mba.tuck.dartmouth.edu). Tests: 1280 passed.
 

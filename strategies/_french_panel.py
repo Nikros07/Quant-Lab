@@ -1,4 +1,4 @@
-"""Gemeinsame Helfer für H23–H26: Ken-French-Branchen als Panel, Monatsrenditen aus Tagesdaten.
+"""Gemeinsame Helfer für H28–H31: Ken-French-Branchen als Panel, Monatsrenditen aus Tagesdaten.
 
 Kein Strategie-Modul (führender Unterstrich). Das Panel hat open == close (qlab.data.panel_from_returns):
 Ein Signal von Tag t wird zum Schlusskurs von t+1 gehandelt.
