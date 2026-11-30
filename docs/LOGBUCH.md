@@ -250,3 +250,6 @@ un_v6_tests.ps1. Kompiliert 0 errors.
 - Kernbefund: Bausteine reichen, aber bisher kein Setup mit belegtem Vorteil. Prüfstand ist der wertvollste Bestand.
 - `CLAUDE.md`, `docs/ROADMAP.md`, `docs/HYPOTHESEN.md` angelegt. Noch kein Code.
 - Nächster Schritt: Nick beantwortet die offenen Entscheidungen (ROADMAP, Ende), dann Phase 0.
+
+## 2026-11-30 – Datenprüfung Open NaN/0
+78 Yahoo-Ticker gezählt: nur CL=F (2020-04-21, ausgeschlossen) und ^IRX (Signal, nicht gehandelt) haben Open ≤ 0, kein Ticker Open NaN. MA12-Korb P2 rechnet nur mit Close. Kein Urteil ändert sich. Bericht: `docs/DATENPRUEFUNG_OPEN_2026-11-30.md`.
