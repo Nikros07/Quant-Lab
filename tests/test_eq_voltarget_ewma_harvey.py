@@ -273,6 +273,7 @@ def test_french_style_panel_timing_matches_spec():
     assert np.allclose(res.nav.to_numpy(), nav_ref.to_numpy(), rtol=1e-10, atol=1e-12)
 
 
+@pytest.mark.network  # lädt echte Kurse/Zinsen (Yahoo/Ken French), in der CI übersprungen
 @pytest.mark.parametrize("variant", list(VARIANTS))
 def test_engine_run_exposure_within_cap(variant):
     panel = _panel_from_ret(_returns(), open_noise=0.0)
