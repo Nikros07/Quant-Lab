@@ -87,8 +87,18 @@
 //|  - E: Lot-Rundung nach den Stellen von SYMBOL_VOLUME_STEP statt   |
 //|    fest 2 Stellen                                                 |
 //+------------------------------------------------------------------+
+//| Änderungen v3.12 (Signal, Monats-Takt und Standardpfad            |
+//| InpStopMode = 0 UNVERÄNDERT; Restmängel aus Gegenprüfung v3.11):  |
+//|  - G: Neustart mit offener Position ohne SL und InpStopMode > 0   |
+//|    oder InpUseTrail: SL wird neu bestimmt und per PositionModify  |
+//|    gesetzt (nie eine Order); nicht bestimmbar -> vorgemerkt und   |
+//|    im OnTick wiederholt (1 je 300 s, höchstens 12 je Tagesbalken) |
+//|  - F2: Mindestabstand für SL/TP = max(Stop-Level, Freeze-Level)   |
+//|  - F3: Bid <= 0: SL/TP-Setzen auf den nächsten Tick verschoben    |
+//|  - F4: Rebalance-Lotdifferenz mit LotDigits normalisiert          |
+//+------------------------------------------------------------------+
 #property copyright "Quant-Lab"
-#property version   "3.11"
+#property version   "3.12"
 #property description "Monatlicher 12-Monats-Trendfilter: Index long oder flat (v3 mit optionalen Stops und Zonen)."
 
 #include <Trade\Trade.mqh>
@@ -138,6 +148,10 @@ double   g_slWantTp   = 0.0;
 datetime g_slRetryAt  = 0;
 datetime g_slBar      = 0;
 int      g_slCount    = 0;                // eigener Zähler je Tagesbalken
+bool     g_restPending = false;           // v3.12 (M1): SL-Neubestimmung nach Neustart vorgemerkt
+datetime g_restAt     = 0;
+datetime g_restBar    = 0;
+int      g_restCount  = 0;
 
 void RestoreState();                     // Prototyp (Definition unten)
 
@@ -184,7 +198,7 @@ int OnInit()
    g_trade.SetExpertMagicNumber(InpMagic);
    g_trade.SetDeviationInPoints(InpSlippage);
    g_trade.SetAsyncMode(false);
-   PrintFormat("TrendFilter_MA12 v3.11 gestartet: %s, MA=%d Monate, Exposure=%.2f, Handel=%s | Vol=%s Trail=%s RR=%s Stop=%d PivotK=%d Buf=%.2f LB=%d",
+   PrintFormat("TrendFilter_MA12 v3.12 gestartet: %s, MA=%d Monate, Exposure=%.2f, Handel=%s | Vol=%s Trail=%s RR=%s Stop=%d PivotK=%d Buf=%.2f LB=%d",
                g_sym, InpMaMonths, InpExposure, InpTradingOn ? "AN" : "AUS (nur Signal)",
                InpUseVol ? "AN" : "aus", InpUseTrail ? "AN" : "aus", InpUseRR ? "AN" : "aus",
                InpStopMode, InpPivotK, InpZoneBuf, InpZoneLookback);
@@ -620,6 +634,21 @@ bool ApplySlTp(const double sl, const double tp)
   {
    int digits = (int)SymbolInfoInteger(g_sym, SYMBOL_DIGITS);
    bool ok = true;
+   if(SymbolInfoDouble(g_sym, SYMBOL_BID) <= 0.0 && (sl > 0.0 || tp > 0.0))
+     {
+      // v3.12 (F3): kein gültiger Bid -> SL/TP auf den nächsten Tick verschieben (keine falsche Stop-Level-Meldung)
+      g_slWantSl = sl;
+      g_slWantTp = tp;
+      if(!g_slPending)
+        {
+         g_slPending = true;
+         g_slBar = iTime(g_sym, PERIOD_D1, 0);
+         g_slCount = 0;
+         Print("Kein gültiger Bid (<= 0) - SL/TP-Setzen auf den nächsten Tick verschoben");
+        }
+      g_slRetryAt = 0;
+      return false;
+     }
    for(int i = PositionsTotal() - 1; i >= 0; i--)
      {
       ulong t = PositionGetTicket(i);
@@ -628,7 +657,8 @@ bool ApplySlTp(const double sl, const double tp)
       double nsl = (sl > 0.0) ? NormalizeDouble(sl, digits) : 0.0;
       double ntp = (tp > 0.0) ? NormalizeDouble(tp, digits) : 0.0;
       double point = SymbolInfoDouble(g_sym, SYMBOL_POINT);
-      double minDist = (double)SymbolInfoInteger(g_sym, SYMBOL_TRADE_STOPS_LEVEL) * point;
+      // v3.12 (F2): Mindestabstand = max(Stop-Level, Freeze-Level)
+      double minDist = (double)MathMax(SymbolInfoInteger(g_sym, SYMBOL_TRADE_STOPS_LEVEL), SymbolInfoInteger(g_sym, SYMBOL_TRADE_FREEZE_LEVEL)) * point;
       if(ntp > 0.0 && ntp < SymbolInfoDouble(g_sym, SYMBOL_BID) + minDist)
         {
          // v3.11 (C): TP verletzt das Stop-Level -> SL allein setzen, TP weglassen
@@ -676,6 +706,8 @@ void RetryPendingSl()
   {
    if(!g_slPending || TimeCurrent() < g_slRetryAt)
       return;
+   if(SymbolInfoDouble(g_sym, SYMBOL_BID) <= 0.0)
+      return;                                      // v3.12 (F3): warten auf gültigen Bid, Versuch nicht zählen
    datetime bar = iTime(g_sym, PERIOD_D1, 0);
    if(bar != g_slBar)
      {
@@ -718,6 +750,95 @@ bool FindPosition(ulong &ticket, double &volume)
   }
 
 //+------------------------------------------------------------------+
+//| v3.12 (G): Position ohne SL nach Neustart bei Stops/Trailing:     |
+//| SL wie beim Einstieg neu bestimmen und per ApplySlTp (nur         |
+//| PositionModify, mit Vormerkung bei Ablehnung) setzen. Erwartet    |
+//| g_entryPrice, g_hh, g_riskFrac gesetzt und die Position gewählt.  |
+//+------------------------------------------------------------------+
+void RestoreMissingSl()
+  {
+   double sl = 0.0, tp = 0.0;
+   double E = g_entryPrice;
+   double R = g_riskFrac * E;
+   double posTp = PositionGetDouble(POSITION_TP);
+   if(E > 0.0 && R > 0.0)
+     {
+      if(InpStopMode >= 4)
+         sl = EntryFvgStop(E, R);
+      else if(InpStopMode >= 2)
+         sl = EntryStructStop(E, R);
+      else
+        {
+         if(InpTrailMode == 0)
+            sl = g_hh * (1.0 - g_riskFrac);
+         else
+           {
+            double kStep = MathFloor((g_hh - E) / R);
+            sl = (kStep >= 1.0) ? E + (kStep - 1.0) * R : E - R;
+           }
+         if(InpUseRR)
+            tp = (posTp > 0.0) ? posTp : E * (1.0 + InpRR * g_riskFrac);
+        }
+     }
+   if(sl <= 0.0)
+     {
+      // v3.12 (M1): nicht bestimmbar -> vormerken, im OnTick gedrosselt erneut versuchen (nur PositionModify)
+      if(!g_restPending)
+        {
+         g_restPending = true;
+         g_restBar = iTime(g_sym, PERIOD_D1, 0);
+         g_restCount = 0;
+         g_restAt = TimeCurrent() + RETRY_SECONDS;
+         PrintFormat("WARNUNG: Position ohne SL nach Neustart, SL nicht bestimmbar (Volatilität/Einstieg/Daten fehlen) - Neubestimmung vorgemerkt, Wiederholung alle %d s, höchstens %d je Tag", RETRY_SECONDS, RETRY_MAX);
+        }
+      return;
+     }
+   g_restPending = false;
+   g_stopLvl = sl;
+   PrintFormat("Position ohne SL nach Neustart: SL neu bestimmt %.2f (Modus %d), wird per PositionModify gesetzt", sl, InpStopMode);
+   ApplySlTp(sl, tp);
+  }
+
+//+------------------------------------------------------------------+
+//| v3.12 (M1): vorgemerkte SL-Neubestimmung nach Neustart, gedrosselt|
+//| (1 Versuch je 300 s, höchstens 12 je Tagesbalken); nur über       |
+//| PositionModify (via RestoreMissingSl/ApplySlTp), nie eine Order.  |
+//+------------------------------------------------------------------+
+void RetryRestoreSl()
+  {
+   if(!g_restPending || TimeCurrent() < g_restAt)
+      return;
+   ulong  tk;
+   double vv;
+   if(!FindPosition(tk, vv) || !PositionSelectByTicket(tk) || PositionGetDouble(POSITION_SL) > 0.0)
+     {
+      g_restPending = false;                       // Position weg oder hat bereits einen SL
+      return;
+     }
+   datetime bar = iTime(g_sym, PERIOD_D1, 0);
+   if(bar != g_restBar)
+     {
+      g_restBar = bar;
+      g_restCount = 0;
+     }
+   g_restCount++;
+   if(g_restCount > RETRY_MAX)
+     {
+      PrintFormat("SL-Neubestimmung für Tagesbalken %s aufgebraucht - nächster Versuch am nächsten Tag", TimeToString(bar));
+      g_restAt = (bar > 0) ? bar + 86400 : TimeCurrent() + RETRY_SECONDS;
+      return;
+     }
+   g_restAt = TimeCurrent() + RETRY_SECONDS;
+   PrintFormat("SL-Neubestimmung nach Neustart, Versuch %d/%d", g_restCount, RETRY_MAX);
+   if(g_riskFrac <= 0.0)
+     {
+      double dv = EwmaVol();
+      g_riskFrac = (dv > 0.0) ? InpTrailMult * dv / MathSqrt(12.0) : 0.0;
+     }
+   RestoreMissingSl();
+  }
+
+//+------------------------------------------------------------------+
 //| v3.10: Zustand nach EA-Neustart aus Position bzw. Historie        |
 //| wiederherstellen (Stop, Einstieg, Höchstkurs, Monatssperre).      |
 //+------------------------------------------------------------------+
@@ -745,6 +866,8 @@ void RestoreState()
       g_rebalKey = MonthKey(TimeCurrent());
       PrintFormat("Zustand wiederhergestellt: Position seit %s, Einstieg %.2f, Stop %.2f, Höchstkurs %.2f",
                   TimeToString(t0), g_entryPrice, g_stopLvl, g_hh);
+      if(psl <= 0.0 && InpTradingOn && (InpStopMode > 0 || InpUseTrail))
+         RestoreMissingSl();                       // v3.12 (G)
       return;
      }
    // keine Position: im laufenden Monat per Stop/Ziel beendet? Dann bleibt die Wiedereinstiegs-Sperre erhalten
@@ -896,6 +1019,7 @@ void ScheduleRetry(const datetime bar)
 void OnTick()
   {
    RetryPendingSl();                                // v3.11 (B): gedrosselte SL-Wiederholung, unabhängig vom Tagesbalken-Takt
+   RetryRestoreSl();                                // v3.12 (M1): vorgemerkte SL-Neubestimmung nach Neustart
    // höchstens einmal pro neuem Tagesbalken prüfen; das Signal ändert sich nur an Monatsgrenzen
    datetime bar = iTime(g_sym, PERIOD_D1, 0);
    if(bar == 0 || bar == g_lastBar)
@@ -1109,11 +1233,11 @@ void OnTick()
          double target = CalcLots(w);
          if(target <= 0.0)
             target = vol;                              // v3.10: Konto zu klein für die Zielgröße, Position unverändert
-         double diff = target - vol;
          double vstep = SymbolInfoDouble(g_sym, SYMBOL_VOLUME_STEP);
+         double diff = NormalizeDouble(target - vol, LotDigits(vstep));   // v3.12 (F4)
          if(MathAbs(diff) > 0.15 * vol && vstep > 0.0)
            {
-            diff = MathFloor(MathAbs(diff) / vstep) * vstep * (diff > 0.0 ? 1.0 : -1.0);
+            diff = NormalizeDouble(MathFloor(MathAbs(diff) / vstep + 1e-9) * vstep, LotDigits(vstep)) * (diff > 0.0 ? 1.0 : -1.0);
             if(diff > 0.0)
               {
                if(g_trade.Buy(diff, g_sym, 0.0, 0.0, 0.0, "TrendFilter MA12 +"))

@@ -1,0 +1,2 @@
+r1: ref v3.11 Deals=16 Saldo=['12201.02'] | v3.12 R2 Deals=16 Saldo=['12201.02'] | R2==ref: True | R2==R1(v3.12): True | Logzeilen nur ref 0, nur R2 0 | Versionsstrings R2: ['v3.12']
+r3: ref v3.11 Deals=8 Saldo=['9853.68'] | v3.12 R2 Deals=8 Saldo=['9853.68'] | R2==ref: True | R2==R1(v3.12): True | Logzeilen nur ref 0, nur R2 0 | Versionsstrings R2: ['v3.12']

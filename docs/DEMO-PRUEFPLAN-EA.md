@@ -1,4 +1,4 @@
-# Demo-Prüfplan EA TrendFilter_MA12 v3.11 (nur Demokonto)
+# Demo-Prüfplan EA TrendFilter_MA12 v3.12 (nur Demokonto)
 
 Zweck: Die Schutzpfade des EA (`deploy/mt5/TrendFilter_MA12_v3.mq5`) einmal real im **Demokonto** auslösen. Kein echtes Geld, keine Anlageberatung. Zeilenangaben beziehen sich auf die `.mq5`-Datei.
 Die Lot-Rechnung ist vorab ohne MT5 geprüft: `scripts/check_ea_lot_path.py`, `tests/test_ea_lot_path.py`.
@@ -20,7 +20,9 @@ Aufbau: EA hält eine Long-Position (Demokonto). Zum Prüfen von Stop und Höchs
 | Nächsten Tagesbalken abwarten | Signal LONG, Position „long“, kein neuer Kauf | `Signal ...: ... -> LONG \| Position: long`, kein `LONG eröffnet` |
 | Variante: Position war im laufenden Monat per Stop beendet, dann Neustart | Kein Wiedereinstieg bis zum nächsten Monat | `Zustand wiederhergestellt: Position im Monat <YYYYMM> per Stop/Ziel beendet, kein Wiedereinstieg bis zum nächsten Monat` |
 
-Prüfen: Einstieg und Stop in der Zeile stimmen mit Terminal-Reiter „Handel“ überein (Z. 648-699).
+| G: Neustart mit Stops an (`InpStopMode` 2 bis 5 oder `InpUseTrail`), Position ohne SL, auch direkt nach Terminalstart (Tageshistorie evtl. noch nicht geladen) | Keine neue Order. SL wird neu bestimmt und per Änderung gesetzt; fehlen Daten, wird vorgemerkt und alle 300 s (höchstens 12 je Tagesbalken) wiederholt, bis der SL steht | `Position ohne SL nach Neustart: SL neu bestimmt ...` bzw. `WARNUNG: ... SL nicht bestimmbar ... vorgemerkt`, dann `SL-Neubestimmung nach Neustart, Versuch n/12` |
+
+Prüfen: Einstieg und Stop in der Zeile stimmen mit Terminal-Reiter „Handel“ überein (Z. 648-699). Bei G: Position hat nach spätestens einigen Minuten einen SL (Reiter „Handel“), kein zweiter Kauf. Beachten (M2): Der neu bestimmte Stop kann höher liegen als der ursprüngliche; liegt er über dem Bid, schließt der Tageslauf die Position als „Struktur-Stop“, ein Ausstieg, den es ohne Neustart nicht gäbe. Das ist gewolltes Verhalten, kein Fehler.
 
 ## Schritt 2: Echtes Stop-Level des Brokers
 
@@ -84,5 +86,7 @@ Regression: v3.10 und v3.11 auf US500 D1 2012–2022 liefern dieselben 16 Deals 
 
 ### Neu aus der Gegenprüfung (offen, für Nick)
 
-- **G: Neustart bei Position ohne SL.** Die SL-Vormerkung aus B lebt nur im Speicher. Startet der EA neu, während eine Position ohne SL offen ist, wird keine Wiederholung vorgemerkt. Bei `InpStopMode` 2 oder 4 (fester Stop nur beim Einstieg) bliebe die Position dann ohne SL; bei 3, 5 und Trailing kommt der SL am nächsten Tagesbalken. Standard ist `InpStopMode = 0` (kein Stop), dort ohne Folge. Prüfen in Schritt 1 nur, wenn Stops eingeschaltet werden. Vor einem Betrieb mit Stops beheben.
+- **G: Neustart bei Position ohne SL (in v3.12 umgesetzt, Demo-Prüfung offen).** Der EA bestimmt den SL nach Neustart neu und setzt ihn per PositionModify; fehlen Daten (z. B. direkt nach Terminalstart), wird gedrosselt wiederholt (300 s, höchstens 12 je Tagesbalken). Standard ist `InpStopMode = 0` (kein Stop), dort ohne Folge. Prüfen in Schritt 1 (Neustart mit Stops an, auch direkt nach Terminalstart).
+- **M2: neu bestimmter Stop kann abweichen.** Er wird aus heutigen Daten berechnet, kann höher liegen als der ursprüngliche und, liegt er über dem Bid, zum Ausstieg („Struktur-Stop“) führen, den es ohne Neustart nicht gäbe. Bewusst nicht im Code geändert.
+- **Bekannte niedrige Befunde (N1 bis N5):** N1 `g_stopLvl` wird in G auch bei gescheitertem PositionModify gesetzt. N2 Freeze-Level-Prüfung konservativ, bei Freeze 0 ohne Wirkung. N3 bei `iTime` = 0 nur Log-Spam nach 12 Versuchen. N4 ohne `InpUseRR` wird ein Fremd-TP entfernt. N5 bei mehreren Positionen gleicher Magic nur das letzte Ticket. Alle ohne Order-Risiko.
 - **Freeze-Level** (`SYMBOL_TRADE_FREEZE_LEVEL`) wird nicht vorab geprüft. Eine Ablehnung deswegen fängt die SL-Wiederholung auf. Bei der Brokerwahl ansehen.

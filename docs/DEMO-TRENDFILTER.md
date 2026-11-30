@@ -4,7 +4,7 @@ Stand 2026-11-24. Gehört zu ROADMAP Phase 6.
 
 ## Zweck
 
-Dieser Test prüft den Betrieb, nicht die Rendite. Der EA `TrendFilter_MA12_v3.mq5` (v3.11) läuft auf einem Demokonto. Wir schauen, ob er zuverlässig läuft und ob seine Signale zur Python-Referenz passen.
+Dieser Test prüft den Betrieb, nicht die Rendite. Der EA `TrendFilter_MA12_v3.mq5` (v3.12) läuft auf einem Demokonto. Wir schauen, ob er zuverlässig läuft und ob seine Signale zur Python-Referenz passen.
 
 Das Tor ist bestanden nach 4 bis 8 Wochen ohne Betriebsfehler und mit einer erklärbaren Abweichung zur Python-Referenz.
 
