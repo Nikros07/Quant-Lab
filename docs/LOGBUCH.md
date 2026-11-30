@@ -2,6 +2,17 @@
 
 Chronologisch, neueste oben. Jeder Eintrag: was gemacht, was gemessen, was daraus folgt (auch Negatives).
 
+## 2026-11-30 (Runde 5) — Prüfstand ergänzt: Bausteine aus NEMI und paperbot übernommen
+- Nur Ergänzungen, keine bestehende Formel geändert (paralleles Rechenfehler-Audit). Neue Module, jeweils mit Herkunft im Kopf:
+  - `qlab/multitest.py`: Bonferroni (aus paperbot), Holm, Benjamini-Hochberg, Holm-korrigierte p-Werte.
+  - `qlab/riskmetrics.py`: Ulcer Index (aus NEMI), Unterwasser-Phasen, CDaR, Martin-Ratio.
+  - `qlab/montecarlo.py`: vektorisierter stationärer Block-Bootstrap auf Tagesrenditen (MaxDD-, Endwert- und Unterwasser-Perzentile, Ruin-Anteil); Ruinrisiko für Trade-R (Simulation + Lundberg) aus NEMI/paperbot.
+  - `qlab/walkforward.py`: Folds auf dem Handelstags-Index (verankert/gleitend, Embargo), Walk-forward-Auswahl über vorab gerechnete Varianten (Auswahl nur im Training, Messung nur im Test, Testrang und Schwund), Plateau-Prüfung von Sweeps aus NEMI (`parameter_sensitivity`, gleiche Schwellen).
+  - `qlab/overlays.py`: Drawdown-Leiter aus NEMI, aber gegen das Hoch eines rollierenden Fensters (Roadmap Phase 5) und streng kausal; misst die ungebremste Schattenkurve, damit die Bremse nach einem Stopp nicht ewig auf 0 hängt.
+- Nicht übernommen (schon vorhanden oder hier unnötig): Deflated Sharpe, PBO, Bootstrap-Sharpe-Differenz (in `qlab/stats.py` identisch mit paperbot), NEMI-Engine/Metrics (qlab hat eigene, geprüfte), Brier/Kalibrierung (Prediction Markets nicht verfolgt), Positionsgrößen/Stops je Trade (qlab arbeitet mit Zielgewichten).
+- Tests: 5 neue Testdateien, 29 Tests (Handrechnungen, Kausalität der Bremse, Auswahl sieht das Testfenster nicht, Lundberg = (q/p)^U). Gesamt 1292 grün, 1 rot wie vorher (`test_calendar_matches_real_spy_dates` braucht Netz/yfinance).
+- Keine neuen Ergebnisse auf Marktdaten gerechnet: Ein Einsatz auf echten Daten braucht zuerst einen Eintrag in `docs/HYPOTHESEN.md` (Regel 3) und zählt in `results/trials.json`.
+
 ## 2026-11-30 (Runde 4) — EA v3.12, P5 Drawdown-Perzentile, Phase-7-Faktenblatt
 - EA v3.12: Frage G behoben (nach Neustart wird ein fehlender SL neu bestimmt, nur per Änderung, mit gedrosselter Wiedervorlage, falls Daten fehlen), Mindestabstand = max(Stop-Level, Freeze-Level), Bid ≤ 0 verschiebt SL/TP auf den nächsten Tick, Lotdifferenz beim Umschichten nach Lot-Schritt gerundet. MetaEditor 0/0. MT5-Regression gegen v3.11 deal-gleich in allen Läufen: Standard Modell 2 2012–2022 (16 Deals), Modell 1 2012–2016 (6 Deals), Stop-Modus 3 + Trail Modell 1 2021–2022 (8 Deals). Gegenprüfung ohne Blocker. Bekannt (Demo-Prüfplan): ein neu bestimmter Stop kann höher liegen als der ursprüngliche (M2). `results/EA_v312_aenderungen.md`, `results/EA_v312_regression.md`.
 - P5 (vorab festgelegt, Commit c9f6236): Block-Bootstrap des MaxDD für `base1x`, Haupt-Variante B, 10 000 Pfade. Volle Länge (32 Jahre): Schaden p50 21 %, p95 30–31 %, p99 35–38 %, 55–59 % der Pfade schlechter als −20 %. 10 Jahre: p50 16 %, p95 25–26 %, p99 31–32 %, 21–23 % der Pfade schlechter als −20 %. Buy & Hold zum Vergleich p95 rund 59–61 % (volle Länge). Nachrechnung mit eigenem Code: alle 32 Zellen gleich. **Folge:** Nicks Grenze von 20 % hält nicht verlässlich; der historische Wert 16 % ist ein günstiger Pfad (Checkliste 3.3). `results/SUMMARY_p5_dd_perzentile.md`.
