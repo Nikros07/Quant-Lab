@@ -460,3 +460,9 @@ Gemeinsames Kriterium (Hauptvariante, alle fünf): K1 Alpha-t (Newey-West) ≥ 2
 ### H-AA7 — Mondphasen (Kuriosum, Negativ-Kontrolle)
 - Datum eingetragen: 2026-11-30 (VOR dem Test). SPY long ±7 Kalendertage um Neumond (Meeus), sonst Cash (H-AA7-S, Haupt); H-AA7-M auf 17 Korb-Märkten. Erwartung unter 5 %.
 - Status: offen
+
+### H-AA8 — Pensions-Rebalancing nur Kauf-Seite (nachgereicht nach H-AA1, Test nur auf frischen Daten)
+- Datum eingetragen: 2026-11-30, NACH dem H-AA1-Lauf, VOR jeder Rechnung auf den Testdaten. Herkunft und volle Regeln: `results/PREREG_aa_anti_algo_2026-11-30.md`, Abschnitt H-AA8.
+- Regel: G ≤ 0 (Aktien im Monat schwächer als Anleihen) → letzte 5 Handelstage long, sonst Cash.
+- Entscheidender Test A: 1986-06 bis 1993-02 mit VFINX/VUSTX (von keinem AA-Lauf berührt). A1 Spread G≤0 minus G>0 > 0 mit Welch einseitig p ≤ 0,10; A2 Überrendite über Cash nach 10 bp > 0. Beides = auf Vorperiode bestätigt (Holdout 2023+ nur mit Nicks Freigabe), sonst widerlegt. 1993–2022 nur beschreibend.
+- Status: offen

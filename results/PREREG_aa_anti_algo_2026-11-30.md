@@ -85,3 +85,15 @@ H-AA1: 2, H-AA2: 2, H-AA3: 2, H-AA4: 2, H-AA5: 2, H-AA6: 3, H-AA7: 2 = **15** ne
 
 ## Nachtrag 2026-11-30 (vor jeder Rechnung)
 IDs von `AA…` auf `H-AA…` umbenannt (Bitte der Projektkoordination, damit parallele Threads nicht kollidieren). Regeln, Kriterien und Varianten sind unverändert; die Fassung vor der Umbenennung liegt in Commit 2b21e8e.
+
+## H-AA8 — Nachgereicht 2026-11-30 (ca. 22:15 UTC), NACH dem Lauf H-AA1–H-AA7, VOR jeder Rechnung auf den Testdaten unten
+- **Herkunft (ehrlich):** Im Lauf von H-AA1 (1993–2022) war die Long/Short-Regel widerlegt (Alpha-t 0,78), eine nicht registrierte Zusatzauswertung zeigte aber: Die SPY-Rendite der letzten 5 Handelstage war nach Monaten mit G ≤ 0 (Aktien schwächer als Anleihen) im Mittel +0,91 % je Fenster, nach G > 0 nur −0,00 % (Welch t = 3,1; in allen drei Jahrzehnten Spread +0,8 bis +1,0 Pp). Die Short-Seite verdient also nichts, die Kauf-Seite viel. Die daraus abgeleitete Long-only-Regel ist **auf 1993–2022 nachträglich gewählt und dort nicht belegbar**. Sie wird nur auf Daten geprüft, die H-AA1 nicht benutzt hat.
+- **Regel H-AA8:** Signal wie H-AA1 (G = Monatsrendite Aktie − Monatsrendite VUSTX bis zum Tag s mit noch 5 NYSE-Handelstagen). Ist G ≤ 0: Aktie long bis zum ersten Handelstag des Folgemonats; sonst Cash. Kosten 10 bp je Seite, Cash = RF.
+- **Test A (entscheidend, frische Daten vor 1993):** 1986-06 bis 1993-02 (81 Monate). Aktie = VFINX (Vanguard 500 Index, nur Fonds-Schlusskurse), daher Ausführung `close_next` (Kauf zum Schluss s+1, Verkauf zum Schluss des ersten Handelstags des Folgemonats). Diese Jahre hat kein AA-Lauf berührt.
+  - A1: Mittel der Fensterrendite in G≤0-Monaten minus Mittel in G>0-Monaten > 0, Welch einseitig p ≤ 0,10.
+  - A2: Die Long-only-Regel (Engine, 10 bp je Seite) hat eine positive Überrendite über Cash (CAGR > CAGR RF) im Testfenster.
+  - Beide erfüllt = **auf Vorperiode bestätigt** (dann Kandidat für den Holdout-Test 2023+, der nur mit Nicks Freigabe geöffnet wird). Sonst **widerlegt**.
+- **Beschreibend (kein Beleg):** dieselbe Regel 1993–2022 mit SPY (`open`), mit Kennzahlen, Zufalls-Timing und Steuer.
+- **Test B (vorbereitet, NICHT ausgeführt):** Holdout 2023-01 bis heute, nur nach Freigabe durch Nick.
+- **Erwartung:** Teststärke gering (rund 28 Kauf-Fenster). Selbst wenn der Effekt echt ist, besteht A1 nur mit ca. 40–50 % Wahrscheinlichkeit.
+- **Versuche:** H-AA8-PRE und H-AA8-IS, 2 weitere Einträge im Versuchs-Register (gesamt dann 166).
