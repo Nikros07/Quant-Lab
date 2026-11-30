@@ -23,7 +23,7 @@ sys.path.insert(0, str(ROOT))
 from qlab.controls import equal_weight, fixed_mix, random_exposure_matched  # noqa: E402
 from qlab.data import Panel, load_ticker, risk_free_daily  # noqa: E402
 from qlab.engine import CostModel, TaxModel, run_backtest  # noqa: E402
-from qlab.genetic import key_of, optimise  # noqa: E402
+from qlab.genetic_macro import key_of, optimise  # noqa: E402
 from qlab.metrics import sharpe_daily, summarize  # noqa: E402
 from qlab.montecarlo import analyse_returns  # noqa: E402
 from qlab.stats import bootstrap_sharpe_diff, deflated_sharpe, pbo_cscv  # noqa: E402

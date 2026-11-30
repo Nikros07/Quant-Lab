@@ -5,7 +5,7 @@ import pytest
 
 from qlab.data import Panel
 from qlab.engine import CostModel, check_causality, run_backtest
-from qlab.genetic import Gene, optimise
+from qlab.genetic_macro import Gene, optimise
 from strategies import _macro_regime as mr
 
 

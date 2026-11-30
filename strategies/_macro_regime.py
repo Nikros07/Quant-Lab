@@ -3,7 +3,7 @@
 Apex Capital ließ 10 KI-Agenten Makro, Sentiment und Kurse "besprechen" und Zahlen schätzen. Hier rechnet
 nur deterministischer Code: 7 Merkmale aus freien Yahoo-Reihen werden zu einem Risiko-Score verdichtet,
 der monatlich zwischen Risiko-ETFs, Schutz-ETFs und Cash umschaltet. Die Gewichte der Merkmale und die
-Schwellen sucht ein genetischer Algorithmus (qlab.genetic), aber nur im Trainingsfenster (siehe
+Schwellen sucht ein genetischer Algorithmus (qlab.genetic_macro), aber nur im Trainingsfenster (siehe
 scripts/run_macro_regime.py, Hypothesen H-MA1..3).
 
 Merkmale (positiv = Risiko an, alle in [-1, 1], nur Daten bis zum Schluss des Entscheidungstags):
@@ -32,7 +32,7 @@ import pandas as pd
 
 from qlab.calendar import month_end_dates
 from qlab.data import Panel
-from qlab.genetic import Gene
+from qlab.genetic_macro import Gene
 
 RISK = ["SPY", "QQQ", "EFA", "EEM", "DBC"]
 DEFENSIVE = ["IEF", "TLT", "GLD"]
