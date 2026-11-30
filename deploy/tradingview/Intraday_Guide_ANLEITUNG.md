@@ -2,7 +2,7 @@
 
 Dateien (Pine v6, Indikator), Stand 2026-11-28 (Lite und Full = v5.2):
 - `Intraday_Guide_v5_Lite.pine` – **ruhige Fassung**: Tages-Bias, Marken, Signale mit Stop/Ziel/Größe, Tabelle mit 9 Zeilen, wenige Eingaben (34 in 5 Gruppen).
-- `Intraday_Guide_v5_Full.pine` – **alles**: zusätzlich Tagescheck fürs Prop-Konto, News-Sperre, Drawdown-Grenze, Konsistenz-Hinweis, Prop-Profile, Noise-Band, Statistik mit Münzwurf-Vergleich, viele Marken (109 Eingaben in 12 Gruppen).
+- `Intraday_Guide_v5_Full.pine` – **alles**: zusätzlich Tagescheck fürs Prop-Konto, News-Sperre, Drawdown-Grenze, Konsistenz-Hinweis, Prop-Profile, Noise-Band, Statistik mit Münzwurf-Vergleich, viele Marken (110 Eingaben in 12 Gruppen).
 - `Intraday_Guide_v4.pine` – Vorgänger, bleibt als Rückfall.
 
 **Geprüft:** Beide Dateien kompilieren im TradingView-Compiler mit 0 Fehlern und 0 Warnungen (Stand 2026-11-28, nach Welle 2). Das ist **kein** Test am Chart: Schau bitte selbst, ob Tabelle und Linien auf deinem Gerät gut lesbar sind (Handy, heller und dunkler Hintergrund).
@@ -15,7 +15,7 @@ Namen von Eingaben stehen hier so, wie sie im Code stehen: ASCII-Schreibweise oh
 | | Lite | Full |
 |---|---|---|
 | Für wen | „Sag mir Bias, Richtung, Stop, Größe – fertig“ | Prop-Konto eng überwachen, alles selbst einstellen |
-| Eingaben | Markt, Konto, Anzeige, Session-Zeiten, Handelstage und News-Pause (35 in 5 Gruppen) | 109 in 12 Gruppen |
+| Eingaben | Markt, Konto, Anzeige, Session-Zeiten, Handelstage und News-Pause (35 in 5 Gruppen) | 110 in 12 Gruppen |
 | Tabelle | 9 Zeilen, Standard unten links (mit Leerzeile unter dem TradingView-Logo), Schalter „Grosse Tabellenschrift (Handy)“ | bis zu 32 Zeilen vorgesehen (plus Leerzeilen oben), Standard oben rechts, Status-Leiste gegenüber, „Tabelle kompakt (Handy)“ und „Grosse Schrift“ |
 | Feste Regeln | OR 30 min, Ausbruch 60 min gültig, max. 3 Signale und 2 Verluste am Tag, Zeitstopp 240 min | alles einstellbar |
 | Prop-Schutz | Tageszähler, Max. Lots, Gebühr, einfache Tagesverlust-Grenze, News-Pause | Tagescheck, Tageslimit, Drawdown-Art, Konsistenz-Hinweis, Prop-Profile, News-Sperre |
@@ -24,7 +24,7 @@ Beide rechnen Bias, Opening Range, VWAP und die Richtungsfilter gleich. Lite ist
 
 ## Lite und Full auf einem Chart
 Du kannst beide gleichzeitig auf einen Chart legen, zum Beispiel Full zum Überwachen und Lite als ruhige Übersicht.
-- **Full steht oben rechts, Lite unten links.** Das sind die Standardwerte der Eingabe „Tabelle“ (bei Lite „Unten links“, bei Full „Oben rechts“). Vorher stand Lite unten rechts; bei rund 620 px Charthöhe lag die 31 Zeilen hohe Full-Tabelle dann über der Lite-Tabelle (Chart-Check 2026-11-30). Die Status-Leiste von Full steht unten in der Mitte. Ändere nicht beide auf dieselbe Seite.
+- **Full steht oben rechts, Lite unten links.** Das sind die Standardwerte der Eingabe „Tabelle“ (bei Lite „Unten links“, bei Full „Oben rechts“). Vorher stand Lite unten rechts; bei rund 620 px Charthöhe lag die 31 Zeilen hohe Full-Tabelle dann über der Lite-Tabelle (Chart-Check 2026-11-30). Die Status-Leiste von Full steht unten in der Mitte. Ändere nicht beide auf dieselbe Seite. Bei kleinem Chart (unter rund 650 px Höhe) Full auf „Tabelle kompakt (Handy)“ stellen, sonst reicht die Full-Tabelle bis zur Lite-Tabelle (Nachtest 2026-11-30).
 - Die **Marken-Linien und Signal-Labels sind doppelt**, weil beide dieselben Marken zeichnen. Schalte in einer Version Anzeigen aus (Lite: Gruppe „3 Anzeige“; Full: Gruppe „10 Anzeige“), z. B. „Signale“ (Lite: `showSig`-Schalter „Signale“) oder die Hoch/Tief-Marken.
 - **Gib in beiden dieselben Konto-Werte ein** (Kontogroesse, Risiko, Geldwert), sonst nennen die Tabellen verschiedene Größen.
 - Alarme: lege sie pro Indikator an und prüfe, dass nicht jedes Signal doppelt kommt. Am einfachsten Alarme nur für **eine** Version einrichten.
@@ -213,6 +213,7 @@ Das sind Verhalten, keine Fehler. Am Code ändert sich dadurch nichts.
 - **Full Status:** eigene Leiste gegenüber der Tabelle statt Label am Kurs (überdeckte „Statistik Chart“ und „Vergleich Muenzwurf“). Altes Verhalten per Schalter.
 - **Full Tabelle:** Leerzeilen oben gegen die TradingView-Kopfzeile, „Prop-Profil“ mehrzeilig.
 - **Zeiteinheit:** auf 4 h, Tag usw. keine 5-min-/15-min-Abfragen mehr (Full und Lite), damit ROT statt „Script exceeded time limit“ kommt.
+- **Full Rechenlast:** „Basis-Historie (Kerzen der 5-min-/15-min-Abfrage)“, Standard 8000. Full brach auf Gold 1 h in TradingView Gratis am Zeitlimit ab. Ältere Chart-Kerzen bekommen dann keine Signale und zählen nicht in der Statistik. Auf 4 h zeigt die Ampel „ROT - Zeiteinheit (1 min bis 1 h)“ statt „Tagescheck fehlt“.
 - **Marken-Namen** (Lite und Full): Standard links vom letzten Balken, damit sie nicht an der Preisachse abgeschnitten werden („Vorwoc“, „Heute I“). Schalter „Marken-Namen links vom letzten Balken“.
 - **Tabellen-Hintergrund** fast deckend in der Chartfarbe (vorher schienen Kerzen und VWAP durch).
 - **Lite-Tabelle** Standard unten links (vorher unten rechts, überlappte mit Full).

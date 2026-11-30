@@ -56,3 +56,15 @@ def test_full_table_rows_fit_gap():
     gap = re.search(r'tblGap\s+= input\.int\(\d+, "[^"]+", minval = 0, maxval = (\d+)', FULL)
     assert m and gap and int(m.group(1)) >= 32 + int(gap.group(1))
     assert f"table.clear(tb, 0, 0, 1, {int(m.group(1)) - 1})" in FULL
+
+
+def test_full_caps_lower_tf_history():
+    """Nachtest 2026-11-30: Full auf Gold 1 h am Zeitlimit -> Abfragen auf 5/15 min begrenzen."""
+    assert FULL.count("calc_bars_count = coreCap") == 3
+    assert re.search(r'coreCap = input\.int\(8000,', FULL)
+
+
+def test_full_red_text_names_timeframe_before_daily_check():
+    i_tf = FULL.index('not tfOk ? "ROT - Zeiteinheit')
+    i_day = FULL.index('not dailyOk ? "ROT - Tagescheck fehlt')
+    assert i_tf < i_day

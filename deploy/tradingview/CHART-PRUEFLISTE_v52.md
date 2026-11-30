@@ -30,7 +30,8 @@ Der Compiler sagt nur „kompiliert“. Das hier prüft, ob es auf **deinem** Ch
 
 ## E. Nachtrag 2026-11-30 (vor dem Chart-Test)
 - [ ] **Compiler:** Lite und Full neu einfügen, „Zum Chart hinzufügen“: 0 Fehler, 0 Warnungen. Diese Fassung ist ungeprüft im Compiler.
-- [ ] **Full auf 1 h nach Einstellungsänderung** (einmal abgebrochen): Gold 1 h, fünfmal eine Einstellung ändern. Bricht es wieder ab, im Pine-Editor den Profiler laufen lassen und die teuerste Zeile notieren.
+- [ ] **Full auf Gold 1 h** (brach vor der Basis-Historie am Zeitlimit ab): läuft ohne Abbruch, auch nach fünf Einstellungsänderungen. Bricht es weiter ab: „Basis-Historie“ auf 4000 stellen und Ergebnis notieren. (Profiler im Gratis-Plan nicht nutzbar, er bricht selbst ab.)
+- [ ] **Full auf 4 h:** Ampel „ROT - Zeiteinheit (1 min bis 1 h)“, nicht „Tagescheck fehlt“.
 - [ ] **Alarmtext:** Größe mit Einheit („Groesse 0.35 Lot“ bzw. „Groesse 2 Kontrakte“).
 
 Ergebnis (Datum, Gerät, Auffälligkeiten): ______________________
