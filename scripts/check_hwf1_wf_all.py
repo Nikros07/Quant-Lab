@@ -69,6 +69,20 @@ def _risk(r: pd.Series) -> dict:
             "martin": riskmetrics.martin_ratio(r), "max_underwater_days": int(uw["days"].max()) if len(uw) else 0}
 
 
+def monthly_alpha(ret: pd.Series, bench: pd.Series, rf: pd.Series) -> dict:
+    """NACHTRAG (nicht Teil der Einstufung): Alpha-t auf Monatsrenditen.
+
+    Grund: Einige French-Strategien buchen Monatsrenditen auf ein Tagesraster (Rendite nur am Monatsende). Gegen eine
+    tägliche Benchmark ergibt das ein Beta nahe 0, dann misst der Tages-Alpha-Test fast nur die Rohrendite.
+    Monatlich zusammengefasst passt das Raster wieder.
+    """
+    df = pd.concat([ret, bench, rf], axis=1, join="inner").dropna()
+    m = (1.0 + df).groupby(df.index.to_period("M")).prod() - 1.0
+    m.index = m.index.to_timestamp("M")
+    at = stats.alpha_tstat(m.iloc[:, 0], m.iloc[:, 1], rf=m.iloc[:, 2])
+    return {"t_alpha_monthly": at["t_nw"], "beta_monthly": at["beta"], "alpha_ann_monthly": at["alpha_ann"] / 252 * 12}
+
+
 def evaluate(variants: Mapping[str, pd.Series], bench: pd.Series, rf: pd.Series, *, n_boot: int = N_BOOT,
              mc_paths: int = MC_PATHS) -> dict:
     """Walk-forward + Kennzahlen für EINE Strategie. Rein deterministisch (feste Seeds).
@@ -113,6 +127,7 @@ def evaluate(variants: Mapping[str, pd.Series], bench: pd.Series, rf: pd.Series,
         "median_test_rank": wf["median_test_rank"], "decay": wf["decay"],
         "selected": "|".join(str(x) for x in wf["folds"]["selected"]),
         "sr_daily": metrics.sharpe_daily(oos, rf_o),
+        **monthly_alpha(oos, b, rf_o),
     }
     return {"row": row, "folds": ft, "oos": oos}
 
@@ -213,6 +228,14 @@ def write_summary(df: pd.DataFrame, missing: list[str], causal_bad: list[str], n
     md.append("Spalten: Bench = SPY bzw. US-Gesamtmarkt (French) auf denselben Testtagen. Ulcer/CDaR als Verlusthöhe. "
               "p-Werte einseitig, Holm-korrigiert. WF-Rang = Median-Testrang der im Training gewählten Variante "
               "(1 = beste im Test, 0 = schlechteste, 0,5 = Auswahl bringt nichts).")
+    md += ["", "## Nachtrag (nach dem Lauf, nicht Teil der Einstufung): Alpha auf Monatsrenditen", "",
+           "Einige French-Strategien buchen Monatsrenditen auf ein Tagesraster. Gegen die tägliche Benchmark ist das "
+           "Tages-Beta dann fast 0 und der Alpha-Test misst nur die Rohrendite. Kontrolle mit Monatsrenditen "
+           "(Newey-West), für alle Strategien mit Tages-Alpha-t ≥ 2:", "",
+           "| Strategie | Tages-Beta | Tages-Alpha-t | Monats-Beta | Monats-Alpha-t | Monats-Alpha p. a. |", "|---|---|---|---|---|---|"]
+    for k, x in df[df["t_alpha_nw"] >= 2].sort_values("t_alpha_nw", ascending=False).iterrows():
+        md.append(f"| {k} | {fmt_num(x['beta'])} | {fmt_num(x['t_alpha_nw'])} | {fmt_num(x['beta_monthly'])} | "
+                  f"{fmt_num(x['t_alpha_monthly'])} | {fmt_pct(x['alpha_ann_monthly'])} |")
     if causal_bad:
         md += ["", "## Kausalitätstest verletzt (nicht in Tests und Rangliste)", ""] + [f"- {c}" for c in causal_bad]
     if missing:

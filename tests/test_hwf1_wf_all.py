@@ -104,3 +104,19 @@ def test_classify_rules():
     assert hwf.classify({**safe, "mc_maxdd_p95": 0.25}) == "kein Vorteil"    # p95 nicht unter 25 %
     assert hwf.classify({**safe, "cagr": -0.01}) == "kein Vorteil"
     assert hwf.classify({**safe, "ulcer": float("nan")}) == "kein Vorteil"
+
+
+def test_monthly_alpha_fixes_month_end_grid():
+    """Monatsrendite nur am Monatsende auf Tagesraster: Tages-Beta ~0, Monats-Beta ~1."""
+    idx = _idx(2520)
+    bench = _series(2520, 0.0003, 0.01, 30)
+    m = (1 + bench).groupby(idx.to_period("M")).prod() - 1
+    grid = pd.Series(0.0, index=idx)
+    last = bench.groupby(idx.to_period("M")).apply(lambda s: s.index.max())
+    grid.loc[last.values] = m.values
+    rf = pd.Series(0.0, index=idx)
+    from qlab import stats
+    assert abs(stats.alpha_tstat(grid, bench, rf=rf)["beta"]) < 0.3
+    out = hwf.monthly_alpha(grid, bench, rf)
+    assert abs(out["beta_monthly"] - 1.0) < 1e-6
+    assert abs(out["alpha_ann_monthly"]) < 1e-9

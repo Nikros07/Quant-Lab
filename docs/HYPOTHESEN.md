@@ -205,8 +205,8 @@ Auftrag von Nick: "check alles", volle Agenten-Welle. Das sind Diagnosen der bes
 - Anzahl Versuche: je Strategie ein Eintrag `H-WF1/wf_oos` im Versuchs-Register (bis 34).
 - Erwartung: 0 Edge-Kandidaten, 3–8 sichere Halter.
 - Volle Festlegung: `results/PREREG_hwf1_wf_alle_2026-11-30.md`.
-- Ergebnis: (nach dem Lauf)
-- Status: offen
+- Ergebnis (2026-11-30, `results/SUMMARY_hwf1_wf_all.md`): 32 von 34 gerechnet (2 Anleihen-Strategien ohne Shiller-Daten). Edge-Kandidaten 0. F1 nach Holm 0, F2 nach Holm 2 (nur nicht handelbare French-Reihen). Sichere Halter 2: `tom_spy_m2_p3` (Index, ETF-Version besteht nicht) und `index_etf_ibs_rsi2_longonly` (Rendite 7 Pp. unter dem Markt). Mittlerer Walk-forward-Testrang 0,51.
+- Status: **kein Edge bestätigt**; Erwartung (0 Edge) getroffen, sichere Halter weniger als erwartet (2 statt 3–8).
 
 ## Prüfblock P2 (2026-10-27, VOR dem Lauf eingetragen): Messfehler-Check des Korbs nach der Verifikation V5
 Anlass: Die unabhängige Prüfung V5 meldet, dass `tp.basket` Tage mit weniger als 8 offenen Märkten verwirft (darunter 765 Wochenenden, an denen nur BTC handelt) und dadurch deren Renditen verloren gehen, und dass BTC (erst ab 2015 im Korb) etwa 0,9 Pp CAGR beiträgt. Das sind Messfragen, keine neue Strategie: Es gibt keine Auswahl und keine Parameter. Behauptungen des Prüfers (CAGR 7,55 %, MaxDD −15,79 %, UPI 1,118 gefaltet; CAGR 6,40 %, UPI 0,942 ohne BTC) sind noch nicht von mir nachgerechnet.

@@ -112,3 +112,35 @@ recorded_at,hypothesis,strategy,variant,sharpe,n_obs,source
 2026-11-23T10:29:27Z,run_all,xtsmom_us_switch_longcash_etf,base,0.028868839370562366,4890,run_all audited_2026-11-23
 2026-11-23T10:29:27Z,run_all,xtsmom_us_switch_longcash_etf,skip1,0.029007867473749015,4890,run_all audited_2026-11-23
 2026-11-23T10:29:27Z,run_all,xtsmom_us_switch_longcash_etf,tlt,0.026782503725999853,4890,run_all audited_2026-11-23
+2026-11-30T21:06:32Z,H-WF1,antonacci_gem_lookback_ensemble,wf_oos,0.017203802069442903,2193,wf_all
+2026-11-30T21:06:32Z,H-WF1,commodity_gold_trend_dbc_gld,wf_oos,0.01701050779528572,1919,wf_all
+2026-11-30T21:06:32Z,H-WF1,country_etf_xsmom_12_1,wf_oos,0.0033328980121787046,3137,wf_all
+2026-11-30T21:06:32Z,H-WF1,country_value_cape_faber_proxy,wf_oos,0.011920576501000563,1910,wf_all
+2026-11-30T21:06:32Z,H-WF1,crypto_trend_ens_btc_eth,wf_oos,0.04180143032646521,1235,wf_all
+2026-11-30T21:06:32Z,H-WF1,eq_voltarget_ewma_harvey,wf_oos,0.029317697740275667,12369,wf_all
+2026-11-30T21:06:32Z,H-WF1,eq_voltarget_ewma_harvey_etf,wf_oos,0.0461249718660523,3528,wf_all
+2026-11-30T21:06:32Z,H-WF1,faber_gtaa,wf_oos,0.016834553091159908,1910,wf_all
+2026-11-30T21:06:32Z,H-WF1,halloween_nov_apr_equity,wf_oos,0.028426308176293033,12545,wf_all
+2026-11-30T21:06:32Z,H-WF1,halloween_nov_apr_equity_etf,wf_oos,0.02562081553597703,3632,wf_all
+2026-11-30T21:06:32Z,H-WF1,index_etf_ibs_rsi2_longonly,wf_oos,0.03344068753125467,3564,wf_all
+2026-11-30T21:06:32Z,H-WF1,ivp_risk_parity_unlevered,wf_oos,0.02217432305040539,1754,wf_all
+2026-11-30T21:06:32Z,H-WF1,keller_paa_g12,wf_oos,0.036034505978885085,1732,wf_all
+2026-11-30T21:06:32Z,H-WF1,lowvol_defensive_longonly,wf_oos,0.04155037736433347,7385,wf_all
+2026-11-30T21:06:32Z,H-WF1,lowvol_defensive_longonly_etf,wf_oos,0.034013114396032905,1304,wf_all
+2026-11-30T21:06:32Z,H-WF1,mop2012_tsmom_12m_40vol,wf_oos,-0.004990734653357832,1764,wf_all
+2026-11-30T21:06:32Z,H-WF1,nagel_vix_gated_sector_etf_reversal,wf_oos,0.025417964691292053,2916,wf_all
+2026-11-30T21:06:32Z,H-WF1,putwrite_vrp_index,wf_oos,0.02508822635647677,3216,wf_all
+2026-11-30T21:06:32Z,H-WF1,sector_etf_top3_12m,wf_oos,0.040212468506349366,12433,wf_all
+2026-11-30T21:06:32Z,H-WF1,sector_etf_top3_12m_etf,wf_oos,0.03073041302688389,2789,wf_all
+2026-11-30T21:06:32Z,H-WF1,static_multifactor_equal_risk,wf_oos,0.014200000234824667,7007,wf_all
+2026-11-30T21:06:32Z,H-WF1,svxy_term_structure_filter,wf_oos,0.033186525319405705,1310,wf_all
+2026-11-30T21:06:32Z,H-WF1,tom_spy_m2_p3,wf_oos,0.03223351367253417,12584,wf_all
+2026-11-30T21:06:32Z,H-WF1,tom_spy_m2_p3_etf,wf_oos,0.016843834646763662,3655,wf_all
+2026-11-30T21:06:32Z,H-WF1,trend_ma12_band_etf,wf_oos,0.04160483602329233,3663,wf_all
+2026-11-30T21:06:32Z,H-WF1,trend_ma12_bond_substitute_etf,wf_oos,0.030152952291345275,3663,wf_all
+2026-11-30T21:06:32Z,H-WF1,trend_ma12_us_equity_cash,wf_oos,0.03050901829402996,12064,wf_all
+2026-11-30T21:06:32Z,H-WF1,trend_ma12_us_equity_cash_etf,wf_oos,0.026396790704088447,3663,wf_all
+2026-11-30T21:06:32Z,H-WF1,trend_ma12_volscaled_etf,wf_oos,0.03505348150162429,3663,wf_all
+2026-11-30T21:06:32Z,H-WF1,wml_volscaled_ff,wf_oos,0.02838084516898939,12064,wf_all
+2026-11-30T21:06:32Z,H-WF1,xtsmom_us_switch_longcash,wf_oos,0.030737497350455296,5180,wf_all
+2026-11-30T21:06:32Z,H-WF1,xtsmom_us_switch_longcash_etf,wf_oos,0.006928134552256672,2340,wf_all
