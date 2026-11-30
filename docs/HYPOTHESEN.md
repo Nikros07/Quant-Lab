@@ -492,3 +492,25 @@ Ehrlicher Hinweis zum Vorwissen: Ich kenne die Marktgeschichte (2000, 2008, 2020
 - Varianten (fest): `sign` 100 % wenn F > 0, sonst Cash; `above_hm` 100 % wenn F > historischer Mittelwert der Markt-Überrendite (gleiche Stichprobe), sonst Cash (prüft, ob die Branchen über den Durchschnitt hinaus informieren).
 - Benchmark: beta-gematchter Mix, Markt, Zufalls-Einstiege (Varianten).
 - Erwartung: Gewicht fast immer nahe 1 (Prämie positiv), deshalb Basis ≈ Markt; `above_hm` zeigt die eigentliche Information. Alpha-t eher unter 2.
+
+### Ergebnis H22–H26 (2026-11-30, Auswahlzeitraum bis 2022-12-31, Holdout nicht geöffnet)
+Läufe: `results/SUMMARY_h22_h26.md` (Kosten ×1, 60 Zufalls-Einstiege), `results/SUMMARY_h22_h26_cost2.md` (Kosten ×2), Hälften und MA12-Korrelation `results/H22_H26_checks.csv` (`scripts/check_h22_h26.py`). Versuchs-Register jetzt 128 Einträge (+15). Kausalitätstest alle 15 Läufe bestanden. French-Panels haben keine Eröffnung, deshalb ist dort `sharpe_other_exec` = Basis.
+
+| Basis | ab | CAGR | Sharpe | Markt-Sharpe | MaxDD (Markt) | DSR | Alpha-t | Alpha-t Kosten ×2 | Hälften Δ vs Mix | p_random | Urteil |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| H22 vrp_timing_btz | 1996 | 6,0 % | 0,33 | 0,43 | −39 % (−55 %) | 0,20 | 0,08 | −0,06 | −0,06 / −0,16 | 0,45 | **verworfen** (1, 2, 3, 4, 5) |
+| H23 industry_seasonality_klm (L/S) | 1946 | 6,2 % | 0,24 | 0,50 | −84 % (−55 %) | 0,01 | 1,95 | 0,73 | +0,07 / +0,57* | – | **verworfen** (1, 2, 4) |
+| H24 absorption_ratio_kritzman | 1929 | 6,4 % | 0,34 | 0,42 | −71 % (−84 %) | 0,05 | 0,36 | 0,27 | −0,08 / −0,06 | 0,75 | **verworfen** (1, 2, 3, 4, 5) |
+| H25 avg_correlation_pollet_wilson | 1936 | 8,5 % | 0,45 | 0,50 | −50 % (−55 %) | 0,29 | 0,52 | 0,41 | −0,07 / −0,05 | 0,12 | **verworfen** (1, 2, 3, 4, 5) |
+| H26 industry_lead_combo_htv (mv) | 1946 | 10,1 % | 0,57 | 0,51 | −35 % (−55 %) | 0,72 | 2,12 | 1,97 | +0,17 / −0,02 | 0,00 | **verworfen** (1, 3) |
+
+*H23 zweite Hälfte: Beta negativ, der beta-gematchte Mix hat dann negativen Sharpe; maßgeblich ist dort Alpha-t der Hälfte (0,53).
+
+Varianten (nur berichtet, nicht ausgewählt): H26 `sign` 0,55 / `above_hm` 0,54; H23 `long_only` 0,55 (1/N 0,53) / `n4` 0,31; H25 `half` 0,50 / `w21` 0,36; H22 `pos` 0,43 / `half` 0,41; H24 `binary` 0,34 / `bands15` 0,27. PBO über die 15 Läufe (Fenster ab 2004): 0,79.
+
+Lesart:
+- **H26** kommt am nächsten: Alpha-t 2,1, Zufalls-Einstiege geschlagen (p < 1/60), MaxDD −35 % statt −55 %. Der Vorteil liegt aber ganz in 1946–1984 (Alpha-t 2,55); 1984–2022 Alpha-t 0,73 und Sharpe knapp unter dem Mix. DSR 0,72 < 0,95. Nach Steuer 8,7 % gegen 10,5 % Markt. Wirkt wie ein weiterer Drawdown-Schutz (Korrelation der Quote mit MA12: 0,38), nicht wie ein heutiger Renditevorteil. Passt zu Tse 2015.
+- **H23** zeigt die Saisonalität vor 1985 (Alpha-t 2,7), danach nicht mehr; als Long-Short mit 84 % MaxDD und fast 100 % Monatsumschlag unbrauchbar. Long-only ≈ 1/N.
+- **H24 und H25** (gegensätzliche Korrelations-Thesen): beide verlieren gegen den Mix gleicher Quote. Branchen-Korrelation trägt hier keine verwertbare Information.
+- **H22**: unter SPY in beiden Hälften; der Tagesdaten-Proxy der VRP liefert kein Timing.
+- Status: H22–H26 **verworfen**. Holdout bleibt zu (keiner hat das Auswahl-Tor bestanden).
