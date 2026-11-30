@@ -85,3 +85,10 @@ Zählt: EA lädt nicht · Order abgelehnt · Signal weicht von Referenz ab · do
 | Entscheidung Nick (Datum) | |
 
 Danach: `docs/LOGBUCH.md`, `docs/ROADMAP.md` (Phase 6) und `docs/FREIGABE-CHECKLISTE.md` (4.1, 6.4) nachziehen. Echtes Geld nur nach der Checkliste und Nicks ausdrücklichem Ja.
+
+## Stand 2026-11-30 (Start)
+
+- EA v3.12 läuft auf MetaQuotes-Demo, Symbol **IVV D1** (nicht US500: dort Handelsmodus DISABLED, Ablehnung 10017). Set und Code unverändert.
+- Erster Kauf (136 Stück) wegen geschlossener NYSE erst ab 2026-12-01 ca. 15:30 MEZ erwartet.
+- **Offen, von Nick/Evelin anzustoßen:** Nach 15:30 prüfen, ob im Experten-Log „Kauf … ausgeführt“ steht und eine IVV-Position mit Magic 20261013 existiert. Referenz-CSV muss IVV-Schlusskurse enthalten.
+- Auf dem Konto liegen zwei fremde EURUSD-Positionen (Magic 0), nicht vom EA.
