@@ -13,7 +13,7 @@
 //| Tester: Modell "Jeder Tick basierend auf echten Ticks", Chart M5.  |
 //+------------------------------------------------------------------+
 #property copyright   "Quant-Lab"
-#property version     "5.00"
+#property version     "5.01"
 #property description "Intraday Guide v5 Full: Opening-Range-Ausbruch/Ruecksetzer mit 1h-Trend, Vortagesschluss und VWAP. Ungetestet, keine Anlageberatung."
 
 #include <Trade/Trade.mqh>
@@ -135,6 +135,10 @@ input double         InpPropDayPct = 5.0;          // Tageslimit der Prop-Firm (
 input double         InpMaxQty    = 0.0;           // Max. Lots (0 = aus)
 input int            InpMaxSig    = 3;             // Max. Trades pro Tag
 input int            InpMaxLoss   = 2;             // Nach so vielen Verlust-Trades Schluss
+input bool           InpGuardOn   = false;         // Konto-Tagesschutz: Equity aller Positionen (Prop-Tageslimit)
+input double         InpGuardPct  = 4.0;           // Schutz: Equity hoechstens so weit unter Tagesbeginn-Saldo (% vom Konto)
+input ENUM_IG_TZ     InpGuardTz   = TZ_BER;        // Schutz: Tageswechsel 00:00 in Zeitzone (FTMO: Berlin = Prag)
+input double         InpMaxSpreadR = 0.0;          // Max. Spread als Anteil des Stop-Abstands (0 = aus, z. B. 0.15)
 
 input group "7 Drawdown-Grenze und Konsistenz"
 input ENUM_IG_DD     InpDdMode    = DD_OFF;        // Drawdown-Art
@@ -150,6 +154,7 @@ input string         InpDumpTag   = "";            // Tester: Trades als CSV in 
 input long           InpMagic     = 26110901;      // Magic-Nummer
 input int            InpWarmDays  = 35;            // Vorlauf in Tagen (fuer OR-Median, Noise-Band)
 input bool           InpShowInfo  = true;          // Info-Text im Chart
+input bool           InpTzCheck   = true;          // Live: Server-Zeitzone pruefen, bei Abweichung kein neuer Trade
 
 CTrade trade;
 
@@ -464,6 +469,17 @@ ulong FindPos()
    return 0;
 }
 
+// Beginn (UTC) der Session, in der die Server-Zeit srv liegt (wie CoreStep, auf 5 min gerundet)
+datetime SessOpenOf(const datetime srv)
+{
+   datetime b = srv - (srv % 300);
+   datetime utc = ToUtc(b);
+   MqlDateTime s;
+   TimeToStruct(ToLoc(utc, gTz), s);
+   int mOpen = (s.hour * 60 + s.min - gStartMin + 1440) % 1440;
+   return utc - mOpen * 60;
+}
+
 // Laufende Position nach Neustart wieder einlesen
 void SyncPos()
 {
@@ -476,7 +492,7 @@ void SyncPos()
    gPosRisk  = sl > 0 ? MathAbs(gPosEntry - sl) : 0;
    gPosBe    = sl > 0 && MathAbs(sl - gPosEntry) < _Point;
    gPosOpenUtc = ToUtc((datetime)PositionGetInteger(POSITION_TIME));
-   gPosSess  = cOpenT;
+   gPosSess  = SessOpenOf((datetime)PositionGetInteger(POSITION_TIME));   // Fix 2026-11-30: nicht cOpenT
 }
 
 // Geldwert von 1 Lot bei 1,0 Kursbewegung (Kontowaehrung).
@@ -518,15 +534,112 @@ double OpenRisk()
    return MathMax(0.0, lossPts) * vol * PointValue();
 }
 
-void ClosePos(const string why)
+// true = keine Position mehr offen. Bei Fehler bleibt der Zustand, neuer Versuch spaeter (Fix 2026-11-30)
+bool ClosePos(const string why)
 {
    ulong tk = FindPos();
-   if(tk == 0) return;
-   if(trade.PositionClose(tk))
+   if(tk == 0) { gPosDir = 0; return true; }
+   if(trade.PositionClose(tk) && (trade.ResultRetcode() == TRADE_RETCODE_DONE || trade.ResultRetcode() == TRADE_RETCODE_PLACED))
+   {
       PrintFormat("IG: Ausstieg %s", why);
-   else
-      PrintFormat("IG: Schliessen fehlgeschlagen (%s): %d", why, trade.ResultRetcode());
-   gPosDir = 0;
+      gPosDir = 0;
+      return true;
+   }
+   PrintFormat("IG: Schliessen fehlgeschlagen (%s): %d - neuer Versuch spaeter", why, trade.ResultRetcode());
+   return false;
+}
+
+//--------------------------- Konto-Tagesschutz und Hoechststand (Fix 2026-11-30) ---------------------------
+// Prop-Tageslimits zaehlen das ganze Konto auf Equity, Referenz = Saldo zum Tageswechsel der Firma.
+string   gGuardDay = "";
+double   gGuardStartBal = 0;
+bool     gGuardHit = false, gTzBad = false;
+datetime gGuardNextTry = 0;
+double   gAcct = 0, gPeakEod = 0, gPeakId = 0;
+
+datetime GuardDayStartSrv(const datetime srvNow)
+{
+   datetime loc = ToLoc(ToUtc(srvNow), InpGuardTz);
+   datetime day0 = loc - (loc % 86400);
+   return ToSrv(LocToUtc(day0, InpGuardTz));
+}
+
+// Saldo zum Tageswechsel = Saldo jetzt minus alle Handels-Deals seit dem Wechsel (auch nach Neustart richtig)
+void GuardUpdate()
+{
+   if(!InpGuardOn) return;
+   datetime now = TimeCurrent();
+   datetime d0 = GuardDayStartSrv(now);
+   string key = TimeToString(d0, TIME_DATE | TIME_MINUTES);
+   if(key == gGuardDay) return;
+   double since = 0;
+   if(HistorySelect(d0, now + 60))
+   {
+      int n = HistoryDealsTotal();
+      for(int i = 0; i < n; i++)
+      {
+         ulong tk = HistoryDealGetTicket(i);
+         if(tk == 0) continue;
+         long ty = HistoryDealGetInteger(tk, DEAL_TYPE);
+         if(ty != DEAL_TYPE_BUY && ty != DEAL_TYPE_SELL) continue;
+         since += HistoryDealGetDouble(tk, DEAL_PROFIT) + HistoryDealGetDouble(tk, DEAL_SWAP) +
+                  HistoryDealGetDouble(tk, DEAL_COMMISSION) + HistoryDealGetDouble(tk, DEAL_FEE);
+      }
+   }
+   gGuardStartBal = AccountInfoDouble(ACCOUNT_BALANCE) - since;
+   gGuardDay = key;
+   gGuardHit = false;
+}
+
+double GuardRoom()
+{
+   if(!InpGuardOn || gGuardDay == "") return NA;
+   return AccountInfoDouble(ACCOUNT_EQUITY) - (gGuardStartBal - gAcct * InpGuardPct / 100.0);
+}
+
+void GuardTick()
+{
+   if(!InpGuardOn) return;
+   GuardUpdate();
+   double room = GuardRoom();
+   if(!gGuardHit && !IsNa(room) && room <= 0)
+   {
+      gGuardHit = true;
+      PrintFormat("IG: Konto-Tagesschutz ausgeloest (Equity %.2f, Saldo Tagesbeginn %.2f, Grenze %.1f %%) - heute kein neuer Trade",
+                  AccountInfoDouble(ACCOUNT_EQUITY), gGuardStartBal, InpGuardPct);
+   }
+   if(gGuardHit && TimeCurrent() >= gGuardNextTry && FindPos() != 0)
+      if(!ClosePos("Konto-Tagesschutz")) gGuardNextTry = TimeCurrent() + 10;
+}
+
+// Trailing-Hoechststand ueber Neustarts behalten (je Konto und Magic, nur live)
+string PeakKey(const string s) { return StringFormat("IG_%I64d_%I64d_%s", AccountInfoInteger(ACCOUNT_LOGIN), InpMagic, s); }
+void PeakSave()
+{
+   if(MQLInfoInteger(MQL_TESTER)) return;
+   GlobalVariableSet(PeakKey("pe"), gPeakEod);
+   GlobalVariableSet(PeakKey("pi"), gPeakId);
+}
+void PeakLoad()
+{
+   if(MQLInfoInteger(MQL_TESTER)) return;
+   if(GlobalVariableCheck(PeakKey("pe"))) gPeakEod = MathMax(gPeakEod, GlobalVariableGet(PeakKey("pe")));
+   if(GlobalVariableCheck(PeakKey("pi"))) gPeakId  = MathMax(gPeakId,  GlobalVariableGet(PeakKey("pi")));
+}
+
+// Geplantes Risiko je Position (fuer R in der Trade-CSV statt des Soll-Risikos)
+long     gRkPos[];
+double   gRkAmt[];
+void RiskRemember(const long pid, const double amt)
+{
+   int k = ArraySize(gRkPos);
+   ArrayResize(gRkPos, k + 1); ArrayResize(gRkAmt, k + 1);
+   gRkPos[k] = pid; gRkAmt[k] = amt;
+}
+double RiskOf(const long pid)
+{
+   for(int i = ArraySize(gRkPos) - 1; i >= 0; i--) if(gRkPos[i] == pid) return gRkAmt[i];
+   return 0.0;
 }
 
 // Tagesbilanz aus der Historie (nur eigene Deals): Ergebnis, Einstiege, Verluste
@@ -584,7 +697,7 @@ bool     gBoTakenL = false, gBoTakenS = false, gUsedL = false, gUsedS = false;
 bool     gPrevPbL = false, gPrevPbS = false;
 datetime gPbUsedU = 0, gPbUsedD = 0;
 bool     gDayBlocked = false;
-double   gDayStartBal = 0, gPeakEod = 0, gPeakId = 0, gAcct = 0;
+double   gDayStartBal = 0;
 string   gInfo = "";
 
 // Noise-Band
@@ -638,24 +751,47 @@ double QtyFor(const double dist, const double riskEff)
 
 bool OpenTrade(const int d, const double dist, const double q, const string kind)
 {
-   double price = d == 1 ? SymbolInfoDouble(_Symbol, SYMBOL_ASK) : SymbolInfoDouble(_Symbol, SYMBOL_BID);
-   double minD  = (double)SymbolInfoInteger(_Symbol, SYMBOL_TRADE_STOPS_LEVEL) * _Point;
-   if(dist <= minD) { Print("IG: Stop naeher als der Mindestabstand des Brokers - kein Trade"); return false; }
-   double sl = NormalizeDouble(price - d * dist, _Digits);
-   double tp = InpExitMode == X_TP ? NormalizeDouble(price + d * InpRR * dist, _Digits) : 0.0;
-   bool ok = d == 1 ? trade.Buy(q, _Symbol, price, sl, tp, "IG v5 " + kind) : trade.Sell(q, _Symbol, price, sl, tp, "IG v5 " + kind);
-   if(ok && (trade.ResultRetcode() == TRADE_RETCODE_DONE || trade.ResultRetcode() == TRADE_RETCODE_PLACED))
+   double ask = SymbolInfoDouble(_Symbol, SYMBOL_ASK), bid = SymbolInfoDouble(_Symbol, SYMBOL_BID);
+   double spread = ask - bid;
+   // Fix 2026-11-30: Spread-Sperre; Mindestabstand gilt ab der Gegenseite (Bid fuer Long-SL) und inkl. Freeze-Level
+   if(InpMaxSpreadR > 0 && spread > InpMaxSpreadR * dist)
+   { PrintFormat("IG: Spread %s ueber %.0f %% des Stop-Abstands - kein Trade", DoubleToString(spread, _Digits), InpMaxSpreadR * 100); return false; }
+   double minD = (double)MathMax(SymbolInfoInteger(_Symbol, SYMBOL_TRADE_STOPS_LEVEL), SymbolInfoInteger(_Symbol, SYMBOL_TRADE_FREEZE_LEVEL)) * _Point;
+   if(dist - spread <= minD) { Print("IG: Stop naeher als der Mindestabstand des Brokers - kein Trade"); return false; }
+   double qq = q;
+   double vstep = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_STEP), vmin = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_MIN);
+   if(vstep <= 0) vstep = 0.01;
+   double mg = 0.0, fm = AccountInfoDouble(ACCOUNT_MARGIN_FREE);
+   if(OrderCalcMargin(d == 1 ? ORDER_TYPE_BUY : ORDER_TYPE_SELL, _Symbol, qq, d == 1 ? ask : bid, mg) && mg > 0 && mg > 0.9 * fm)
    {
-      gPosDir = d;
-      gPosEntry = trade.ResultPrice() > 0 ? trade.ResultPrice() : price;
-      gPosRisk = dist;
-      gPosOpenUtc = ToUtc(TimeCurrent());
-      gPosSess = cOpenT;
-      gPosBe = false;
-      PrintFormat("IG: %s %s %.2f Lot, Stop-Abstand %s", d == 1 ? "LONG" : "SHORT", kind, q, DoubleToString(dist, _Digits));
-      return true;
+      double q2 = NormalizeDouble(MathFloor(qq * 0.9 * fm / mg / vstep + 1e-9) * vstep, VolDigits(vstep));
+      if(q2 < vmin) { Print("IG: Margin reicht nicht - kein Trade"); return false; }
+      PrintFormat("IG: Margin knapp - Groesse %.2f -> %.2f", qq, q2);
+      qq = q2;
    }
-   PrintFormat("IG: Order abgelehnt: %d %s", trade.ResultRetcode(), trade.ResultRetcodeDescription());
+   for(int att = 0; att < 2; att++)
+   {
+      double price = d == 1 ? SymbolInfoDouble(_Symbol, SYMBOL_ASK) : SymbolInfoDouble(_Symbol, SYMBOL_BID);
+      double sl = NormalizeDouble(price - d * dist, _Digits);
+      double tp = InpExitMode == X_TP ? NormalizeDouble(price + d * InpRR * dist, _Digits) : 0.0;
+      bool ok = d == 1 ? trade.Buy(qq, _Symbol, price, sl, tp, "IG v5 " + kind) : trade.Sell(qq, _Symbol, price, sl, tp, "IG v5 " + kind);
+      uint rc = trade.ResultRetcode();
+      if(ok && (rc == TRADE_RETCODE_DONE || rc == TRADE_RETCODE_PLACED || rc == TRADE_RETCODE_DONE_PARTIAL))
+      {
+         gPosDir = d;
+         gPosEntry = trade.ResultPrice() > 0 ? trade.ResultPrice() : price;
+         gPosRisk = dist;
+         gPosOpenUtc = ToUtc(TimeCurrent());
+         gPosSess = cOpenT;
+         gPosBe = false;
+         RiskRemember((long)trade.ResultOrder(), qq * ((dist + InpCostPts) * PointValue() + InpCommLot));
+         PrintFormat("IG: %s %s %.2f Lot, Stop-Abstand %s", d == 1 ? "LONG" : "SHORT", kind, qq, DoubleToString(dist, _Digits));
+         return true;
+      }
+      PrintFormat("IG: Order abgelehnt: %d %s", rc, trade.ResultRetcodeDescription());
+      if(rc != TRADE_RETCODE_REQUOTE && rc != TRADE_RETCODE_PRICE_CHANGED && rc != TRADE_RETCODE_PRICE_OFF) break;
+      Sleep(200);   // eine Wiederholung zum frischen Kurs, gleiche Groesse und gleicher Abstand
+   }
    return false;
 }
 
@@ -724,6 +860,7 @@ void SignalStep(const datetime closeSrv, const datetime openSrv)
       double bal = AccountInfoDouble(ACCOUNT_BALANCE);
       gDayStartBal = bal;
       gPeakEod = MathMax(gPeakEod, bal);
+      PeakSave();
    }
    bool inSess = inSRaw && minsIn <= gSessLenE;
    double minsLeft = inSess ? gSessLenE - minsIn : NA;
@@ -827,6 +964,8 @@ void SignalStep(const datetime closeSrv, const datetime openSrv)
    double ddRoom   = IsNa(floorDD) ? NA : bal - floorDD - openRisk;
    double dayBudget = MathMin(ownRoom, propRoom);
    if(!IsNa(ddRoom)) dayBudget = MathMin(dayBudget, ddRoom);
+   double guardRoom = gWarm ? NA : GuardRoom();          // Konto-Tagesschutz (alle Positionen, Equity)
+   if(!IsNa(guardRoom)) dayBudget = MathMin(dayBudget, guardRoom);
    double riskWanted = gAcct * InpRiskPct / 100.0;
    double kDD = InpDdMode == DD_ID ? InpRR + 1.0 : 1.0;
    double riskCap = IsNa(ddRoom) ? riskWanted : ddRoom / (kDD * InpMaxLoss + 1.0);
@@ -837,7 +976,7 @@ void SignalStep(const datetime closeSrv, const datetime openSrv)
       double cF = InpConsPct / 100.0, totProf = gDayStartBal - gAcct;
       if(totProf > 0 && cF < 1.0) consHit = realized >= cF * totProf / (1.0 - cF);
    }
-   bool riskOk = dayBudget > 0 && riskEff > 0 && entries < InpMaxSig && losses < InpMaxLoss && !consHit;
+   bool riskOk = dayBudget > 0 && riskEff > 0 && entries < InpMaxSig && losses < InpMaxLoss && !consHit && !gGuardHit && !gTzBad;
    bool gates  = tfOk && atr > 0 && gateTime && riskOk;
    bool readyL = gates && filtL && trigL && extOkL;
    bool readyS = gates && filtS && trigS && extOkS;
@@ -865,10 +1004,10 @@ void SignalStep(const datetime closeSrv, const datetime openSrv)
    if(hasPos)
    {
       SyncPos();
-      if(newSess) { ClosePos("Schluss (neue Session)"); hasPos = false; }
-      else if(newsCut) { ClosePos("News"); hasPos = false; }
+      if(newSess) hasPos = !ClosePos("Schluss (neue Session)");
+      else if(newsCut) hasPos = !ClosePos("News");
       else if(trailOn && gridNow && ((gPosDir == 1 && !IsNa(trailL) && close < trailL) || (gPosDir == -1 && !IsNa(trailS) && close > trailS)))
-      { ClosePos("Trail"); hasPos = false; }
+      hasPos = !ClosePos("Trail");
    }
 
    // Neues Signal: eine Lage gibt nur ein Signal, bis sie endet; ein neuer Ruecksetzer darf neu ausloesen
@@ -900,6 +1039,8 @@ void SignalStep(const datetime closeSrv, const datetime openSrv)
    }
    else if(hasPos) status = "LAEUFT";
    else if(!tfOk) status = "ROT - Signal-Zeiteinheit passt nicht";
+   else if(gTzBad) status = "ROT - Server-Zeitzone pruefen (InpSrvTz)";
+   else if(gGuardHit) status = "ROT - Konto-Tagesschutz";
    else if(!inSess) status = "ROT - ausserhalb der Session";
    else if(!orDone) status = "ROT - Opening Range laeuft";
    else if(minsLeft < InpMinLeft) status = "ROT - zu spaet fuer 3-4 h";
@@ -1019,6 +1160,20 @@ int OnInit()
    gDayStartBal = bal;
    gPeakEod = bal;
    gPeakId = AccountInfoDouble(ACCOUNT_EQUITY);
+   PeakLoad();
+   gTzBad = false;
+   if(InpTzCheck && !MQLInfoInteger(MQL_TESTER))
+   {
+      datetime srv = TimeTradeServer();
+      int srvOff = (int)MathRound((double)(srv - TimeGMT()) / 1800.0) * 1800;
+      int cfgOff = SrvOffset(srv);
+      if(srvOff != cfgOff)
+      {
+         gTzBad = true;
+         PrintFormat("IG: Server-Zeitzone passt nicht: eingestellt GMT%+.1f, Server GMT%+.1f. Kein neuer Trade, bis InpSrvTz stimmt (oder InpTzCheck aus).",
+                     cfgOff / 3600.0, srvOff / 3600.0);
+      }
+   }
    if(PeriodSeconds(_Period) > 300) Print("IG: Hinweis - im Tester am besten auf M5 laufen lassen");
    return INIT_SUCCEEDED;
 }
@@ -1043,9 +1198,11 @@ void DumpTrades()
       if(en != DEAL_ENTRY_OUT && en != DEAL_ENTRY_INOUT && en != DEAL_ENTRY_OUT_BY) continue;
       double p = HistoryDealGetDouble(tk, DEAL_PROFIT) + HistoryDealGetDouble(tk, DEAL_SWAP) +
                  HistoryDealGetDouble(tk, DEAL_COMMISSION);
+      double rk = RiskOf(HistoryDealGetInteger(tk, DEAL_POSITION_ID));   // Fix 2026-11-30: echtes Risiko je Trade
+      if(rk <= 0) rk = riskUsd;
       FileWrite(fh, TimeToString((datetime)HistoryDealGetInteger(tk, DEAL_TIME), TIME_DATE | TIME_MINUTES),
                 ty == DEAL_TYPE_SELL ? "long" : "short", DoubleToString(p, 2),
-                DoubleToString(riskUsd > 0 ? p / riskUsd : 0.0, 4),
+                DoubleToString(rk > 0 ? p / rk : 0.0, 4),
                 DoubleToString(HistoryDealGetDouble(tk, DEAL_VOLUME), 2));
    }
    FileClose(fh);
@@ -1061,7 +1218,9 @@ void OnDeinit(const int reason)
 
 void OnTick()
 {
-   gPeakId = MathMax(gPeakId, AccountInfoDouble(ACCOUNT_EQUITY));
+   double eqNow = AccountInfoDouble(ACCOUNT_EQUITY);
+   if(eqNow > gPeakId) { gPeakId = eqNow; PeakSave(); }
+   GuardTick();
    if(!EnsureHandles()) return;
    LogPointValue();
    datetime cur = iTime(_Symbol, PERIOD_M5, 0);
