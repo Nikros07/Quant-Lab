@@ -681,3 +681,11 @@ Gemeinsame Regeln für H-KR1 bis H-KR5:
 
 Nicht geprüft (bewusst): Funding-Regime (Daten gesperrt, zu kurz), Fear&Greed (gesperrt, erst ab 2018), Steuer nach §23 EStG (Haltefrist) — als nächste Idee notiert, falls etwas besteht.
 - Status Prüfblock KR (2026-11-30, Zwischenstand, Lauf unvollständig): H-KR1, H-KR4, H-KR5 und H-KR3 BTC/ETH **verworfen**; H-KR2 (Ensemble × Halving) und H-KR3 BTC-only erfüllen Kriterien 1–4, Zufalls-Kontrolle (5) **offen**. Zahlen im Logbuch.
+
+### H-RK — Risikosteuerung des MA12-Korbs: Fractional Kelly, CVaR-Budget, Cluster-Limit, Drawdown-Bremse (2026-11-30)
+- Datum eingetragen: 2026-11-30, vor jeder Rechnung. Volle Vorab-Festlegung: `results/PREREG_hrk_risk_portfolio_2026-11-30.md`.
+- Frage: Schlägt eine der 5 Varianten (`rk_kelly`, `rk_cvar`, `rk_cluster`, `rk_dd`, `rk_alle`) die einfache Skalierung Gewicht 0,7 bei gleichem mittleren Investitionsgrad (0,70 auf 1991–2006 kalibriert, bewertet 2007–2022)?
+- Regeln (alle): p95-MaxDD H2 ≥ 1 Pp besser als `scale70`, CAGR H2 ≥ `scale70` − 0,3 Pp, Sharpe H2 ≥ `scale70`, p95-MaxDD gesamt < 25 %, Sharpe H2 über 95-%-Perzentil von 200 Zufallsportfolios.
+- Abbruch: keine Variante erfüllt alles → verworfen, Gewicht 0,7 bleibt. Holdout ab 2023 bleibt zu.
+- Erwartung: eher Ablehnung (Chance ca. 20 %).
+- Status: **offen**
