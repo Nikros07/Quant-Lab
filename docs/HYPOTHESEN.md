@@ -442,8 +442,9 @@ Auftrag Evelin/Nick 2026-11-30: langfristige MT5-Strategie über viele Symbole (
 - Pflichtvergleich: Lehrbuch-Default ohne Optimierung (12 Monate, 10 % Ziel-Vol, monatlich), Zufallsvorzeichen (200 Seeds), Long-only-Risikoparität mit gleicher Ziel-Vol, S&P 500 Buy&Hold.
 - Bestanden nur, wenn ALLE gelten (auf den verketteten Testfenstern 2011–2022): K1 Sharpe ≥ 0,30; K2 Sharpe über dem 95-%-Perzentil der Zufallsvorzeichen; K3 DSR ≥ 0,95 (Versuchszahl = alle GA-Auswertungen + 144 frühere Versuche); K4 PBO ≤ 0,30 (CSCV, 16 Scheiben, 100 GA-Individuen); K5 Bootstrap-p95-MaxDD (10 Jahre) < 25 %. Schlägt der GA den Lehrbuch-Default im Test nicht, gilt der Default (einfacher gewinnt) und wird mit denselben Kriterien bewertet.
 - Abbruch: Fällt K1, K2 oder K3, ist H-MS1 verworfen; der EA bleibt Forschungswerkzeug für das Demokonto, keine Freigabe.
-- Ergebnis: (nach dem Lauf)
-- Status: offen
+- Nachtrag 2026-11-30, nach dem H-MS1-Lauf, VOR dem folgenden Lauf: rein beschreibende Kostenempfindlichkeit (CFD-Aufschlag 0 / 0,5 / 1 / 2 % p. a.) und EA-Universum (21 Symbole ohne IEF, TLT, DBA, DBB, DBC) für Default und GA-Endparameter, Skript `scripts/check_hms_sensitivity.py`. Keine Auswahl, kein neuer Kandidat, ändert das Urteil nicht.
+- Ergebnis (2026-11-30, `results/HMS_ms1_result.json`, Log `results/HMS_run.log`): GA schlägt den Default im Test nicht (Sharpe 0,07 vs 0,23), daher wird der Default bewertet. Testfenster 2011–2022: CAGR 1,8 %, Vol 9,3 %, Sharpe 0,23, MaxDD −29 %. K1 nein (0,23 < 0,30), K2 ja (Zufall p95 −0,33), K3 nein (DSR 0,25 bei 4 196 Versuchen), K4 nein (PBO 0,57), K5 nein (Bootstrap-p95-MaxDD 43 %). Vergleich: 60/40 Sharpe 0,78, S&P 500 0,68. Korrektur: Universum hat 26 Symbole, nicht 27. Beschreibend (`results/HMS_ms1_sensitivity.csv`): ohne CFD-Aufschlag Default-Sharpe 0,63 (2011–2022), mit 2 % nur 0,23; im EA-Universum (21 Symbole) mit 2 % ≈ 0. Hauptbremse ist die CFD-Finanzierung.
+- Status: **verworfen**. EA `deploy/mt5/TrendMix_MS.mq5` nur als Demo-Forschungswerkzeug, keine Freigabe.
 
 ### H-MS2 — derselbe Trend-Mix als ETF-Depot, nur long, ohne Hebel (läuft auch außerhalb von MT5)
 - Datum eingetragen: 2026-11-30, vor dem ersten Lauf.

@@ -1,0 +1,65 @@
+Panel 1995-01-02..2022-12-30, 26 Symbole
+
+===== H-MS1 =====
+Fold 1: Pick (6, 12, 0.0, 40, 0.08, 3.0, 1, 21, 0) Train 0.61 Test 0.28 | Default Train 0.40 Test 0.37 | GA-Genome 446
+Fold 2: Pick (6, 12, 0.0, 40, 0.06, 2.0, 1, 21, 0) Train 0.52 Test 0.02 | Default Train 0.39 Test -0.08 | GA-Genome 495
+Fold 3: Pick (6, 12, 0.0, 20, 0.08, 2.0, 1, 21, 0) Train 0.43 Test -0.09 | Default Train 0.30 Test 0.40 | GA-Genome 528
+Endparameter 2000-2022: (4, 12, 0.0, 40, 0.08, 2.0, 0, 5, 1)  (unterschiedliche Varianten gesamt: 4052)
+/home/user/Quant-Lab/scripts/check_hms_trendmix.py:116: RuntimeWarning: Mean of empty slice
+  ma = np.nanmean(pts, axis=0)
+{
+ "bewertet": "Lehrbuch-Default",
+ "bestanden": false,
+ "kriterien": {
+  "K1_sharpe_ge_0.30": false,
+  "K2_ueber_p95_zufall": true,
+  "K3_dsr_ge_0.95": false,
+  "K4_pbo_le_0.30": false,
+  "K5_p95_maxdd_lt_25": false
+ },
+ "oos_2011_2022": {
+  "cagr": 0.01760834225532326,
+  "vol": 0.09274532860012137,
+  "sharpe": 0.23460592616530365,
+  "max_dd": -0.2904821499605498
+ },
+ "zufall_sharpe_p50_p95": [
+  -0.7689893849195706,
+  -0.32833131272973154
+ ],
+ "dsr": {
+  "sr_daily": 0.014778784207985111,
+  "sr_annual": 0.23460592616530365,
+  "sr0_daily": 0.026945302748827376,
+  "sr0_annual": 0.4277434204484541,
+  "dsr": 0.2484221121529031,
+  "psr_vs_zero": 0.795413740234886,
+  "n_trials": 4196
+ },
+ "pbo": {
+  "pbo": 0.573970473970474,
+  "n_strategies": 100,
+  "n_splits": 12870,
+  "median_logit": -0.3807724955177927
+ },
+ "bootstrap_maxdd": {
+  "p50": 0.24403413178541045,
+  "p95": 0.4268416741211637,
+  "p99": 0.4981448073476585
+ },
+ "endparameter": {
+  "lb_a": 4,
+  "lb_b": 12,
+  "w_xs": 0.0,
+  "vol_hl": 40,
+  "port_vol": 0.08,
+  "max_gross": 2.0,
+  "short_eq": 0,
+  "rebal": 5,
+  "cw": 1
+ }
+}
+
+===== H-MS2 =====
+Fold 1: Pick (3, 6, 0.0, 60, 0.06, 1.0, 0, 21, 0) Train 0.72 Test 0.71 | Default Train 0.58 Test 0.79 | GA-Genome 297
+Fold 2: Pick (6, 6, 0.0, 40, 0.06, 1.0, 0, 21, 1) Train 0.80 Test 0.26 | Default Train 0.62 Test 0.18 | GA-Genome 287
