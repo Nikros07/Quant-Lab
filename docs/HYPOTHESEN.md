@@ -427,3 +427,13 @@ Anlass: Die unabhängige Prüfung V5 meldet, dass `tp.basket` Tage mit weniger a
   - Pflichtvergleich: Münzwurf-Perzentil (100 Startwerte, `InpDirMode=1`, gleiche Eingaben, gleiches Fenster). Es wird berichtet, ist aber kein zusätzliches Kriterium.
   - Pick: In-Sample 2025-11-01 bis 2026-11-01, Raster 288 (`GRID_WFO`), höchster In-Sample-t (`wfo_pick.py`), berechnet am 2026-11-23. Danach `deploy/mt5/IG_USDJPY_HID4.set`, Auswertung mit `deploy/mt5/hid4_forward.ps1`.
 - Status: **offen**. Kein Live-Geld, nur MetaQuotes-Demo. Nichts wird gehandelt, bevor der Demo-Lauf vom Nutzer bestätigt ist.
+
+### P6 — Prop-Tauglichkeit der Intraday-EAs: FTMO 2-Step und Topstep 50K (Monte-Carlo, beschreibend)
+- Datum eingetragen: 2026-11-30, VOR jeder Rechnung. Kein Strategietest, keine neue Variante, keine Auswahl. Werkzeug: `qlab/prop.py`, Lauf `scripts/check_p6_prop_mc.py`.
+- Frage: Wie oft besteht ein EA mit dem Profil von IG v5/v6 (CRV 2, höchstens 3 Trades am Tag, Schluss nach 2 Verlusten) eine FTMO-2-Step-Challenge bzw. eine Topstep-50K-Combine, und wie oft scheitert er (Ruin)?
+- Regeln (Stand R7, 2026-11-06, vor Kauf gegenprüfen): FTMO 2-Step 100K: Phase 1 Ziel 10 %, Phase 2 Ziel 5 %, Tageslimit 5 % vom Start (hart, gegen Tagesbeginn-Saldo), Max-Verlust 10 % statisch, 4 Mindesttage je Phase. Topstep 50K Combine: Ziel 3.000 $, MLL 2.000 $ EOD-trailing mit Lock beim Startsaldo, Prüfung in Echtzeit, DLL 1.000 $ weich (Pause), Konsistenz bester Tag < 55 % vom Gewinn, 2 Mindesttage. Zeitdeckel der Simulation: 120 Handelstage je Phase (FTMO hat keins; Topstep kostet je Monat).
+- Feste Eingaben: Vorteil je Trade (netto) −0,054 R (H-ID3 OOS-Basis), 0, +0,064 R (H-ID2c USDJPY), +0,10 R (Schwelle). Risiko je Trade FTMO 0,25/0,5/1,0/2,0 % vom Start, Topstep 125/250/500/1.000 $. Je Tag 3 Gelegenheiten mit je 35 % Signalwahrscheinlichkeit (≈ 1 Trade/Tag wie USDJPY 2022–2026). Trade-Ergebnis +2 R oder −1 R mit p = (1 + Vorteil)/3. Zwei Risikomodelle: festes Risiko und EA-Deckel (Risiko ≤ Puffer/(2+1), ≤ Tagesrest, eigener Tagesstopp 1 %/500 $). 20.000 Pfade, Startwert 1.
+- Selbsttest vor der Auswertung: symmetrische ±1-R-Trades ohne Tageslimit und ohne Zeitdeckel müssen Ziel 10 % gegen Verlust 10 % in 50 % ± 1,5 Pp. der Pfade bestehen (Spielerruin).
+- Erwartung: Bei Vorteil ≤ 0 liegt das Bestehen beider FTMO-Phasen für jedes Risiko unter 30 % und das Scheitern darüber. Nur bei +0,10 R und 0,5–1 % Risiko über 40 %. Topstep bei Vorteil ≤ 0 unter 35 %.
+- Lesart (kein Freigabe-Tor): Liegt das Bestehen beim gemessenen Vorteil (−0,054 R) unter 30 %, ist eine bezahlte Challenge mit IG v5/v6 nicht zu empfehlen. Ein gutes Ergebnis bei +0,10 R ist kein Beleg, dass der EA diesen Vorteil hat.
+- Status: offen
