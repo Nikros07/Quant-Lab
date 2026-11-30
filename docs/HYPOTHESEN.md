@@ -427,3 +427,27 @@ Anlass: Die unabhängige Prüfung V5 meldet, dass `tp.basket` Tage mit weniger a
   - Pflichtvergleich: Münzwurf-Perzentil (100 Startwerte, `InpDirMode=1`, gleiche Eingaben, gleiches Fenster). Es wird berichtet, ist aber kein zusätzliches Kriterium.
   - Pick: In-Sample 2025-11-01 bis 2026-11-01, Raster 288 (`GRID_WFO`), höchster In-Sample-t (`wfo_pick.py`), berechnet am 2026-11-23. Danach `deploy/mt5/IG_USDJPY_HID4.set`, Auswertung mit `deploy/mt5/hid4_forward.ps1`.
 - Status: **offen**. Kein Live-Geld, nur MetaQuotes-Demo. Nichts wird gehandelt, bevor der Demo-Lauf vom Nutzer bestätigt ist.
+
+## Block H-MS (2026-11-30, VOR jeder Rechnung eingetragen): langfristige Multi-Symbol-Strategie, genetisch optimiert
+
+Auftrag Evelin/Nick 2026-11-30: langfristige MT5-Strategie über viele Symbole (Indizes, FX, Rohstoffe, Metalle, Anleihen), dazu eine Variante, die auch außerhalb von MT5 läuft (ETF-Depot/Alpaca wie Apex-Capital). Alle Parameter per genetischer Optimierung, aber nur im Trainingsfenster. Vorab-Datei mit allen Details: `results/PREREG_hms_2026-11-30.md`. Holdout ab 2023-01-01 bleibt zu (Daten werden beim Laden hart auf 2022-12-31 gekürzt).
+
+### H-MS1 — Trend-Mix (Zeitreihen- + Querschnitts-Momentum, Vol-Target, Risikoparität je Klasse) als MT5-CFD-Korb, long/short
+- Datum eingetragen: 2026-11-30, vor dem ersten Lauf.
+- Idee: Je Symbol Zeitreihen-Momentum aus zwei Rückblicken, gemischt mit Querschnitts-Rang innerhalb der Anlageklasse; Größe = Risikobudget / eigene Volatilität; Klassen bekommen gleiches Risiko; Portfolio auf Ziel-Volatilität skaliert, Hebel gedeckelt.
+- Mechanismus: Trend-Prämie über Anlageklassen (Moskowitz/Ooi/Pedersen 2012, Hurst/Ooi/Pedersen 2017); Diversifikation über unkorrelierte Klassen ist das eigentliche Argument, nicht der einzelne Trend.
+- Daten: Yahoo, 27 Symbole (10 Indizes, 7 FX-Paare, 2 Anleihen-ETFs, 7 Rohstoff-ETFs), Einstieg je Symbol nach 1 Jahr Historie; Entwicklungsfenster 2000-01-01 bis 2022-12-31.
+- Kosten: Spread je Seite Indizes 3 bp, FX 2 bp, Anleihen 3 bp, Rohstoffe 5 bp; CFD-Finanzierungsaufschlag 2 % p. a. auf den Bruttonominalwert; Aktienindizes + 2 % p. a. Dividende für Long, − 2 % für Short; Konto ohne Zins (MT5 zahlt keinen); Entscheidung zum Schluss t, Ausführung Schluss t+1.
+- Optimierung: genetischer Algorithmus (fester Seed, Population 40, 25 Generationen, Fitness = Trainings-Sharpe geglättet über 2 Nachbarn → Plateau statt Spitze). Walk-forward verankert: Training 2000–2010 → Test 2011–2014, 2000–2014 → 2015–2018, 2000–2018 → 2019–2022. Endparameter für den EA: gleicher GA auf 2000–2022.
+- Pflichtvergleich: Lehrbuch-Default ohne Optimierung (12 Monate, 10 % Ziel-Vol, monatlich), Zufallsvorzeichen (200 Seeds), Long-only-Risikoparität mit gleicher Ziel-Vol, S&P 500 Buy&Hold.
+- Bestanden nur, wenn ALLE gelten (auf den verketteten Testfenstern 2011–2022): K1 Sharpe ≥ 0,30; K2 Sharpe über dem 95-%-Perzentil der Zufallsvorzeichen; K3 DSR ≥ 0,95 (Versuchszahl = alle GA-Auswertungen + 144 frühere Versuche); K4 PBO ≤ 0,30 (CSCV, 16 Scheiben, 100 GA-Individuen); K5 Bootstrap-p95-MaxDD (10 Jahre) < 25 %. Schlägt der GA den Lehrbuch-Default im Test nicht, gilt der Default (einfacher gewinnt) und wird mit denselben Kriterien bewertet.
+- Abbruch: Fällt K1, K2 oder K3, ist H-MS1 verworfen; der EA bleibt Forschungswerkzeug für das Demokonto, keine Freigabe.
+- Ergebnis: (nach dem Lauf)
+- Status: offen
+
+### H-MS2 — derselbe Trend-Mix als ETF-Depot, nur long, ohne Hebel (läuft auch außerhalb von MT5)
+- Datum eingetragen: 2026-11-30, vor dem ersten Lauf.
+- Unterschied zu H-MS1: keine Shorts (negatives Signal = Cash), Brutto ≤ 1, Cash zum US-Geldmarktzins, 5 bp je Seite, 0,3 % p. a. Fondskosten, Dividenden über angepasste Kurse (Indizes nur als Preisindex + 2 % p. a.).
+- Pflichtvergleich: 60/40 (S&P 500 / IEF) monatlich, gleichgewichteter Buy&Hold-Korb, Zufallsvorzeichen (long/cash) 200 Seeds, `base1x`-Logik (MA12) auf demselben Korb.
+- Bestanden nur, wenn alle gelten (Testfenster 2011–2022): K1 Sharpe ≥ 60/40-Sharpe; K2 über 95-%-Perzentil Zufall; K3 DSR ≥ 0,95; K4 PBO ≤ 0,30; K5 Bootstrap-p95-MaxDD < 25 %. Zusätzlich berichtet: Rendite nach Abgeltungsteuer (26,375 %, Verlustvortrag).
+- Status: offen
