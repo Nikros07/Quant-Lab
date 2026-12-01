@@ -546,37 +546,45 @@ Gemeinsames Kriterium (Hauptvariante, alle fünf): K1 Alpha-t (Newey-West) ≥ 2
 
 ### H-AA1 — Front-Running des Monatsend-Rebalancings von Pensions-/Mischfonds
 - Datum eingetragen: 2026-11-30 (VOR dem Test). Signal G = Monatsrendite SPY − VUSTX bis 5 Handelstage vor Monatsende; letzte 5 Tage SPY −1 bei G > 0, +1 bei G ≤ 0 (H-AA1-LS, Haupt); H-AA1-LC: Cash statt short. Mechanismus: Harvey/Mazzoleni/Melone 2025. Erwartung ca. 10 %.
-- Status: offen
+- Ergebnis (2026-11-30, `results/AA_battery.csv`, 1993–2022, nach Kosten): LS CAGR 3,4 %, Sharpe 0,18 gegen 0,46 SPY, Alpha-t 0,79 (K1 verfehlt), p_random 0,00 (Marktzeit nur 24 %), DSR 0,00. LC Alpha-t −0,46. Rohbefund (nicht registriert): SPY-Fenster nach G > 0 −0,00 %, nach G ≤ 0 +0,91 %; Short-Seite verdient nichts → H-AA8.
+- Status: **widerlegt** (K1 verfehlt, Hauptvariante nach Vorab-Kriterium; Deflated Sharpe bei 164 Versuchen ≈ 0)
 
 ### H-AA2 — Woche nach dem monatlichen Optionsverfall (Gamma-Entpinnung)
 - Datum eingetragen: 2026-11-30 (VOR dem Test). SPY long, 5 Handelstage nach dem dritten Freitag Cash (H-AA2-M, Haupt); H-AA2-Q nur Quartalsverfall. Erwartung ca. 5 %.
-- Status: offen
+- Ergebnis: M CAGR 5,3 % gegen 9,4 % SPY, Alpha-t −1,70; Q Alpha-t −0,39. Kein Effekt der Woche nach dem Verfall.
+- Status: **widerlegt** (K1 verfehlt, Hauptvariante nach Vorab-Kriterium; Deflated Sharpe bei 164 Versuchen ≈ 0)
 
 ### H-AA3 — CTA-Crowding-Umkehr
 - Datum eingetragen: 2026-11-30 (VOR dem Test). CTA-Proxy = Mittel der Vorzeichen der 21/63/126/252-Tage-Renditen; fällt er um ≥ 0,5, 10 Tage long (H-AA3-L, Haupt, 17 Korb-Märkte, je 1/17); H-AA3-LS zusätzlich short nach Anstieg ≥ 0,5. Erwartung ca. 10 %.
-- Status: offen
+- Ergebnis: L (17 Märkte) CAGR 3,5 %, Alpha-t −0,70, p_random 0,83; LS CAGR −4,6 %, Alpha-t −7,6 (Short nach Kaufauslöser verliert: Trend setzt sich fort).
+- Status: **widerlegt** (K1 verfehlt, Hauptvariante nach Vorab-Kriterium; Deflated Sharpe bei 164 Versuchen ≈ 0)
 
 ### H-AA4 — Stop-Hunt-Fade (falscher Bruch des 20-Tage-Tiefs)
 - Datum eingetragen: 2026-11-30 (VOR dem Test). Low unter 20-Tage-Tief, Schluss wieder darüber → 5 Tage long (H-AA4-L, Haupt, 25 ETFs, je 1/25); H-AA4-LS zusätzlich Spiegelbild short. Erwartung ca. 15 %.
-- Status: offen
+- Ergebnis: L CAGR 2,9 %, Alpha-t −1,13, p_random 0,015 (Marktzeit 13 %); brutto +0,18 % je 5-Tage-Fenster über unbedingt (t 3,6), 10 bp je Seite fressen es (Break-even ca. 9 bp). LS Alpha-t −2,36.
+- Status: **widerlegt** (K1 verfehlt, Hauptvariante nach Vorab-Kriterium; Deflated Sharpe bei 164 Versuchen ≈ 0)
 
 ### H-AA5 — Front-Running der Volatilitäts-Ziel-Fonds
 - Datum eingetragen: 2026-11-30 (VOR dem Test). E = min(1,5; 10 %/σ21), F = ΔE; bei |F| ≥ 0,10 zwei Tage SPY in Richtung F (H-AA5-LS, Haupt); H-AA5-LC: zwei Tage Cash nach F ≤ −0,10. Erwartung ca. 10 %.
-- Status: offen
+- Ergebnis: LS CAGR −1,3 %, Alpha-t −3,18, p_random 0,80; LC Alpha-t −2,17. Vol-Target-Flüsse lassen sich so nicht traden.
+- Status: **widerlegt** (K1 verfehlt, Hauptvariante nach Vorab-Kriterium; Deflated Sharpe bei 164 Versuchen ≈ 0)
 
 ### H-AA6 — Nacht-Halter (Aktien verdienen nachts)
 - Datum eingetragen: 2026-11-30 (VOR dem Test). SPY Schlussauktion kaufen, Eröffnung verkaufen (H-AA6-N, Haupt, Kriterium bei 2 bp je Seite, berichtet 1/5/10 bp); H-AA6-D Gegenprobe tagsüber; H-AA6-M über SPY/QQQ/DIA/IWM. Erwartung ca. 15 %.
-- Status: offen
+- Ergebnis: N bei 2 bp CAGR −0,8 %, Alpha-t −3,4; brutto (0 bp) CAGR 9,7 %, Sharpe 0,72, Alpha-t 3,1, bei 1 bp 4,4 % / Alpha-t −0,1, bei 5 bp −14,7 %. Tagsüber halten (D) −0,2 % brutto. M (SPY/QQQ/DIA/IWM) CAGR 1,4 %. `results/AA6_kosten_sensitivitaet.csv`.
+- Status: **widerlegt** (K1 verfehlt, Hauptvariante nach Vorab-Kriterium; Deflated Sharpe bei 164 Versuchen ≈ 0)
 
 ### H-AA7 — Mondphasen (Kuriosum, Negativ-Kontrolle)
 - Datum eingetragen: 2026-11-30 (VOR dem Test). SPY long ±7 Kalendertage um Neumond (Meeus), sonst Cash (H-AA7-S, Haupt); H-AA7-M auf 17 Korb-Märkten. Erwartung unter 5 %.
-- Status: offen
+- Ergebnis: S CAGR 5,4 %, Alpha-t 0,09 (Negativ-Kontrolle bestanden: kein Mondeffekt); M Alpha-t 0,78, p_random 0,025, K3/K4/K5 verfehlt.
+- Status: **widerlegt** (K1 verfehlt, Hauptvariante nach Vorab-Kriterium; Deflated Sharpe bei 164 Versuchen ≈ 0)
 
 ### H-AA8 — Pensions-Rebalancing nur Kauf-Seite (nachgereicht nach H-AA1, Test nur auf frischen Daten)
 - Datum eingetragen: 2026-11-30, NACH dem H-AA1-Lauf, VOR jeder Rechnung auf den Testdaten. Herkunft und volle Regeln: `results/PREREG_aa_anti_algo_2026-11-30.md`, Abschnitt H-AA8.
 - Regel: G ≤ 0 (Aktien im Monat schwächer als Anleihen) → letzte 5 Handelstage long, sonst Cash.
 - Entscheidender Test A: 1986-06 bis 1993-02 mit VFINX/VUSTX (von keinem AA-Lauf berührt). A1 Spread G≤0 minus G>0 > 0 mit Welch einseitig p ≤ 0,10; A2 Überrendite über Cash nach 10 bp > 0. Beides = auf Vorperiode bestätigt (Holdout 2023+ nur mit Nicks Freigabe), sonst widerlegt. 1993–2022 nur beschreibend.
-- Status: offen
+- Ergebnis Test A (2026-12-01, `scripts/check_haa8_vorperiode.py`, `results/H-AA8_vorperiode.csv`, VFINX/VUSTX 1986-06 bis 1993-02, close_next, 10 bp): A1 n = 31 Fenster nach G ≤ 0, Mittel +1,49 %, n = 49 nach G > 0, Mittel +0,65 %, Spread +0,84 Pp, Welch t 1,49, p einseitig 0,072 (≤ 0,10 erfüllt, knapp); A2 CAGR Regel 11,8 % gegen Cash 5,9 % und Buy&Hold VFINX 11,1 % bei 9 % Marktzeit, Sharpe 1,02 gegen 0,36, MaxDD −6,5 % (erfüllt). Beschreibend 1993–2022 SPY: CAGR 4,9 %, Sharpe 0,40 (SPY 0,46), Alpha-t 1,41, p_random 0,005. Einordnung: Der Spread der Vorperiode (+0,84 Pp) entspricht dem der Entdeckungsperiode (+0,8 bis +1,0 Pp), aber wenige Fenster, A2 ist ein schwaches Kriterium (Cash plus irgendein Gewinn), und K1 (Alpha-t ≥ 2) wird auf 1993–2022 nicht erreicht. 
+- Status: **auf Vorperiode bestätigt (knapp)**, nicht als Edge belegt. Kandidat für einen Holdout-Test ab 2023, der nur mit Nicks Freigabe geöffnet wird; ohne ihn nichts weiter.
 
 ## Block H-MA (2026-11-30, VOR jedem Lauf eingetragen): Makro-Regime-Allokation mit genetischer Optimierung
 Auftrag von Evelin: langfristige Mehrsymbol-Strategie, die wie Apex Capital auch andere Daten als Kurse nutzt, alle Faktoren per genetischer Optimierung anpassen, alles testen. Saubere Version: deterministischer Code, keine LLM-Zahlen.
