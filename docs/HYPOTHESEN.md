@@ -708,3 +708,10 @@ Nicht geprüft (bewusst): Funding-Regime (Daten gesperrt, zu kurz), Fear&Greed (
 
   Zufalls-Konkurrent: Sharpe H2 p95 = 0,63. Nur `rk_alle` erfüllt alle fünf Regeln. Vorbehalte: (1) 5 Varianten auf denselben Daten, Zufallstreffer möglich; (2) die Einzelbausteine `rk_kelly` (schlecht) und `rk_cluster` (bricht Regel b, weil nur 0,49 investiert) tragen den Erfolg nicht allein, die Kombination ist ein Wechselwirkungseffekt; (3) der historische MaxDD H2 von `rk_alle` (15,6 %) ist schlechter als bei `scale70` (10,3 %), nur das Bootstrap-p95 ist besser; (4) Sharpe-Vorsprung klein (0,67 gegen 0,61).
 - Status: **Hinweis, nicht bestätigt**. Gewicht 0,7 bleibt. `rk_alle` braucht einen Vorwärtstest (Papierhandel) oder frische Daten ab 2023 (Holdout nur nach ausdrücklicher Freigabe von Nick/Evelin), bevor es Gewicht 0,7 ersetzt. Cluster-Limit allein ist die einfachste Idee mit dem niedrigsten p95 (12,8 %), kostet aber 0,3 Pp CAGR mehr als erlaubt.
+
+### H-KR3-HO — Holdout-Test der Regel `ens_voltarget_btc` (Evelin 2026-12-01 „ja, mach das mal“; VOR dem Lauf eingetragen)
+- Test: genau eine Regel, unverändert wie in H-KR3 (SMA 20/50/100/200 × Vol-Ziel 40 %, 30-Tage-Vol, BTC, Long/Flat, Handel zum Kurs t+1, 20 bp, Cash zum French-RF auf Kalendertage). Keine Parameter, keine Varianten. Daten: Coin Metrics `PriceUSD` neu geladen, Fenster 2023-01-01 bis letzter verfügbarer Tag; die Kurse davor dienen nur als SMA-/Vol-Vorlauf. Einmalig, Öffnung wird in `results/holdout_log.json` protokolliert.
+- Vergleich: R1 BTC Buy&Hold (monatlich neu, ein Coin = Halten), R2 Ensemble ohne Vol-Ziel.
+- Bestanden nur, wenn alle drei gelten: (1) MaxDD mindestens 20 Pp kleiner als R1; (2) Netto-Sharpe ≥ Sharpe von R2; (3) Sharpe bei 50 bp > Sharpe von R1. Sonst: als Vorteil **verworfen**. Ist nur (1) erfüllt, bleibt die Regel höchstens ein beschreibender Risiko-Dämpfer (Sharpe ≤ R2), kein Beleg für einen Vorteil.
+- Erwartung: Sharpe unter R2 (2020–22 war schon schlechter), MaxDD-Vorteil bleibt. Also eher (1) ja, (2) nein.
+- Status: **offen**.
