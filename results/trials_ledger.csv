@@ -257,3 +257,5 @@ recorded_at,hypothesis,strategy,variant,sharpe,n_obs,source
 2026-12-01T22:35:26Z,H-AA6,anti_algo_battery,H-AA6-M,-0.0006697088731545972,7535,check_aa_battery 2026-11-30
 2026-12-01T22:35:26Z,H-AA7,anti_algo_battery,H-AA7-S,0.019616588539150336,7516,check_aa_battery 2026-11-30
 2026-12-01T22:35:26Z,H-AA7,anti_algo_battery,H-AA7-M,0.02068957583891674,9174,check_aa_battery 2026-11-30
+2026-12-01T22:32:46Z,H-KR4,rot60,2016-2022,0.06627255427770128,2405,check_crypto_kr
+2026-12-01T22:32:47Z,H-KR5,top10_trend,2016-2022,0.09427943303525504,2405,check_crypto_kr
