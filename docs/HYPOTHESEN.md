@@ -194,6 +194,20 @@ Auftrag von Nick: "check alles", volle Agenten-Welle. Das sind Diagnosen der bes
   - Hinweis (Auslegung des Agenten): Der Lauf hat 17 Preis-Caches in `data_cache/` aktualisiert (der S&P-Cache beginnt jetzt 1960 statt 1990). Das Ergebnis der 17-Märkte-Zahlen ist davon unberührt (Zeitraum bis 2022-12-30, `base1x` reproduziert die bekannten Werte), alle 1147 Tests laufen.
 - Status: NICHT BESTANDEN. FVG-Stop und FVG-Trail bleiben Schalter (AUS) im EA (`InpStopMode` 4 und 5). Der feste FVG-Stop löst im MT5-Test (2021–2026) nie aus; der FVG-Trail ist schlechter als die Basis.
 
+
+### H-WF1 — Einheitlicher Walk-forward-Prüflauf aller 34 Strategien (Auftrag 2026-11-30, VOR dem Lauf eingetragen)
+- Datum eingetragen: 2026-11-30, bevor ein Walk-forward, p-Wert, Ulcer oder CDaR einer Strategie gerechnet wurde.
+- Idee: Alle registrierten Strategien mit base und vorab festgelegten Varianten durch denselben Walk-forward (5 Folds, Training wachsend ab 50 %, 21 Tage Embargo), Auswahl der Variante nur im Training, Messung nur im Test. Danach Mehrfachtest-Korrektur über alle Strategien.
+- Daten: wie `run_all.py`, gekürzt auf 2022-12-31. Holdout ab 2023 bleibt zu.
+- Konkurrenten: SPY bzw. US-Gesamtmarkt (French) auf denselben Testtagen.
+- Tests: F1 Sharpe-Vorsprung (Bootstrap), F2 Alpha (Newey-West), je einseitig, Holm α = 0,05 maßgeblich, BH q = 0,10 nur Screening.
+- Einstufung: Edge-Kandidat = Holm in F1 und F2 + Sharpe > Benchmark + DSR ≥ 0,95. Sicherer Halter = Ulcer ≤ 0,5 × Benchmark, Sharpe ≥ Benchmark − 0,10, CAGR > 0, Bootstrap-p95-MaxDD (10 J.) < 25 %.
+- Anzahl Versuche: je Strategie ein Eintrag `H-WF1/wf_oos` im Versuchs-Register (bis 34).
+- Erwartung: 0 Edge-Kandidaten, 3–8 sichere Halter.
+- Volle Festlegung: `results/PREREG_hwf1_wf_alle_2026-11-30.md`.
+- Ergebnis (2026-11-30, `results/SUMMARY_hwf1_wf_all.md`): 32 von 34 gerechnet (2 Anleihen-Strategien ohne Shiller-Daten). Edge-Kandidaten 0. F1 nach Holm 0, F2 nach Holm 2 (nur nicht handelbare French-Reihen). Sichere Halter 2: `tom_spy_m2_p3` (Index, ETF-Version besteht nicht) und `index_etf_ibs_rsi2_longonly` (Rendite 7 Pp. unter dem Markt). Mittlerer Walk-forward-Testrang 0,51.
+- Status: **kein Edge bestätigt**; Erwartung (0 Edge) getroffen, sichere Halter weniger als erwartet (2 statt 3–8).
+
 ## Prüfblock P2 (2026-10-27, VOR dem Lauf eingetragen): Messfehler-Check des Korbs nach der Verifikation V5
 Anlass: Die unabhängige Prüfung V5 meldet, dass `tp.basket` Tage mit weniger als 8 offenen Märkten verwirft (darunter 765 Wochenenden, an denen nur BTC handelt) und dadurch deren Renditen verloren gehen, und dass BTC (erst ab 2015 im Korb) etwa 0,9 Pp CAGR beiträgt. Das sind Messfragen, keine neue Strategie: Es gibt keine Auswahl und keine Parameter. Behauptungen des Prüfers (CAGR 7,55 %, MaxDD −15,79 %, UPI 1,118 gefaltet; CAGR 6,40 %, UPI 0,942 ohne BTC) sind noch nicht von mir nachgerechnet.
 
@@ -428,10 +442,269 @@ Anlass: Die unabhängige Prüfung V5 meldet, dass `tp.basket` Tage mit weniger a
   - Pick: In-Sample 2025-11-01 bis 2026-11-01, Raster 288 (`GRID_WFO`), höchster In-Sample-t (`wfo_pick.py`), berechnet am 2026-11-23. Danach `deploy/mt5/IG_USDJPY_HID4.set`, Auswertung mit `deploy/mt5/hid4_forward.ps1`.
 - Status: **offen**. Kein Live-Geld, nur MetaQuotes-Demo. Nichts wird gehandelt, bevor der Demo-Lauf vom Nutzer bestätigt ist.
 
+### H22 — 20-%-Drawdown-Grenze: p95 des Bootstrap-MaxDD unter 20 % (Auftrag 2026-11-30)
+- Datum eingetragen: 2026-11-30 (VOR dem Lauf), Vorab-Festlegung vollständig in `results/PREREG_h22_dd20_2026-11-30.md`. Anlass: P5 zeigt für `base1x` p95 des MaxDD bei ca. 30 % (Vollhorizont), Nicks Grenze ist 20 %.
+- Hypothese: Positionsgröße oder Vol-Targeting senkt p95 unter 20 %, ohne mehr als 2 Pp CAGR und ohne Sharpe-Einbuße über 10 %.
+- Kriterium: (a) p95 < 20 % bei L = 21 und 63 im Vollhorizont, (b) p95 < 20 % (10 Jahre) in beiden Hälften, (c) CAGR >= base1x − 2,0 Pp, (d) Sharpe >= 0,9 x base1x. Holdout ab 2023 zu. 7 neue Varianten, alle im Versuchs-Register.
+- Ergebnis (2026-11-30, `scripts/check_h22_dd20.py`, `results/H22_dd20.csv`, `results/SUMMARY_h22_dd20.md`): keine Variante erfüllt (a)–(d). Nur `scale60` (konstant 60 % investiert) kommt im Vollhorizont an 20 % (p95 20,3 % bei L = 21 und 19,4 % bei L = 63), verfehlt (a) knapp und kostet 2,9 Pp CAGR (4,40 % statt 7,30 %). Vol-Targeting auf Korb-Ebene (`bvt6` p95 22,7 / 22,3 %, CAGR 5,31 %) und die bekannten Reihen (`ens3` 29,9 / 28,2 %, `vt15_cap10` 27,0 / 25,6 %) bleiben klar darüber.
+- Status: NICHT BESTANDEN. Ehrliche Lesart: die Streuung (p95 ~30 %) kommt aus langen Folgen mittlerer Verluste, die Vol-Targeting kaum dämpft; nur Verkleinern der Position wirkt, etwa linear, und kostet Rendite im selben Maß. Entscheidung für Nick: Grenze als Perzentil-Aussage anders setzen (z. B. p95 < 25 % ⇒ Gewicht ca. 0,8) oder Rendite opfern.
+- Nachtrag 2026-11-30 (Entscheidung Nick, nach dem Ergebnis): Grenze gelockert auf p95 des Bootstrap-MaxDD < 25 %. Gewählt wird die kleinste Kürzung, die das im Vollhorizont bei beiden Blocklängen erfüllt: Gewicht 0,7 (`scale70`, p95 23,4 % / 22,3 %, 10 Jahre 18,6 %, CAGR 5,13 %, historischer MaxDD −10,5 %). `scale80` (26,4 % / 25,1 %) reicht knapp nicht. Das ist eine Risiko-Wahl, keine Bestätigung eines Vorteils: konstante Skalierung ändert den Sharpe nicht, und die Wahl beruht auf denselben Daten (nicht auf dem Holdout). Cash-Rendite im Lauf 0; mit Zins auf den 30 % Cash läge die CAGR höher.
+
+---
+
+## Block 2026-11-30: fünf neue Signalquellen (H27–H31)
+
+Umnummerierung (2026-11-30, nach dem Lauf, nur Namen): ursprünglich als H22–H26 vorab festgelegt (Commit 022e49c), wegen Nummernkonflikt mit parallelen Branches in H27–H31 umbenannt (H22→H27 … H26→H31). Inhalt, Regeln und Ergebnisse unverändert.
+
+Eingetragen am 2026-11-30, **vor** dem Bau der Module und vor jedem Lauf. Auftrag: 3–5 gut begründete Hypothesen, die sich klar von den verworfenen unterscheiden (kein Trend-, Momentum-, Low-Vol-, Vol-Target-, Kalender-Fenster-, Kurz-Umkehr- oder Put-Write-Ansatz), Test nur bis 2022-12-31, Holdout bleibt zu.
+
+Ehrlicher Hinweis zum Vorwissen: Ich kenne die Marktgeschichte (2000, 2008, 2020, 2022) und die Papers. Die Regeln unten stammen aus den Papers bzw. sind vorab fest übersetzt, nicht aus diesen Daten gewählt. Trotzdem ist kein Test auf Daten vor 2023 „unberührt“. Drei der Ideen standen 2026-10-12 auf der Liste „nicht ausgewählt, ungetestet“ (`research/strategie-kandidaten.json`): `vrp_equity_timing_btz`, `same_month_seasonality_industry`, `htv_industry_leads_market_combo`. Nicht wieder aufgenommen wird `term_spread_recession_filter`, weil der eigene Vorab-Check dort schon negativ war.
+
+**Gemeinsame Regeln für H27–H31**
+- Lauf: `scripts/run_all.py --ids <5 Module> --tag h27_h31` (Ausführung Eröffnung bzw. Folgeschluss bei French-Daten, Kosten 5 bp je Seite, Auswahlzeitraum bis 2022-12-31). Jeder Lauf geht ins Versuchs-Register (`results/trials_ledger.csv`). Zusatzprüfungen in `scripts/check_h27_h31.py` (Hälften, doppelte Kosten).
+- Bewertet wird **nur die Basis** jeder Hypothese. Varianten (je höchstens 2, unten fest) werden berichtet und gezählt, aber nicht ausgewählt.
+- **Bestanden** nur, wenn alle fünf gelten:
+  1. Deflated Sharpe ≥ 0,95 (projektweite Versuchszahl aus dem Register)
+  2. Alpha-t gegen die Benchmark (Newey-West, `alpha_t_nw`) ≥ 2,0
+  3. Sharpe minus Sharpe des beta-gematchten Mix > 0 in **beiden** Hälften des Testzeitraums
+  4. bei doppelten Kosten (`--cost-mult 2`) Alpha-t ≥ 1,65, und Sharpe mit der anderen Ausführungsart ≥ 80 % der Basis
+  5. `p_random` ≤ 0,05, wo der Harness ihn berechnet (Timing-Strategien)
+- Sonst **verworfen**. Zusätzlich berichtet (kein Kriterium): MaxDD, CAGR nach Steuer, Korrelation der Investitionsquote mit dem MA12-Trendfilter, damit ein reiner Drawdown-Schutz sichtbar wird.
+- Erwartung gesamt: eher keine bestanden. Mit rund 130 projektweiten Versuchen braucht ein DSR von 0,95 über 30–70 Jahre etwa Sharpe 0,6–0,9 über dem Zufall. Geschätzte Chance, dass mindestens eine besteht: unter 15 %.
+
+### H27 — Varianzrisikoprämie als Aktien-Timing (Bollerslev/Tauchen/Zhou 2009)
+- Idee: Ist die implizite Varianz (VIX²) hoch gegenüber der zuletzt realisierten, ist die Risikoprämie hoch und die Aktienrendite der Folgemonate höher. Ist realisierte Varianz höher als implizite (laufender Crash), eher draußen bleiben.
+- Mechanismus: Anleger zahlen für Absicherung gegen Varianz; die Differenz IV−RV misst die zeitvariable Risikoaversion (BTZ 2009, RFS 22(11): Quartals-R² 4–7 %, t 2,3–2,9, nur In-Sample 1990–2007). Das ist kein Trend- und kein Vol-Target-Signal: es vergleicht Erwartung mit Realität.
+- Daten: SPY (Yahoo, ab 1993), ^VIX (ab 1990). Test 1996–2022 (ab 36 Monatsenden Vorlauf).
+- Regel (Monatsende t): VRP_t = (VIX_t/100)² − 252·Mittel(r²) der letzten 21 SPY-Log-Tagesrenditen bis einschließlich t. Long SPY 100 %, wenn VRP_t > Median aller VRP-Monatsendwerte bis einschließlich t (mindestens 36), sonst Cash. Handel Eröffnung t+1.
+- Varianten (fest): `pos` long, wenn VRP_t > 0 (keine geschätzte Schwelle); `half` 50 % statt Cash unter dem Median.
+- Benchmark: SPY Buy&Hold, beta-gematchter Mix, Zufalls-Einstiege.
+- Erwartung: Sharpe etwa SPY, Alpha-t unter 2. BTZ warnen selbst, dass die Wirkung an modellfreier IV und Hochfrequenz-RV hängt; der Tagesdaten-Proxy ist schwächer.
+
+### H28 — Gleicher-Kalendermonat-Saisonalität der Branchen (Keloharju/Linnainmaa/Nyberg 2016, Heston/Sadka 2008)
+- Idee: Branchen, die in einem Kalendermonat über 20 Jahre im Mittel stark waren, sind in diesem Monat wieder stark.
+- Mechanismus: wiederkehrende Nachfrage- und Cashflow-Muster (Steuer-, Dividenden-, Bilanztermine, saisonales Geschäft) erzeugen saisonale erwartete Renditen. Keloharju et al.: in vielen Anlageklassen, aber 2003–2011 schwächer (Composite t 1,75). Querschnitt, kein Markt-Timing.
+- Daten: Ken French 17 Branchen, täglich, value-weighted, ab 1926-07 (nicht handelbar, Forschungsfassung). Erstes Signal nach 20 Jahren Vorlauf (Mitte 1946), Test bis 2022.
+- Regel (Monatsende t, Zielmonat m = Folgemonat): S_i = Mittel der Renditen von Branche i in den 20 vorigen Kalendermonaten m (k = 1..20 Jahre zurück, alle 20 müssen da sein). Long die 2 besten (je +0,5), Short die 2 schlechtesten (je −0,5). Handel Schluss t+1 (French-Daten haben keine Eröffnung). Leihgebühr Engine-Standard 0,5 % p. a.
+- Varianten (fest): `long_only` Top 2 je 0,5 (Vergleich 1/N über 17); `n4` Top 4 / Bottom 4 je ±0,25.
+- Benchmark: Null (Long-Short), Markt über Alpha-t; Long-only gegen 1/N (`sharpe_1n`).
+- Erwartung: vor 1990 positiv, danach schwach; nach Kosten (fast 100 % Monatsumschlag) Alpha-t eher unter 2.
+
+### H29 — Absorptionsquote: Anstieg der Branchen-Gleichläufigkeit als Fragilitätswarnung (Kritzman/Li/Page/Rigobon 2011)
+- Idee: Erklären wenige Hauptkomponenten plötzlich viel mehr der Branchenvarianz, ist der Markt eng gekoppelt und anfällig; Aktien reduzieren. Fällt die Kopplung, aufstocken.
+- Mechanismus: Bei hoher Kopplung breiten sich Schocks schneller und breiter aus (Kritzman et al., J. Portfolio Mgmt 37(4): vor den meisten großen Rückgängen stieg die Absorptionsquote). Strukturmaß aus der Kovarianz, kein Kurstrend.
+- Daten: Ken French 30 Branchen täglich ab 1926-07 und Gesamtmarkt (Mkt−RF+RF). Test ab dem ersten vollen Signal (ca. 1929) bis 2022.
+- Regel (täglich): Kovarianz der 30 Branchen über die letzten 500 Tage, exponentiell gewichtet (Halbwertszeit 250 Tage). AR = Anteil der Varianz in den 6 größten Eigenwerten (1/5 der Branchen). ΔAR = (Mittel AR der letzten 15 Tage − Mittel AR der letzten 252 Tage) / Std AR der letzten 252 Tage. Gewicht Markt: 1,0 bei ΔAR ≤ −1, 0,0 bei ΔAR ≥ +1, sonst 0,5. Zeilen nur bei Zustandswechsel. Handel Schluss t+1. (Paper: 50/50 Aktien/Anleihen als Mitte; hier Cash statt Anleihen, weil keine lange Anleihenreihe täglich vorliegt.)
+- Varianten (fest): `binary` 1,0 außer bei ΔAR ≥ +1 (dann 0); `bands15` Schwellen ±1,5 statt ±1.
+- Benchmark: konstanter Mix mit gleicher mittlerer Quote (beta-gematchter Mix), Zufalls-Einstiege, Markt.
+- Erwartung: kleinerer Drawdown als der Markt, Alpha-t eher unter 2.
+
+### H30 — Hohe mittlere Korrelation sagt höhere Marktrendite voraus (Pollet/Wilson 2010)
+- Idee: Gegenthese zu H29 auf demselben Datensatz. Pollet/Wilson (JFE 97(3)) zeigen: die mittlere Korrelation der Aktien ist ein positiver Prädiktor der künftigen Marktrendite, weil sie das nicht beobachtbare aggregierte Risiko misst; die Varianz einzelner Titel nicht.
+- Mechanismus: Steigt das systematische Risiko, steigt die geforderte Rendite. Hohe Korrelation = mehr Risiko = höhere Prämie (Level, nicht Veränderung wie in H29).
+- Daten: Ken French 30 Branchen täglich und Gesamtmarkt ab 1926-07 (Proxy: Branchen statt Einzelaktien, im Paper größte 500 Aktien). Test ab 120 Monatsenden Vorlauf (ca. 1937) bis 2022.
+- Regel (Monatsende t): ρ̄_t = Mittel aller paarweisen Korrelationen der 30 Branchen-Tagesrenditen der letzten 63 Handelstage. Long Markt 100 %, wenn ρ̄_t > Median aller ρ̄-Monatsendwerte bis t (mindestens 120), sonst Cash. Handel Schluss t+1.
+- Varianten (fest): `half` 50 % statt Cash; `w21` Fenster 21 Tage (Paper-nah: innerhalb des Monats).
+- Benchmark: wie H29.
+- Erwartung: Alpha-t unter 2; mit Branchen statt Aktien ist das Signal verwässert. Bestehen H29 **und** H30, ist das ein Warnsignal für Überanpassung, keine Bestätigung.
+
+### H31 — Branchen führen den Markt: Kombinationsprognose (Hong/Torous/Valkanov 2007, Rapach/Strauss/Zhou 2010)
+- Idee: Einige Branchen nehmen Nachrichten über die Wirtschaft früher auf; ihre Vormonatsrendite sagt die Marktrendite voraus. Viele schwache Einzelprognosen werden gemittelt (Kombination statt Auswahl, gegen Data-Snooping).
+- Mechanismus: langsame Informationsdiffusion zwischen Märkten mit begrenzter Aufmerksamkeit (HTV, JFE 83(2)); Mittelwert-Kombination ist out-of-sample robuster als jede Einzelregression (RSZ 2010, RFS 23(2)). Kritik: Tse 2015 findet nur 1–7 von 48 Branchen signifikant.
+- Daten: Ken French 30 Branchen täglich (zu Monatsrenditen verkettet), Markt, RF, ab 1926-07. Erstes Signal nach 240 Monaten (ca. 1946), Test bis 2022.
+- Regel (Monatsende t): je Branche j OLS über alle bisherigen Monate s (s+1 ≤ t): Markt-Überrendite(s+1) = a_j + b_j · Branchen-Überrendite_j(s). Prognose f_j = a_j + b_j · Überrendite_j(t). F = Mittel über alle 30 f_j. Gewicht w = F / (3 · σ²), σ² = Varianz der monatlichen Markt-Überrendite der letzten 60 Monate, begrenzt auf [0, 1] (Rapach-Standard γ = 3, ohne Hebel). Handel Schluss t+1.
+- Varianten (fest): `sign` 100 % wenn F > 0, sonst Cash; `above_hm` 100 % wenn F > historischer Mittelwert der Markt-Überrendite (gleiche Stichprobe), sonst Cash (prüft, ob die Branchen über den Durchschnitt hinaus informieren).
+- Benchmark: beta-gematchter Mix, Markt, Zufalls-Einstiege (Varianten).
+- Erwartung: Gewicht fast immer nahe 1 (Prämie positiv), deshalb Basis ≈ Markt; `above_hm` zeigt die eigentliche Information. Alpha-t eher unter 2.
+
+### Ergebnis H27–H31 (2026-11-30, Auswahlzeitraum bis 2022-12-31, Holdout nicht geöffnet)
+Läufe: `results/SUMMARY_h27_h31.md` (Kosten ×1, 60 Zufalls-Einstiege), `results/SUMMARY_h27_h31_cost2.md` (Kosten ×2), Hälften und MA12-Korrelation `results/H27_H31_checks.csv` (`scripts/check_h27_h31.py`). Versuchs-Register jetzt 128 Einträge (+15). Kausalitätstest alle 15 Läufe bestanden. French-Panels haben keine Eröffnung, deshalb ist dort `sharpe_other_exec` = Basis.
+
+| Basis | ab | CAGR | Sharpe | Markt-Sharpe | MaxDD (Markt) | DSR | Alpha-t | Alpha-t Kosten ×2 | Hälften Δ vs Mix | p_random | Urteil |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| H27 vrp_timing_btz | 1996 | 6,0 % | 0,33 | 0,43 | −39 % (−55 %) | 0,20 | 0,08 | −0,06 | −0,06 / −0,16 | 0,45 | **verworfen** (1, 2, 3, 4, 5) |
+| H28 industry_seasonality_klm (L/S) | 1946 | 6,2 % | 0,24 | 0,50 | −84 % (−55 %) | 0,01 | 1,95 | 0,73 | +0,07 / +0,57* | – | **verworfen** (1, 2, 4) |
+| H29 absorption_ratio_kritzman | 1929 | 6,4 % | 0,34 | 0,42 | −71 % (−84 %) | 0,05 | 0,36 | 0,27 | −0,08 / −0,06 | 0,75 | **verworfen** (1, 2, 3, 4, 5) |
+| H30 avg_correlation_pollet_wilson | 1936 | 8,5 % | 0,45 | 0,50 | −50 % (−55 %) | 0,29 | 0,52 | 0,41 | −0,07 / −0,05 | 0,12 | **verworfen** (1, 2, 3, 4, 5) |
+| H31 industry_lead_combo_htv (mv) | 1946 | 10,1 % | 0,57 | 0,51 | −35 % (−55 %) | 0,72 | 2,12 | 1,97 | +0,17 / −0,02 | 0,00 | **verworfen** (1, 3) |
+
+*H28 zweite Hälfte: Beta negativ, der beta-gematchte Mix hat dann negativen Sharpe; maßgeblich ist dort Alpha-t der Hälfte (0,53).
+
+Varianten (nur berichtet, nicht ausgewählt): H31 `sign` 0,55 / `above_hm` 0,54; H28 `long_only` 0,55 (1/N 0,53) / `n4` 0,31; H30 `half` 0,50 / `w21` 0,36; H27 `pos` 0,43 / `half` 0,41; H29 `binary` 0,34 / `bands15` 0,27. PBO über die 15 Läufe (Fenster ab 2004): 0,79.
+
+Lesart:
+- **H31** kommt am nächsten: Alpha-t 2,1, Zufalls-Einstiege geschlagen (p < 1/60), MaxDD −35 % statt −55 %. Der Vorteil liegt aber ganz in 1946–1984 (Alpha-t 2,55); 1984–2022 Alpha-t 0,73 und Sharpe knapp unter dem Mix. DSR 0,72 < 0,95. Nach Steuer 8,7 % gegen 10,5 % Markt. Wirkt wie ein weiterer Drawdown-Schutz (Korrelation der Quote mit MA12: 0,38), nicht wie ein heutiger Renditevorteil. Passt zu Tse 2015.
+- **H28** zeigt die Saisonalität vor 1985 (Alpha-t 2,7), danach nicht mehr; als Long-Short mit 84 % MaxDD und fast 100 % Monatsumschlag unbrauchbar. Long-only ≈ 1/N.
+- **H29 und H30** (gegensätzliche Korrelations-Thesen): beide verlieren gegen den Mix gleicher Quote. Branchen-Korrelation trägt hier keine verwertbare Information.
+- **H27**: unter SPY in beiden Hälften; der Tagesdaten-Proxy der VRP liefert kein Timing.
+- Status: H27–H31 **verworfen**. Holdout bleibt zu (keiner hat das Auswahl-Tor bestanden).
+
+## Anti-Algorithmus-Batterie H-AA1–H-AA7 (2026-11-30, VOR jedem Lauf eingetragen)
+Volle Vorab-Festlegung mit Regeln, Kriterien K1–K5, Kosten, Konkurrenten und Erwartungen: `results/PREREG_aa_anti_algo_2026-11-30.md`. Eigene IDs (AA statt H), weil ein paralleler Thread H22–H26 belegt. Holdout ab 2023 bleibt zu. 15 neue Varianten, Deflated Sharpe mit 164 Versuchen.
+
+Gemeinsames Kriterium (Hauptvariante, alle fünf): K1 Alpha-t (Newey-West) ≥ 2,0 nach Kosten; K2 p_random ≤ 0,05 (200 Zufalls-Timings); K3 Alpha > 0 in ≥ 2 von 3 Teilzeiträumen; K4 Deflated Sharpe ≥ 0,95; K5 nach Steuer besser als Buy&Hold (Überlagerungen) bzw. Nach-Steuer-Rendite über Cash > 0 (Ereignisregeln). Alle = bestanden; K1+K2 = Hinweis; sonst widerlegt.
+
+### H-AA1 — Front-Running des Monatsend-Rebalancings von Pensions-/Mischfonds
+- Datum eingetragen: 2026-11-30 (VOR dem Test). Signal G = Monatsrendite SPY − VUSTX bis 5 Handelstage vor Monatsende; letzte 5 Tage SPY −1 bei G > 0, +1 bei G ≤ 0 (H-AA1-LS, Haupt); H-AA1-LC: Cash statt short. Mechanismus: Harvey/Mazzoleni/Melone 2025. Erwartung ca. 10 %.
+- Status: offen
+
+### H-AA2 — Woche nach dem monatlichen Optionsverfall (Gamma-Entpinnung)
+- Datum eingetragen: 2026-11-30 (VOR dem Test). SPY long, 5 Handelstage nach dem dritten Freitag Cash (H-AA2-M, Haupt); H-AA2-Q nur Quartalsverfall. Erwartung ca. 5 %.
+- Status: offen
+
+### H-AA3 — CTA-Crowding-Umkehr
+- Datum eingetragen: 2026-11-30 (VOR dem Test). CTA-Proxy = Mittel der Vorzeichen der 21/63/126/252-Tage-Renditen; fällt er um ≥ 0,5, 10 Tage long (H-AA3-L, Haupt, 17 Korb-Märkte, je 1/17); H-AA3-LS zusätzlich short nach Anstieg ≥ 0,5. Erwartung ca. 10 %.
+- Status: offen
+
+### H-AA4 — Stop-Hunt-Fade (falscher Bruch des 20-Tage-Tiefs)
+- Datum eingetragen: 2026-11-30 (VOR dem Test). Low unter 20-Tage-Tief, Schluss wieder darüber → 5 Tage long (H-AA4-L, Haupt, 25 ETFs, je 1/25); H-AA4-LS zusätzlich Spiegelbild short. Erwartung ca. 15 %.
+- Status: offen
+
+### H-AA5 — Front-Running der Volatilitäts-Ziel-Fonds
+- Datum eingetragen: 2026-11-30 (VOR dem Test). E = min(1,5; 10 %/σ21), F = ΔE; bei |F| ≥ 0,10 zwei Tage SPY in Richtung F (H-AA5-LS, Haupt); H-AA5-LC: zwei Tage Cash nach F ≤ −0,10. Erwartung ca. 10 %.
+- Status: offen
+
+### H-AA6 — Nacht-Halter (Aktien verdienen nachts)
+- Datum eingetragen: 2026-11-30 (VOR dem Test). SPY Schlussauktion kaufen, Eröffnung verkaufen (H-AA6-N, Haupt, Kriterium bei 2 bp je Seite, berichtet 1/5/10 bp); H-AA6-D Gegenprobe tagsüber; H-AA6-M über SPY/QQQ/DIA/IWM. Erwartung ca. 15 %.
+- Status: offen
+
+### H-AA7 — Mondphasen (Kuriosum, Negativ-Kontrolle)
+- Datum eingetragen: 2026-11-30 (VOR dem Test). SPY long ±7 Kalendertage um Neumond (Meeus), sonst Cash (H-AA7-S, Haupt); H-AA7-M auf 17 Korb-Märkten. Erwartung unter 5 %.
+- Status: offen
+
+### H-AA8 — Pensions-Rebalancing nur Kauf-Seite (nachgereicht nach H-AA1, Test nur auf frischen Daten)
+- Datum eingetragen: 2026-11-30, NACH dem H-AA1-Lauf, VOR jeder Rechnung auf den Testdaten. Herkunft und volle Regeln: `results/PREREG_aa_anti_algo_2026-11-30.md`, Abschnitt H-AA8.
+- Regel: G ≤ 0 (Aktien im Monat schwächer als Anleihen) → letzte 5 Handelstage long, sonst Cash.
+- Entscheidender Test A: 1986-06 bis 1993-02 mit VFINX/VUSTX (von keinem AA-Lauf berührt). A1 Spread G≤0 minus G>0 > 0 mit Welch einseitig p ≤ 0,10; A2 Überrendite über Cash nach 10 bp > 0. Beides = auf Vorperiode bestätigt (Holdout 2023+ nur mit Nicks Freigabe), sonst widerlegt. 1993–2022 nur beschreibend.
+- Status: offen
+
+## Block H-MA (2026-11-30, VOR jedem Lauf eingetragen): Makro-Regime-Allokation mit genetischer Optimierung
+Auftrag von Evelin: langfristige Mehrsymbol-Strategie, die wie Apex Capital auch andere Daten als Kurse nutzt, alle Faktoren per genetischer Optimierung anpassen, alles testen. Saubere Version: deterministischer Code, keine LLM-Zahlen.
+
+### H-MA1 — Bringen freie Makrodaten etwas über den reinen Trendfilter hinaus?
+- Datum eingetragen: 2026-11-30, 22:20 MEZ (VOR dem Lauf; Code für Strategie und GA wird erst danach geschrieben)
+- Idee: Monatliche Allokation über 8 ETFs (SPY, QQQ, EFA, EEM, DBC = Risiko; IEF, TLT, GLD = Schutz; sonst Cash). Ein Risiko-Score aus 7 Merkmalen entscheidet Risiko-an / Mischzone / Schutz: Zinskurve (^TNX − ^IRX), VIX-Laufzeitstruktur (^VIX3M/^VIX), VIX-Niveau, Kreditspanne (LQD/IEF gegen 6-Monats-Schnitt), Dollar (DX-Y.NYB, steigend = schlecht), Kupfer/Gold (HG=F/GC=F), Aktientrend (SPY gegen SMA L). Im Risiko-Modus: Top-k Risiko-ETFs nach Momentum, optional nur über eigenem SMA. Im Schutz-Modus: Schutz-ETFs über eigenem SMA, optional Anleihen raus bei steigenden Zinsen; nichts im Aufwärtstrend = Cash (NO TRADE).
+- Mechanismus: Makro-Stress (inverse Kurve, VIX-Backwardation, weitende Kreditspannen, starker Dollar, fallendes Kupfer/Gold) läuft Aktien-Drawdowns oft voraus oder begleitet sie; ein reiner Preis-Trendfilter reagiert erst nach Kursverlusten. Gegenargument: Makro-Timing ist in der Literatur schwach und instabil (Goyal & Welch 2008).
+- Daten: Yahoo (angepasst), Signale 2003-2022, gehandelt 2007-01 bis 2022-12 (Entwicklungszeit). Holdout ab 2023-01-01 bleibt zu (siehe H-MA3). FRED/CFTC aus der Cloud gesperrt, daher Yahoo-Ersatzreihen.
+- Kosten: 5 bp je Seite, Handel zur Eröffnung des nächsten Tages (Engine), Cash mit Fama-French-RF verzinst; Abgeltungsteuer im Endvergleich.
+- Verfahren: genetischer Algorithmus (Population 40, 15 Generationen, fester Seed) NUR im Trainingsfenster; Walk-forward verankert, 4 Testfenster à 2 Jahre (2015-16, 17-18, 19-20, 21-22). Dasselbe Verfahren für drei Modelle: A = Makro + Trend (alle 7 Gewichte frei), B = nur Trend (Makrogewichte fest 0), C = nur Makro (Trendgewicht fest 0).
+- Konkurrenten: B (nur Trend), fester Trendfilter ohne Optimierung (L=10, θ=0, alle Risiko-ETFs mit Einzelfilter), SPY Buy&Hold, 60/40 SPY/IEF, gleichgewichtete 8 ETFs, 200 Zufallsportfolios mit gleicher Investitionsquote (random_exposure_matched).
+- Kriterium H-MA1 bestanden, wenn: OOS-Sharpe(A) > OOS-Sharpe(B) UND Bootstrap-p (A minus B) < 0,05. Sonst: „Makrodaten bringen nichts Belegbares über den Trend hinaus."
+
+### H-MA2 — Hilft die genetische Optimierung gegenüber festen Parametern?
+- Kriterium bestanden, wenn: OOS-Sharpe(A) > Sharpe des festen Trendfilters UND mittlerer Test-Rang der GA-Wahl in der Endpopulation > 0,5 in mindestens 3 von 4 Fenstern. Sonst: „GA passt nur Rauschen an."
+
+### H-MA3 — Belegter Vorteil (Erfolgsfall 1) oder sicheres Portfolio (Erfolgsfall 2)?
+- Erfolgsfall 1 (Edge): Deflated Sharpe ≥ 0,95 auf der zusammengesetzten OOS-Reihe von A, mit n_trials = alle verschieden bewerteten Genome aller GA-Läufe (ehrlich, wird groß) und Streuung aus diesen Genomen; PBO (CSCV, 16 Blöcke) über eine Stichprobe von 50 Genomen der Entwicklungszeit < 0,3; OOS-Sharpe nach Steuer > SPY Buy&Hold nach Steuer.
+- Erfolgsfall 2 (sicher): OOS-MaxDD höchstens 60 % des SPY-MaxDD, Sharpe nicht mehr als 0,1 unter SPY, Bootstrap-p95-MaxDD (10 Jahre) < 25 %.
+- Holdout ab 2023 wird NUR geöffnet, wenn Erfolgsfall 1 oder 2 erfüllt ist, und dann einmal, mit Eintrag in results/holdout_log.json.
+- Abbruchkriterium: keiner der beiden Fälle erfüllt → kein MT5-Export, Ergebnis „widerlegt" eintragen.
+- Anzahl Varianten: 3 Modelle × 4 Folds × GA-Genome (genaue Zahl wird nach dem Lauf eingetragen) + 1 fester Trendfilter.
+
+### H-MA4 — Seed-Stabilität des GA-Verfahrens (beschreibend, eingetragen 2026-11-30 22:45 MEZ nach dem ersten Lauf, VOR den Wiederholungen)
+- Anlass: Erster Lauf (Seed 20261130) ergab A nach Steuer Sharpe 0,49 vs. B 0,16. Frage: Ist das Verfahren stabil oder hängt es am Zufall des GA?
+- Vorgehen: Exakt dasselbe Skript mit 4 weiteren Seeds (Offset 1..4). Keine Auswahl unter Seeds; berichtet werden Median und Spannweite aller 5 Läufe.
+- Kriterium: Liegt der Median-Sharpe von A nach Steuer über alle 5 Seeds unter dem von SPY, oder streut A über die Seeds um mehr als 0,3 Sharpe, gilt das Ergebnis des ersten Laufs als Zufallstreffer des GA.
+- Zählt als 5 × 13 GA-Läufe für die Versuchszahl.
+
+- **Ergebnis H-MA1–4 (2026-11-30, nach dem Lauf ergänzt):** Details `results/SUMMARY_h-ma_macro_regime.md`.
+  H-MA1 widerlegt (A−B p = 0,11, in 2 von 5 Seeds B besser). H-MA2 nur im ersten Seed bestanden, 2 von 5 Seeds. H-MA3 Edge widerlegt
+  (DSR 0,36–0,66, p_random bis 0,70), H-MA3 sicher widerlegt (MaxDD −23 % > −20 %, Bootstrap-p95 32–40 %). H-MA4: Median-Sharpe A 0,49 ≈ SPY 0,48.
+  Versuche: 5 Seeds × ~7 860 Genome = ~39 300 bewertete Genome; Ledger enthält 61 Zeilen (GA-Sieger je Fold/Modell/Seed + fester Trendfilter).
+  Holdout NICHT geöffnet. Status: **widerlegt**.
+
+## Block H-MS (2026-11-30, VOR jeder Rechnung eingetragen): langfristige Multi-Symbol-Strategie, genetisch optimiert
+
+Auftrag Evelin/Nick 2026-11-30: langfristige MT5-Strategie über viele Symbole (Indizes, FX, Rohstoffe, Metalle, Anleihen), dazu eine Variante, die auch außerhalb von MT5 läuft (ETF-Depot/Alpaca wie Apex-Capital). Alle Parameter per genetischer Optimierung, aber nur im Trainingsfenster. Vorab-Datei mit allen Details: `results/PREREG_hms_2026-11-30.md`. Holdout ab 2023-01-01 bleibt zu (Daten werden beim Laden hart auf 2022-12-31 gekürzt).
+
+### H-MS1 — Trend-Mix (Zeitreihen- + Querschnitts-Momentum, Vol-Target, Risikoparität je Klasse) als MT5-CFD-Korb, long/short
+- Datum eingetragen: 2026-11-30, vor dem ersten Lauf.
+- Idee: Je Symbol Zeitreihen-Momentum aus zwei Rückblicken, gemischt mit Querschnitts-Rang innerhalb der Anlageklasse; Größe = Risikobudget / eigene Volatilität; Klassen bekommen gleiches Risiko; Portfolio auf Ziel-Volatilität skaliert, Hebel gedeckelt.
+- Mechanismus: Trend-Prämie über Anlageklassen (Moskowitz/Ooi/Pedersen 2012, Hurst/Ooi/Pedersen 2017); Diversifikation über unkorrelierte Klassen ist das eigentliche Argument, nicht der einzelne Trend.
+- Daten: Yahoo, 27 Symbole (10 Indizes, 7 FX-Paare, 2 Anleihen-ETFs, 7 Rohstoff-ETFs), Einstieg je Symbol nach 1 Jahr Historie; Entwicklungsfenster 2000-01-01 bis 2022-12-31.
+- Kosten: Spread je Seite Indizes 3 bp, FX 2 bp, Anleihen 3 bp, Rohstoffe 5 bp; CFD-Finanzierungsaufschlag 2 % p. a. auf den Bruttonominalwert; Aktienindizes + 2 % p. a. Dividende für Long, − 2 % für Short; Konto ohne Zins (MT5 zahlt keinen); Entscheidung zum Schluss t, Ausführung Schluss t+1.
+- Optimierung: genetischer Algorithmus (fester Seed, Population 40, 25 Generationen, Fitness = Trainings-Sharpe geglättet über 2 Nachbarn → Plateau statt Spitze). Walk-forward verankert: Training 2000–2010 → Test 2011–2014, 2000–2014 → 2015–2018, 2000–2018 → 2019–2022. Endparameter für den EA: gleicher GA auf 2000–2022.
+- Pflichtvergleich: Lehrbuch-Default ohne Optimierung (12 Monate, 10 % Ziel-Vol, monatlich), Zufallsvorzeichen (200 Seeds), Long-only-Risikoparität mit gleicher Ziel-Vol, S&P 500 Buy&Hold.
+- Bestanden nur, wenn ALLE gelten (auf den verketteten Testfenstern 2011–2022): K1 Sharpe ≥ 0,30; K2 Sharpe über dem 95-%-Perzentil der Zufallsvorzeichen; K3 DSR ≥ 0,95 (Versuchszahl = alle GA-Auswertungen + 144 frühere Versuche); K4 PBO ≤ 0,30 (CSCV, 16 Scheiben, 100 GA-Individuen); K5 Bootstrap-p95-MaxDD (10 Jahre) < 25 %. Schlägt der GA den Lehrbuch-Default im Test nicht, gilt der Default (einfacher gewinnt) und wird mit denselben Kriterien bewertet.
+- Abbruch: Fällt K1, K2 oder K3, ist H-MS1 verworfen; der EA bleibt Forschungswerkzeug für das Demokonto, keine Freigabe.
+- Nachtrag 2026-11-30, nach dem H-MS1-Lauf, VOR dem folgenden Lauf: rein beschreibende Kostenempfindlichkeit (CFD-Aufschlag 0 / 0,5 / 1 / 2 % p. a.) und EA-Universum (21 Symbole ohne IEF, TLT, DBA, DBB, DBC) für Default und GA-Endparameter, Skript `scripts/check_hms_sensitivity.py`. Keine Auswahl, kein neuer Kandidat, ändert das Urteil nicht.
+- Ergebnis (2026-11-30, `results/HMS_ms1_result.json`, Log `results/HMS_run.log`): GA schlägt den Default im Test nicht (Sharpe 0,07 vs 0,23), daher wird der Default bewertet. Testfenster 2011–2022: CAGR 1,8 %, Vol 9,3 %, Sharpe 0,23, MaxDD −29 %. K1 nein (0,23 < 0,30), K2 ja (Zufall p95 −0,33), K3 nein (DSR 0,25 bei 4 196 Versuchen), K4 nein (PBO 0,57), K5 nein (Bootstrap-p95-MaxDD 43 %). Vergleich: 60/40 Sharpe 0,78, S&P 500 0,68. Korrektur: Universum hat 26 Symbole, nicht 27. Beschreibend (`results/HMS_ms1_sensitivity.csv`): ohne CFD-Aufschlag Default-Sharpe 0,63 (2011–2022), mit 2 % nur 0,23; im EA-Universum (21 Symbole) mit 2 % ≈ 0. Hauptbremse ist die CFD-Finanzierung.
+- Status: **verworfen**. EA `deploy/mt5/TrendMix_MS.mq5` nur als Demo-Forschungswerkzeug, keine Freigabe.
+
+### H-MS2 — derselbe Trend-Mix als ETF-Depot, nur long, ohne Hebel (läuft auch außerhalb von MT5)
+- Datum eingetragen: 2026-11-30, vor dem ersten Lauf.
+- Unterschied zu H-MS1: keine Shorts (negatives Signal = Cash), Brutto ≤ 1, Cash zum US-Geldmarktzins, 5 bp je Seite, 0,3 % p. a. Fondskosten, Dividenden über angepasste Kurse (Indizes nur als Preisindex + 2 % p. a.).
+- Pflichtvergleich: 60/40 (S&P 500 / IEF) monatlich, gleichgewichteter Buy&Hold-Korb, Zufallsvorzeichen (long/cash) 200 Seeds, `base1x`-Logik (MA12) auf demselben Korb.
+- Bestanden nur, wenn alle gelten (Testfenster 2011–2022): K1 Sharpe ≥ 60/40-Sharpe; K2 über 95-%-Perzentil Zufall; K3 DSR ≥ 0,95; K4 PBO ≤ 0,30; K5 Bootstrap-p95-MaxDD < 25 %. Zusätzlich berichtet: Rendite nach Abgeltungsteuer (26,375 %, Verlustvortrag).
+
+### P6 — Prop-Tauglichkeit der Intraday-EAs: FTMO 2-Step und Topstep 50K (Monte-Carlo, beschreibend)
+- Datum eingetragen: 2026-11-30, VOR jeder Rechnung. Kein Strategietest, keine neue Variante, keine Auswahl. Werkzeug: `qlab/prop.py`, Lauf `scripts/check_p6_prop_mc.py`.
+- Frage: Wie oft besteht ein EA mit dem Profil von IG v5/v6 (CRV 2, höchstens 3 Trades am Tag, Schluss nach 2 Verlusten) eine FTMO-2-Step-Challenge bzw. eine Topstep-50K-Combine, und wie oft scheitert er (Ruin)?
+- Regeln (Stand R7, 2026-11-06, vor Kauf gegenprüfen): FTMO 2-Step 100K: Phase 1 Ziel 10 %, Phase 2 Ziel 5 %, Tageslimit 5 % vom Start (hart, gegen Tagesbeginn-Saldo), Max-Verlust 10 % statisch, 4 Mindesttage je Phase. Topstep 50K Combine: Ziel 3.000 $, MLL 2.000 $ EOD-trailing mit Lock beim Startsaldo, Prüfung in Echtzeit, DLL 1.000 $ weich (Pause), Konsistenz bester Tag < 55 % vom Gewinn, 2 Mindesttage. Zeitdeckel der Simulation: 120 Handelstage je Phase (FTMO hat keins; Topstep kostet je Monat).
+- Feste Eingaben: Vorteil je Trade (netto) −0,054 R (H-ID3 OOS-Basis), 0, +0,064 R (H-ID2c USDJPY), +0,10 R (Schwelle). Risiko je Trade FTMO 0,25/0,5/1,0/2,0 % vom Start, Topstep 125/250/500/1.000 $. Je Tag 3 Gelegenheiten mit je 35 % Signalwahrscheinlichkeit (≈ 1 Trade/Tag wie USDJPY 2022–2026). Trade-Ergebnis +2 R oder −1 R mit p = (1 + Vorteil)/3. Zwei Risikomodelle: festes Risiko und EA-Deckel (Risiko ≤ Puffer/(2+1), ≤ Tagesrest, eigener Tagesstopp 1 %/500 $). 20.000 Pfade, Startwert 1.
+- Selbsttest vor der Auswertung: symmetrische ±1-R-Trades ohne Tageslimit und ohne Zeitdeckel müssen Ziel 10 % gegen Verlust 10 % in 50 % ± 1,5 Pp. der Pfade bestehen (Spielerruin).
+- Erwartung: Bei Vorteil ≤ 0 liegt das Bestehen beider FTMO-Phasen für jedes Risiko unter 30 % und das Scheitern darüber. Nur bei +0,10 R und 0,5–1 % Risiko über 40 %. Topstep bei Vorteil ≤ 0 unter 35 %.
+- Lesart (kein Freigabe-Tor): Liegt das Bestehen beim gemessenen Vorteil (−0,054 R) unter 30 %, ist eine bezahlte Challenge mit IG v5/v6 nicht zu empfehlen. Ein gutes Ergebnis bei +0,10 R ist kein Beleg, dass der EA diesen Vorteil hat.
+- Status: offen
+
+## Prüfblock KR — Langfristige Krypto-Regeln (2026-11-30, VOR jedem Lauf eingetragen)
+Auftrag: Abteilung Krypto (Evelin/Koordinator, 2026-11-30). Neue, langfristige Ansätze für BTC/ETH und einen Top-10-Korb, nur freie Daten. Der Holdout ab 2023-01-01 bleibt zu: das Skript schneidet alle Daten hart bei 2022-12-31 ab.
+
+Gemeinsame Regeln für H-KR1 bis H-KR5:
+- Daten: Coin Metrics Community-CSV (`github.com/coinmetrics/data`, Abruf 2026-11-30): `PriceUSD` (Referenzkurs Tagesende UTC), `CapMVRVCur`, `CapMrktCurUSD`. Binance-Funding, CoinGecko usw. sind in der Cloud gesperrt; Funding ist zudem erst ab 2019-09 da (zu kurz) und in `research/families/crypto.md` 4.6 schon beschrieben. Daher kein Funding-Test.
+- Ausführung: Signal mit dem Kurs von Tag t, Handel zum Kurs von Tag t+1 (Engine `close_next`, Panel mit open = close). On-Chain-Werte zusätzlich um einen Tag verzögert (Veröffentlichungslag).
+- Kosten 20 bp je Seite, Stress 50 bp. Cash zum Fama-French-RF, auf Kalendertage umgerechnet (Audit-Befund 5 zum 7-Tage-Index berücksichtigt).
+- Fenster A (BTC/ETH): 2016-06-01 bis 2022-12-31. Fenster B (nur BTC, lang): 2011-06-01 bis 2022-12-31.
+- Messlatten: (R1) Buy&Hold desselben Universums; (R2) das bestehende Trend-Ensemble SMA(20,50,100,200) Long/Flat auf denselben Coins (`crypto_trend_ens_btc_eth`, hier auf denselben Daten nachgebaut). Eine neue Regel zählt nur, wenn sie R2 schlägt, sonst bringt sie nichts Neues.
+- Bestanden nur, wenn ALLE gelten: (1) Netto-Sharpe (20 bp) ≥ R2 + 0,10 und > R1; (2) Bootstrap-p (Sharpe-Differenz gegen R2, Block 21) < 0,10; (3) MaxDD mindestens 20 Pp kleiner als R1; (4) bei 50 bp Sharpe weiter > R1; (5) schlägt ≥ 90 von 100 Zufalls-Kontrollen mit gleicher Investitionsquote (`random_exposure_matched`); (6) Deflated Sharpe ≥ 0,90 mit der Versuchszahl des Registers. Sonst **verworfen**. Erfüllt eine Regel (1)–(5), aber nicht (6): **beobachten**, kein Pine/MQL5.
+- Jede Variante wird mit Präfix H-KR in `results/trials_ledger.csv` gezählt. Robustheits-Zeilen werden nur berichtet, nicht ausgewählt.
+
+### H-KR1 — On-Chain-Bewertung (MVRV) als Ausstiegssignal für BTC
+- Idee: MVRV = Marktwert / realisierter Wert (Kaufkurs aller Coins). Sehr hohe Werte zeigen eine Überhitzung (viele Halter weit im Gewinn). Die Regel nutzt nur die eigene Vergangenheit, keine aus dem Chart abgelesenen Schwellen.
+- Regel a (`mvrv_gate`): 100 % BTC; raus in Cash, wenn MVRV ≥ 95-%-Perzentil seiner gesamten bisherigen Historie (expandierend, mindestens 730 Tage); wieder rein, wenn MVRV ≤ Median dieser Historie. Regel b (`ens_x_mvrv`): Ensemble-Gewicht (R2) × (0 solange Regel a „raus“ meldet, sonst 1).
+- Erwartung: weniger Drawdown als B&H, aber späte Wiedereinstiege. Sharpe etwa gleich R2. Ich erwarte **verworfen** (nur 4 Spitzen 2011–2021).
+- Fenster B (BTC 2011–2022) und Fenster A.
+
+### H-KR2 — Halving-Zyklus als Kalender-Regime für BTC
+- Idee: Angebotsschock alle ca. 4 Jahre. Halving-Termine sind Monate vorher aus der Blockhöhe bekannt (kein Blick in die Zukunft): 2012-11-28, 2016-07-09, 2020-05-11, nächster ca. 2024-04.
+- Regel a (`halving_window`): BTC 100 % von 365 Tagen vor bis 540 Tage nach einem Halving, sonst Cash. Regel b (`ens_x_halving`): Ensemble-Gewicht × Halving-Fenster.
+- Ehrlicher Hinweis vorab: Die Fenster-Längen stammen aus einer öffentlichen Erzählung, die genau an diesen drei Zyklen abgelesen wurde. Ein gutes Ergebnis in-sample ist deshalb kein Beleg. H-KR2 kann höchstens **beobachten** erreichen, nie „bestanden“.
+- Erwartung: in-sample hübsch, aber nur 3 Zyklen. Fenster B.
+
+### H-KR3 — Trend mit Volatilitäts-Ziel (BTC/ETH)
+- Regel (`ens_voltarget`): je Coin Gewicht = 0,5 × Ensemble-Signal × min(1, 40 % / σ30), σ30 = annualisierte Vol der letzten 30 Tage (Kalendertage, √365). BTC-Variante (`ens_voltarget_btc`): 1,0 × Signal × min(1, 40 %/σ30) auf Fenster B.
+- Erwartung: Sharpe +0,05 bis +0,15 gegen R2, kleinerer MaxDD, weniger Rendite. Vorab-Vermutung: **verworfen**, weil H11/H22 im ETF-Korb zeigten, dass Vol-Skalierung kaum mehr bringt als einfaches Skalieren.
+
+### H-KR4 — Rotation BTC / ETH / Cash (Dual Momentum, wöchentlich)
+- Regel (`rot60`): jeden Sonntag (Kurs Sonntag, Handel Montag) die 60-Tage-Rendite von BTC und ETH; 100 % in den Stärkeren, wenn dessen 60-Tage-Rendite > 0, sonst Cash. Robustheit (nur berichtet): 30, 90, 120 Tage.
+- Erwartung: mehr Rendite in ETH-Phasen (2017, 2021), aber mehr Drawdown als R2 durch volle Konzentration. **verworfen** erwartet.
+
+### H-KR5 — Top-10-Korb zeitpunktgenau mit Trendfilter
+- Universum: alle Nicht-Stablecoins der Coin-Metrics-Community-Liste mit Marktkapitalisierung (btc, eth, xrp, ltc, bch, ada, xlm, neo, xem, dash, eos, etc, xmr, trx, bnb, doge, link). Monatsende: die 10 größten nach `CapMrktCurUSD` mit mindestens 90 Tagen Kurs. Restliche Verzerrung: die Liste enthält nur Coins, die Coin Metrics heute noch führt (z. B. fehlt IOTA); das begünstigt den Korb.
+- Regel (`top10_trend`): je Coin 1/10 × Ensemble-Signal (SMA 20/50/100/200), Gewichte jeden Sonntag neu, Korb jedes Monatsende neu. R1 hier: Top-10 gleichgewichtet ohne Filter (monatlich). Zusätzlich Pflicht: muss auch R2 auf BTC/ETH schlagen (sonst lohnt die Breite nicht).
+- Erwartung: Filter senkt den Drawdown des Korbs stark, aber Altcoins haben höhere Vol und tiefere Crashs als BTC/ETH: Sharpe unter R2 → **verworfen**.
+- Fenster A.
+
+Nicht geprüft (bewusst): Funding-Regime (Daten gesperrt, zu kurz), Fear&Greed (gesperrt, erst ab 2018), Steuer nach §23 EStG (Haltefrist) — als nächste Idee notiert, falls etwas besteht.
+- Status Prüfblock KR (2026-11-30, Zwischenstand, Lauf unvollständig): H-KR1, H-KR4, H-KR5 und H-KR3 BTC/ETH **verworfen**; H-KR2 (Ensemble × Halving) und H-KR3 BTC-only erfüllen Kriterien 1–4, Zufalls-Kontrolle (5) **offen**. Zahlen im Logbuch.
+
 ### H-RK — Risikosteuerung des MA12-Korbs: Fractional Kelly, CVaR-Budget, Cluster-Limit, Drawdown-Bremse (2026-11-30)
 - Datum eingetragen: 2026-11-30, vor jeder Rechnung. Volle Vorab-Festlegung: `results/PREREG_hrk_risk_portfolio_2026-11-30.md`.
 - Frage: Schlägt eine der 5 Varianten (`rk_kelly`, `rk_cvar`, `rk_cluster`, `rk_dd`, `rk_alle`) die einfache Skalierung Gewicht 0,7 bei gleichem mittleren Investitionsgrad (0,70 auf 1991–2006 kalibriert, bewertet 2007–2022)?
 - Regeln (alle): p95-MaxDD H2 ≥ 1 Pp besser als `scale70`, CAGR H2 ≥ `scale70` − 0,3 Pp, Sharpe H2 ≥ `scale70`, p95-MaxDD gesamt < 25 %, Sharpe H2 über 95-%-Perzentil von 200 Zufallsportfolios.
 - Abbruch: keine Variante erfüllt alles → verworfen, Gewicht 0,7 bleibt. Holdout ab 2023 bleibt zu.
 - Erwartung: eher Ablehnung (Chance ca. 20 %).
-- Status: **offen**
+
+- Ergebnis (2026-12-01, voller Lauf, Nachtrag `results/PREREG_hrk_risk_portfolio_2026-12-01_nachtrag.md`, Details `results/SUMMARY_hrk_risk_portfolio.md`): Bewertung 2007–2022, p95 = Bootstrap-MaxDD über 10 Jahre.
+
+  | Variante | CAGR H2 % | Sharpe H2 | MaxDD H2 hist. % | p95 H2 % | Regeln a/b/c/d/e |
+  |---|---|---|---|---|---|
+  | scale70 (Referenz) | 3,41 | 0,61 | 10,3 | 20,3 | – |
+  | rk_kelly | 2,16 | 0,35 | 14,2 | 27,1 | nein/nein/nein/nein/nein |
+  | rk_cvar | 3,45 | 0,62 | 10,4 | 20,1 | nein/ja/ja/ja/nein |
+  | rk_cluster | 3,07 | 0,75 | 8,3 | 12,8 | ja/nein/ja/ja/ja |
+  | rk_dd | 3,42 | 0,61 | 10,2 | 18,4 | ja/ja/nein/ja/nein |
+  | rk_alle | 4,10 | 0,67 | 15,6 | 17,3 | ja/ja/ja/ja/ja |
+
+  Zufalls-Konkurrent: Sharpe H2 p95 = 0,63. Nur `rk_alle` erfüllt alle fünf Regeln. Vorbehalte: (1) 5 Varianten auf denselben Daten, Zufallstreffer möglich; (2) die Einzelbausteine `rk_kelly` (schlecht) und `rk_cluster` (bricht Regel b, weil nur 0,49 investiert) tragen den Erfolg nicht allein, die Kombination ist ein Wechselwirkungseffekt; (3) der historische MaxDD H2 von `rk_alle` (15,6 %) ist schlechter als bei `scale70` (10,3 %), nur das Bootstrap-p95 ist besser; (4) Sharpe-Vorsprung klein (0,67 gegen 0,61).
+- Status: **Hinweis, nicht bestätigt**. Gewicht 0,7 bleibt. `rk_alle` braucht einen Vorwärtstest (Papierhandel) oder frische Daten ab 2023 (Holdout nur nach ausdrücklicher Freigabe von Nick/Evelin), bevor es Gewicht 0,7 ersetzt. Cluster-Limit allein ist die einfachste Idee mit dem niedrigsten p95 (12,8 %), kostet aber 0,3 Pp CAGR mehr als erlaubt.

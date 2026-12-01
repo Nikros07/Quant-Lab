@@ -14,6 +14,7 @@ Das Modul rechnet nur mit übergebenen Reihen, es lädt keine Daten und schreibt
 """
 from __future__ import annotations
 
+import warnings
 from dataclasses import dataclass, replace
 
 import numpy as np
@@ -205,7 +206,8 @@ def prepare(S: pd.DataFrame, M: pd.DataFrame, rf: pd.Series, cfg: RiskConfig) ->
     rfv = rf.reindex(S.index).fillna(0.0).to_numpy(float)
     valid, kel, labs = [], [], []
     for i in rows:
-        V = np.flatnonzero(np.isfinite(Sv[i]))
+        # gueltig = in den letzten 10 Zeilen mindestens ein Wert (ein Feiertag am Entscheidungstag streicht keinen Sleeve)
+        V = np.flatnonzero(np.isfinite(Sv[max(0, i - 9):i + 1]).any(axis=0))
         valid.append(V)
         lo = max(0, i - cfg.window + 1)
         enough = (i + 1 - lo) >= cfg.min_window
@@ -215,7 +217,9 @@ def prepare(S: pd.DataFrame, M: pd.DataFrame, rf: pd.Series, cfg: RiskConfig) ->
             X = H - rfv[lo:i + 1, None]
             n_ok = np.isfinite(H).sum(axis=0)
             mu = np.nanmean(X, axis=0)
-            var = np.nanvar(H, axis=0, ddof=1)
+            with np.errstate(all='ignore'), warnings.catch_warnings():
+                warnings.simplefilter('ignore', RuntimeWarning)
+                var = np.nanvar(H, axis=0, ddof=1)
             f = fractional_kelly(mu, var, cfg.kelly_fraction, cfg.kelly_cap)
             k = np.where(n_ok >= cfg.min_window, f, 1.0)
         kel.append(k)
@@ -255,7 +259,7 @@ def build_weights(S: pd.DataFrame, prep: Prepared, cfg: RiskConfig, c: float) ->
     # vor der ersten wirksamen Entscheidung: 1/n * c der gültigen Sleeves (wie base1x skaliert), gekappt auf 1
     first = eff_rows[0] if eff_rows else T
     for t in range(min(first, T)):
-        V = np.flatnonzero(np.isfinite(Sv[t]))
+        V = np.flatnonzero(np.isfinite(Sv[max(0, t - 9):t + 1]).any(axis=0))
         if len(V):
             W[t, V] = min(1.0, c) / len(V)
     for j, (start, x) in enumerate(zip(eff_rows, vecs)):
@@ -271,10 +275,16 @@ def run(S: pd.DataFrame, M: pd.DataFrame, rf: pd.Series, cfg: RiskConfig, c: flo
     if prep is None:
         prep = prepare(S, M, rf, cfg)
     W = build_weights(S, prep, cfg, c)
-    Sv = np.nan_to_num(S.to_numpy(float))
+    S_raw = S.to_numpy(float)
+    ok = np.isfinite(S_raw)
+    Sv = np.where(ok, S_raw, 0.0)
     W_prev = np.vstack([W[:1], W[:-1]])
     turn = np.abs(W - W_prev).sum(axis=1)
-    r_pre = (W * Sv).sum(axis=1) - turn * cfg.cost_bp / 1e4
+    # Fehlt ein Sleeve heute (Feiertag), wird sein Gewicht auf die vorhandenen verteilt (wie basket(): Mittel ueber
+    # die heute gueltigen Sleeves). Der investierte Anteil bleibt die Summe der Entscheidungsgewichte.
+    sw, swv = W.sum(axis=1), (W * ok).sum(axis=1)
+    renorm = np.divide(sw, swv, out=np.zeros_like(sw), where=swv > 0)
+    r_pre = (W * Sv).sum(axis=1) * renorm - turn * cfg.cost_bp / 1e4
     gross = W.sum(axis=1)
     if cfg.dd:
         r, e = apply_dd_layer(r_pre, gross, levels=cfg.dd_levels, floor=cfg.dd_floor, lag=cfg.lag,

@@ -242,6 +242,7 @@ def test_last_data_day_mid_month_is_not_month_end():
     assert w.index.max() < pd.Timestamp("2003-06-01")
 
 
+@pytest.mark.network  # lädt echte Kurse/Zinsen (Yahoo/Ken French), in der CI übersprungen
 def test_engine_integration_timing_and_exposure():
     panel, _ = _seq_panel(101.0)
     rng = np.random.default_rng(2)
@@ -261,6 +262,7 @@ def test_engine_integration_timing_and_exposure():
     assert (res.turnover.drop(exec_days) <= 1e-12).all()                     # sonst kein Umsatz
 
 
+@pytest.mark.network  # lädt echte Kurse/Zinsen (Yahoo/Ken French), in der CI übersprungen
 def test_run_backtest_finite_on_random_panel():
     """(d) Keine Varianten vorhanden; Standardlauf liefert endliche Kennzahlen."""
     panel = _random_panel(n_years=12)

@@ -1,0 +1,46 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            deploy/alpaca-bot/requirements.txt
+      - run: pip install -r requirements.txt -r deploy/alpaca-bot/requirements.txt ruff
+      - name: Lint (ruff, nur harte Fehler)
+        run: ruff check --output-format github .
+      - name: Prüfstand-Tests (offline)
+        # Toter Proxy: ein Test ohne @pytest.mark.network, der ins Netz will, fällt sofort auf.
+        env:
+          HTTPS_PROXY: http://127.0.0.1:9
+          HTTP_PROXY: http://127.0.0.1:9
+        run: python -m pytest tests -q -m "not network" -p no:cacheprovider
+      - name: Alpaca-Bot-Tests
+        working-directory: deploy/alpaca-bot
+        run: python -m pytest tests -q -p no:cacheprovider
+  pine-mql5:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Struktur-Check Pine/MQL5 (Klammern, Strings, Version, Einstiegsfunktionen; kein Compiler)
+        run: python .github/scripts/check_pine_mql5.py .

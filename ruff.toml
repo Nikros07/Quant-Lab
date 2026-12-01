@@ -1,0 +1,4 @@
+# Blockierend nur Fehler, die Code kaputt machen (Syntax, undefinierte Namen).
+extend-exclude = ["research/intraday/R8_code"]  # Skizzen mit exec(), keine Module
+[lint]
+select = ["E9", "F63", "F7", "F82"]

@@ -146,3 +146,13 @@ def test_kalibrierung_trifft_ziel():
     c, got = rp.calibrate(S, M, rf, cfg, mask, target=0.7)
     assert got == pytest.approx(0.7, abs=1e-3)
     assert rp.run(S, M, rf, cfg, c)["exposure"].to_numpy()[mask].mean() == pytest.approx(0.7, abs=1e-3)
+
+
+def test_fehlender_sleeve_wird_auf_vorhandene_verteilt():
+    """Feiertag in einem Sleeve: Korbrendite = Mittel der vorhandenen (wie basket()), nicht Summe/n."""
+    S, M, rf = _panel(T=300, N=4)
+    S.iloc[100, 2] = np.nan
+    res = rp.run(S, M, rf, rp.RiskConfig(), c=1.0)
+    assert res["ret"].iloc[100] == pytest.approx(S.iloc[100].mean(skipna=True), abs=1e-15)
+    res7 = rp.run(S, M, rf, rp.RiskConfig(), c=0.7)
+    assert res7["ret"].iloc[100] == pytest.approx(0.7 * S.iloc[100].mean(skipna=True), abs=1e-15)
