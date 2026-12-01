@@ -607,6 +607,12 @@ Auftrag von Evelin: langfristige Mehrsymbol-Strategie, die wie Apex Capital auch
 - Kriterium: Liegt der Median-Sharpe von A nach Steuer über alle 5 Seeds unter dem von SPY, oder streut A über die Seeds um mehr als 0,3 Sharpe, gilt das Ergebnis des ersten Laufs als Zufallstreffer des GA.
 - Zählt als 5 × 13 GA-Läufe für die Versuchszahl.
 
+- **Ergebnis H-MA1–4 (2026-11-30, nach dem Lauf ergänzt):** Details `results/SUMMARY_h-ma_macro_regime.md`.
+  H-MA1 widerlegt (A−B p = 0,11, in 2 von 5 Seeds B besser). H-MA2 nur im ersten Seed bestanden, 2 von 5 Seeds. H-MA3 Edge widerlegt
+  (DSR 0,36–0,66, p_random bis 0,70), H-MA3 sicher widerlegt (MaxDD −23 % > −20 %, Bootstrap-p95 32–40 %). H-MA4: Median-Sharpe A 0,49 ≈ SPY 0,48.
+  Versuche: 5 Seeds × ~7 860 Genome = ~39 300 bewertete Genome; Ledger enthält 61 Zeilen (GA-Sieger je Fold/Modell/Seed + fester Trendfilter).
+  Holdout NICHT geöffnet. Status: **widerlegt**.
+
 ## Block H-MS (2026-11-30, VOR jeder Rechnung eingetragen): langfristige Multi-Symbol-Strategie, genetisch optimiert
 
 Auftrag Evelin/Nick 2026-11-30: langfristige MT5-Strategie über viele Symbole (Indizes, FX, Rohstoffe, Metalle, Anleihen), dazu eine Variante, die auch außerhalb von MT5 läuft (ETF-Depot/Alpaca wie Apex-Capital). Alle Parameter per genetischer Optimierung, aber nur im Trainingsfenster. Vorab-Datei mit allen Details: `results/PREREG_hms_2026-11-30.md`. Holdout ab 2023-01-01 bleibt zu (Daten werden beim Laden hart auf 2022-12-31 gekürzt).
@@ -688,13 +694,6 @@ Nicht geprüft (bewusst): Funding-Regime (Daten gesperrt, zu kurz), Fear&Greed (
 - Regeln (alle): p95-MaxDD H2 ≥ 1 Pp besser als `scale70`, CAGR H2 ≥ `scale70` − 0,3 Pp, Sharpe H2 ≥ `scale70`, p95-MaxDD gesamt < 25 %, Sharpe H2 über 95-%-Perzentil von 200 Zufallsportfolios.
 - Abbruch: keine Variante erfüllt alles → verworfen, Gewicht 0,7 bleibt. Holdout ab 2023 bleibt zu.
 - Erwartung: eher Ablehnung (Chance ca. 20 %).
-- Status: **offen**
-
-- **Ergebnis H-MA1–4 (2026-11-30, nach dem Lauf ergänzt):** Details `results/SUMMARY_h-ma_macro_regime.md`.
-  H-MA1 widerlegt (A−B p = 0,11, in 2 von 5 Seeds B besser). H-MA2 nur im ersten Seed bestanden, 2 von 5 Seeds. H-MA3 Edge widerlegt
-  (DSR 0,36–0,66, p_random bis 0,70), H-MA3 sicher widerlegt (MaxDD −23 % > −20 %, Bootstrap-p95 32–40 %). H-MA4: Median-Sharpe A 0,49 ≈ SPY 0,48.
-  Versuche: 5 Seeds × ~7 860 Genome = ~39 300 bewertete Genome; Ledger enthält 61 Zeilen (GA-Sieger je Fold/Modell/Seed + fester Trendfilter).
-  Holdout NICHT geöffnet. Status: **widerlegt**.
 
 - Ergebnis (2026-12-01, voller Lauf, Nachtrag `results/PREREG_hrk_risk_portfolio_2026-12-01_nachtrag.md`, Details `results/SUMMARY_hrk_risk_portfolio.md`): Bewertung 2007–2022, p95 = Bootstrap-MaxDD über 10 Jahre.
 
