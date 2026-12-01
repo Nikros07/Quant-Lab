@@ -34,3 +34,13 @@ jobs:
       - name: Alpaca-Bot-Tests
         working-directory: deploy/alpaca-bot
         run: python -m pytest tests -q -p no:cacheprovider
+  pine-mql5:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Struktur-Check Pine/MQL5 (Klammern, Strings, Version, Einstiegsfunktionen; kein Compiler)
+        run: python .github/scripts/check_pine_mql5.py .
