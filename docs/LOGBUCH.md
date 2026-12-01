@@ -21,8 +21,8 @@ Chronologisch, neueste oben. Jeder Eintrag: was gemacht, was gemessen, was darau
 ## 2026-11-30 — H-MS1/H-MS2: Multi-Symbol-Trend-Mix mit genetischer Optimierung
 - Neu: `qlab/trendmix.py` (TS- + XS-Momentum, Risikoparität je Klasse, Ziel-Vol, Kausal t→t+2), `qlab/genetic.py` (GA, deterministisch), `scripts/check_hms_trendmix.py` (Walk-forward 3 Folds, DSR, PBO, Zufall, Bootstrap), `tests/test_trendmix.py` (13 Tests grün), EA `deploy/mt5/TrendMix_MS.mq5` (21 Symbole auf einem Chart, nur Demo, NICHT kompiliert), `.set` über `deploy/mt5/make_set_trendmix.py`, Depot-Signal `deploy/depot/trendmix_depot.py`.
 - H-MS1 (MT5-CFD, long/short): **verworfen**. Default im Test Sharpe 0,23, DSR 0,25, PBO 0,57, p95-MaxDD 43 %. GA-Picks überangepasst (Test 0,07). CFD-Aufschlag 2 % p. a. frisst den Vorteil (ohne Aufschlag 0,63).
-- H-MS2 (ETF-Depot, long-only): Lauf beim Sitzungsende unvollständig (Fold 1: GA Test 0,71, Default 0,79). Nachholen: `python scripts/check_hms_trendmix.py ms2`.
-- Nächste Schritte: H-MS2 fertig rechnen; EA in MetaEditor kompilieren und im Tester (1-Minuten-OHLC) gegen Python abgleichen; Broker mit niedrigen Finanzierungskosten oder Futures prüfen.
+- H-MS2 (ETF-Depot, long-only, nachgeholt 2026-12-01): **verworfen**. Default im Test Sharpe 0,57 (60/40: 0,78), CAGR 4,2 % (nach Steuer 3,1 % vs 5,7 %), MaxDD −11,5 %, DSR 0,68, PBO 0,48, p95-MaxDD 20,8 %. Schlägt Zufall, B&H-Korb und MA12-Korb, nicht 60/40. GA-Picks bringen nichts (0,55 < 0,57).
+- Gesamtbefund H-MS: kein belegter Vorteil; genetische Optimierung überanpasst in beiden Fällen. Nächste Schritte: EA in MetaEditor kompilieren und im Tester (1-Minuten-OHLC) gegen Python abgleichen; Broker mit niedrigen Finanzierungskosten oder Futures prüfen.
 
 ## 2026-11-30 (Runde 6) — H-MA: Makro-Regime-Allokation à la Apex Capital, genetisch optimiert: kein Vorteil
 - Auftrag (Evelin): langfristige Mehrsymbol-Strategie, die auch andere Daten als Kurse nutzt, alle Faktoren genetisch optimieren, alles testen. Vorab registriert als H-MA1–4.
