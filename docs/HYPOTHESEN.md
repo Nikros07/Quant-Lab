@@ -714,4 +714,4 @@ Nicht geprüft (bewusst): Funding-Regime (Daten gesperrt, zu kurz), Fear&Greed (
 - Vergleich: R1 BTC Buy&Hold (monatlich neu, ein Coin = Halten), R2 Ensemble ohne Vol-Ziel.
 - Bestanden nur, wenn alle drei gelten: (1) MaxDD mindestens 20 Pp kleiner als R1; (2) Netto-Sharpe ≥ Sharpe von R2; (3) Sharpe bei 50 bp > Sharpe von R1. Sonst: als Vorteil **verworfen**. Ist nur (1) erfüllt, bleibt die Regel höchstens ein beschreibender Risiko-Dämpfer (Sharpe ≤ R2), kein Beleg für einen Vorteil.
 - Erwartung: Sharpe unter R2 (2020–22 war schon schlechter), MaxDD-Vorteil bleibt. Also eher (1) ja, (2) nein.
-- Status: **offen**.
+- Status: **verworfen als Vorteil** (Lauf 2026-12-01, Fenster 2023-01-01 bis 2026-05-23, Datenende Coin Metrics). (1) MaxDD −23,5 % gegen −49,1 % B&H (+25,7 Pp): erfüllt. (2) Sharpe 1,05 gegen R2 1,02: erfüllt (knapp). (3) bei 50 bp Sharpe 0,81 gegen B&H 1,08: **nicht erfüllt**. Sharpe ist im Holdout nicht besser als B&H (1,05 vs 1,09), CAGR 36 % gegen 57 %. Bleibt ein Risiko-Dämpfer (halber Drawdown für weniger Rendite), kein belegter Vorteil. Skript `scripts/check_crypto_kr_holdout.py`, Zahlen `results/HKR3_holdout.csv`.

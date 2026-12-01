@@ -1,5 +1,6 @@
 //@version=5
 // ENTWURF, nicht in TradingView kompiliert, nicht freigegeben. Kein echtes Geld.
+// Holdout 2023-2026 (H-KR3-HO): Sharpe wie Buy&Hold (1,05 vs 1,09), MaxDD -23 % statt -49 %, bei 50 bp schlechter. Nur als Risiko-Daempfer gedacht.
 // H-KR3 (docs/HYPOTHESEN.md): BTC Trend-Ensemble (SMA 20/50/100/200) x Vol-Ziel 40 %, Long/Flat, Cash sonst.
 // Chart: BTCUSD, Tageskerzen. Signal mit Schlusskurs t, Ausfuehrung zur Eroeffnung t+1 (Lab: Kurs t+1).
 // Abweichungen zum Lab: Cash ohne Zins, Kommission 0,2 %/Seite wie Lab-Annahme, taegliches Nachziehen aufs Zielgewicht.
