@@ -235,3 +235,8 @@ recorded_at,hypothesis,strategy,variant,sharpe,n_obs,source
 2026-11-30T21:11:30Z,H-MA,C_nur_makro,fold1_ga_best_s2,0.04848150138101932,4028,scripts/run_macro_regime.py
 2026-11-30T21:11:30Z,H-MA,C_nur_makro,fold2_ga_best_s2,0.06971201683950912,4028,scripts/run_macro_regime.py
 2026-11-30T21:11:30Z,H-MA,C_nur_makro,fold3_ga_best_s2,-0.00752349105381275,4028,scripts/run_macro_regime.py
+2026-12-01T09:26:29Z,H-RK,risk_portfolio_ma12,rk_kelly,0.045264620651858135,8046,check_hrk_risk_portfolio 2026-11-30
+2026-12-01T09:26:29Z,H-RK,risk_portfolio_ma12,rk_cvar,0.05762283743213994,8046,check_hrk_risk_portfolio 2026-11-30
+2026-12-01T09:26:29Z,H-RK,risk_portfolio_ma12,rk_cluster,0.061499474381177054,8046,check_hrk_risk_portfolio 2026-11-30
+2026-12-01T09:26:29Z,H-RK,risk_portfolio_ma12,rk_dd,0.0568315775004044,8046,check_hrk_risk_portfolio 2026-11-30
+2026-12-01T09:26:29Z,H-RK,risk_portfolio_ma12,rk_alle,0.05617737701541822,8046,check_hrk_risk_portfolio 2026-11-30

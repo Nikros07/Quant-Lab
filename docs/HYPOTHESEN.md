@@ -695,3 +695,17 @@ Nicht geprüft (bewusst): Funding-Regime (Daten gesperrt, zu kurz), Fear&Greed (
   (DSR 0,36–0,66, p_random bis 0,70), H-MA3 sicher widerlegt (MaxDD −23 % > −20 %, Bootstrap-p95 32–40 %). H-MA4: Median-Sharpe A 0,49 ≈ SPY 0,48.
   Versuche: 5 Seeds × ~7 860 Genome = ~39 300 bewertete Genome; Ledger enthält 61 Zeilen (GA-Sieger je Fold/Modell/Seed + fester Trendfilter).
   Holdout NICHT geöffnet. Status: **widerlegt**.
+
+- Ergebnis (2026-12-01, voller Lauf, Nachtrag `results/PREREG_hrk_risk_portfolio_2026-12-01_nachtrag.md`, Details `results/SUMMARY_hrk_risk_portfolio.md`): Bewertung 2007–2022, p95 = Bootstrap-MaxDD über 10 Jahre.
+
+  | Variante | CAGR H2 % | Sharpe H2 | MaxDD H2 hist. % | p95 H2 % | Regeln a/b/c/d/e |
+  |---|---|---|---|---|---|
+  | scale70 (Referenz) | 3,41 | 0,61 | 10,3 | 20,3 | – |
+  | rk_kelly | 2,16 | 0,35 | 14,2 | 27,1 | nein/nein/nein/nein/nein |
+  | rk_cvar | 3,45 | 0,62 | 10,4 | 20,1 | nein/ja/ja/ja/nein |
+  | rk_cluster | 3,07 | 0,75 | 8,3 | 12,8 | ja/nein/ja/ja/ja |
+  | rk_dd | 3,42 | 0,61 | 10,2 | 18,4 | ja/ja/nein/ja/nein |
+  | rk_alle | 4,10 | 0,67 | 15,6 | 17,3 | ja/ja/ja/ja/ja |
+
+  Zufalls-Konkurrent: Sharpe H2 p95 = 0,63. Nur `rk_alle` erfüllt alle fünf Regeln. Vorbehalte: (1) 5 Varianten auf denselben Daten, Zufallstreffer möglich; (2) die Einzelbausteine `rk_kelly` (schlecht) und `rk_cluster` (bricht Regel b, weil nur 0,49 investiert) tragen den Erfolg nicht allein, die Kombination ist ein Wechselwirkungseffekt; (3) der historische MaxDD H2 von `rk_alle` (15,6 %) ist schlechter als bei `scale70` (10,3 %), nur das Bootstrap-p95 ist besser; (4) Sharpe-Vorsprung klein (0,67 gegen 0,61).
+- Status: **Hinweis, nicht bestätigt**. Gewicht 0,7 bleibt. `rk_alle` braucht einen Vorwärtstest (Papierhandel) oder frische Daten ab 2023 (Holdout nur nach ausdrücklicher Freigabe von Nick/Evelin), bevor es Gewicht 0,7 ersetzt. Cluster-Limit allein ist die einfachste Idee mit dem niedrigsten p95 (12,8 %), kostet aber 0,3 Pp CAGR mehr als erlaubt.

@@ -77,6 +77,11 @@ Chronologisch, neueste oben. Jeder Eintrag: was gemacht, was gemessen, was darau
   - H-KR5 Top-10-Korb mit Trend: 1,80 / −65 % (R2 1,71 / −53 %), ΔSharpe +0,09, p 0,37 → **verworfen** (Korb hat zudem Survivorship-Vorteil).
 - Nächster Schritt: offiziellen Lauf vollständig fahren (`.venv/bin/python scripts/check_crypto_kr.py --n-ctrl 100`, Register dedupliziert). Nur wenn H-KR3-BTC die Zufalls-Kontrolle besteht: Halbzeiten prüfen (Vorteil evtl. nur 2011–2015, Mt.-Gox-Ära mit unrealistischen 20 bp) und erst dann Pine-Entwurf. Holdout ab 2023 bleibt zu.
 
+## 2026-12-01 — H-RK Risikosteuerung: Lauf fertig, nur ein Hinweis
+- Rahmen-Fehler beim Nachbau gefunden (Gegenprobe gegen H12 schlug fehl): Feiertag am Monatsende strich einen Sleeve, fehlende Sleeves zählten als 0. Behoben, Test ergänzt (20 grün), Nachtrag zur Vorab-Festlegung. Regeln unverändert.
+- Voller Lauf (`scripts/check_hrk_risk_portfolio.py --register`, 5 Versuche im Register): nur `rk_alle` (Kelly + CVaR + Cluster + DD-Bremse) hält alle 5 Regeln: p95-MaxDD H2 17,3 % gegen 20,3 % bei Gewicht 0,7, CAGR H2 4,10 % gegen 3,41 %, Sharpe 0,67 gegen 0,61. Aber historischer MaxDD H2 15,6 % gegen 10,3 %, und nur die Kombination wirkt, keine Einzelbausteine. Einzeln: Kelly schlecht, CVaR und DD-Bremse ungefähr gleich Skalierung, Cluster-Limit senkt p95 stark (12,8 %), investiert aber nur 0,49.
+- Urteil: Hinweis, nicht bestätigt. Gewicht 0,7 bleibt, bis ein Vorwärtstest vorliegt. Holdout ab 2023 bleibt zu.
+
 ## 2026-11-30 — H-RK Risikosteuerung: Modul + Tests, Lauf noch offen
 - Vorab-Festlegung `results/PREREG_hrk_risk_portfolio_2026-11-30.md` (vor jeder Rechnung), H-RK in `docs/HYPOTHESEN.md`.
 - Neu: `qlab/risk_portfolio.py` (Fractional Kelly, CVaR-Budget, Korrelations-Cluster-Limit, DD-Bremse, Kalibrierung auf gleichen Investitionsgrad), `tests/test_risk_portfolio.py` (19 grün, inkl. Kausalitätstest je Baustein).
