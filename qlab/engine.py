@@ -151,6 +151,12 @@ def run_backtest(panel: Panel, target: pd.DataFrame, cost: CostModel | None = No
 
     op = panel.open.to_numpy(float)
     cl = panel.close.to_numpy(float)
+    # Fehlender oder nicht positiver Open bei vorhandenem Close (Yahoo-Datenfehler): sonst ginge die
+    # Tagesrendite verloren (NaN) bzw. die Position würde auf 0 gesetzt (Open = 0). Ersatz: Vortagesschluss,
+    # dann liegt die ganze Bewegung im Tagesteil. Tag 0 ohne Vortag: eigener Schluss.
+    prev_cl = np.vstack([cl[:1], cl[:-1]])
+    bad_open = ~(np.isfinite(op) & (op > 0)) & np.isfinite(cl) & (cl > 0)
+    op = np.where(bad_open, np.where(np.isfinite(prev_cl) & (prev_cl > 0), prev_cl, cl), op)
     if rf is None:
         rf = risk_free_daily(idx)
     rf = rf.reindex(idx).ffill().fillna(0.0).to_numpy(float)
