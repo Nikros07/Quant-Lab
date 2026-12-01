@@ -8,7 +8,7 @@
 // v5.2: Geldwert Metalle vor Forex (G1), EINE Groessenfunktion f_sizeInfo mit Grund statt Zahl (G2/G3), kein GRUEN ohne sicheren
 //     Geldwert (G4), Tagesverlust-Grenze in % (G5), Hebel-Hinweis (G6). Neu: Max. Lots und Gebuehr je Lot, News-Pause (2 Zeitfenster),
 //     Handelstage (Wochentags-Sperre im Kern), Frueher Schluss heute, Warnung "Markt nicht erkannt", Warnzeile in der Tabelle,
-//     Stopp-/Ziel-Alarm ohne Verzoegerung, Alarmtext mit Stop- und Zielpreis, Tabelle standardmaessig unten rechts,
+//     Stopp-/Ziel-Alarm ohne Verzoegerung, Alarmtext mit Stop- und Zielpreis, Tabelle standardmaessig unten links (Nachtrag 2026-11-30, vorher unten rechts),
 //     Farben der Linien und der Zellschrift passen sich dem Chart an. Signal-Logik unveraendert.
 //     Lite hat bewusst keine Drawdown-Arten, keine Konsistenz-Regel und keine Prop-Profile (nur Full).
 //@version=6
@@ -58,7 +58,8 @@ showDHL = input.bool(true, "Hoch/Tief heute, Vortag, Vorwoche und Vortagesschlus
 showKHL = input.bool(true, "Hoch/Tief der letzten fertigen Kerze:", inline = "k", group = G_D, display = display.none)
 kTf     = input.timeframe("360", "", options = ["60", "240", "360", "720"], inline = "k", group = G_D, display = display.none)
 showSig = input.bool(true, "Signale", group = G_D, display = display.none)
-tblPos  = input.string(T_BR, "Tabelle", options = [T_BR, T_TR, T_TL, T_BL], group = G_D, tooltip = "Standard unten rechts, damit Lite und Full auf einem Chart nicht uebereinander liegen (Full: oben rechts).", display = display.none)
+tblPos  = input.string(T_BL, "Tabelle", options = [T_BL, T_BR, T_TR, T_TL], group = G_D, tooltip = "Standard unten links: Full steht oben rechts und ist bis zu 31 Zeilen hoch, unten rechts lagen beide Tabellen bei kleinem Chart uebereinander (Chart-Check 2026-11-30).", display = display.none)
+lvLeft  = input.bool(true, "Marken-Namen links vom letzten Balken", group = G_D, tooltip = "An (Standard): Namen enden am letzten Balken und werden nie an der Preisachse abgeschnitten. Aus: Namen rechts daneben (braucht viel Rand rechts).", display = display.none)
 bigTxt  = input.bool(false, "Grosse Tabellenschrift (Handy)", group = G_D, display = display.none)
 
 asSess  = input.session("0900-1500", "Asien (Uhrzeit Tokio)", group = G_Z, display = display.none)
@@ -116,9 +117,12 @@ nyN = lenOf(nySess)
 
 chartMin = timeframe.isminutes ? timeframe.multiplier : timeframe.isseconds ? 1 : 1440
 coreMin  = math.min(chartMin, 5)
-coreTf   = chartMin <= 5 ? timeframe.period : "5"
 chartOk  = chart.is_standard
 tfOk     = chartOk and timeframe.isminutes and timeframe.multiplier >= 5 and timeframe.multiplier <= 60
+// Nicht erlaubte Zeiteinheit (4 h, Tag ...): keine 5-min- und 15-min-Abfragen, sonst Zeitlimit statt ROT (Chart-Check 2026-11-30)
+tfAllow  = chartOk and timeframe.isminutes and timeframe.multiplier <= 60
+coreTf   = not tfAllow or chartMin <= 5 ? timeframe.period : "5"
+atrTf    = tfAllow ? "15" : timeframe.period
 lenF     = math.max(2, math.round(fastMin / coreMin))
 pbWin    = math.max(pbMin, chartMin)
 
@@ -144,7 +148,8 @@ cWk = lightBg ? #4E342E : #BCAAA4
 cK  = lightBg ? #2E7D32 : #AED581
 cOr = lightBg ? #0D47A1 : #82B1FF
 cVw = lightBg ? #E65100 : #FFB74D
-tbBg   = color.new(fgC, 88)
+// Tabellen-Hintergrund fast deckend in der Chartfarbe (vorher 88 % durchsichtig: Kerzen und VWAP schienen durch, Chart-Check 2026-11-30)
+tbBg   = color.new(bgC, 8)
 tbBord = color.new(fgC, 70)
 
 // ==== GEMEINSAM: Wochentags-Sperre ====
@@ -289,8 +294,8 @@ f_core() =>
 [openT, inS, vwap, orH, orL, orC, orDone, orValid, orWide, sOpen, prevC, lastC, brokeUp, brokeDn, boTUp, boTDn, tchUp, tchDn, emaF, asH, asL, asT, lnH, lnL, lnT, nyH, nyL, nyT, tdHi, tdLo, tdT] = request.security(syminfo.tickerid, coreTf, f_core())
 
 // ATR(14) auf 15 min: auf kleineren Charts letzte abgeschlossene 15-min-Kerze, auf groesseren die zuletzt fertige
-atrLo = request.security(syminfo.tickerid, "15", ta.atr(14), lookahead = barmerge.lookahead_off)
-atrHi = request.security(syminfo.tickerid, "15", ta.atr(14)[1], lookahead = barmerge.lookahead_on)
+atrLo = request.security(syminfo.tickerid, atrTf, ta.atr(14), lookahead = barmerge.lookahead_off)
+atrHi = request.security(syminfo.tickerid, atrTf, ta.atr(14)[1], lookahead = barmerge.lookahead_on)
 atr   = nz(chartMin >= 15 ? atrLo : atrHi)
 // Trendfilter: EMA(50) der letzten abgeschlossenen Stunde - auf jeder Chart-Zeiteinheit gleich
 [hE, hE2] = request.security(syminfo.tickerid, "60", [ta.ema(close, 50)[1], ta.ema(close, 50)[2]], lookahead = barmerge.lookahead_on)
@@ -425,9 +430,13 @@ f_sizeInfo(float dist) =>
             q := 0.0
     [q, why]
 
-// Anzeige der Groesse: Zahl nur bei "ok", sonst "- (Grund)"
+// Groesse mit Einheit: Lot (Forex, Metalle, CFDs) bzw. Kontrakt(e) bei Futures (Chart-Check 2026-11-30)
+fmtQU(float q) =>
+    fmtQ(q) + (isFut ? (q == 1 ? " Kontrakt" : " Kontrakte") : " Lot")
+
+// Anzeige der Groesse: Zahl mit Einheit nur bei "ok", sonst "- (Grund)"
 f_qTxt(float q, string why) =>
-    q > 0 and why == "ok" ? fmtQ(q) + (maxQty > 0 and q >= maxQty ? " (Max-Lots)" : "") : "- (" + why + ")"
+    q > 0 and why == "ok" ? fmtQU(q) + (maxQty > 0 and q >= maxQty ? " (Max-Lots)" : "") : "- (" + why + ")"
 // ==== ENDE GEMEINSAM ====
 
 // ==== GEMEINSAM: Alarmtext (f_alertText) ====
@@ -647,13 +656,13 @@ if barstate.islast
         txt := txt + " " + fmtP(lastP)
         cnt  = j - i + 1
         colL = cnt == 1 ? array.get(cs, array.get(idx, i)) : color.new(fgC, 10)
-        array.push(lvLabels, label.new(bar_index + 3, sumP / cnt, txt, xloc = xloc.bar_index, style = label.style_label_left, color = color.new(color.black, 100), textcolor = colL, size = size.small))
+        array.push(lvLabels, label.new(lvLeft ? bar_index + 1 : bar_index + 3, sumP / cnt, txt, xloc = xloc.bar_index, style = lvLeft ? label.style_label_right : label.style_label_left, color = color.new(color.black, 100), textcolor = colL, size = size.small))
         i := j + 1
 
 // ============================== Tabelle (9 Zeilen) ==============================
 tPos = tblPos == T_TL ? position.top_left : tblPos == T_TR ? position.top_right : tblPos == T_BL ? position.bottom_left : position.bottom_right
 tSz  = bigTxt ? size.normal : size.small
-var table tb = table.new(tPos, 2, 9, bgcolor = tbBg, border_width = 1, border_color = tbBord)
+var table tb = table.new(tPos, 2, 10, bgcolor = tbBg, border_width = 1, border_color = tbBord)
 
 // Neutrale Zellen in der Textfarbe des Charts; farbige Zellen (Ampel, Bias, Druck): weisse Schrift, auf hellem Chart bei kraeftiger Farbe dunkle Schrift
 cellL(int r, string t) =>
@@ -770,3 +779,7 @@ if barstate.islast
     cellR(7, zTx, na0)
     cellL(8, "Heute")
     cellR(8, "Signale " + str.tostring(sigToday) + "/" + str.tostring(maxSig) + " | Verluste " + str.tostring(lossToday) + "/" + str.tostring(maxLoss) + (dayLossPct > 0 ? " | Heute realisiert " + str.tostring(realToday, "#,##0") + " / -" + str.tostring(acct * dayLossPct / 100.0, "#,##0") : ""), na0)
+    // Unten links liegt das TradingView-Logo: eine Leerzeile darunter, damit "Heute" lesbar bleibt
+    if tblPos == T_BL
+        table.cell(tb, 0, 9, " ", text_size = tSz)
+        table.cell(tb, 1, 9, " ", text_size = tSz)

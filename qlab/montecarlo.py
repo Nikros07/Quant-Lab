@@ -16,6 +16,8 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
+from qlab.holdout import assert_before_holdout
+
 DEFAULT_RUIN = 0.5  # Konto unter 50 % des Startwerts
 
 
@@ -36,8 +38,12 @@ def stationary_indices(n_src: int, n_out: int, mean_block: float, rng: np.random
 
 
 def bootstrap_paths(ret: pd.Series | np.ndarray, horizon: int, n_paths: int = 5000,
-                    mean_block: float = 21.0, seed: int = 0) -> np.ndarray:
-    """Simulierte Renditepfade (n_paths, horizon) aus der historischen Reihe."""
+                    mean_block: float = 21.0, seed: int = 0, allow_holdout: bool = False) -> np.ndarray:
+    """Simulierte Renditepfade (n_paths, horizon) aus der historischen Reihe.
+
+    Eine Series mit Datumsindex ab 2023-01-01 wird abgelehnt (Holdout-Sperre), außer `allow_holdout=True`.
+    """
+    assert_before_holdout(ret, "Renditereihe", allow_holdout)
     r = np.asarray(ret, float)
     r = r[np.isfinite(r)]
     if r.size < 2:
@@ -71,7 +77,7 @@ def path_longest_underwater(paths: np.ndarray) -> np.ndarray:
 
 def analyse_returns(ret: pd.Series, horizon: int = 2520, n_paths: int = 5000, mean_block: float = 21.0,
                     seed: int = 0, ruin_threshold: float = DEFAULT_RUIN,
-                    dd_levels: tuple[float, ...] = (0.20, 0.30)) -> dict:
+                    dd_levels: tuple[float, ...] = (0.20, 0.30), allow_holdout: bool = False) -> dict:
     """Streuung von MaxDD, Endwert und längster Unterwasser-Strecke über `horizon` Tage.
 
     `prob_dd_over_X`: Anteil der Pfade mit MaxDD > X. `prob_ruin`: Anteil, dessen NAV irgendwann
@@ -79,7 +85,7 @@ def analyse_returns(ret: pd.Series, horizon: int = 2520, n_paths: int = 5000, me
     """
     if not 0.0 <= ruin_threshold < 1.0:
         raise ValueError("ruin_threshold muss in [0, 1) liegen")
-    paths = bootstrap_paths(ret, horizon, n_paths, mean_block, seed)
+    paths = bootstrap_paths(ret, horizon, n_paths, mean_block, seed, allow_holdout)
     nav = np.cumprod(1.0 + paths, axis=1)
     mdd = path_max_drawdowns(paths)
     uw = path_longest_underwater(paths)

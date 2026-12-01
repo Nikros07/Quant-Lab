@@ -250,6 +250,7 @@ def test_last_data_day_mid_month_is_not_month_end():
 # Engine-Integration (Ausführung zur Eröffnung t+1, Exposure)
 # --------------------------------------------------------------------------------------
 
+@pytest.mark.network  # lädt echte Kurse/Zinsen (Yahoo/Ken French), in der CI übersprungen
 def test_engine_integration_open_execution_and_exposure():
     panel = random_panel()
     w = E.weights(panel)

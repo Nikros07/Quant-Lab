@@ -112,3 +112,148 @@ recorded_at,hypothesis,strategy,variant,sharpe,n_obs,source
 2026-11-23T10:29:27Z,run_all,xtsmom_us_switch_longcash_etf,base,0.028868839370562366,4890,run_all audited_2026-11-23
 2026-11-23T10:29:27Z,run_all,xtsmom_us_switch_longcash_etf,skip1,0.029007867473749015,4890,run_all audited_2026-11-23
 2026-11-23T10:29:27Z,run_all,xtsmom_us_switch_longcash_etf,tlt,0.026782503725999853,4890,run_all audited_2026-11-23
+2026-11-30T20:47:18Z,H22,dd20_basket_overlay,scale80,0.05688013720330106,8046,check_h22_dd20 2026-11-30
+2026-11-30T20:47:18Z,H22,dd20_basket_overlay,scale70,0.05688013720330108,8046,check_h22_dd20 2026-11-30
+2026-11-30T20:47:18Z,H22,dd20_basket_overlay,scale60,0.05688013720330107,8046,check_h22_dd20 2026-11-30
+2026-11-30T20:47:18Z,H22,dd20_basket_overlay,bvt6,0.05949598188969897,8046,check_h22_dd20 2026-11-30
+2026-11-30T20:47:18Z,H22,dd20_basket_overlay,bvt8,0.05866165658413075,8046,check_h22_dd20 2026-11-30
+2026-11-30T20:47:18Z,H22,dd20_basket_overlay,bvt10,0.05711187129847968,8046,check_h22_dd20 2026-11-30
+2026-11-30T20:47:18Z,H22,dd20_basket_overlay,ens3_bvt8,0.05962455124749648,8046,check_h22_dd20 2026-11-30
+2026-11-30T21:01:59Z,run_all,vrp_timing_btz,base,0.020890518950320205,6757,run_all h27_h31
+2026-11-30T21:01:59Z,run_all,vrp_timing_btz,pos,0.027316307151036102,6757,run_all h27_h31
+2026-11-30T21:01:59Z,run_all,vrp_timing_btz,half,0.025644225438488627,6757,run_all h27_h31
+2026-11-30T21:01:59Z,run_all,industry_seasonality_klm,base,0.014916698230982474,19421,run_all h27_h31
+2026-11-30T21:01:59Z,run_all,industry_seasonality_klm,long_only,0.03447508462711908,19421,run_all h27_h31
+2026-11-30T21:01:59Z,run_all,industry_seasonality_klm,n4,0.01911770393437996,19421,run_all h27_h31
+2026-11-30T21:01:59Z,run_all,absorption_ratio_kritzman,base,0.021040145962945615,24648,run_all h27_h31
+2026-11-30T21:01:59Z,run_all,absorption_ratio_kritzman,binary,0.021152628488343123,24648,run_all h27_h31
+2026-11-30T21:01:59Z,run_all,absorption_ratio_kritzman,bands15,0.01662247215548148,24648,run_all h27_h31
+2026-11-30T21:01:59Z,run_all,avg_correlation_pollet_wilson,base,0.027645917421611876,22373,run_all h27_h31
+2026-11-30T21:01:59Z,run_all,avg_correlation_pollet_wilson,half,0.030975601947416963,22373,run_all h27_h31
+2026-11-30T21:01:59Z,run_all,avg_correlation_pollet_wilson,w21,0.02240990316664589,22425,run_all h27_h31
+2026-11-30T21:01:59Z,run_all,industry_lead_combo_htv,base,0.03554878228883873,19399,run_all h27_h31
+2026-11-30T21:01:59Z,run_all,industry_lead_combo_htv,sign,0.03468719523006771,19399,run_all h27_h31
+2026-11-30T21:01:59Z,run_all,industry_lead_combo_htv,above_hm,0.03359317860796541,19399,run_all h27_h31
+2026-11-30T21:06:32Z,H-WF1,antonacci_gem_lookback_ensemble,wf_oos,0.017203802069442903,2193,wf_all
+2026-11-30T21:06:32Z,H-WF1,commodity_gold_trend_dbc_gld,wf_oos,0.01701050779528572,1919,wf_all
+2026-11-30T21:06:32Z,H-WF1,country_etf_xsmom_12_1,wf_oos,0.0033328980121787046,3137,wf_all
+2026-11-30T21:06:32Z,H-WF1,country_value_cape_faber_proxy,wf_oos,0.011920576501000563,1910,wf_all
+2026-11-30T21:06:32Z,H-WF1,crypto_trend_ens_btc_eth,wf_oos,0.04180143032646521,1235,wf_all
+2026-11-30T21:06:32Z,H-WF1,eq_voltarget_ewma_harvey,wf_oos,0.029317697740275667,12369,wf_all
+2026-11-30T21:06:32Z,H-WF1,eq_voltarget_ewma_harvey_etf,wf_oos,0.0461249718660523,3528,wf_all
+2026-11-30T21:06:32Z,H-WF1,faber_gtaa,wf_oos,0.016834553091159908,1910,wf_all
+2026-11-30T21:06:32Z,H-WF1,halloween_nov_apr_equity,wf_oos,0.028426308176293033,12545,wf_all
+2026-11-30T21:06:32Z,H-WF1,halloween_nov_apr_equity_etf,wf_oos,0.02562081553597703,3632,wf_all
+2026-11-30T21:06:32Z,H-WF1,index_etf_ibs_rsi2_longonly,wf_oos,0.03344068753125467,3564,wf_all
+2026-11-30T21:06:32Z,H-WF1,ivp_risk_parity_unlevered,wf_oos,0.02217432305040539,1754,wf_all
+2026-11-30T21:06:32Z,H-WF1,keller_paa_g12,wf_oos,0.036034505978885085,1732,wf_all
+2026-11-30T21:06:32Z,H-WF1,lowvol_defensive_longonly,wf_oos,0.04155037736433347,7385,wf_all
+2026-11-30T21:06:32Z,H-WF1,lowvol_defensive_longonly_etf,wf_oos,0.034013114396032905,1304,wf_all
+2026-11-30T21:06:32Z,H-WF1,mop2012_tsmom_12m_40vol,wf_oos,-0.004990734653357832,1764,wf_all
+2026-11-30T21:06:32Z,H-WF1,nagel_vix_gated_sector_etf_reversal,wf_oos,0.025417964691292053,2916,wf_all
+2026-11-30T21:06:32Z,H-WF1,putwrite_vrp_index,wf_oos,0.02508822635647677,3216,wf_all
+2026-11-30T21:06:32Z,H-WF1,sector_etf_top3_12m,wf_oos,0.040212468506349366,12433,wf_all
+2026-11-30T21:06:32Z,H-WF1,sector_etf_top3_12m_etf,wf_oos,0.03073041302688389,2789,wf_all
+2026-11-30T21:06:32Z,H-WF1,static_multifactor_equal_risk,wf_oos,0.014200000234824667,7007,wf_all
+2026-11-30T21:06:32Z,H-WF1,svxy_term_structure_filter,wf_oos,0.033186525319405705,1310,wf_all
+2026-11-30T21:06:32Z,H-WF1,tom_spy_m2_p3,wf_oos,0.03223351367253417,12584,wf_all
+2026-11-30T21:06:32Z,H-WF1,tom_spy_m2_p3_etf,wf_oos,0.016843834646763662,3655,wf_all
+2026-11-30T21:06:32Z,H-WF1,trend_ma12_band_etf,wf_oos,0.04160483602329233,3663,wf_all
+2026-11-30T21:06:32Z,H-WF1,trend_ma12_bond_substitute_etf,wf_oos,0.030152952291345275,3663,wf_all
+2026-11-30T21:06:32Z,H-WF1,trend_ma12_us_equity_cash,wf_oos,0.03050901829402996,12064,wf_all
+2026-11-30T21:06:32Z,H-WF1,trend_ma12_us_equity_cash_etf,wf_oos,0.026396790704088447,3663,wf_all
+2026-11-30T21:06:32Z,H-WF1,trend_ma12_volscaled_etf,wf_oos,0.03505348150162429,3663,wf_all
+2026-11-30T21:06:32Z,H-WF1,wml_volscaled_ff,wf_oos,0.02838084516898939,12064,wf_all
+2026-11-30T21:06:32Z,H-WF1,xtsmom_us_switch_longcash,wf_oos,0.030737497350455296,5180,wf_all
+2026-11-30T21:06:32Z,H-WF1,xtsmom_us_switch_longcash_etf,wf_oos,0.006928134552256672,2340,wf_all
+2026-11-30T21:12:24Z,H-KR1,mvrv_gate,2011-2022,0.06030710387631733,4232,check_crypto_kr
+2026-11-30T21:12:26Z,H-KR1,ens_x_mvrv,2011-2022,0.0816059654210069,4232,check_crypto_kr
+2026-11-30T21:12:26Z,H-KR1,mvrv_gate,2016-2022,0.05511343494525469,2405,check_crypto_kr
+2026-11-30T21:12:27Z,H-KR1,ens_x_mvrv,2016-2022,0.07616862074919391,2405,check_crypto_kr
+2026-11-30T21:12:29Z,H-KR2,halving_window,2011-2022,0.08945779588739719,4232,check_crypto_kr
+2026-11-30T21:12:30Z,H-KR2,ens_x_halving,2011-2022,0.092183364744618,4232,check_crypto_kr
+2026-11-30T21:13:02Z,H-KR3,ens_voltarget,2016-2022,0.09039649890121246,2405,check_crypto_kr
+2026-11-30T21:13:03Z,H-KR3,ens_voltarget_btc,2011-2022,0.09369999997950075,4232,check_crypto_kr
+2026-11-30T21:10:15Z,H-MA,A_makro_trend,fold0_ga_best,0.010504448932060805,4028,scripts/run_macro_regime.py
+2026-11-30T21:10:15Z,H-MA,A_makro_trend,fold1_ga_best,0.05445154269552679,4028,scripts/run_macro_regime.py
+2026-11-30T21:10:15Z,H-MA,A_makro_trend,fold2_ga_best,0.08201240005662515,4028,scripts/run_macro_regime.py
+2026-11-30T21:10:15Z,H-MA,A_makro_trend,fold3_ga_best,-0.00156256740568351,4028,scripts/run_macro_regime.py
+2026-11-30T21:10:15Z,H-MA,B_nur_trend,fold0_ga_best,-0.03168524952561726,4028,scripts/run_macro_regime.py
+2026-11-30T21:10:15Z,H-MA,B_nur_trend,fold1_ga_best,0.016022087591818675,4028,scripts/run_macro_regime.py
+2026-11-30T21:10:15Z,H-MA,B_nur_trend,fold2_ga_best,0.04240732653822721,4028,scripts/run_macro_regime.py
+2026-11-30T21:10:15Z,H-MA,B_nur_trend,fold3_ga_best,0.021055917151544975,4028,scripts/run_macro_regime.py
+2026-11-30T21:10:15Z,H-MA,C_nur_makro,fold0_ga_best,0.0013923721186621498,4028,scripts/run_macro_regime.py
+2026-11-30T21:10:15Z,H-MA,C_nur_makro,fold1_ga_best,0.03875479529833407,4028,scripts/run_macro_regime.py
+2026-11-30T21:10:15Z,H-MA,C_nur_makro,fold2_ga_best,0.06074289961041356,4028,scripts/run_macro_regime.py
+2026-11-30T21:10:15Z,H-MA,C_nur_makro,fold3_ga_best,0.0336799354136824,4028,scripts/run_macro_regime.py
+2026-11-30T21:10:15Z,H-MA,fester_trendfilter,L10_k5,0.025254998890452157,2014,scripts/run_macro_regime.py
+2026-11-30T21:11:28Z,H-MA,A_makro_trend,fold0_ga_best_s3,0.022725006719017945,4028,scripts/run_macro_regime.py
+2026-11-30T21:11:28Z,H-MA,A_makro_trend,fold1_ga_best_s3,0.033157508892102165,4028,scripts/run_macro_regime.py
+2026-11-30T21:11:28Z,H-MA,A_makro_trend,fold2_ga_best_s3,0.05332022776773742,4028,scripts/run_macro_regime.py
+2026-11-30T21:11:28Z,H-MA,A_makro_trend,fold3_ga_best_s3,-0.005800058710962328,4028,scripts/run_macro_regime.py
+2026-11-30T21:11:28Z,H-MA,B_nur_trend,fold0_ga_best_s3,-0.029726718770120546,4028,scripts/run_macro_regime.py
+2026-11-30T21:11:28Z,H-MA,B_nur_trend,fold1_ga_best_s3,0.033232565338983486,4028,scripts/run_macro_regime.py
+2026-11-30T21:11:28Z,H-MA,B_nur_trend,fold2_ga_best_s3,0.06784290450852748,4028,scripts/run_macro_regime.py
+2026-11-30T21:11:28Z,H-MA,B_nur_trend,fold3_ga_best_s3,0.044966836378211646,4028,scripts/run_macro_regime.py
+2026-11-30T21:11:28Z,H-MA,C_nur_makro,fold0_ga_best_s3,-0.0019628772748770803,4028,scripts/run_macro_regime.py
+2026-11-30T21:11:28Z,H-MA,C_nur_makro,fold1_ga_best_s3,0.0645728410233332,4028,scripts/run_macro_regime.py
+2026-11-30T21:11:28Z,H-MA,C_nur_makro,fold2_ga_best_s3,0.07880870270127781,4028,scripts/run_macro_regime.py
+2026-11-30T21:11:28Z,H-MA,C_nur_makro,fold3_ga_best_s3,0.02250007057162121,4028,scripts/run_macro_regime.py
+2026-11-30T21:11:29Z,H-MA,A_makro_trend,fold0_ga_best_s1,0.03096377513594815,4028,scripts/run_macro_regime.py
+2026-11-30T21:11:29Z,H-MA,A_makro_trend,fold1_ga_best_s1,0.03875479529833407,4028,scripts/run_macro_regime.py
+2026-11-30T21:11:29Z,H-MA,A_makro_trend,fold2_ga_best_s1,0.06971201683950912,4028,scripts/run_macro_regime.py
+2026-11-30T21:11:29Z,H-MA,A_makro_trend,fold3_ga_best_s1,0.01127374032333643,4028,scripts/run_macro_regime.py
+2026-11-30T21:11:29Z,H-MA,B_nur_trend,fold0_ga_best_s1,0.0045688376465037326,4028,scripts/run_macro_regime.py
+2026-11-30T21:11:29Z,H-MA,B_nur_trend,fold1_ga_best_s1,0.06198647495973534,4028,scripts/run_macro_regime.py
+2026-11-30T21:11:29Z,H-MA,B_nur_trend,fold2_ga_best_s1,0.07433944277585093,4028,scripts/run_macro_regime.py
+2026-11-30T21:11:29Z,H-MA,B_nur_trend,fold3_ga_best_s1,0.034237898104939116,4028,scripts/run_macro_regime.py
+2026-11-30T21:11:29Z,H-MA,C_nur_makro,fold0_ga_best_s1,0.018235460514402495,4028,scripts/run_macro_regime.py
+2026-11-30T21:11:29Z,H-MA,C_nur_makro,fold1_ga_best_s1,0.042309890122966286,4028,scripts/run_macro_regime.py
+2026-11-30T21:11:29Z,H-MA,C_nur_makro,fold2_ga_best_s1,0.058352882330842834,4028,scripts/run_macro_regime.py
+2026-11-30T21:11:29Z,H-MA,C_nur_makro,fold3_ga_best_s1,0.03121979414775415,4028,scripts/run_macro_regime.py
+2026-11-30T21:11:29Z,H-MA,A_makro_trend,fold0_ga_best_s4,0.02045109689165274,4028,scripts/run_macro_regime.py
+2026-11-30T21:11:29Z,H-MA,A_makro_trend,fold1_ga_best_s4,0.062624960380556,4028,scripts/run_macro_regime.py
+2026-11-30T21:11:29Z,H-MA,A_makro_trend,fold2_ga_best_s4,0.06488027929542019,4028,scripts/run_macro_regime.py
+2026-11-30T21:11:29Z,H-MA,A_makro_trend,fold3_ga_best_s4,-0.005800058710962328,4028,scripts/run_macro_regime.py
+2026-11-30T21:11:29Z,H-MA,B_nur_trend,fold0_ga_best_s4,0.005659732694630475,4028,scripts/run_macro_regime.py
+2026-11-30T21:11:29Z,H-MA,B_nur_trend,fold1_ga_best_s4,0.050352260002712784,4028,scripts/run_macro_regime.py
+2026-11-30T21:11:29Z,H-MA,B_nur_trend,fold2_ga_best_s4,0.07782567984258362,4028,scripts/run_macro_regime.py
+2026-11-30T21:11:29Z,H-MA,B_nur_trend,fold3_ga_best_s4,0.04687581885708501,4028,scripts/run_macro_regime.py
+2026-11-30T21:11:29Z,H-MA,C_nur_makro,fold0_ga_best_s4,0.010188938421010648,4028,scripts/run_macro_regime.py
+2026-11-30T21:11:29Z,H-MA,C_nur_makro,fold1_ga_best_s4,0.05230878094472029,4028,scripts/run_macro_regime.py
+2026-11-30T21:11:29Z,H-MA,C_nur_makro,fold2_ga_best_s4,0.04502556023150902,4028,scripts/run_macro_regime.py
+2026-11-30T21:11:29Z,H-MA,C_nur_makro,fold3_ga_best_s4,0.02945997258298134,4028,scripts/run_macro_regime.py
+2026-11-30T21:11:30Z,H-MA,A_makro_trend,fold0_ga_best_s2,0.025145636697803942,4028,scripts/run_macro_regime.py
+2026-11-30T21:11:30Z,H-MA,A_makro_trend,fold1_ga_best_s2,0.07601252947976686,4028,scripts/run_macro_regime.py
+2026-11-30T21:11:30Z,H-MA,A_makro_trend,fold2_ga_best_s2,0.08201240005662515,4028,scripts/run_macro_regime.py
+2026-11-30T21:11:30Z,H-MA,A_makro_trend,fold3_ga_best_s2,0.023862200289812223,4028,scripts/run_macro_regime.py
+2026-11-30T21:11:30Z,H-MA,B_nur_trend,fold0_ga_best_s2,-0.018961111672049114,4028,scripts/run_macro_regime.py
+2026-11-30T21:11:30Z,H-MA,B_nur_trend,fold1_ga_best_s2,0.016022087591818675,4028,scripts/run_macro_regime.py
+2026-11-30T21:11:30Z,H-MA,B_nur_trend,fold2_ga_best_s2,0.07803243248152072,4028,scripts/run_macro_regime.py
+2026-11-30T21:11:30Z,H-MA,B_nur_trend,fold3_ga_best_s2,0.04544281864516028,4028,scripts/run_macro_regime.py
+2026-11-30T21:11:30Z,H-MA,C_nur_makro,fold0_ga_best_s2,-0.035572191149341084,4028,scripts/run_macro_regime.py
+2026-11-30T21:11:30Z,H-MA,C_nur_makro,fold1_ga_best_s2,0.04848150138101932,4028,scripts/run_macro_regime.py
+2026-11-30T21:11:30Z,H-MA,C_nur_makro,fold2_ga_best_s2,0.06971201683950912,4028,scripts/run_macro_regime.py
+2026-11-30T21:11:30Z,H-MA,C_nur_makro,fold3_ga_best_s2,-0.00752349105381275,4028,scripts/run_macro_regime.py
+2026-12-01T09:26:29Z,H-RK,risk_portfolio_ma12,rk_kelly,0.045264620651858135,8046,check_hrk_risk_portfolio 2026-11-30
+2026-12-01T09:26:29Z,H-RK,risk_portfolio_ma12,rk_cvar,0.05762283743213994,8046,check_hrk_risk_portfolio 2026-11-30
+2026-12-01T09:26:29Z,H-RK,risk_portfolio_ma12,rk_cluster,0.061499474381177054,8046,check_hrk_risk_portfolio 2026-11-30
+2026-12-01T09:26:29Z,H-RK,risk_portfolio_ma12,rk_dd,0.0568315775004044,8046,check_hrk_risk_portfolio 2026-11-30
+2026-12-01T09:26:29Z,H-RK,risk_portfolio_ma12,rk_alle,0.05617737701541822,8046,check_hrk_risk_portfolio 2026-11-30
+2026-12-01T22:32:09Z,H-AA8,anti_algo_battery,H-AA8-PRE,0.064237974650269,1706,check_haa8_vorperiode 2026-12-01
+2026-12-01T22:32:09Z,H-AA8,anti_algo_battery,H-AA8-IS,0.02531109840542387,7478,check_haa8_vorperiode 2026-12-01
+2026-12-01T22:35:26Z,H-AA1,anti_algo_battery,H-AA1-LS,0.011274763470665592,7499,check_aa_battery 2026-11-30
+2026-12-01T22:35:26Z,H-AA1,anti_algo_battery,H-AA1-LC,0.02601530214183382,7499,check_aa_battery 2026-11-30
+2026-12-01T22:35:26Z,H-AA2,anti_algo_battery,H-AA2-M,0.01661912282816017,7502,check_aa_battery 2026-11-30
+2026-12-01T22:35:26Z,H-AA2,anti_algo_battery,H-AA2-Q,0.026552069978356668,7502,check_aa_battery 2026-11-30
+2026-12-01T22:35:26Z,H-AA3,anti_algo_battery,H-AA3-L,0.010100558621172097,9165,check_aa_battery 2026-11-30
+2026-12-01T22:35:26Z,H-AA3,anti_algo_battery,H-AA3-LS,-0.06802278828326788,9174,check_aa_battery 2026-11-30
+2026-12-01T22:35:26Z,H-AA4,anti_algo_battery,H-AA4-L,0.009263117755760074,7490,check_aa_battery 2026-11-30
+2026-12-01T22:35:26Z,H-AA4,anti_algo_battery,H-AA4-LS,-0.014764840677390619,7514,check_aa_battery 2026-11-30
+2026-12-01T22:35:26Z,H-AA5,anti_algo_battery,H-AA5-LS,-0.04014196097909042,7511,check_aa_battery 2026-11-30
+2026-12-01T22:35:26Z,H-AA5,anti_algo_battery,H-AA5-LC,0.02249233469539304,7511,check_aa_battery 2026-11-30
+2026-12-01T22:35:26Z,H-AA6,anti_algo_battery,H-AA6-N,-0.01391295975429685,7535,check_aa_battery 2026-11-30
+2026-12-01T22:35:26Z,H-AA6,anti_algo_battery,H-AA6-D,-0.0459041479772593,7535,check_aa_battery 2026-11-30
+2026-12-01T22:35:26Z,H-AA6,anti_algo_battery,H-AA6-M,-0.0006697088731545972,7535,check_aa_battery 2026-11-30
+2026-12-01T22:35:26Z,H-AA7,anti_algo_battery,H-AA7-S,0.019616588539150336,7516,check_aa_battery 2026-11-30
+2026-12-01T22:35:26Z,H-AA7,anti_algo_battery,H-AA7-M,0.02068957583891674,9174,check_aa_battery 2026-11-30

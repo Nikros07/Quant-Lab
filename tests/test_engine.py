@@ -125,6 +125,42 @@ def test_nan_price_blocks_trade_then_executes():
     assert res.weights["A"].iloc[10] > 0.9  # später doch gekauft
 
 
+def _open_gap_panel(bad_open):
+    idx = pd.bdate_range("2020-01-01", periods=10)
+    cl = pd.DataFrame({"A": [100, 101, 102, 103, 110, 111, 112, 113, 114, 115.0]}, index=idx)
+    op = cl.copy()
+    op.iloc[4, 0] = bad_open          # Open fehlt an Tag 4, Close 110 ist da
+    return Panel(op, cl), idx
+
+
+@pytest.mark.parametrize("bad_open", [np.nan, 0.0, -1.0])
+def test_bad_open_replaced_by_previous_close(bad_open):
+    """Prüfstand-Befund 2026-11-30: Open NaN kostete den Tagesgewinn, Open 0 setzte den NAV auf 0."""
+    p, idx = _open_gap_panel(bad_open)
+    tgt = pd.DataFrame({"A": [1.0]}, index=[idx[0]])
+    res = run_backtest(p, tgt, cost=ZERO, rf=pd.Series(0.0, index=idx))
+    assert res.nav.iloc[-1] == pytest.approx(115 / 101, rel=1e-12)   # Kauf zum Open von Tag 1 (=101)
+    assert res.nav.iloc[4] == pytest.approx(110 / 101, rel=1e-12)
+    assert res.open_filled == 1
+
+
+def test_bad_open_trade_executes_at_previous_close():
+    p, idx = _open_gap_panel(np.nan)
+    tgt = pd.DataFrame({"A": [1.0]}, index=[idx[3]])               # Signal am Schluss von Tag 3, Handel Tag 4
+    res = run_backtest(p, tgt, cost=ZERO, rf=pd.Series(0.0, index=idx))
+    assert res.skipped_orders == 0
+    assert res.nav.iloc[-1] == pytest.approx(115 / 103, rel=1e-12)
+
+
+def test_bad_open_on_first_day_is_not_tradable():
+    idx = pd.bdate_range("2020-01-01", periods=5)
+    cl = pd.DataFrame({"A": [100, 101, 102, 103, 104.0]}, index=idx)
+    op = cl.copy(); op.iloc[0, 0] = 0.0
+    from qlab.engine import _repair_open
+    arr, n = _repair_open(op, cl)
+    assert np.isnan(arr[0, 0]) and n == 0
+
+
 # ---- Kausalität ---------------------------------------------------------------------
 
 def honest_momentum(panel):
@@ -167,3 +203,21 @@ def test_cheater_would_profit_but_check_flags_it():
     # Der Betrüger erzielt (wegen Open-Ausführung) nur teilweise Vorteil, muss aber auffallen:
     assert check_causality(cheating_strategy, p)
     assert np.isfinite(res.nav.iloc[-1])
+
+
+def test_missing_or_zero_open_does_not_lose_return():
+    """Open = NaN oder 0 bei vorhandenem Close darf die Tagesrendite nicht verlieren (Audit 2026-12-01)."""
+    import numpy as np
+    import pandas as pd
+    from qlab.data import Panel
+    from qlab.engine import CostModel, run_backtest
+
+    idx = pd.bdate_range("2020-01-01", periods=10)
+    cl = pd.DataFrame({"A": [100, 101, 102, 103, 110, 111, 112, 113, 114, 115.]}, index=idx)
+    tgt = pd.DataFrame({"A": [1.0]}, index=[idx[0]])
+    rf = pd.Series(0.0, index=idx)
+    for bad in (np.nan, 0.0):
+        op = cl.copy()
+        op.iloc[4, 0] = bad
+        r = run_backtest(Panel(op, cl), tgt, cost=CostModel(default_bps=0), rf=rf)
+        assert abs(r.nav.iloc[-1] - 115 / 101) < 1e-9
