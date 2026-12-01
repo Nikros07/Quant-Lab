@@ -2,6 +2,11 @@
 
 Chronologisch, neueste oben. Jeder Eintrag: was gemacht, was gemessen, was daraus folgt (auch Negatives).
 
+## 2026-12-02 — Holdout-Sperre in Walk-forward und Monte-Carlo (Übergabe-Punkt 5)
+- Neu `qlab/holdout.py`: `assert_before_holdout` wirft `HoldoutError`, wenn ein Datumsindex Tage ab 2023-01-01 enthält. Eingebaut in `make_folds` und `bootstrap_paths`/`analyse_returns`. Bewusstes Öffnen nur mit `allow_holdout=True` (plus Eintrag in `results/holdout_log.json`).
+- Keine Rechenformel geändert. Reihen ohne Datumsindex (numpy) sind nicht prüfbar und laufen durch. `tests/test_holdout.py`: 4 Tests; ganze Suite 1456 grün, alle bestehenden Skripte laufen unverändert (sie nutzen Daten vor 2023).
+- Stand H-MA nach der Integration (#17): Modul liegt als `qlab/genetic_macro.py`, 7 Tests grün.
+
 ## 2026-12-01 (Nachtrag) — H-KR3-HO: Holdout-Test der BTC-Vol-Ziel-Regel
 - Auf Evelins Wort, Kriterien vorab festgeschrieben (Commit davor). Einmaliger Lauf 2023-01-01 bis 2026-05-23: Regel CAGR 36 %, Sharpe 1,05, MaxDD −23 %; BTC Buy&Hold 57 % / 1,09 / −49 %; Ensemble 40 % / 1,02 / −29 %. Bei 50 bp fällt die Regel auf Sharpe 0,81 (B&H 1,08, kaum kostenempfindlich). Urteil: **als Vorteil verworfen** (Kriterium 3 verfehlt). Bleibt ein Risiko-Dämpfer mit halbem Drawdown für weniger Rendite. Der Pine-Entwurf ist damit nur als Risiko-Variante sinnvoll, nicht als Renditequelle. Holdout-Öffnung steht in `results/holdout_log.json`; für diese Regel ist er verbraucht.
 
@@ -359,3 +364,8 @@ un_v6_tests.ps1. Kompiliert 0 errors.
 
 ## 2026-11-30 – Datenprüfung Open NaN/0
 78 Yahoo-Ticker gezählt: nur CL=F (2020-04-21, ausgeschlossen) und ^IRX (Signal, nicht gehandelt) haben Open ≤ 0, kein Ticker Open NaN. MA12-Korb P2 rechnet nur mit Close. Kein Urteil ändert sich. Bericht: `docs/DATENPRUEFUNG_OPEN_2026-11-30.md`.
+
+## 2026-12-01 — H-AA8 und Register (Fortsetzung Anti-Algorithmus-Batterie)
+- Batterie H-AA1–H-AA7 ohne `--no-ledger` gelaufen: 15 Varianten im Versuchs-Register, Ergebnis unverändert (alle widerlegt, Deflated Sharpe bei 164 Versuchen ≈ 0, PBO über alle AA 0,30, nur beschreibend). Hypothesen-Einträge mit Zahlen nachgetragen.
+- **H-AA8 Test A (Vorperiode 1986–1993, VFINX/VUSTX): bestanden, knapp.** A1 Spread +0,84 Pp, Welch p einseitig 0,072; A2 CAGR 11,8 % gegen Cash 5,9 %. Beschreibend 1993–2022: Alpha-t 1,41, CAGR 4,9 %. Das ist ein Hinweis, kein Beleg: wenige Fenster (31/49), Kalender vor 1998 aus den Datentagen (MLK-Tag-Fehler in `qlab.calendar` für 1986–1997 beachten, der Kalender führt MLK-Tag fälschlich als Feiertag). Nächster Schritt nur mit Nicks Freigabe: Holdout 2023+ einmal öffnen (Regel `aa1_targets(..., "lo")`, nichts anpassen). Ohne Freigabe nicht anfassen.
+- Zwei Zeilen H-AA8 im Versuchs-Register (`H-AA8-PRE`, `H-AA8-IS`).

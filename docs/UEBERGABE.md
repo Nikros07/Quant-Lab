@@ -48,7 +48,7 @@ Konflikte gab es nur in Anhänge-Dateien (`docs/HYPOTHESEN.md`, `docs/LOGBUCH.md
 2. H-AA8 (Pensionsfonds-Effekt) prüfen; H-MS2 ETF-Variante nachholen; `rk_alle` im Vorwärtstest beobachten.
 3. Krypto-Zufallskontrolle: `check_crypto_kr.py --n-ctrl 100`.
 4. EAs v5.01/v6.01 und `TrendMix_MS` in MetaEditor kompilieren; Prop-MC-Hauptlauf; Kalshi-Ergebnis r3 lesen.
-5. Holdout-Sperre in Walk-forward/Monte-Carlo nachrüsten (mit Test).
+5. ~~Holdout-Sperre in Walk-forward/Monte-Carlo nachrüsten~~ — erledigt 2026-12-02 (`qlab/holdout.py`, Draft-PR).
 6. QA-Punkte 1–3 vor einem Demo-Start klären; Demo startet nur Nick.
 Jede gerechnete Hypothese mit Eintrag in `results/trials_ledger.csv`.
 

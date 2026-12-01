@@ -240,5 +240,22 @@ recorded_at,hypothesis,strategy,variant,sharpe,n_obs,source
 2026-12-01T09:26:29Z,H-RK,risk_portfolio_ma12,rk_cluster,0.061499474381177054,8046,check_hrk_risk_portfolio 2026-11-30
 2026-12-01T09:26:29Z,H-RK,risk_portfolio_ma12,rk_dd,0.0568315775004044,8046,check_hrk_risk_portfolio 2026-11-30
 2026-12-01T09:26:29Z,H-RK,risk_portfolio_ma12,rk_alle,0.05617737701541822,8046,check_hrk_risk_portfolio 2026-11-30
+2026-12-01T22:32:09Z,H-AA8,anti_algo_battery,H-AA8-PRE,0.064237974650269,1706,check_haa8_vorperiode 2026-12-01
+2026-12-01T22:32:09Z,H-AA8,anti_algo_battery,H-AA8-IS,0.02531109840542387,7478,check_haa8_vorperiode 2026-12-01
+2026-12-01T22:35:26Z,H-AA1,anti_algo_battery,H-AA1-LS,0.011274763470665592,7499,check_aa_battery 2026-11-30
+2026-12-01T22:35:26Z,H-AA1,anti_algo_battery,H-AA1-LC,0.02601530214183382,7499,check_aa_battery 2026-11-30
+2026-12-01T22:35:26Z,H-AA2,anti_algo_battery,H-AA2-M,0.01661912282816017,7502,check_aa_battery 2026-11-30
+2026-12-01T22:35:26Z,H-AA2,anti_algo_battery,H-AA2-Q,0.026552069978356668,7502,check_aa_battery 2026-11-30
+2026-12-01T22:35:26Z,H-AA3,anti_algo_battery,H-AA3-L,0.010100558621172097,9165,check_aa_battery 2026-11-30
+2026-12-01T22:35:26Z,H-AA3,anti_algo_battery,H-AA3-LS,-0.06802278828326788,9174,check_aa_battery 2026-11-30
+2026-12-01T22:35:26Z,H-AA4,anti_algo_battery,H-AA4-L,0.009263117755760074,7490,check_aa_battery 2026-11-30
+2026-12-01T22:35:26Z,H-AA4,anti_algo_battery,H-AA4-LS,-0.014764840677390619,7514,check_aa_battery 2026-11-30
+2026-12-01T22:35:26Z,H-AA5,anti_algo_battery,H-AA5-LS,-0.04014196097909042,7511,check_aa_battery 2026-11-30
+2026-12-01T22:35:26Z,H-AA5,anti_algo_battery,H-AA5-LC,0.02249233469539304,7511,check_aa_battery 2026-11-30
+2026-12-01T22:35:26Z,H-AA6,anti_algo_battery,H-AA6-N,-0.01391295975429685,7535,check_aa_battery 2026-11-30
+2026-12-01T22:35:26Z,H-AA6,anti_algo_battery,H-AA6-D,-0.0459041479772593,7535,check_aa_battery 2026-11-30
+2026-12-01T22:35:26Z,H-AA6,anti_algo_battery,H-AA6-M,-0.0006697088731545972,7535,check_aa_battery 2026-11-30
+2026-12-01T22:35:26Z,H-AA7,anti_algo_battery,H-AA7-S,0.019616588539150336,7516,check_aa_battery 2026-11-30
+2026-12-01T22:35:26Z,H-AA7,anti_algo_battery,H-AA7-M,0.02068957583891674,9174,check_aa_battery 2026-11-30
 2026-12-01T22:32:46Z,H-KR4,rot60,2016-2022,0.06627255427770128,2405,check_crypto_kr
 2026-12-01T22:32:47Z,H-KR5,top10_trend,2016-2022,0.09427943303525504,2405,check_crypto_kr

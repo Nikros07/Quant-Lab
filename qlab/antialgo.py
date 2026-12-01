@@ -128,7 +128,8 @@ def opex_dates(start: str, end: str, quarterly: bool = False) -> pd.DatetimeInde
 # AA1 Pensions-Rebalancing
 # --------------------------------------------------------------------------------------
 
-def aa1_targets(spy: pd.Series, bond: pd.Series, mode: str = "ls", days_left: int = 5) -> pd.DataFrame:
+def aa1_targets(spy: pd.Series, bond: pd.Series, mode: str = "ls", days_left: int = 5,
+                left: pd.Series | None = None) -> pd.DataFrame:
     """Zielgewichte für 'SPY'. `spy` gibt die Handelstage vor; `bond` wird darauf vorwärts gefüllt.
 
     Signal am Tag s mit genau `days_left` NYSE-Handelstagen danach im Monat: G = MTD(SPY) − MTD(Anleihe),
@@ -140,7 +141,9 @@ def aa1_targets(spy: pd.Series, bond: pd.Series, mode: str = "ls", days_left: in
     idx = spy.dropna().index
     s = spy.reindex(idx).astype(float)
     b = bond.reindex(idx.union(bond.index)).ffill().reindex(idx).astype(float)
-    left = trading_days_left_in_month(idx)
+    # `left` (optional): verbleibende Handelstage aus den Datentagen selbst; nötig vor 1998, weil der Kalender
+    # hier MLK-Tag als Feiertag führt, den die NYSE erst ab 1998 schloss (rückblickende Tests, kein Live-Signal).
+    left = trading_days_left_in_month(idx) if left is None else left.reindex(idx)
     month = pd.Series(idx.to_period("M"), index=idx)
     base = 1.0 if mode == "lc" else 0.0
     state = pd.Series(base, index=idx)

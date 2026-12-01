@@ -203,3 +203,21 @@ def test_cheater_would_profit_but_check_flags_it():
     # Der Betrüger erzielt (wegen Open-Ausführung) nur teilweise Vorteil, muss aber auffallen:
     assert check_causality(cheating_strategy, p)
     assert np.isfinite(res.nav.iloc[-1])
+
+
+def test_missing_or_zero_open_does_not_lose_return():
+    """Open = NaN oder 0 bei vorhandenem Close darf die Tagesrendite nicht verlieren (Audit 2026-12-01)."""
+    import numpy as np
+    import pandas as pd
+    from qlab.data import Panel
+    from qlab.engine import CostModel, run_backtest
+
+    idx = pd.bdate_range("2020-01-01", periods=10)
+    cl = pd.DataFrame({"A": [100, 101, 102, 103, 110, 111, 112, 113, 114, 115.]}, index=idx)
+    tgt = pd.DataFrame({"A": [1.0]}, index=[idx[0]])
+    rf = pd.Series(0.0, index=idx)
+    for bad in (np.nan, 0.0):
+        op = cl.copy()
+        op.iloc[4, 0] = bad
+        r = run_backtest(Panel(op, cl), tgt, cost=CostModel(default_bps=0), rf=rf)
+        assert abs(r.nav.iloc[-1] - 115 / 101) < 1e-9
