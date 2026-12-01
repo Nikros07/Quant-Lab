@@ -20,7 +20,7 @@ Branch `integration/2026-11-30` (von `main`), Merge-Reihenfolge laut QA:
 | #8 | `claude/project-thread-kwpbo2` | Prop-Tauglichkeit IG v5/v6: EA-Fixes, `qlab/prop.py` (FTMO 2-Step, Topstep 50K), P6-Skript |
 | #12 | `claude/project-thread-pt3by6` | Prüfblock KR: langfristige Krypto-Regeln (Zwischenstand) |
 | #11 | `claude/project-thread-dfmbkk` | Datenprüfung Open NaN/0: kein Urteil ändert sich |
-| #13 | `claude/project-thread-pcgysf` | H-RK: Risikosteuerung Korb (Kelly, CVaR, Cluster, DD), Modul + Tests |
+| #13, #18 | `claude/project-thread-pcgysf` | H-RK: Risikosteuerung Korb (Kelly, CVaR, Cluster, DD), Modul + Tests; Lauf fertig: nur ein Hinweis (`rk_alle` erfüllt alle Regeln, braucht Vorwärtstest), Gewicht 0,7 bleibt. #13 war schon vorher auf main, #18 (Nachtrag) steckt in der Integration |
 | #14 | `claude/project-thread-c89o54` | CI: Tests (offline) und Lint per GitHub Actions (`.github/workflows/ci.yml`) |
 | #16 | `claude/project-thread-tz87nl` | Research: Faktor-Forschung 2020–2026, priorisierte Ideenliste |
 
@@ -32,7 +32,7 @@ Konflikte gab es nur in Anhänge-Dateien (`docs/HYPOTHESEN.md`, `docs/LOGBUCH.md
 ## Ergebnis-Stand
 - Kein belegter Vorteil nach Kosten (H1–H31, H-AA, H-WF1). Bestes System bleibt Trendfilter MA12 als „Geld sicher halten“-Lösung.
 - Risikogrenze: p95 des Bootstrap-MaxDD unter 25 % (nach H22), dafür Korb-Gewicht 0,7.
-- Noch offen bzw. nicht abgeschlossen: H-AA8, H-MS2, H-MA4, H-KR (Zwischenstand), H-RK-Vergleich. Nummern nicht neu vergeben.
+- Noch offen bzw. nicht abgeschlossen: H-AA8, H-MS2, H-KR (Zwischenstand), H-RK `rk_alle` (Vorwärtstest nötig). H-MA ist widerlegt, H-RK-Vergleich gelaufen. Nummern nicht neu vergeben.
 
 ## Offene Punkte (aus der QA)
 1. Pine-Voreinstellung Gewicht 0,7 vs. EA 1,0 vereinheitlichen.
@@ -44,8 +44,8 @@ Konflikte gab es nur in Anhänge-Dateien (`docs/HYPOTHESEN.md`, `docs/LOGBUCH.md
 7. Demo-Server lehnt US500 ab: anderes Symbol oder anderen Demo-Broker klären.
 
 ## Nächste Schritte
-1. PR `integration/2026-11-30 → main` prüfen und von Evelin/Nick mergen lassen; danach die Einzel-PRs #1–#7 schließen.
-2. H-AA8 (Pensionsfonds-Effekt) prüfen; H-MS2 ETF-Variante nachholen; H-RK-Vergleich laufen lassen.
+1. Erledigt am 2026-12-01: Integration (#17) nach main gemergt, Einzel-PRs geschlossen.
+2. H-AA8 (Pensionsfonds-Effekt) prüfen; H-MS2 ETF-Variante nachholen; `rk_alle` im Vorwärtstest beobachten.
 3. Krypto-Zufallskontrolle: `check_crypto_kr.py --n-ctrl 100`.
 4. EAs v5.01/v6.01 und `TrendMix_MS` in MetaEditor kompilieren; Prop-MC-Hauptlauf; Kalshi-Ergebnis r3 lesen.
 5. Holdout-Sperre in Walk-forward/Monte-Carlo nachrüsten (mit Test).
@@ -53,4 +53,4 @@ Konflikte gab es nur in Anhänge-Dateien (`docs/HYPOTHESEN.md`, `docs/LOGBUCH.md
 Jede gerechnete Hypothese mit Eintrag in `results/trials_ledger.csv`.
 
 ## Arbeitsweise für parallele Threads
-Jeder Thread arbeitet auf eigenem Branch mit Draft-PR. Neue Hypothesen-Nummern vorher auf allen offenen Branches prüfen (`git grep '^### H' origin/<branch> -- docs/HYPOTHESEN.md`). Gemeinsame Dateien nur unten anhängen, dann lassen sich Konflikte mechanisch lösen. Tests (Stand Integration: 1451 + 24 Papier-Korb + 51 Alpaca-Bot grün, ruff sauber): `python -m pytest tests -q`, `cd deploy/papier-korb && python -m pytest tests -q`, `cd deploy/alpaca-bot && python -m pytest tests -q`. Benötigt `pip install -r requirements.txt`.
+Jeder Thread arbeitet auf eigenem Branch mit Draft-PR. Neue Hypothesen-Nummern vorher auf allen offenen Branches prüfen (`git grep '^### H' origin/<branch> -- docs/HYPOTHESEN.md`). Gemeinsame Dateien nur unten anhängen, dann lassen sich Konflikte mechanisch lösen. Tests (Stand Integration: 1452 + 24 Papier-Korb + 51 Alpaca-Bot grün, ruff sauber): `python -m pytest tests -q`, `cd deploy/papier-korb && python -m pytest tests -q`, `cd deploy/alpaca-bot && python -m pytest tests -q`. Benötigt `pip install -r requirements.txt`.
