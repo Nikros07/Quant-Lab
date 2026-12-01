@@ -221,8 +221,8 @@ def main():
         "boot_C_vs_B": bootstrap_sharpe_diff(C, B, rf, seed=4),
         "random_sharpe_p50": float(np.median(rnd_sh)), "random_sharpe_p95": float(np.percentile(rnd_sh, 95)),
         "p_random": float(np.mean(rnd_sh >= shA)),
-        "mc_A": analyse_returns(A, horizon=2520, n_paths=2000, seed=0),
-        "mc_SPY": analyse_returns(spy, horizon=2520, n_paths=2000, seed=0),
+        "mc_A": analyse_returns(A, horizon=2520, n_paths=2000, seed=0, allow_holdout=args.final),
+        "mc_SPY": analyse_returns(spy, horizon=2520, n_paths=2000, seed=0, allow_holdout=args.final),
         "full_dev_A_best": fullA(resA.best), "full_dev_A_train_sharpe": resA.best_fitness,
     }
     fr = pd.DataFrame(fold_rows)
