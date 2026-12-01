@@ -20,6 +20,7 @@ from typing import Callable, Mapping, Sequence
 import numpy as np
 import pandas as pd
 
+from qlab.holdout import assert_before_holdout
 from qlab.metrics import sharpe_daily
 
 
@@ -37,7 +38,7 @@ class Fold:
 
 
 def make_folds(index: pd.DatetimeIndex, n_folds: int = 4, train_ratio: float = 0.6,
-               anchored: bool = True, embargo: int = 0) -> list[Fold]:
+               anchored: bool = True, embargo: int = 0, allow_holdout: bool = False) -> list[Fold]:
     """Index in aufeinanderfolgende Trainings-/Testfenster schneiden (nach Beobachtungen, nicht Kalendertagen).
 
     anchored=True: Training wächst mit (nutzt die ganze Vergangenheit). False: gleitendes Fenster fester
@@ -45,6 +46,7 @@ def make_folds(index: pd.DatetimeIndex, n_folds: int = 4, train_ratio: float = 0
     Überlappung langer Signale). Testfenster überlappen sich nie und decken das Ende vollständig ab.
     """
     idx = pd.DatetimeIndex(index)
+    assert_before_holdout(idx, "make_folds-Index", allow_holdout)
     if not idx.is_monotonic_increasing or idx.has_duplicates:
         raise ValueError("index muss streng aufsteigend sein")
     if n_folds < 1:

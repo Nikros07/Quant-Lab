@@ -2,6 +2,11 @@
 
 Chronologisch, neueste oben. Jeder Eintrag: was gemacht, was gemessen, was daraus folgt (auch Negatives).
 
+## 2026-12-02 — Holdout-Sperre in Walk-forward und Monte-Carlo (Übergabe-Punkt 5)
+- Neu `qlab/holdout.py`: `assert_before_holdout` wirft `HoldoutError`, wenn ein Datumsindex Tage ab 2023-01-01 enthält. Eingebaut in `make_folds` und `bootstrap_paths`/`analyse_returns`. Bewusstes Öffnen nur mit `allow_holdout=True` (plus Eintrag in `results/holdout_log.json`).
+- Keine Rechenformel geändert. Reihen ohne Datumsindex (numpy) sind nicht prüfbar und laufen durch. `tests/test_holdout.py`: 4 Tests; ganze Suite 1456 grün, alle bestehenden Skripte laufen unverändert (sie nutzen Daten vor 2023).
+- Stand H-MA nach der Integration (#17): Modul liegt als `qlab/genetic_macro.py`, 7 Tests grün.
+
 ## 2026-11-30 (Runde 6) — H-WF1: alle Strategien durch denselben Walk-forward, Holm-Korrektur, Ulcer/CDaR
 - Vorab festgelegt (Commits fa0aa79, 63e39c2, vor jedem Lauf): `results/PREREG_hwf1_wf_alle_2026-11-30.md`. Je Strategie base + vorab festgelegte Varianten, 5 Folds, Training wachsend ab 50 %, 21 Handelstage Embargo, Auswahl nur im Training. OOS-Reihe gegen SPY bzw. US-Gesamtmarkt auf denselben Tagen. Holdout ab 2023 nicht geladen (Skript bricht sonst ab).
 - Gerechnet: 32 von 34 Strategien. `bond_composite_3sig_longonly(_etf)` fehlen: Shiller-Datei (img1.wsimg.com) ist aus der Cloud gesperrt, ein Daten-Cache liegt nicht im Repo. Alle anderen Daten frisch aus Yahoo und Ken French (Cloud, 2026-11-30).
