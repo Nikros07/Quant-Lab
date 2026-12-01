@@ -2,6 +2,11 @@
 
 Chronologisch, neueste oben. Jeder Eintrag: was gemacht, was gemessen, was daraus folgt (auch Negatives).
 
+## 2026-12-01 — Prüfblock KR abgeschlossen (offizieller Lauf, Zufalls-Kontrollen)
+- Vollständiger Lauf `scripts/check_crypto_kr.py --n-ctrl 100` (241 Versuche im Register, Daten bis 2022-12-31, Holdout zu). Ergebnis nach den vorab festgelegten Kriterien: H-KR1, H-KR4, H-KR5, H-KR3 (BTC/ETH) **verworfen**; H-KR2 Ensemble × Halving **beobachten** (Zufalls-Anteil 0,99, DSR 0,98, aber nur 3 Zyklen); **H-KR3 `ens_voltarget_btc` formal bestanden** (Fenster 2011–2022): Sharpe 1,79 gegen Ensemble 1,54 und BTC B&H 1,16, MaxDD −43 % gegen −66 % / −93 %, ΔSharpe +0,25 (Bootstrap p 0,054), bei 50 bp Sharpe 1,67, schlägt 93 von 100 Zufalls-Kontrollen, DSR 0,99.
+- Ehrliche Einschränkungen (nicht Teil der Kriterien): (1) Der Vorteil ist vor allem Risikosenkung: nur 37 % investiert, CAGR 73 % gegen 122 % beim Ensemble. (2) Sharpe je Zeitraum gegen Ensemble: 2011–15 2,25 / 1,72, 2016–19 1,80 / 1,64, **2020–22 0,93 / 1,11 (schlechter)**; die Halbzeiten fallen (2,15 / 1,34). (3) 2011–2015 ist die illiquide Frühphase, 20 bp sind dort unrealistisch optimistisch. (4) Bootstrap-KI gegen das Ensemble reicht knapp unter null (−0,01). (5) Nur ein Zyklus-Satz, die Zahl ist in-sample bis 2022. Der Holdout 2023 ff. ist weiterhin nicht geöffnet; er ist der einzige echte Test.
+- Pine-Entwurf `deploy/tradingview/KR3_btc_voltarget_ENTWURF.pine` (nicht kompiliert, nicht freigegeben). Steuer (§23 EStG, Haltefrist) und ETN-Wrapper-Kosten sind nicht modelliert. Kein echtes Geld; Freigabe liegt bei Nick/Evelin.
+
 ## 2026-11-30 (Runde 6) — H-WF1: alle Strategien durch denselben Walk-forward, Holm-Korrektur, Ulcer/CDaR
 - Vorab festgelegt (Commits fa0aa79, 63e39c2, vor jedem Lauf): `results/PREREG_hwf1_wf_alle_2026-11-30.md`. Je Strategie base + vorab festgelegte Varianten, 5 Folds, Training wachsend ab 50 %, 21 Handelstage Embargo, Auswahl nur im Training. OOS-Reihe gegen SPY bzw. US-Gesamtmarkt auf denselben Tagen. Holdout ab 2023 nicht geladen (Skript bricht sonst ab).
 - Gerechnet: 32 von 34 Strategien. `bond_composite_3sig_longonly(_etf)` fehlen: Shiller-Datei (img1.wsimg.com) ist aus der Cloud gesperrt, ein Daten-Cache liegt nicht im Repo. Alle anderen Daten frisch aus Yahoo und Ken French (Cloud, 2026-11-30).

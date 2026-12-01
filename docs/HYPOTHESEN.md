@@ -686,7 +686,7 @@ Gemeinsame Regeln für H-KR1 bis H-KR5:
 - Fenster A.
 
 Nicht geprüft (bewusst): Funding-Regime (Daten gesperrt, zu kurz), Fear&Greed (gesperrt, erst ab 2018), Steuer nach §23 EStG (Haltefrist) — als nächste Idee notiert, falls etwas besteht.
-- Status Prüfblock KR (2026-11-30, Zwischenstand, Lauf unvollständig): H-KR1, H-KR4, H-KR5 und H-KR3 BTC/ETH **verworfen**; H-KR2 (Ensemble × Halving) und H-KR3 BTC-only erfüllen Kriterien 1–4, Zufalls-Kontrolle (5) **offen**. Zahlen im Logbuch.
+- Status Prüfblock KR (2026-12-01, Lauf vollständig): H-KR1, H-KR4, H-KR5 und H-KR3 BTC/ETH **verworfen**; H-KR2 (Ensemble × Halving) **beobachten**; H-KR3 BTC-only (`ens_voltarget_btc`) **bestanden** nach allen sechs Kriterien (2011–2022), mit Einschränkungen im Logbuch (2020–22 schlechter als Ensemble, Frühphase, Holdout offen).
 
 ### H-RK — Risikosteuerung des MA12-Korbs: Fractional Kelly, CVaR-Budget, Cluster-Limit, Drawdown-Bremse (2026-11-30)
 - Datum eingetragen: 2026-11-30, vor jeder Rechnung. Volle Vorab-Festlegung: `results/PREREG_hrk_risk_portfolio_2026-11-30.md`.
