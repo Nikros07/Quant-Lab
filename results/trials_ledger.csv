@@ -112,3 +112,8 @@ recorded_at,hypothesis,strategy,variant,sharpe,n_obs,source
 2026-11-23T10:29:27Z,run_all,xtsmom_us_switch_longcash_etf,base,0.028868839370562366,4890,run_all audited_2026-11-23
 2026-11-23T10:29:27Z,run_all,xtsmom_us_switch_longcash_etf,skip1,0.029007867473749015,4890,run_all audited_2026-11-23
 2026-11-23T10:29:27Z,run_all,xtsmom_us_switch_longcash_etf,tlt,0.026782503725999853,4890,run_all audited_2026-11-23
+2026-12-01T09:26:29Z,H-RK,risk_portfolio_ma12,rk_kelly,0.045264620651858135,8046,check_hrk_risk_portfolio 2026-11-30
+2026-12-01T09:26:29Z,H-RK,risk_portfolio_ma12,rk_cvar,0.05762283743213994,8046,check_hrk_risk_portfolio 2026-11-30
+2026-12-01T09:26:29Z,H-RK,risk_portfolio_ma12,rk_cluster,0.061499474381177054,8046,check_hrk_risk_portfolio 2026-11-30
+2026-12-01T09:26:29Z,H-RK,risk_portfolio_ma12,rk_dd,0.0568315775004044,8046,check_hrk_risk_portfolio 2026-11-30
+2026-12-01T09:26:29Z,H-RK,risk_portfolio_ma12,rk_alle,0.05617737701541822,8046,check_hrk_risk_portfolio 2026-11-30

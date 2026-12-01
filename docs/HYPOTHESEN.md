@@ -434,4 +434,16 @@ Anlass: Die unabhängige Prüfung V5 meldet, dass `tp.basket` Tage mit weniger a
 - Regeln (alle): p95-MaxDD H2 ≥ 1 Pp besser als `scale70`, CAGR H2 ≥ `scale70` − 0,3 Pp, Sharpe H2 ≥ `scale70`, p95-MaxDD gesamt < 25 %, Sharpe H2 über 95-%-Perzentil von 200 Zufallsportfolios.
 - Abbruch: keine Variante erfüllt alles → verworfen, Gewicht 0,7 bleibt. Holdout ab 2023 bleibt zu.
 - Erwartung: eher Ablehnung (Chance ca. 20 %).
-- Status: **offen**
+- Ergebnis (2026-12-01, voller Lauf, Nachtrag `results/PREREG_hrk_risk_portfolio_2026-12-01_nachtrag.md`, Details `results/SUMMARY_hrk_risk_portfolio.md`): Bewertung 2007–2022, p95 = Bootstrap-MaxDD über 10 Jahre.
+
+  | Variante | CAGR H2 % | Sharpe H2 | MaxDD H2 hist. % | p95 H2 % | Regeln a/b/c/d/e |
+  |---|---|---|---|---|---|
+  | scale70 (Referenz) | 3,41 | 0,61 | 10,3 | 20,3 | – |
+  | rk_kelly | 2,16 | 0,35 | 14,2 | 27,1 | nein/nein/nein/nein/nein |
+  | rk_cvar | 3,45 | 0,62 | 10,4 | 20,1 | nein/ja/ja/ja/nein |
+  | rk_cluster | 3,07 | 0,75 | 8,3 | 12,8 | ja/nein/ja/ja/ja |
+  | rk_dd | 3,42 | 0,61 | 10,2 | 18,4 | ja/ja/nein/ja/nein |
+  | rk_alle | 4,10 | 0,67 | 15,6 | 17,3 | ja/ja/ja/ja/ja |
+
+  Zufalls-Konkurrent: Sharpe H2 p95 = 0,63. Nur `rk_alle` erfüllt alle fünf Regeln. Vorbehalte: (1) 5 Varianten auf denselben Daten, Zufallstreffer möglich; (2) die Einzelbausteine `rk_kelly` (schlecht) und `rk_cluster` (bricht Regel b, weil nur 0,49 investiert) tragen den Erfolg nicht allein, die Kombination ist ein Wechselwirkungseffekt; (3) der historische MaxDD H2 von `rk_alle` (15,6 %) ist schlechter als bei `scale70` (10,3 %), nur das Bootstrap-p95 ist besser; (4) Sharpe-Vorsprung klein (0,67 gegen 0,61).
+- Status: **Hinweis, nicht bestätigt**. Gewicht 0,7 bleibt. `rk_alle` braucht einen Vorwärtstest (Papierhandel) oder frische Daten ab 2023 (Holdout nur nach ausdrücklicher Freigabe von Nick/Evelin), bevor es Gewicht 0,7 ersetzt. Cluster-Limit allein ist die einfachste Idee mit dem niedrigsten p95 (12,8 %), kostet aber 0,3 Pp CAGR mehr als erlaubt.
