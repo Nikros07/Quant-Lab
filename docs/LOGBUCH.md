@@ -361,3 +361,7 @@ un_v6_tests.ps1. Kompiliert 0 errors.
 - Batterie H-AA1–H-AA7 ohne `--no-ledger` gelaufen: 15 Varianten im Versuchs-Register, Ergebnis unverändert (alle widerlegt, Deflated Sharpe bei 164 Versuchen ≈ 0, PBO über alle AA 0,30, nur beschreibend). Hypothesen-Einträge mit Zahlen nachgetragen.
 - **H-AA8 Test A (Vorperiode 1986–1993, VFINX/VUSTX): bestanden, knapp.** A1 Spread +0,84 Pp, Welch p einseitig 0,072; A2 CAGR 11,8 % gegen Cash 5,9 %. Beschreibend 1993–2022: Alpha-t 1,41, CAGR 4,9 %. Das ist ein Hinweis, kein Beleg: wenige Fenster (31/49), Kalender vor 1998 aus den Datentagen (MLK-Tag-Fehler in `qlab.calendar` für 1986–1997 beachten, der Kalender führt MLK-Tag fälschlich als Feiertag). Nächster Schritt nur mit Nicks Freigabe: Holdout 2023+ einmal öffnen (Regel `aa1_targets(..., "lo")`, nichts anpassen). Ohne Freigabe nicht anfassen.
 - Zwei Zeilen H-AA8 im Versuchs-Register (`H-AA8-PRE`, `H-AA8-IS`).
+
+## 2026-12-02 — H-AA8 Holdout geöffnet (Freigabe Evelin)
+- Vorab-Festlegung zuerst gepusht (Commit 9e45add), dann `scripts/check_haa8_holdout.py` einmalig gelaufen (Eintrag #2 in `results/holdout_log.json`, Skript verweigert einen zweiten Lauf).
+- **Ergebnis: nicht bestätigt.** Spread +0,56 Pp (14 Kauf-Fenster gegen 32), p einseitig 0,18, Alpha-t 0,66; Regel 6,8 % p. a. gegen Cash 4,7 %. Gleiche Richtung wie vorher, aber nicht belastbar. Damit sind alle AA-Ideen (H-AA1–H-AA8) ohne belegten Vorteil abgeschlossen. Der Holdout ist für diese Regel verbraucht und darf dafür nicht erneut genutzt werden.
