@@ -257,3 +257,22 @@ recorded_at,hypothesis,strategy,variant,sharpe,n_obs,source
 2026-12-01T22:35:26Z,H-AA6,anti_algo_battery,H-AA6-M,-0.0006697088731545972,7535,check_aa_battery 2026-11-30
 2026-12-01T22:35:26Z,H-AA7,anti_algo_battery,H-AA7-S,0.019616588539150336,7516,check_aa_battery 2026-11-30
 2026-12-01T22:35:26Z,H-AA7,anti_algo_battery,H-AA7-M,0.02068957583891674,9174,check_aa_battery 2026-11-30
+2026-12-02T13:43:50Z,H-NS3,connors_cumrsi2,einzeln_SPY,0.03139564180371027,7336,check_hns_vortest
+2026-12-02T13:43:50Z,H-NS3,connors_cumrsi2,einzeln_QQQ,0.02500073733490269,5794,check_hns_vortest
+2026-12-02T13:43:51Z,H-NS3,connors_cumrsi2,einzeln_IWM,0.019163719174456556,5486,check_hns_vortest
+2026-12-02T13:43:51Z,H-NS3,connors_cumrsi2,einzeln_EFA,0.015861141921398404,5171,check_hns_vortest
+2026-12-02T13:43:51Z,H-NS3,connors_cumrsi2,einzeln_GLD,0.011855128873853892,4361,check_hns_vortest
+2026-12-02T13:43:51Z,H-NS3,connors_cumrsi2,einzeln_EXS1.DE,-0.005601948754190196,3608,check_hns_vortest
+2026-12-02T13:43:52Z,H-NS3,connors_cumrsi2,korb,0.03402706793466745,7426,check_hns_vortest
+2026-12-02T13:46:04Z,H-NS19,hyg_ief,base,0.032202259516272654,3860,check_hns_vortest
+2026-12-02T13:46:26Z,H-NS19,lqd_ief_gegenprobe,base,0.03686316283179944,5042,check_hns_vortest
+2026-12-02T13:46:27Z,H-NS25,laender_rotation_6m_top2,base,0.01865857032356013,6608,check_hns_vortest
+2026-12-02T13:47:51Z,H-NS34,panik_kauf_spy_vix,hold_5,0.012697323151008619,7535,check_hns_vortest
+2026-12-02T13:48:17Z,H-NS34,panik_kauf_spy_vix,hold_20,0.009366807721426876,7535,check_hns_vortest
+2026-12-02T13:48:44Z,H-NS39,elliott_w3_fib,einzeln_SPY,0.00733370391000433,7515,check_hns_vortest
+2026-12-02T13:48:44Z,H-NS39,elliott_w3_fib,einzeln_QQQ,0.0016815680309205491,5973,check_hns_vortest
+2026-12-02T13:48:44Z,H-NS39,elliott_w3_fib,einzeln_EFA,0.013520533134620896,5350,check_hns_vortest
+2026-12-02T13:48:45Z,H-NS39,elliott_w3_fib,einzeln_GLD,-0.01141401766863588,4540,check_hns_vortest
+2026-12-02T13:48:45Z,H-NS39,elliott_w3_fib,korb,0.0034165980788794367,7515,check_hns_vortest
+2026-12-02T13:50:10Z,H-NS39,elliott_w3_fib,kontrolle_fenster_015_035,0.0031873093208298203,7515,check_hns_vortest
+2026-12-02T13:50:11Z,H-NS45,hurst_dfa_ma12_overlay,base,0.03692818405399384,7535,check_hns_vortest
