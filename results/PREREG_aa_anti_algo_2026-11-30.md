@@ -97,3 +97,11 @@ IDs von `AA…` auf `H-AA…` umbenannt (Bitte der Projektkoordination, damit pa
 - **Test B (vorbereitet, NICHT ausgeführt):** Holdout 2023-01 bis heute, nur nach Freigabe durch Nick.
 - **Erwartung:** Teststärke gering (rund 28 Kauf-Fenster). Selbst wenn der Effekt echt ist, besteht A1 nur mit ca. 40–50 % Wahrscheinlichkeit.
 - **Versuche:** H-AA8-PRE und H-AA8-IS, 2 weitere Einträge im Versuchs-Register (gesamt dann 166).
+
+## H-AA8 Test B (Holdout ab 2023) — Vorab-Festlegung 2026-12-02, VOR dem Öffnen
+- **Freigabe:** Evelin (Projektinhaberin) hat am 2026-12-02 auf meine Frage, ob der Holdout für H-AA8 einmal geöffnet werden darf, mit „yes mach“ geantwortet. Einmalige Öffnung, Eintrag in `results/holdout_log.json` durch das Skript vor der Rechnung.
+- **Regel unverändert:** `aa1_targets(..., "lo")`, G = Monatsrendite SPY − Monatsrendite VUSTX bis zum Tag mit noch 5 Handelstagen im Monat; G ≤ 0 → SPY long bis zum ersten Handelstag des Folgemonats, sonst Cash. Ausführung `open` (Kauf zur Eröffnung s+1, Verkauf zur Eröffnung des ersten Handelstags des Folgemonats), 10 bp je Seite, Cash = RF. Handelstage aus den Datentagen (wie Test A). Zeitraum 2023-01-01 bis zum letzten vollständigen Fenster der Daten. Keine Parameter, keine Varianten, kein zweiter Lauf.
+- **B1:** Fensterrendite (Open s+1 → Open erster Tag Folgemonat) nach G ≤ 0 minus nach G > 0, Welch einseitig p ≤ 0,10 und Spread > 0.
+- **B2:** CAGR der Regel (Engine, Kosten, Cash = RF) > CAGR Cash im Holdout-Zeitraum, und Sharpe der Regel ≥ 0 nach Kosten.
+- **Urteil:** B1 und B2 erfüllt = **im Holdout bestätigt** (weiter nichts ohne Nick: kein Echtgeld, höchstens Demo-Beobachtung); sonst **im Holdout widerlegt**. Mit n ≈ 45 Fenstern (davon rund 15–20 nach G ≤ 0) ist die Teststärke gering; ein Fehlschlag ist deshalb nur „nicht bestätigt“, kein Beweis des Gegenteils, und wird so berichtet. Beschreibend zusätzlich: Alpha-t gegen SPY (Newey-West), Spread je Fenster, Marktzeit, Buy&Hold.
+- **Versuche:** 1 weiterer Eintrag im Versuchs-Register (`H-AA8-HOLDOUT`).
