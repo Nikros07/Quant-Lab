@@ -3,5 +3,10 @@
     "opened_at": "2026-10-13 20:51:58",
     "ids": "trend_ma12_us_equity_cash_etf,trend_ma12_us_equity_cash",
     "exec": "open"
+  },
+  {
+    "opened_at": "2026-12-02 07:49:16",
+    "ids": "H-AA8-holdout",
+    "exec": "open"
   }
 ]
