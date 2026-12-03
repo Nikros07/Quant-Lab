@@ -52,13 +52,6 @@ jobs:
       - name: Lauf (Kerzen holen, Signale, Papierkonten)
         run: python -m igpaper --dir log
 
-      - name: Sondierung Spot-Kurse (nur Ausgabe, darf scheitern)
-        if: github.event_name != 'schedule'
-        continue-on-error: true
-        run: |
-          python scripts/probe_dukascopy.py XAUUSD 2026-12-02 10
-          python scripts/probe_dukascopy.py XAUUSD 2026-12-03 09
-
       - name: Ergebnis als Artefakt (Probelauf)
         if: github.ref != 'refs/heads/main'
         uses: actions/upload-artifact@v4
