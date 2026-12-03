@@ -10,7 +10,7 @@ on:
     - cron: "3,18,33,48 6-17 * * 1-5"
     - cron: "17 19 * * 1-5"
   workflow_dispatch:
-  push:                       # Probelauf auf dem Entwicklungszweig: rechnet, committet aber NICHT auf den Log-Zweig
+  push:                       # Lauf auf dem Entwicklungszweig: gleiche Schritte, damit sich der erste Lauf testen laesst
     branches: ["claude/project-thread-gzwvwv"]
     paths: ["deploy/papier-ig/**", ".github/workflows/papier-ig.yml"]
 
@@ -60,8 +60,8 @@ jobs:
           path: deploy/papier-ig/log
           retention-days: 7
 
-      - name: Log nach papier-ig-log (nur auf main)
-        if: github.ref == 'refs/heads/main'
+      - name: Log nach papier-ig-log (main und Push auf den Entwicklungszweig)
+        if: github.ref == 'refs/heads/main' || github.event_name == 'push'
         run: |
           git config --global user.name "papier-ig[bot]"
           git config --global user.email "noreply@github.com"
