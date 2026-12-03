@@ -361,3 +361,9 @@ un_v6_tests.ps1. Kompiliert 0 errors.
 - Batterie H-AA1–H-AA7 ohne `--no-ledger` gelaufen: 15 Varianten im Versuchs-Register, Ergebnis unverändert (alle widerlegt, Deflated Sharpe bei 164 Versuchen ≈ 0, PBO über alle AA 0,30, nur beschreibend). Hypothesen-Einträge mit Zahlen nachgetragen.
 - **H-AA8 Test A (Vorperiode 1986–1993, VFINX/VUSTX): bestanden, knapp.** A1 Spread +0,84 Pp, Welch p einseitig 0,072; A2 CAGR 11,8 % gegen Cash 5,9 %. Beschreibend 1993–2022: Alpha-t 1,41, CAGR 4,9 %. Das ist ein Hinweis, kein Beleg: wenige Fenster (31/49), Kalender vor 1998 aus den Datentagen (MLK-Tag-Fehler in `qlab.calendar` für 1986–1997 beachten, der Kalender führt MLK-Tag fälschlich als Feiertag). Nächster Schritt nur mit Nicks Freigabe: Holdout 2023+ einmal öffnen (Regel `aa1_targets(..., "lo")`, nichts anpassen). Ohne Freigabe nicht anfassen.
 - Zwei Zeilen H-AA8 im Versuchs-Register (`H-AA8-PRE`, `H-AA8-IS`).
+
+## 2026-12-03 — Papier-IG in der Cloud (Thread „Papierhandel in die Cloud verlegen")
+- Anlass: Der TradingView-Papiertest (IG v5.2 Full/Lite) lief nur mit Laptop, Claude-App und sichtbarem Tab; Ausfälle am 02.12. kosteten Checks und ein Gold-Long.
+- Gebaut: `deploy/papier-ig/` (Python-Nachbau der Signal-Logik, FTMO-2-Step-Papierkonten Cloud-Full und Cloud-Lite, 19 Tests grün) und `.github/workflows/papier-ig.yml` (alle 15 min, volle Neuberechnung je Lauf, Log auf Zweig `papier-ig-log`). Probelauf auf dem Runner grün.
+- Abgleich mit TradingView-Journal: ATR und Ampel stimmen am 03.12. 09:30 UTC; Gold-Signal vom 02.12. weicht in Zeit und Art ab (Futures-Kurs statt OANDA-Spot, siehe README). Dukascopy-Spotdaten sind vom GitHub-Runner nicht erreichbar (Timeout).
+- Offen: Workflow läuft erst nach Merge auf main (Zeitplan). OANDA-Demo-Schlüssel als Datenquelle wäre die genauere Option (Entscheidung Evelin).
