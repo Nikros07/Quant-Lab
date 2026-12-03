@@ -1,0 +1,4 @@
+log/*
+!log/README.md
+__pycache__/
+.pytest_cache/
