@@ -1,11 +1,11 @@
-# Papierhandel Intraday Guide v5.2 (Cloud) — Stand 04.12. 17:17 Berlin
+# Papierhandel Intraday Guide v5.2 (Cloud) — Stand 05.12. 00:20 Berlin
 
 Nur Papiergeld. Rechnet den Indikator in Python nach (Full und Lite), FTMO-2-Step-Regeln, 10 000 USD.
 Gold kommt als Futures-Kurs (GC=F, ein fester Aufschlag zum OANDA-Spot), Forex ohne Volumen (VWAP zeitgewichtet).
 
 ## Daten
-- XAUUSD: bis 04.12. 17:10 Berlin
-- EURUSD: bis 04.12. 17:15 Berlin
+- XAUUSD: bis 04.12. 23:00 Berlin
+- EURUSD: bis 04.12. 23:30 Berlin
 
 ## Konten
 
@@ -18,10 +18,10 @@ Gold kommt als Futures-Kurs (GC=F, ein fester Aufschlag zum OANDA-Spot), Forex o
 
 | Symbol/Variante | Kerze bis | Kurs | Ampel | Richtung | Stop | Ziel | Groesse |
 |---|---|---|---|---|---|---|---|
-| EURUSD/full | 04.12. 17:15 | 1.0841 | ROT | LONG | 1.0828 | 1.0868 | 0.35 (ok) |
-| EURUSD/lite | 04.12. 17:15 | 1.0841 | ROT | LONG | 1.0828 | 1.0868 | 0.35 (ok) |
-| XAUUSD/full | 04.12. 17:00 | 3756.9 | ROT | LONG | 3734.8 | 3801.1 | 0.02 (ok) |
-| XAUUSD/lite | 04.12. 17:00 | 3756.9 | ROT | LONG | 3734.8 | 3801.1 | 0.02 (ok) |
+| EURUSD/full | 04.12. 23:30 | 1.083 | ROT | - |  |  | 0.89 (ok) |
+| EURUSD/lite | 04.12. 23:30 | 1.083 | ROT | - |  |  | 0.89 (ok) |
+| XAUUSD/full | 04.12. 23:00 | 3820.1 | ROT | - |  |  | 0.03 (ok) |
+| XAUUSD/lite | 04.12. 23:00 | 3820.1 | ROT | - |  |  | 0.03 (ok) |
 
 ## Trades der letzten Tage
 
