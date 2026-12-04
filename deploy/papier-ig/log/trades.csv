@@ -1,5 +1,5 @@
 konto,symbol,richtung,art,entscheidung,grund_skip,signal_zeit,einstieg_zeit,einstieg,stop,ziel,lots,gebuehr,ausstieg_zeit,ausstieg,grund,pnl_brutto,pnl_netto,r_schatten,status
 Cloud-Full,EURUSD,SHORT,Ausbruch,FOLGEN,,2026-12-04 09:00:00+00:00,2026-12-04 09:00:00+00:00,1.08038,1.08111,1.07892,0.64,3.2,2026-12-04 09:15:00+00:00,1.08111,Stopp,-50.56,-53.76,-1.0,geschlossen
 Cloud-Lite,EURUSD,SHORT,Ausbruch,FOLGEN,,2026-12-04 09:00:00+00:00,2026-12-04 09:00:00+00:00,1.08038,1.08111,1.07892,0.64,3.2,2026-12-04 09:15:00+00:00,1.08111,Stopp,-50.56,-53.76,-1.0,geschlossen
-Cloud-Full,EURUSD,SHORT,Ruecksetzer,FOLGEN,,2026-12-04 09:30:00+00:00,2026-12-04 09:30:00+00:00,1.0805,1.08129,1.0789,0.58,2.9,,,,,,,offen
-Cloud-Lite,EURUSD,SHORT,Ruecksetzer,FOLGEN,,2026-12-04 09:30:00+00:00,2026-12-04 09:30:00+00:00,1.0805,1.08129,1.0789,0.58,2.9,,,,,,,offen
+Cloud-Full,EURUSD,SHORT,Ruecksetzer,FOLGEN,,2026-12-04 09:30:00+00:00,2026-12-04 09:30:00+00:00,1.0805,1.08129,1.0789,0.58,2.9,2026-12-04 13:30:00+00:00,1.08096,Zeit,-30.58,-33.48,-0.586,geschlossen
+Cloud-Lite,EURUSD,SHORT,Ruecksetzer,FOLGEN,,2026-12-04 09:30:00+00:00,2026-12-04 09:30:00+00:00,1.0805,1.08129,1.0789,0.58,2.9,2026-12-04 13:30:00+00:00,1.08096,Zeit,-30.58,-33.48,-0.586,geschlossen
