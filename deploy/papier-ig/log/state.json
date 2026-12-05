@@ -7,14 +7,14 @@
  "indikator": {
   "EURUSD/full": {
    "ampel": "ROT",
-   "atr": 0.00034005716403117075,
+   "atr": 0.0003400508687695084,
    "bar_close": "2026-12-04 22:30:00+00:00",
    "bar_open": "2026-12-04 22:15:00+00:00",
-   "close": 1.0829542875289917,
+   "close": 1.0829543,
    "d_dn": false,
    "d_up": true,
    "dir_show": 0,
-   "dist": 0.0005100857460467561,
+   "dist": 0.0005100763031542627,
    "ext_ok_l": false,
    "ext_ok_s": true,
    "htf_dn": false,
@@ -26,8 +26,8 @@
    "mins_left": NaN,
    "open_trade": false,
    "or_done": false,
-   "or_high": 1.0818997621536255,
-   "or_low": 1.0804970264434814,
+   "or_high": 1.0818998,
+   "or_low": 1.080497,
    "pending": false,
    "ready_l": false,
    "ready_s": false,
@@ -38,18 +38,18 @@
    "trig_s": false,
    "v_dn": false,
    "v_up": false,
-   "vwap": 1.0817500516480087
+   "vwap": 1.081750046078431
   },
   "EURUSD/lite": {
    "ampel": "ROT",
-   "atr": 0.00034005716403117075,
+   "atr": 0.0003400508687695084,
    "bar_close": "2026-12-04 22:30:00+00:00",
    "bar_open": "2026-12-04 22:15:00+00:00",
-   "close": 1.0829542875289917,
+   "close": 1.0829543,
    "d_dn": false,
    "d_up": true,
    "dir_show": 0,
-   "dist": 0.0005100857460467561,
+   "dist": 0.0005100763031542627,
    "ext_ok_l": false,
    "ext_ok_s": true,
    "htf_dn": false,
@@ -61,8 +61,8 @@
    "mins_left": NaN,
    "open_trade": false,
    "or_done": false,
-   "or_high": 1.0818997621536255,
-   "or_low": 1.0804970264434814,
+   "or_high": 1.0818998,
+   "or_low": 1.080497,
    "pending": false,
    "ready_l": false,
    "ready_s": false,
@@ -73,18 +73,18 @@
    "trig_s": false,
    "v_dn": false,
    "v_up": false,
-   "vwap": 1.0817500516480087
+   "vwap": 1.081750046078431
   },
   "XAUUSD/full": {
    "ampel": "ROT",
-   "atr": 9.71557049069642,
+   "atr": 9.715567993377512,
    "bar_close": "2026-12-04 22:00:00+00:00",
    "bar_open": "2026-12-04 21:45:00+00:00",
-   "close": 3820.10009765625,
+   "close": 3820.1001,
    "d_dn": false,
    "d_up": true,
    "dir_show": 0,
-   "dist": 14.573355736044629,
+   "dist": 14.573351990066268,
    "ext_ok_l": false,
    "ext_ok_s": true,
    "htf_dn": false,
@@ -96,8 +96,8 @@
    "mins_left": NaN,
    "open_trade": false,
    "or_done": false,
-   "or_high": 3670.199951171875,
-   "or_low": 3653.89990234375,
+   "or_high": 3670.2,
+   "or_low": 3653.8999,
    "pending": false,
    "ready_l": false,
    "ready_s": false,
@@ -108,18 +108,18 @@
    "trig_s": false,
    "v_dn": false,
    "v_up": false,
-   "vwap": 3720.381964927499
+   "vwap": 3720.381964805683
   },
   "XAUUSD/lite": {
    "ampel": "ROT",
-   "atr": 9.71557049069642,
+   "atr": 9.715567993377512,
    "bar_close": "2026-12-04 22:00:00+00:00",
    "bar_open": "2026-12-04 21:45:00+00:00",
-   "close": 3820.10009765625,
+   "close": 3820.1001,
    "d_dn": false,
    "d_up": true,
    "dir_show": 0,
-   "dist": 14.573355736044629,
+   "dist": 14.573351990066268,
    "ext_ok_l": false,
    "ext_ok_s": true,
    "htf_dn": false,
@@ -131,8 +131,8 @@
    "mins_left": NaN,
    "open_trade": false,
    "or_done": false,
-   "or_high": 3670.199951171875,
-   "or_low": 3653.89990234375,
+   "or_high": 3670.2,
+   "or_low": 3653.8999,
    "pending": false,
    "ready_l": false,
    "ready_s": false,
@@ -143,7 +143,7 @@
    "trig_s": false,
    "v_dn": false,
    "v_up": false,
-   "vwap": 3720.381964927499
+   "vwap": 3720.381964805683
   }
  },
  "konten": {
@@ -180,5 +180,5 @@
    "verlust_trades_heute": 2
   }
  },
- "lauf": "2026-12-04 23:20:14.123928+00:00"
+ "lauf": "2026-12-05 01:52:28.683336+00:00"
 }
