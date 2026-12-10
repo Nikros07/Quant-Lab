@@ -25,3 +25,13 @@ Der Compiler sagt nur „kompiliert“. Das hier prüft, ob es auf **deinem** Ch
 - [ ] **Beide auf einem Chart:** Full oben rechts, Lite unten rechts, Tabellen überlagern sich nicht. Linien/Labels doppelt (erwartet). Gleiche Konto-Werte → beide nennen dieselbe Größe.
 
 Ergebnis (Datum, Gerät, Auffälligkeiten): ______________________
+
+## E. v5.3 Lite
+- [ ] **Gruppen:** Eingaben zeigen genau zwei Gruppen: „1 · Start (das Wichtigste)“ (9 Eingaben, zuletzt „Kompakte Tabelle (5 Zeilen)“) und „2 · Feinheiten (nur bei Bedarf)“ (26 Eingaben).
+- [ ] **Kompakte Tabelle:** Standard zeigt genau 5 Zeilen: Ampel (mit Grund, ggf. Warnung), Bias / Druck, Größe / Risiko, Stop / Ziel, Tag. Nichts abgeschnitten, auch mit „Grosse Tabellenschrift (Handy)“.
+- [ ] **Umschalten:** „Kompakte Tabelle“ aus: Tabelle mit 9 Zeilen, Inhalt gleich v5.2 (Vergleich mit `Intraday_Guide_v52_Lite_alt.pine` auf demselben Chart).
+- [ ] **Größe identisch zu v5.2:** Gleiche Eingaben, gleiches Symbol und Zeitpunkt: Größe, Risiko, Ampel-Farbe und Stop/Ziel stimmen mit v5.2 überein; Signale (Zeitpunkt, Richtung) sind gleich.
+- [ ] **6-h-Linien aus:** Standard zeichnet keine 6-h-Hoch/Tief-Linien; nach Einschalten von „Hoch/Tief der letzten fertigen Kerze“ erscheinen sie wieder, auch die Zeiteinheit daneben lässt sich wählen.
+- [ ] **Weniger Zeichnungen:** Nur die letzten rund 80 Labels bleiben; ältere Signal-Labels verschwinden, Linien und Tabelle unverändert. Keine Compiler-Warnung zu Label-Grenzen.
+- [ ] **Kompiliert:** Skript lädt im Pine-Editor ohne Fehler (Titel „Intraday Guide v5.3 Lite“, Kurzname „IG Lite“).
+- [ ] **Alte Fassung:** `Intraday_Guide_v52_Lite_alt.pine` ist unverändert vorhanden; Full ist unverändert.

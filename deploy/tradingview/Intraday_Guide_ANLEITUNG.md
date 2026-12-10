@@ -1,7 +1,7 @@
 # Intraday Guide v5.2 – Anleitung (Lite und Full)
 
 Dateien (Pine v6, Indikator), Stand 2026-11-28 (Lite und Full = v5.2):
-- `Intraday_Guide_v5_Lite.pine` – **ruhige Fassung**: Tages-Bias, Marken, Signale mit Stop/Ziel/Größe, Tabelle mit 9 Zeilen, wenige Eingaben (34 in 5 Gruppen).
+- `Intraday_Guide_v5_Lite.pine` – **ruhige Fassung (v5.3, Stand 2026-12-09)**: Tages-Bias, Marken, Signale mit Stop/Ziel/Größe, kompakte Tabelle mit 5 Zeilen (umschaltbar auf 9), 35 Eingaben in 2 Gruppen (9 Start, 26 Feinheiten). Rechnung und Signale sind unverändert zu v5.2; die alte Fassung liegt als `Intraday_Guide_v52_Lite_alt.pine`.
 - `Intraday_Guide_v5_Full.pine` – **alles**: zusätzlich Tagescheck fürs Prop-Konto, News-Sperre, Drawdown-Grenze, Konsistenz-Hinweis, Prop-Profile, Noise-Band, Statistik mit Münzwurf-Vergleich, viele Marken (106 Eingaben in 12 Gruppen).
 - `Intraday_Guide_v4.pine` – Vorgänger, bleibt als Rückfall.
 
@@ -45,7 +45,13 @@ Du kannst beide gleichzeitig auf einen Chart legen, zum Beispiel Full zum Überw
 - Empfehlung: **15 min** als Hauptchart, 5 min zum Feinschauen.
 
 ## Die Tabelle
-### Lite (9 Zeilen)
+### Lite v5.3: Gruppe 1 „Start“ und kompakte Tabelle (5 Zeilen)
+Trage in Gruppe „1 · Start (das Wichtigste)“ ein: „Markt / Session“ (Standard automatisch), „Kontogroesse“, „Kontowaehrung“, „Risiko pro Trade (%)“, optional „Tagesverlust-Grenze“ und jeden Tag „Heute realisiert“. Dazu „Signale“ an/aus, „Tabelle“ (Ecke) und „Kompakte Tabelle (5 Zeilen)“ (Standard an). Alles andere steht in Gruppe 2 „Feinheiten“ und muss nur bei Bedarf angefasst werden.
+Die 5 Zeilen: (1) **Ampel** mit Farbe und Grund, bei Warnungen darunter die Warnzeile; (2) **Bias / Druck** (Tages-Bias und wer gerade vorn ist); (3) **Größe / Risiko** (Lots oder Kontrakte und Risiko in Kontowährung; rot bei Problem); (4) **Stop / Ziel** des laufenden oder möglichen Signals; (5) **Tag** (Signale, Verluste, heute realisiert gegen Grenze).
+Hinweis: Für die Signale ist keine Gewinnwirkung belegt. Der Indikator ist ein Werkzeug für Filter und Größe, keine Handelsempfehlung. Standardmäßig ist die 6-h-Kerze aus (Gruppe 2 einschalten, wenn gewünscht).
+Mit „Kompakte Tabelle“ aus erscheint wieder die Tabelle wie in v5.2:
+
+### Lite (9 Zeilen, Kompakt aus)
 1. **Bias heute:** BULLISCH, BAERISCH oder NEUTRAL, mit den drei Teilen (Erklärung unten).
 2. **Druck jetzt:** **KAEUFER vorn**, wenn der Kurs über VWAP **und** über dem Session-Open liegt; **VERKAEUFER vorn** im umgekehrten Fall; sonst gemischt. VWAP = Durchschnittspreis aller Umsätze des Tages. Vor der Session steht hier die Lücke bis jetzt.
 3. **Status:** die Ampel mit Grund.
@@ -101,6 +107,8 @@ Summe ≥ +2 = **BULLISCH**, ≤ −2 = **BAERISCH**, sonst **NEUTRAL**. Vor End
 - **Fällt ein Einstieg aus** (Full), zählt er nicht als Tages-Trade.
 
 ## Lite: Eingaben im Überblick
+_Stand v5.3: nur noch zwei Gruppen. Gruppe 1 „Start“ = Markt / Session, Kontogroesse, Kontowaehrung, Risiko pro Trade, Tagesverlust-Grenze, Heute realisiert, Signale, Tabelle, Kompakte Tabelle. Gruppe 2 „Feinheiten“ = alle übrigen Eingaben der folgenden Liste (die Gruppennamen darunter stammen aus v5.2). Hoch/Tief der 6-h-Kerze ist jetzt standardmäßig aus._
+
 - **1 Markt:** „Markt / Session“ (Standard „Automatisch (nach Symbol)“), „Eigene Session“, „Eigene Zeitzone“.
 - **2 Konto und Trade:** „Kontogroesse“ (100000), „Kontowaehrung“ (USD), „Risiko pro Trade (%)“ (0.5), „Tagesverlust-Grenze (% des Kontos, 0 = aus)“ (0.0), „Heute realisiert (Kontowaehrung, Verlust negativ)“ (0.0), „Geldwert je 1,0 Kursbewegung fuer 1 Lot (0 = automatisch)“ (0.0), „Lot-Schritt (Futures automatisch 1)“ (0.01), „Kleinste Groesse (Futures automatisch 1)“ (0.01), „Max. Kontrakte/Lots laut Prop-Firm (0 = aus)“ (0.0), „Max. Hebel (Nominalwert / Konto, 0 = aus)“ (30.0), „Spread je Trade (in Kurs-Einheiten)“ (0.0), „Gebuehr je Lot/Kontrakt hin und zurueck (Kontowaehrung)“ (0.0), „Stop = ATR(15 min) x“ (1.5), „Ziel = Risiko x (CRV)“ (2.0).
 - **3 Anzeige:** Schalter für Linien, Session-Hochs/-Tiefs, Signale, „Tabelle“ (Standard „Unten rechts“), „Grosse Tabellenschrift (Handy)“.
@@ -189,7 +197,7 @@ Das sind Verhalten, keine Fehler. Am Code ändert sich dadurch nichts.
 - **1 h bei Session-Ende zur halben Stunde (R2-5):** London und DAX enden um 16:30 (bzw. 17:30). Die letzte 1-h-Kerze läuft über das Ende hinaus. Die Tabelle zeigt dann „ausserhalb deiner Session“, und ein offener Signal-Trade endet dort als „Zeit“. Harmlos. Für die letzte Stunde nimm den 15-min-Chart.
 - **Eigene Session über die Zeitumstellung (R1-9, R2-7):** Wählst du „Eigene Session“ über Mitternacht (z. B. 1800–1700) und läuft sie über den Tag der Zeitumstellung, kann der Session-Beginn an diesem einen Tag um eine Stunde falsch liegen. Die fertigen Sessions („Markt / Session“) sind davon nicht betroffen. An solchen Tagen die Linien nachprüfen.
 - **Alarme: nur ein Weg (R1-18):** Richte pro Indikator **entweder** „Beliebiger alert()-Aufruf“ **oder** die festen Bedingungen („Long-Signal“, „Short-Signal“ …) ein, nie beides. Sonst kommt jedes Signal doppelt. Der alert()-Weg trägt den vollen Text mit Stop und Größe.
-- **Lite am Handy (R5-7):** Lite hat keinen Kompakt-Modus. Es gibt nur den Schalter „Grosse Tabellenschrift (Handy)“. Wer die Tabelle knapp will, nimmt Full mit „Tabelle kompakt (Handy)“.
+- **Lite am Handy (R5-7):** Seit v5.3 hat Lite eine „Kompakte Tabelle (5 Zeilen)“ (Standard) und den Schalter „Grosse Tabellenschrift (Handy)“. Full hat „Tabelle kompakt (Handy)“.
 - **Eigener Tagesstopp und Prop-Restbudget sind zwei getrennte Rechnungen (R4-8):** Der **eigene Tagesstopp** („Eigener Tagesstopp (%)“) zählt nur Verluste: Ein Gewinn am Tag vergrößert dieses Budget nicht, es soll dich nach einem guten Start nicht zum Nachlegen verleiten. Das **Prop-Restbudget** („Prop-Rest“ in der Zeile „Tagesbudget“, aus „Tageslimit der Prop-Firm (%)“ bzw. Profil) rechnet dagegen mit der echten Tages-Equity, Gewinne und Verluste. Das kleinere von beiden gilt als Tagesbudget.
 - **Konsistenz zählt Geschlossenes (R4-10):** „Heute hoechstens +X“ und der Konsistenz-Hinweis nutzen den **realisierten** Tagesgewinn. Ein offener Gewinn zählt erst, wenn du schließt. Wer kurz vor Schluss einen großen offenen Gewinn hat, rechnet ihn selbst dazu.
 - **Bezug des Tageslimits (R4-7):** Das Tageslimit wird immer vom **Startkapital** gerechnet (Eingabe „Kontogroesse laut Prop-Firm (Startkapital)“). Manche Firmen messen vom Kontostand oder von der Equity bei Tagesbeginn (bei FundedNext steigt das Limit nach einem Gewinntag). Dann weicht das Limit der Tabelle ab: Nimm den Wert aus dem Dashboard der Firma und stell „Eigener Tagesstopp (%)“ vorsichtig darunter. Eine Eingabe, die den Bezug des Tageslimits wählt, gibt es bisher nicht (die Eingabe „Bezug“ in Gruppe 9 gilt nur für die Konsistenz).
