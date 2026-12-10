@@ -381,3 +381,8 @@ un_v6_tests.ps1. Kompiliert 0 errors.
 - Arbeitsteilung wie in einer Firma: 4 Researcher (Technik 14, Makro 12, News/Ereignisse 12, Elliott/Muster/Zyklen 12), 1 Reviewer/Risk-Manager (Bewertung 1–5 in 6 Kriterien, `research/neue_strategien/BEWERTUNG.md`), 1 Quant (Vorab-Test, `scripts/check_hns_vortest.py`). Vorab-Eintrag in HYPOTHESEN.md vor der Rechnung.
 - Ergebnis: Top-6 (H-NS3, 19, 25, 34, 39, 45) **alle verworfen**; Register 277 Versuche. Reviewer-Urteil: realistisch ist fast nur Negativ-Evidenz; Elliott/Harmonik als Zufallskontrolle bestätigt (kein Fibonacci-Vorteil). Details `results/SUMMARY_hns_vortest.md`.
 - Offen: 44 Ideen ungetestet (BEWERTUNG.md, Empfehlung TESTEN/SPÄTER/STREICHEN). Steuer im Vorab-Test nicht eingerechnet.
+
+## 2026-12-10 — H-NS Runde 2 (Thread „Strategien und Cloud-Lauf autonom verbessern“, Evelin: „teste neue Strategien“, autonom)
+- Drei weitere Ideen aus den 44 ungetesteten: H-NS20 (Dollar-Zyklus), H-NS17 (TIP/IEF), H-NS38 (Pre-Holiday). Vorab-Eintrag in `docs/HYPOTHESEN.md` vor der Rechnung, Skript `scripts/check_hns_r2.py`, 6 Kausalitäts-/Handrechnungstests, Ergebnis `results/SUMMARY_hns_r2.md`.
+- **Alle drei verworfen** (Deflated Sharpe ≤ 0,01). Kein neuer Vorteil; Holdout blieb zu. Register 281 Versuche.
+- Wichtig für die Praxis: Die Hürde (Sharpe ≈ 1,04 bei 281 Versuchen) macht weitere Tagesdaten-ETF-Ideen praktisch aussichtslos; weitere Tests lohnen nur für Ideen mit echtem Mechanismus und neuen Daten (nicht ETF-Trendvarianten).
