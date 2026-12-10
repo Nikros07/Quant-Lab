@@ -362,6 +362,10 @@ un_v6_tests.ps1. Kompiliert 0 errors.
 - **H-AA8 Test A (Vorperiode 1986–1993, VFINX/VUSTX): bestanden, knapp.** A1 Spread +0,84 Pp, Welch p einseitig 0,072; A2 CAGR 11,8 % gegen Cash 5,9 %. Beschreibend 1993–2022: Alpha-t 1,41, CAGR 4,9 %. Das ist ein Hinweis, kein Beleg: wenige Fenster (31/49), Kalender vor 1998 aus den Datentagen (MLK-Tag-Fehler in `qlab.calendar` für 1986–1997 beachten, der Kalender führt MLK-Tag fälschlich als Feiertag). Nächster Schritt nur mit Nicks Freigabe: Holdout 2023+ einmal öffnen (Regel `aa1_targets(..., "lo")`, nichts anpassen). Ohne Freigabe nicht anfassen.
 - Zwei Zeilen H-AA8 im Versuchs-Register (`H-AA8-PRE`, `H-AA8-IS`).
 
+## 2026-12-02 — H-NS: 50 neue Strategie-Ideen, Bewertung 1–5, Vorab-Test der Top-6 (Thread „50 neue Strategien“)
+- Arbeitsteilung wie in einer Firma: 4 Researcher (Technik 14, Makro 12, News/Ereignisse 12, Elliott/Muster/Zyklen 12), 1 Reviewer/Risk-Manager (Bewertung 1–5 in 6 Kriterien, `research/neue_strategien/BEWERTUNG.md`), 1 Quant (Vorab-Test, `scripts/check_hns_vortest.py`). Vorab-Eintrag in HYPOTHESEN.md vor der Rechnung.
+- Ergebnis: Top-6 (H-NS3, 19, 25, 34, 39, 45) **alle verworfen**; Register 277 Versuche. Reviewer-Urteil: realistisch ist fast nur Negativ-Evidenz; Elliott/Harmonik als Zufallskontrolle bestätigt (kein Fibonacci-Vorteil). Details `results/SUMMARY_hns_vortest.md`.
+- Offen: 44 Ideen ungetestet (BEWERTUNG.md, Empfehlung TESTEN/SPÄTER/STREICHEN). Steuer im Vorab-Test nicht eingerechnet.
 ## 2026-12-03 — Papier-IG in der Cloud (Thread „Papierhandel in die Cloud verlegen")
 - Anlass: Der TradingView-Papiertest (IG v5.2 Full/Lite) lief nur mit Laptop, Claude-App und sichtbarem Tab; Ausfälle am 02.12. kosteten Checks und ein Gold-Long.
 - Gebaut: `deploy/papier-ig/` (Python-Nachbau der Signal-Logik, FTMO-2-Step-Papierkonten Cloud-Full und Cloud-Lite, 19 Tests grün) und `.github/workflows/papier-ig.yml` (alle 15 min, volle Neuberechnung je Lauf, Log auf Zweig `papier-ig-log`). Probelauf auf dem Runner grün.
