@@ -117,6 +117,22 @@ def test_reference_cli_schreibt_csv(ref_csv):
     assert df["change"].tolist().count("True") == 2
 
 
+def test_reference_aus_mt5_balkenexport_mit_tabs(ref_csv, tmp_path):
+    """MT5-Export (Symbole -> Balken): Tab-Trenner, Kopf <DATE>..<CLOSE>, Datum YYYY.MM.DD."""
+    kopf = "<DATE>\t<OPEN>\t<HIGH>\t<LOW>\t<CLOSE>\t<TICKVOL>\t<VOL>\t<SPREAD>"
+    zeilen = [
+        f"{ts.strftime('%Y.%m.%d')}\t{c}\t{c}\t{c}\t{c}\t100\t0\t5"
+        for ts, c in _kurse(partial_nov=True).items()
+    ]
+    preis = _write(tmp_path / "US500_D1.csv", "\n".join([kopf] + zeilen) + "\n")
+    s = cr.load_prices_csv(preis)
+    assert s.loc["2020-12-31"] == 122.0
+    out = tmp_path / "referenz_mt5.csv"
+    rc = cr.main(["reference", "--csv", str(preis), "--out", str(out), "--to", "2021-10-31"])
+    assert rc == 0
+    assert out.read_text(encoding="utf-8") == ref_csv.read_text(encoding="utf-8")
+
+
 # ---------------------------------------------------------------- (b) compare-mt5
 
 EA_HEADER = "date;symbol;month_close;ma;signal;action"

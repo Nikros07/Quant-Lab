@@ -1,10 +1,8 @@
-# Nacht-Bericht 2026-12-09 (Quant-Lab, Intraday Guide)
+# Nacht-Bericht 2026-12-09 (Aufgabe A, Quant-Lab)
 
-- **Fertig:** Intraday Guide **Lite v5.3** für Daytrading vereinfacht: Gruppe „1 · Start“ mit 9 Eingaben (Markt, Konto, Risiko %, Tagesgrenze, heute realisiert, Signale, Tabelle, kompakt), alles andere in „2 · Feinheiten“; kompakte Tabelle mit 5 Zeilen (Ampel, Bias, Größe, Stop/Ziel, Tag); 6-h-Linien standardmäßig aus, weniger Labels.
-- **Unverändert:** Geld-, Größen-, Signal- und Ampel-Rechnung (Zeilenvergleich alt/neu: Änderungen nur in Kopf, Eingaben, Tabelle); gemeinsame Blöcke mit Full zeichengleich. Full nicht angefasst.
-- **Geprüft:** TradingView-Compiler: Lite 0 Fehler / 0 Warnungen, Full 0/0.
-- **Alte Fassung** liegt als `deploy/tradingview/Intraday_Guide_v52_Lite_alt.pine`.
-- **Doku:** Anleitung (Lite-Teil v5.3), Prüfliste Abschnitt „E. v5.3 Lite“ (8 Punkte).
-- **Lokal committet**, nicht gepusht. Fremde offene Änderungen einer anderen Sitzung (ROADMAP, FREIGABE, Präsentation, compare_results, STARTMAPPE) nicht angefasst.
-- **Offen / braucht Eve:** Lite v5.3 auf dem Chart testen (Prüfliste E), sagen ob die Ampel-Zeile nur einen Grund zeigen soll; Push; Skill „antialgorithm“ (SkillSpector: HIGH, nicht installiert).
-- **Limit:** Woche bei ca. 89 % (Freigabe aktiv); keine weiteren großen Läufe gestartet.
+- **Pine v3** (`deploy/tradingview/TrendFilter_MA12_v3.pine`): Skill pine-check, TradingView-Gast-Compiler 0 Fehler / 0 Warnungen, Prüfsumme gleich. Nichts zu beheben. Kein Chart-Test (braucht Konto).
+- **Deck Folie 6/14**: Die alten Mängel waren schon in fc4461f behoben (Folie 6 „Tiefstes Jahr", Folie 14 „Median (Bootstrap)"). Alle 18 Folien gerendert und angesehen. Korrigiert: Diagrammtitel Folie 14 (die Balken stehen nicht „von klein nach groß") und Folie 16 (Pine ist jetzt kompiliert). PDF unsichtbar aus PowerPoint neu exportiert. Keine Zahl geändert.
+- **Phase 6/7**: neue `docs/PHASE6-7-STARTMAPPE.md` (Reihenfolge, Entscheidungsbogen A–I für Nick). Demo-Journal und Kursquelle in `docs/DEMO-TRENDFILTER.md` festgelegt (Broker-Export, Gegenprobe `^GSPC`). Checkliste neu gezählt: 4/10/5/3 plus 1 nicht bestanden. ROADMAP-Verweis ergänzt.
+- **Code**: `scripts/compare_results.py` liest den tab-getrennten MT5-Balkenexport, dazu 1 neuer Test. `pytest tests -W error`: 1265 bestanden.
+- **Offen / braucht Nick**: Entscheidungsbogen ausfüllen; die Demo-Dauer widerspricht sich (ROADMAP 4–8 Wochen, Checkliste 6 Monatsentscheidungen). Neues Demokonto, MT5 neu starten, Demo starten. Push. Das Deck hat weiter den Stand vom 29.10. (EA v3.10, DSR und P5 fehlen) und braucht eine inhaltliche Überarbeitung.
+- **Hinweis**: `pytest` ohne Pfad bricht ab (60 Importfehler, weil `deploy/alpaca-bot/tests` auch `tests` heißt). Immer `pytest tests` aufrufen.

@@ -122,8 +122,9 @@ def read_text(path: Path) -> str:
 
 
 def read_table(path: Path) -> tuple[list[str], list[tuple[int, dict[str, str]]]]:
-    """Liest eine CSV mit Trenner ',' oder ';' (aus der Kopfzeile erkannt).
+    """Liest eine CSV mit Trenner ',', ';' oder Tab (aus der Kopfzeile erkannt).
 
+    Tab: MT5-Balkenexport (Symbole -> Balken -> Exportieren, Kopf <DATE> <OPEN> ... <CLOSE>).
     Gibt (Kopfzeilen, [(Zeilennummer, {Spalte: Wert}), ...]) zurueck.
     """
     text = read_text(path)
@@ -131,6 +132,8 @@ def read_table(path: Path) -> tuple[list[str], list[tuple[int, dict[str, str]]]]
     if not kopf:
         raise ValueError(f"Datei ist leer: {path.name}")
     delim = ";" if kopf.count(";") > kopf.count(",") else ","
+    if kopf.count("\t") > max(kopf.count(";"), kopf.count(",")):
+        delim = "\t"
     reader = csv.reader(io.StringIO(text), delimiter=delim)
     rows: list[tuple[int, list[str]]] = []
     for cells in reader:
