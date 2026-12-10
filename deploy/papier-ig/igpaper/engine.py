@@ -44,7 +44,8 @@ class Params:
     core_min: int = 5
     count_at: str = "entry"         # Full zaehlt beim Einstieg, Lite beim Signal
     # Groesse (f_sizeInfo)
-    pv: float = 100.0                # Geldwert je 1,0 Kursbewegung und 1 Lot
+    pv: float = 100.0                # Geldwert je 1,0 Kursbewegung und 1 Lot (USD)
+    pv_jpy: bool = False             # USDJPY: Geldwert = 100000 JPY / Kurs (in USD umgerechnet zum jeweiligen Kurs)
     lot_step: float = 0.01
     min_lot: float = 0.01
     comm_lot: float = 0.0
@@ -52,6 +53,10 @@ class Params:
     risk_money: float = 50.0         # nur fuer die Ampel-Anzeige (Nennwert)
     max_lev: float = 0.0             # 0 = aus (Hebel-Hinweis)
     acct: float = 10_000.0
+
+    def pv_at(self, price: float) -> float:
+        """Geldwert je 1,0 Kursbewegung und Lot in USD zum Kurs `price` (nur bei JPY-Paaren vom Kurs abhaengig)."""
+        return self.pv / price if self.pv_jpy and price > 0 else self.pv
 
     def for_variant(self, variant: str) -> "Params":
         if variant == "lite":
@@ -421,7 +426,7 @@ def run(df5: pd.DataFrame, p: Params, now: pd.Timestamp | None = None):
                     bo_taken_s = bo_taken_s or is_bo
 
         # Ampel (nur Anzeige): 3 = Trade laeuft, 2 = Gruen, 1 = Gelb, 0 = Rot
-        q_l, why_l = size_info(dist, p.risk_money, p) if a > 0 else (0.0, "ATR fehlt")
+        q_l, why_l = size_info(dist, p.risk_money, replace(p, pv=p.pv_at(c[i]))) if a > 0 else (0.0, "ATR fehlt")
         running = trd is not None or pend is not None
         dir_show = 0 if not in_sess else 1 if filt_l else -1 if filt_s else (
             1 if (int(htf_up) + int(d_up) + int(v_up)) > (int(htf_dn) + int(d_dn) + int(v_dn)) else

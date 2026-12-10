@@ -5,6 +5,7 @@ Kein echtes Geld, kein Broker, keine Schlüssel, keine Orders (`test_paper_only_
 
 ## Was läuft
 - GitHub Actions (`.github/workflows/papier-ig.yml`) alle 15 Minuten Mo–Fr 06–17 UTC plus Abschlusslauf 19:17 UTC.
+- Symbole: Gold (XAUUSD), EURUSD, USDJPY. Konten: `Cloud-Full`, `Cloud-Lite` (Hauptlinie A) und `Cloud-Full-B` (Vorwärtstest H-ID5 ab 11.12., siehe `docs/HYPOTHESEN.md`).
 - Jeder Lauf holt 5-min-Kerzen (Yahoo, kostenlos), hängt fertige Kerzen ans Archiv, rechnet **die ganze Historie neu** durch
   und schreibt Status und Konten. Ein ausgefallener oder verspäteter Lauf verpasst deshalb nie ein Signal; der nächste holt es nach.
 - Signale und Einstieg wie im Pine-Code: Signal zum Kerzenschluss (15 min), Einstieg zur Eröffnung der nächsten Kerze.
@@ -21,19 +22,38 @@ Full und Lite unterscheiden sich nur in zwei Punkten, wie im Pine-Code: Full zä
 und begrenzt das Risiko je Trade durch das Tagesbudget (Tageslimit, eigener Stopp, Drawdown-Abstand).
 
 ## Ausgabe (Zweig `papier-ig-log`, Ordner `deploy/papier-ig/log/`)
-`STATUS.md` (eine Seite zum Lesen), `trades.csv` (jeder Trade und jedes übersprungene Signal mit Grund), `signals.csv`
+`STATUS.md` (eine Seite zum Lesen, oben Warnungen und Kurzfassung, dazu das Verlaufsbild `equity.svg`), `trades.csv` (jeder Trade und jedes übersprungene Signal mit Grund), `signals.csv`
 (alle Signale seit 01.12. samt Schatten-R), `stand.csv` (Tageszeilen im Format von `FTMO_STAND.csv`), `state.json`, `bars/`.
 
+## Kursquelle: OANDA (genau) oder Yahoo (Rückfall)
+TradingView zeigt `OANDA:XAUUSD` und `OANDA:EURUSD`. Mit einem kostenlosen OANDA-Demo-Zugang holt der Lauf **dieselben Kurse samt Tick-Volumen**
+(VWAP wie in TradingView, Gold als Spot statt Futures). Ohne Token rechnet der Lauf wie bisher mit Yahoo.
+
+**Einrichten (einmalig, ca. 5 Minuten, nur Evelin):**
+1. Kostenloses OANDA-Demo-Konto ("fxTrade Practice") anlegen, im Konto unter *Zugang zur API verwalten* einen Token erzeugen.
+2. GitHub: Repository > Settings > Secrets and variables > Actions > *New repository secret*, Name `OANDA_TOKEN`, Wert = der Token.
+3. Der nächste Lauf nutzt OANDA automatisch. Der Token liest nur Kerzen, er wird nie gespeichert oder ausgegeben (Test erzwingt das).
+
+Beim ersten Lauf mit OANDA wird alles mit den neuen Kursen **neu gerechnet** (ab 03.12.). Der bisherige Yahoo-Stand bleibt als Kopie in `verlauf/` (Zweig `papier-ig-log`),
+damit man vergleichen kann. `STATUS.md` zeigt die Kursquelle oben an.
+
+## Robustheit
+- **Selbstprüfung** je Lauf: Saldo muss Start + Brutto-Ergebnis − Gebühren entsprechen, sonst wird der Lauf rot.
+- **Datenalter:** ist in der Handelszeit (Mo–Fr 07–17 UTC) die neueste Kerze älter als 45 Minuten, wird der Lauf rot. Rote Läufe schicken GitHub-Mails; das Ergebnis wird vorher trotzdem gesichert.
+- Das Sichern auf `papier-ig-log` versucht es bis zu 4-mal (zwei Läufe können sich überschneiden).
+- Jeder Lauf prüft Lücken in den Handelszeiten (Mo–Fr 07–17 UTC, ab 3 fehlenden 5-min-Kerzen) und meldet sie in `STATUS.md` und `state.json`.
+  OANDA füllt Lücken beim nächsten Lauf selbst nach (Abruf ab der letzten gespeicherten Kerze); Yahoo liefert die letzten 60 Tage.
+- Fällt ein Abruf aus, rechnet der Lauf mit dem Archiv weiter und zeigt eine Datenwarnung; ein Lauf ohne jede Kursdaten ist rot.
+- Das Kerzen-Archiv ist eingefroren: einmal gespeicherte Kerzen ändern sich nie mehr, ein Lauf rechnet immer dieselbe Historie.
+
 ## Wichtige Grenzen (ehrlich)
-- **Datenquelle:** TradingView zeigt OANDA-Spot, Yahoo liefert für Gold nur den Futures-Kurs `GC=F` (ca. 25–27 Punkte höher, schwankt
-  um ±1,5). Ausbruch und Rücksetzer hängen an Schwellen (Opening-Range-Hoch) und können dadurch um eine Kerze oder ganz abweichen.
-  Forex hat bei Yahoo kein Volumen, der VWAP wird dann zeitgewichtet. Abgleich mit dem TradingView-Journal: ATR (7,14 gegen 7,07),
-  Ampel GELB/LONG/Größe 0,03 am 03.12. 09:30 UTC stimmen; das Signal vom 02.12. kam in der Cloud-Rechnung früher (Rücksetzer 09:30
-  statt Ausbruch 10:30 UTC), weil das OR-Hoch im Futures-Kurs 1–2 Punkte anders liegt. Die Cloud-Konten sind daher eine **eigene,
-  vergleichbare Papier-Rechnung**, kein Spiegel der TradingView-Konten.
-- Das Cloud-Konto folgt **mechanisch jedem Signal** (kein Ermessen wie FOLGEN/ANGEPASST/ÜBERSPRUNGEN im TradingView-Test).
+- **Ohne OANDA-Token:** Yahoo liefert für Gold nur den Futures-Kurs `GC=F` (ca. 25 Punkte über dem OANDA-Spot), Forex ohne Volumen. Ausbruch und Rücksetzer
+  hängen an Schwellen (Opening-Range-Hoch) und können dadurch um eine Kerze oder ganz abweichen. Die Cloud-Konten sind dann eine eigene, vergleichbare Papier-Rechnung,
+  kein Spiegel der TradingView-Konten.
+- Das Cloud-Konto folgt **mechanisch jedem Signal** (kein Ermessen wie FOLGEN/ANGEPASST/ÜBERSPRUNGEN im TradingView-Test). Alle Trades sind simuliert, keine Order wird platziert.
 - Gold-Kontraktwechsel bei Yahoo (`GC=F`) kann einen Kurssprung ins Archiv bringen; dann Archiv-Zeile prüfen.
 - Papierhandel zeigt keine Ausführungsprobleme; Spread nur pauschal. Ergebnisse sind eher zu gut. Kein Edge belegt (siehe Anleitung, Backtest ohne Vorteil).
+- Nicht gegen TradingView-Charts abgeglichen, solange kein OANDA-Token gesetzt ist.
 
 ## Lokal
 ```

@@ -16,7 +16,7 @@ Regeln (docs: ig-demo/FTMO-REGELN.md):
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import time as dtime
 
 import pandas as pd
@@ -83,8 +83,8 @@ def in_windows(ts: pd.Timestamp, windows) -> bool:
     return any(_hhmm(a) <= t < _hhmm(b) for a, b in windows)
 
 
-def _pnl(pos: Pos, px: float, pv: float) -> float:
-    return (px - pos.entry) * pos.dir * pos.qty * pv
+def _pnl(pos: Pos, px: float, pr: Params) -> float:
+    return (px - pos.entry) * pos.dir * pos.qty * pr.pv_at(px)
 
 
 def simulate(account: str, variant: str, rules: Rules, start: pd.Timestamp, symbols: dict, trades: dict,
@@ -129,7 +129,7 @@ def simulate(account: str, variant: str, rules: Rules, start: pd.Timestamp, symb
 
     def mark_worst(pos: Pos, bar) -> float:
         px = bar["low"] if pos.dir == 1 else bar["high"]
-        return _pnl(pos, px, params[pos.sym].pv)
+        return _pnl(pos, px, params[pos.sym])
 
     def finish_day(d, eq_end):
         dist = eq_end - (day_start_bal - rules.daily_limit)
@@ -149,7 +149,7 @@ def simulate(account: str, variant: str, rules: Rules, start: pd.Timestamp, symb
         nonlocal balance, day_realized, loss_today
         spread = symbols[pos.sym]["spread"]
         fill = px - pos.dir * spread / 2.0
-        pnl = _pnl(pos, fill, params[pos.sym].pv)
+        pnl = _pnl(pos, fill, params[pos.sym])
         balance += pnl
         day_realized += pnl
         if pnl < 0:
@@ -166,7 +166,7 @@ def simulate(account: str, variant: str, rules: Rules, start: pd.Timestamp, symb
         d = day_of(T)
         if d != cur_day:
             if cur_day is not None:
-                finish_day(cur_day, balance + sum(_pnl(p, bar_idx[p.sym]["open"].get(T, p.entry), params[p.sym].pv)
+                finish_day(cur_day, balance + sum(_pnl(p, bar_idx[p.sym]["open"].get(T, p.entry), params[p.sym])
                                                   for p in open_pos))
             cur_day = d
             day_start_bal = balance
@@ -181,7 +181,7 @@ def simulate(account: str, variant: str, rules: Rules, start: pd.Timestamp, symb
                 reason = f"Konto {status}"
             else:
                 reason = ""
-            floating = sum(_pnl(p, bar_idx[p.sym]["open"].get(T, p.entry), params[p.sym].pv) for p in open_pos)
+            floating = sum(_pnl(p, bar_idx[p.sym]["open"].get(T, p.entry), params[p.sym]) for p in open_pos)
             eq = balance + floating
             dist_day = eq - (day_start_bal - rules.daily_limit)
             day_pnl = eq - day_start_bal
@@ -201,7 +201,7 @@ def simulate(account: str, variant: str, rules: Rules, start: pd.Timestamp, symb
             risk_eff = risk_wanted
             if variant == "full":  # Full: Risiko begrenzt durch Budget (Tageslimit, eigener Stopp, Drawdown)
                 open_risk = sum(max(0.0, (bar_idx[p.sym]["open"].get(T, p.entry) - p.sl) * p.dir) * p.qty
-                                * params[p.sym].pv for p in open_pos)
+                                * params[p.sym].pv_at(p.entry) for p in open_pos)
                 eq_chg = eq - day_start_bal
                 own_room = rules.balance * rules.own_day_stop_pct / 100.0 + min(eq_chg, 0.0) - open_risk
                 prop_room = rules.daily_limit + eq_chg - open_risk
@@ -211,10 +211,10 @@ def simulate(account: str, variant: str, rules: Rules, start: pd.Timestamp, symb
                 risk_eff = max(0.0, min(risk_wanted, cap_dd, budget))
             if not reason and dist_day <= rules.ampel_green:
                 risk_eff *= 0.5   # GELB: nur noch halbes Risiko
-            q, why = size_info(dist, risk_eff, pr)
+            q, why = size_info(dist, risk_eff, replace(pr, pv=pr.pv_at(t["entry"])))
             lev = symbols[sym].get("lev", 0)
             if q > 0 and lev > 0:
-                q_max = math.floor(lev * eq / (t["entry"] * pr.pv) / pr.lot_step + 1e-9) * pr.lot_step
+                q_max = math.floor(lev * eq / (t["entry"] * pr.pv_at(t["entry"])) / pr.lot_step + 1e-9) * pr.lot_step
                 if q_max < q:
                     q = max(0.0, round(q_max, 8))
                     why = "ok" if q >= pr.min_lot else "Hebel"
@@ -243,7 +243,7 @@ def simulate(account: str, variant: str, rules: Rules, start: pd.Timestamp, symb
             rows.append(base)
             exit_bar = (t["exit_time"] - step) if t["exit_time"] is not None else None
             pos = Pos(sym, t["dir"], q, fill, t["sl"], t["tp"], T, exit_bar, t["exit"], t["why"],
-                      abs(fill - t["sl"]) * q * pr.pv, base)
+                      abs(fill - t["sl"]) * q * pr.pv_at(t["entry"]), base)
             open_pos.append(pos)
 
         # --- Equity innerhalb der Kerze (schlechtester Kurs) gegen die FTMO-Grenzen
@@ -254,7 +254,7 @@ def simulate(account: str, variant: str, rules: Rules, start: pd.Timestamp, symb
                 if bar is None:
                     continue
                 if pos.exit_bar == T and pos.why == "Stopp":
-                    worst += _pnl(pos, pos.exit_px - pos.dir * symbols[pos.sym]["spread"] / 2.0, params[pos.sym].pv)
+                    worst += _pnl(pos, pos.exit_px - pos.dir * symbols[pos.sym]["spread"] / 2.0, params[pos.sym])
                 else:
                     worst += mark_worst(pos, bar)
             eq_worst = balance + worst
@@ -286,7 +286,7 @@ def simulate(account: str, variant: str, rules: Rules, start: pd.Timestamp, symb
         for pos in open_pos:
             b = bar_idx[pos.sym]
             if last_t in b.index:
-                eq_end += _pnl(pos, b.loc[last_t, "close"], params[pos.sym].pv)
+                eq_end += _pnl(pos, b.loc[last_t, "close"], params[pos.sym])
         finish_day(cur_day, eq_end)
     state = {
         "konto": account, "status": status, "saldo": round(balance, 2), "equity": round(eq_end, 2),
