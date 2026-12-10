@@ -46,3 +46,7 @@ python -m igpaper --offline --dir log  # nur aus dem Archiv
 ## Neustart eines Kontos
 Konto verletzt (NICHT_BESTANDEN) oder bestanden: `start` in `config.json` auf das neue Datum setzen (alte Zeilen bleiben im Log-Zweig),
 nur nach Evelins Ja.
+
+## Erstlauf
+Der Erstlauf wurde am 03.12.2026 per Push auf den Entwicklungszweig getestet (grün, `papier-ig-log` entstand mit STATUS.md).
+Ein Push auf `claude/project-thread-gzwvwv` schreibt ebenfalls den Log-Zweig; auf main laufen Zeitplan und Handstart.
