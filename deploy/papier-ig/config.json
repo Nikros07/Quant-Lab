@@ -13,14 +13,46 @@
     "comm_per_lot": 5,
     "ampel_green": 300,
     "ampel_yellow": 150,
-    "entry_windows_berlin": [["08:30", "15:00"], ["17:00", "20:00"]]
+    "entry_windows_berlin": [
+      [
+        "08:30",
+        "15:00"
+      ],
+      [
+        "17:00",
+        "20:00"
+      ]
+    ]
   },
   "symbols": {
-    "XAUUSD": {"yahoo": "GC=F", "pv": 100, "spread": 0.35, "lev": 50, "lot_step": 0.01, "min_lot": 0.01},
-    "EURUSD": {"yahoo": "EURUSD=X", "pv": 100000, "spread": 0.00006, "lev": 100, "lot_step": 0.01, "min_lot": 0.01}
+    "XAUUSD": {
+      "yahoo": "GC=F",
+      "pv": 100,
+      "spread": 0.35,
+      "lev": 50,
+      "lot_step": 0.01,
+      "min_lot": 0.01,
+      "oanda": "XAU_USD"
+    },
+    "EURUSD": {
+      "yahoo": "EURUSD=X",
+      "pv": 100000,
+      "spread": 6e-05,
+      "lev": 100,
+      "lot_step": 0.01,
+      "min_lot": 0.01,
+      "oanda": "EUR_USD"
+    }
   },
   "accounts": [
-    {"name": "Cloud-Full", "variant": "full"},
-    {"name": "Cloud-Lite", "variant": "lite"}
-  ]
+    {
+      "name": "Cloud-Full",
+      "variant": "full"
+    },
+    {
+      "name": "Cloud-Lite",
+      "variant": "lite"
+    }
+  ],
+  "warmup_days": 14
 }

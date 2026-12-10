@@ -58,3 +58,87 @@ def load_archive(path: Path) -> pd.DataFrame | None:
 def save_archive(df: pd.DataFrame, path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(path, float_format="%.8g")
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# OANDA (Demo-Zugang, kostenlos): dieselbe Kursquelle wie TradingView "OANDA:XAUUSD" / "OANDA:EURUSD", mit Tick-Volumen.
+# Der Token kommt aus dem GitHub-Secret OANDA_TOKEN (Umgebungsvariable). Er wird nie ausgegeben oder gespeichert.
+# ----------------------------------------------------------------------------------------------------------------------
+OANDA_HOST = "api-fxpractice.oanda.com"
+OANDA_PAGE = 4000          # Kerzen je Abruf (OANDA erlaubt 5000)
+
+
+def _oanda_time(ts: pd.Timestamp) -> str:
+    return ts.tz_convert("UTC").strftime("%Y-%m-%dT%H:%M:%S.000000000Z")
+
+
+def parse_oanda(payload: dict) -> pd.DataFrame:
+    """Fertige Kerzen (complete=true) als DataFrame im Archivformat. Mittelkurs (price=M)."""
+    rows = []
+    for c in payload.get("candles", []):
+        if not c.get("complete"):
+            continue
+        m = c["mid"]
+        rows.append((pd.Timestamp(c["time"]), float(m["o"]), float(m["h"]), float(m["l"]), float(m["c"]),
+                     float(c.get("volume", 0))))
+    if not rows:
+        return pd.DataFrame(columns=COLS, index=pd.DatetimeIndex([], tz="UTC"))
+    df = pd.DataFrame(rows, columns=["t", *COLS]).set_index("t")
+    df.index = pd.DatetimeIndex(df.index).tz_convert("UTC")
+    return df
+
+
+def fetch_oanda(instrument: str, token: str, since: pd.Timestamp, now: pd.Timestamp, host: str = OANDA_HOST,
+                get=requests.get, retries: int = 3) -> pd.DataFrame:
+    """5-min-Kerzen ab `since` bis jetzt, seitenweise. Nur Lesen (Kerzen), keine Konto- oder Order-Endpunkte."""
+    frames, cur = [], since
+    while cur < now:
+        last_err, payload = None, None
+        for k in range(retries):
+            try:
+                r = get(f"https://{host}/v3/instruments/{instrument}/candles",
+                        params={"granularity": "M5", "price": "M", "from": _oanda_time(cur), "count": OANDA_PAGE},
+                        headers={"Authorization": f"Bearer {token}"}, timeout=30)
+                r.raise_for_status()
+                payload = r.json()
+                break
+            except Exception as e:  # noqa: BLE001
+                last_err = type(e).__name__ + (f" {getattr(getattr(e, 'response', None), 'status_code', '')}" or "")
+                time.sleep(2 * (k + 1))
+        if payload is None:
+            raise RuntimeError(f"OANDA-Abruf {instrument} fehlgeschlagen: {last_err}")  # Token steht nie in der Meldung
+        raw = payload.get("candles", [])
+        df = parse_oanda(payload)
+        if not df.empty:
+            frames.append(df)
+        if len(raw) < OANDA_PAGE or not raw:
+            break
+        nxt = pd.Timestamp(raw[-1]["time"]).tz_convert("UTC") + pd.Timedelta(minutes=5)
+        if nxt <= cur:
+            break
+        cur = nxt
+    if not frames:
+        return pd.DataFrame(columns=COLS, index=pd.DatetimeIndex([], tz="UTC"))
+    out = pd.concat(frames)
+    return out[~out.index.duplicated(keep="last")].sort_index()
+
+
+def find_gaps(df: pd.DataFrame | None, since: pd.Timestamp, now: pd.Timestamp, bar_min: int = 5,
+              hours_utc: tuple = (7, 17), min_missing: int = 3) -> list[tuple[str, str]]:
+    """Luecken in den Handelszeiten (Mo-Fr, 07-17 UTC): mindestens `min_missing` fehlende Kerzen am Stueck."""
+    if df is None or df.empty:
+        return [(str(since), str(now))]
+    want = pd.date_range(since.ceil(f"{bar_min}min"), now.floor(f"{bar_min}min") - pd.Timedelta(minutes=bar_min),
+                         freq=f"{bar_min}min", tz="UTC")
+    want = want[(want.dayofweek < 5) & (want.hour >= hours_utc[0]) & (want.hour < hours_utc[1])]
+    miss = want[~want.isin(df.index)]
+    gaps, run = [], []
+    for t in miss:
+        if run and t - run[-1] > pd.Timedelta(minutes=bar_min):
+            if len(run) >= min_missing:
+                gaps.append((str(run[0]), str(run[-1] + pd.Timedelta(minutes=bar_min))))
+            run = []
+        run.append(t)
+    if len(run) >= min_missing:
+        gaps.append((str(run[0]), str(run[-1] + pd.Timedelta(minutes=bar_min))))
+    return gaps

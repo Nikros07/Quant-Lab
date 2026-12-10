@@ -16,10 +16,19 @@ def _b(ts) -> str:
 def status_md(cfg, rules, state, trades, sigs, now) -> str:
     L = [f"# Papierhandel Intraday Guide v5.2 (Cloud) — Stand {_b(now)} Berlin", "",
          "Nur Papiergeld. Rechnet den Indikator in Python nach (Full und Lite), FTMO-2-Step-Regeln, 10 000 USD.",
-         "Gold kommt als Futures-Kurs (GC=F, ein fester Aufschlag zum OANDA-Spot), Forex ohne Volumen (VWAP zeitgewichtet).", ""]
+         {"oanda": "Kursquelle: **OANDA** (wie TradingView, mit Tick-Volumen).",
+          "yahoo": "Kursquelle: **Yahoo** (Gold als Futures-Kurs GC=F, ein Aufschlag zum OANDA-Spot; Forex ohne Volumen, VWAP "
+                   "zeitgewichtet). Genauer wird es mit dem GitHub-Secret OANDA_TOKEN."}.get(state.get("quelle"),
+                                                                                            "Kursquelle: gemischt (siehe Datenwarnung)."), ""]
+    for n in state.get("hinweise", []):
+        L += [f"> {n}", ""]
     if state["abruffehler"]:
         L += ["## Datenwarnung", *[f"- {s}: {e}" for s, e in state["abruffehler"].items()], ""]
-    L += ["## Daten", *[f"- {s}: bis {_b(t) if t else 'keine Daten'} Berlin" for s, t in state["daten_bis"].items()], ""]
+    L += ["## Daten", *[f"- {s}: bis {_b(t) if t else 'keine Daten'} Berlin" for s, t in state["daten_bis"].items()]]
+    for s_, g in state.get("luecken", {}).items():
+        if g:
+            L.append(f"- **Luecken {s_}:** {len(g)} (Handelszeit 07-17 UTC), zuletzt {_b(g[-1][0])} bis {_b(g[-1][1])} Berlin")
+    L.append("")
     L += ["## Konten", "", "| Konto | Status | Saldo | Equity | Abstand Tagesgrenze | Trades heute | Offen | Handelstage |",
           "|---|---|---|---|---|---|---|---|"]
     for name, st in state["konten"].items():
@@ -39,16 +48,29 @@ def status_md(cfg, rules, state, trades, sigs, now) -> str:
                  f"{'' if v.get('stop') is None or v['stop'] != v['stop'] else format(v['stop'], '.5g')} | "
                  f"{'' if v.get('target') is None or v['target'] != v['target'] else format(v['target'], '.5g')} | "
                  f"{v['lots']:g} ({v['lots_why']}) |")
-    today = pd.Timestamp(now).tz_convert(BERLIN).date()
-    recent = [t for t in trades if t.get("einstieg_zeit") and pd.Timestamp(t["einstieg_zeit"]).tz_convert(BERLIN).date() >= today - pd.Timedelta(days=2)]
-    L += ["", "## Trades der letzten Tage", ""]
-    if not recent:
+    done = [t for t in trades if t.get("entscheidung") == "FOLGEN" and t.get("status") == "geschlossen"]
+    L += ["", "## Bilanz (seit Start)", "", "| Konto | Trades | Treffer | Summe netto | Bester | Schlechtester | Uebersprungen |",
+          "|---|---|---|---|---|---|---|"]
+    for name in state["konten"]:
+        mine = [t for t in done if t["konto"] == name]
+        pn = [float(t["pnl_netto"]) for t in mine]
+        skipped = sum(1 for t in trades if t.get("konto") == name and t.get("entscheidung") == "UEBERSPRUNGEN")
+        if pn:
+            L.append(f"| {name} | {len(pn)} | {sum(x > 0 for x in pn)} von {len(pn)} | {sum(pn):.2f} | {max(pn):.2f} | {min(pn):.2f} | {skipped} |")
+        else:
+            L.append(f"| {name} | 0 | - | 0.00 | - | - | {skipped} |")
+    L += ["", "Wenige Trades sagen nichts ueber einen Vorteil. Kein Edge belegt; Spread ist nur pauschal abgebildet.",
+          "", "## Letzte Trades (neueste zuerst, Full; Lite folgt gleich, Abweichungen siehe trades.csv)", ""]
+    shown = [t for t in trades if t.get("konto") == next(iter(state["konten"]), None) and t.get("einstieg_zeit")]
+    shown = sorted(shown, key=lambda t: str(t["einstieg_zeit"]), reverse=True)[:25]
+    if not shown:
         L.append("Keine. NO TRADE ist der Standard.")
     else:
-        L += ["| Konto | Zeit (Berlin) | Symbol | Richtung | Art | Entscheidung | Lots | Einstieg | Ausstieg | Grund | PnL netto |",
-              "|---|---|---|---|---|---|---|---|---|---|---|"]
-        for t in recent:
-            L.append(f"| {t.get('konto')} | {_b(t.get('einstieg_zeit'))} | {t.get('symbol')} | {t.get('richtung', '')} | {t.get('art', '')} | "
-                     f"{t.get('entscheidung')}{' (' + t['grund_skip'] + ')' if t.get('grund_skip') else ''} | {t.get('lots', '')} | "
-                     f"{t.get('einstieg', '')} | {t.get('ausstieg', '')} | {t.get('grund', t.get('status', ''))} | {t.get('pnl_netto', '')} |")
+        L += ["| Zeit (Berlin) | Symbol | Richtung | Art | Entscheidung | Lots | Einstieg | Ausstieg | Grund | PnL netto |",
+              "|---|---|---|---|---|---|---|---|---|---|"]
+        for t in shown:
+            skip = f" ({t['grund_skip']})" if t.get("grund_skip") else ""
+            L.append(f"| {_b(t.get('einstieg_zeit'))} | {t.get('symbol')} | {t.get('richtung', '')} | {t.get('art', '')} | "
+                     f"{t.get('entscheidung')}{skip} | {t.get('lots', '')} | {t.get('einstieg', '')} | {t.get('ausstieg', '')} | "
+                     f"{t.get('grund', t.get('status', ''))} | {t.get('pnl_netto', '')} |")
     return "\n".join(L) + "\n"

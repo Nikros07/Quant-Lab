@@ -367,3 +367,8 @@ un_v6_tests.ps1. Kompiliert 0 errors.
 - Gebaut: `deploy/papier-ig/` (Python-Nachbau der Signal-Logik, FTMO-2-Step-Papierkonten Cloud-Full und Cloud-Lite, 19 Tests grün) und `.github/workflows/papier-ig.yml` (alle 15 min, volle Neuberechnung je Lauf, Log auf Zweig `papier-ig-log`). Probelauf auf dem Runner grün.
 - Abgleich mit TradingView-Journal: ATR und Ampel stimmen am 03.12. 09:30 UTC; Gold-Signal vom 02.12. weicht in Zeit und Art ab (Futures-Kurs statt OANDA-Spot, siehe README). Dukascopy-Spotdaten sind vom GitHub-Runner nicht erreichbar (Timeout).
 - Offen: Workflow läuft erst nach Merge auf main (Zeitplan). OANDA-Demo-Schlüssel als Datenquelle wäre die genauere Option (Entscheidung Evelin).
+
+## 2026-12-10 — Papier-IG: OANDA-Kursquelle, Lücken-Check, Bilanz
+- Auftrag Evelin: Cloud-Papierhandel "viel besser" machen (PC soll nie nötig sein). Strategie-Logik und Lot-Berechnung unverändert.
+- Neu: OANDA-Demo-Kerzen (wie TradingView, mit Tick-Volumen) über Secret `OANDA_TOKEN`, Yahoo bleibt Rückfall; Quellenwechsel rechnet neu und sichert den alten Stand in `verlauf/`; Lücken-Check; Bilanz und Trade-Tabelle in `STATUS.md`. 24 Tests grün (u. a. Token taucht in keiner Ausgabe auf).
+- Offen: Evelin legt OANDA-Demo-Konto und Secret an (README). Danach Abgleich der Cloud-Signale mit den TradingView-Charts.
