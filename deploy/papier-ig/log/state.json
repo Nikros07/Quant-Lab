@@ -1,9 +1,10 @@
 {
  "abruffehler": {},
  "daten_bis": {
-  "EURUSD": "2026-12-10 08:15:00+00:00",
-  "XAUUSD": "2026-12-10 08:15:00+00:00"
+  "EURUSD": "2026-12-10 08:25:00+00:00",
+  "XAUUSD": "2026-12-10 08:20:00+00:00"
  },
+ "hinweise": [],
  "indikator": {
   "EURUSD/full": {
    "ampel": "ROT",
@@ -77,14 +78,14 @@
   },
   "XAUUSD/full": {
    "ampel": "ROT",
-   "atr": 11.573600899975679,
+   "atr": 11.672887358906765,
    "bar_close": "2026-12-10 08:15:00+00:00",
    "bar_open": "2026-12-10 08:00:00+00:00",
-   "close": 3779.60009765625,
+   "close": 3783.300048828125,
    "d_dn": true,
    "d_up": false,
    "dir_show": -1,
-   "dist": 17.360401349963517,
+   "dist": 17.50933103836015,
    "ext_ok_l": true,
    "ext_ok_s": true,
    "htf_dn": true,
@@ -97,29 +98,29 @@
    "open_trade": false,
    "or_done": false,
    "or_high": 3790.89990234375,
-   "or_low": 3779.39990234375,
+   "or_low": 3778.10009765625,
    "pending": false,
    "ready_l": false,
    "ready_s": false,
    "sig_today": 0,
-   "stop": 3796.9604990062135,
-   "target": 3744.879294956323,
+   "stop": 3800.809379866485,
+   "target": 3748.2813867514046,
    "trig_l": false,
    "trig_s": false,
    "v_dn": true,
    "v_up": false,
-   "vwap": 3785.670201110364
+   "vwap": 3784.1512133350384
   },
   "XAUUSD/lite": {
    "ampel": "ROT",
-   "atr": 11.573600899975679,
+   "atr": 11.672887358906765,
    "bar_close": "2026-12-10 08:15:00+00:00",
    "bar_open": "2026-12-10 08:00:00+00:00",
-   "close": 3779.60009765625,
+   "close": 3783.300048828125,
    "d_dn": true,
    "d_up": false,
    "dir_show": -1,
-   "dist": 17.360401349963517,
+   "dist": 17.50933103836015,
    "ext_ok_l": true,
    "ext_ok_s": true,
    "htf_dn": true,
@@ -132,18 +133,18 @@
    "open_trade": false,
    "or_done": false,
    "or_high": 3790.89990234375,
-   "or_low": 3779.39990234375,
+   "or_low": 3778.10009765625,
    "pending": false,
    "ready_l": false,
    "ready_s": false,
    "sig_today": 0,
-   "stop": 3796.9604990062135,
-   "target": 3744.879294956323,
+   "stop": 3800.809379866485,
+   "target": 3748.2813867514046,
    "trig_l": false,
    "trig_s": false,
    "v_dn": true,
    "v_up": false,
-   "vwap": 3785.670201110364
+   "vwap": 3784.1512133350384
   }
  },
  "konten": {
@@ -180,5 +181,10 @@
    "verlust_trades_heute": 0
   }
  },
- "lauf": "2026-12-10 08:20:16.847400+00:00"
+ "lauf": "2026-12-10 08:28:50.974746+00:00",
+ "luecken": {
+  "EURUSD": [],
+  "XAUUSD": []
+ },
+ "quelle": "yahoo"
 }
