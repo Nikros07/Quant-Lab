@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="250" viewBox="0 0 760 250" font-family="sans-serif" font-size="11">
+<line x1="56" x2="744" y1="212.6" y2="212.6" stroke="#f85149" stroke-dasharray="4 3" opacity=".7"/>
+<text x="4" y="216.6" fill="#f85149">Boden 9,000</text>
+<line x1="56" x2="744" y1="119.0" y2="119.0" stroke="#888" stroke-dasharray="4 3" opacity=".7"/>
+<text x="4" y="123.0" fill="#888">Start 10,000</text>
+<line x1="56" x2="744" y1="25.4" y2="25.4" stroke="#3fb950" stroke-dasharray="4 3" opacity=".7"/>
+<text x="4" y="29.4" fill="#3fb950">Ziel 11,000</text>
+<text x="123" y="240" fill="#888" text-anchor="middle">04.12.</text>
+<text x="229" y="240" fill="#888" text-anchor="middle">05.12.</text>
+<text x="334" y="240" fill="#888" text-anchor="middle">06.12.</text>
+<text x="440" y="240" fill="#888" text-anchor="middle">07.12.</text>
+<text x="545" y="240" fill="#888" text-anchor="middle">08.12.</text>
+<text x="651" y="240" fill="#888" text-anchor="middle">09.12.</text>
+<polyline fill="none" stroke="#2f81f7" stroke-width="2" points="56.0,119.0 82.4,119.0 82.4,123.7 163.7,123.7 163.7,128.8 179.1,128.8 179.1,129.4 182.4,129.4 182.4,132.6 483.5,132.6 483.5,136.7 487.9,136.7 487.9,128.6 495.6,128.6 495.6,127.4 600.0,127.4 600.0,131.5 602.2,131.5 602.2,129.5 708.8,129.5 708.8,129.8 711.0,129.8 711.0,129.7 717.6,129.7 717.6,121.3 744.0,121.3"/>
+<text x="62" y="26" fill="#2f81f7">Cloud-Full 9,975</text>
+<polyline fill="none" stroke="#f0883e" stroke-width="2" stroke-dasharray="6 3" points="56.0,119.0 82.4,119.0 82.4,123.7 163.7,123.7 163.7,128.8 179.1,128.8 179.1,129.4 182.4,129.4 182.4,132.6 483.5,132.6 483.5,136.7 487.9,136.7 487.9,128.6 495.6,128.6 495.6,127.4 600.0,127.4 600.0,131.5 602.2,131.5 602.2,129.5 708.8,129.5 708.8,129.8 711.0,129.8 711.0,129.7 717.6,129.7 717.6,121.3 744.0,121.3"/>
+<text x="192" y="26" fill="#f0883e">Cloud-Lite 9,975</text>
+<polyline fill="none" stroke="#3fb950" stroke-width="2" points="56.0,119.0 744.0,119.0"/>
+<text x="322" y="26" fill="#3fb950">Cloud-Full-B 10,000</text>
+</svg>
