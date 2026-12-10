@@ -1,0 +1,87 @@
+name: Papier-IG (Intraday Guide v5.2)
+
+# Papierhandel des Intraday Guide v5.2 (Full und Lite) mit FTMO-2-Step-Konten, unabhaengig vom Laptop.
+# Nur Papiergeld: keine Broker-Zugaenge, keine Orders. Rechnet bei jedem Lauf die ganze Historie neu durch,
+# darum verpasst ein ausgefallener oder verspaeteter Lauf kein Signal.
+# Zeitplan: alle 15 Minuten Mo-Fr 06-17 UTC (nach jedem Kerzenschluss) plus ein Abschlusslauf um 19:17 UTC.
+# GitHub-Cron kann sich verspaeten; schedule laeuft nur, wenn die Datei auf main liegt.
+on:
+  schedule:
+    - cron: "3,18,33,48 6-17 * * 1-5"
+    - cron: "17 19 * * 1-5"
+  workflow_dispatch:
+  push:                       # Lauf auf dem Entwicklungszweig: gleiche Schritte, damit sich der erste Lauf testen laesst
+    branches: ["claude/project-thread-gzwvwv"]
+    paths: ["deploy/papier-ig/**", ".github/workflows/papier-ig.yml"]
+
+permissions:
+  contents: write             # nur fuer den Log-Zweig papier-ig-log
+
+concurrency:
+  group: papier-ig            # nie zwei Laeufe gleichzeitig
+  cancel-in-progress: false
+
+jobs:
+  papierhandel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: deploy/papier-ig
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Bisherigen Log vom Zweig papier-ig-log holen
+        run: |
+          if git fetch -q origin papier-ig-log; then
+            git restore --source=FETCH_HEAD --worktree -- log/
+          else
+            echo "Noch kein Log: Archiv und Konten starten neu (Konten ab config.json:start)."
+          fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: deploy/papier-ig/requirements.txt
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q tests -p no:cacheprovider
+
+      - name: Lauf (Kerzen holen, Signale, Papierkonten)
+        run: python -m igpaper --dir log
+
+      - name: Ergebnis als Artefakt (Probelauf)
+        if: github.ref != 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: papier-ig-log
+          path: deploy/papier-ig/log
+          retention-days: 7
+
+      - name: Log nach papier-ig-log (main und Push auf den Entwicklungszweig)
+        if: github.ref == 'refs/heads/main' || github.event_name == 'push'
+        run: |
+          git config --global user.name "papier-ig[bot]"
+          git config --global user.email "noreply@github.com"
+          git worktree add -q --detach "$RUNNER_TEMP/log"
+          cd "$RUNNER_TEMP/log"
+          if git fetch -q origin papier-ig-log; then
+            git checkout -q -B papier-ig-log FETCH_HEAD
+          else
+            git checkout -q --orphan papier-ig-log
+            git rm -r -q --cached . && git clean -fdxq
+          fi
+          mkdir -p deploy/papier-ig/log
+          # Kerzen-Archiv nur beim Abschlusslauf (oder wenn es noch fehlt) committen, damit der Zweig klein bleibt.
+          # Zwischen den Laeufen holt sich jeder Lauf die letzten 60 Tage frisch von Yahoo.
+          if [ "$(date -u +%H)" -lt 19 ] && [ -d deploy/papier-ig/log/bars ]; then
+            rsync -a --exclude bars "$GITHUB_WORKSPACE/deploy/papier-ig/log/" deploy/papier-ig/log/
+          else
+            rsync -a "$GITHUB_WORKSPACE/deploy/papier-ig/log/" deploy/papier-ig/log/
+          fi
+          git add -f deploy/papier-ig/log
+          git diff --staged --quiet && exit 0
+          git commit -q -m "Papier-IG $(date -u +%F-%H%M)"
+          git push -q origin papier-ig-log

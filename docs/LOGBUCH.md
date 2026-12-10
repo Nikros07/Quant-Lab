@@ -366,3 +366,8 @@ un_v6_tests.ps1. Kompiliert 0 errors.
 - Arbeitsteilung wie in einer Firma: 4 Researcher (Technik 14, Makro 12, News/Ereignisse 12, Elliott/Muster/Zyklen 12), 1 Reviewer/Risk-Manager (Bewertung 1–5 in 6 Kriterien, `research/neue_strategien/BEWERTUNG.md`), 1 Quant (Vorab-Test, `scripts/check_hns_vortest.py`). Vorab-Eintrag in HYPOTHESEN.md vor der Rechnung.
 - Ergebnis: Top-6 (H-NS3, 19, 25, 34, 39, 45) **alle verworfen**; Register 277 Versuche. Reviewer-Urteil: realistisch ist fast nur Negativ-Evidenz; Elliott/Harmonik als Zufallskontrolle bestätigt (kein Fibonacci-Vorteil). Details `results/SUMMARY_hns_vortest.md`.
 - Offen: 44 Ideen ungetestet (BEWERTUNG.md, Empfehlung TESTEN/SPÄTER/STREICHEN). Steuer im Vorab-Test nicht eingerechnet.
+## 2026-12-03 — Papier-IG in der Cloud (Thread „Papierhandel in die Cloud verlegen")
+- Anlass: Der TradingView-Papiertest (IG v5.2 Full/Lite) lief nur mit Laptop, Claude-App und sichtbarem Tab; Ausfälle am 02.12. kosteten Checks und ein Gold-Long.
+- Gebaut: `deploy/papier-ig/` (Python-Nachbau der Signal-Logik, FTMO-2-Step-Papierkonten Cloud-Full und Cloud-Lite, 19 Tests grün) und `.github/workflows/papier-ig.yml` (alle 15 min, volle Neuberechnung je Lauf, Log auf Zweig `papier-ig-log`). Probelauf auf dem Runner grün.
+- Abgleich mit TradingView-Journal: ATR und Ampel stimmen am 03.12. 09:30 UTC; Gold-Signal vom 02.12. weicht in Zeit und Art ab (Futures-Kurs statt OANDA-Spot, siehe README). Dukascopy-Spotdaten sind vom GitHub-Runner nicht erreichbar (Timeout).
+- Offen: Workflow läuft erst nach Merge auf main (Zeitplan). OANDA-Demo-Schlüssel als Datenquelle wäre die genauere Option (Entscheidung Evelin).
