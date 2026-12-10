@@ -5,6 +5,7 @@ Kein echtes Geld, kein Broker, keine Schlüssel, keine Orders (`test_paper_only_
 
 ## Was läuft
 - GitHub Actions (`.github/workflows/papier-ig.yml`) alle 15 Minuten Mo–Fr 06–17 UTC plus Abschlusslauf 19:17 UTC.
+- Symbole: Gold (XAUUSD), EURUSD, USDJPY. Konten: `Cloud-Full`, `Cloud-Lite` (Hauptlinie A) und `Cloud-Full-B` (Vorwärtstest H-ID5 ab 11.12., siehe `docs/HYPOTHESEN.md`).
 - Jeder Lauf holt 5-min-Kerzen (Yahoo, kostenlos), hängt fertige Kerzen ans Archiv, rechnet **die ganze Historie neu** durch
   und schreibt Status und Konten. Ein ausgefallener oder verspäteter Lauf verpasst deshalb nie ein Signal; der nächste holt es nach.
 - Signale und Einstieg wie im Pine-Code: Signal zum Kerzenschluss (15 min), Einstieg zur Eröffnung der nächsten Kerze.
@@ -21,7 +22,7 @@ Full und Lite unterscheiden sich nur in zwei Punkten, wie im Pine-Code: Full zä
 und begrenzt das Risiko je Trade durch das Tagesbudget (Tageslimit, eigener Stopp, Drawdown-Abstand).
 
 ## Ausgabe (Zweig `papier-ig-log`, Ordner `deploy/papier-ig/log/`)
-`STATUS.md` (eine Seite zum Lesen), `trades.csv` (jeder Trade und jedes übersprungene Signal mit Grund), `signals.csv`
+`STATUS.md` (eine Seite zum Lesen, oben Warnungen und Kurzfassung, dazu das Verlaufsbild `equity.svg`), `trades.csv` (jeder Trade und jedes übersprungene Signal mit Grund), `signals.csv`
 (alle Signale seit 01.12. samt Schatten-R), `stand.csv` (Tageszeilen im Format von `FTMO_STAND.csv`), `state.json`, `bars/`.
 
 ## Kursquelle: OANDA (genau) oder Yahoo (Rückfall)
@@ -37,6 +38,9 @@ Beim ersten Lauf mit OANDA wird alles mit den neuen Kursen **neu gerechnet** (ab
 damit man vergleichen kann. `STATUS.md` zeigt die Kursquelle oben an.
 
 ## Robustheit
+- **Selbstprüfung** je Lauf: Saldo muss Start + Brutto-Ergebnis − Gebühren entsprechen, sonst wird der Lauf rot.
+- **Datenalter:** ist in der Handelszeit (Mo–Fr 07–17 UTC) die neueste Kerze älter als 45 Minuten, wird der Lauf rot. Rote Läufe schicken GitHub-Mails; das Ergebnis wird vorher trotzdem gesichert.
+- Das Sichern auf `papier-ig-log` versucht es bis zu 4-mal (zwei Läufe können sich überschneiden).
 - Jeder Lauf prüft Lücken in den Handelszeiten (Mo–Fr 07–17 UTC, ab 3 fehlenden 5-min-Kerzen) und meldet sie in `STATUS.md` und `state.json`.
   OANDA füllt Lücken beim nächsten Lauf selbst nach (Abruf ab der letzten gespeicherten Kerze); Yahoo liefert die letzten 60 Tage.
 - Fällt ein Abruf aus, rechnet der Lauf mit dem Archiv weiter und zeigt eine Datenwarnung; ein Lauf ohne jede Kursdaten ist rot.

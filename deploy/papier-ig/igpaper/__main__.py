@@ -20,7 +20,7 @@ import pandas as pd
 from . import data
 from .engine import Params, run
 from .ledger import Rules, simulate
-from .report import status_md
+from .report import equity_svg, status_md
 
 ROOT = Path(__file__).resolve().parent.parent
 SIG_FROM = pd.Timestamp("2026-12-01", tz="UTC")   # Start des TradingView-Tests, fuer den Abgleich
@@ -36,11 +36,15 @@ def make_rules(cfg: dict) -> Rules:
     return Rules(**f)
 
 
-def make_params(cfg: dict, sym: str, variant: str, rules: Rules) -> Params:
+def make_params(cfg: dict, sym: str, variant: str, rules: Rules, overrides: dict | None = None) -> Params:
     s = cfg["symbols"][sym]
     base = Params(pv=s["pv"], lot_step=s.get("lot_step", 0.01), min_lot=s.get("min_lot", 0.01),
                   comm_lot=rules.comm_per_lot if variant == "full" else rules.comm_per_lot,
                   risk_money=rules.balance * rules.risk_pct / 100.0, max_lev=s.get("lev", 0), acct=rules.balance)
+    if s.get("pv_jpy"):
+        base = replace(base, pv_jpy=True)
+    if overrides:
+        base = replace(base, **overrides)
     return base.for_variant(variant)
 
 
@@ -121,51 +125,72 @@ def main(argv=None) -> int:
         notes.append(f"Kursquelle gewechselt: {prev_source} -> {quelle}; alter Stand in verlauf/ gesichert")
     gaps = {sym: data.find_gaps(arch[sym], max(start, now - pd.Timedelta(days=30)), now) for sym in cfg["symbols"]}
 
-    results, bars15, params_by_var = {}, {}, {}
-    sig_rows = []
-    for sym in cfg["symbols"]:
-        if arch[sym] is None or arch[sym].empty:
-            continue
-        for variant in ("full", "lite"):
-            p = make_params(cfg, sym, variant, rules)
-            trades, last = run(arch[sym], p, now=now)
-            results[(sym, variant)] = (trades, last)
-            params_by_var[(sym, variant)] = p
+    results, bars15, params_by_acc = {}, {}, {}
+    sig_rows, all_trades, all_days, states = [], [], [], {}
+    cache = {}
+    for acc in cfg["accounts"]:
+        v, name = acc["variant"], acc["name"]
+        acc_start = pd.Timestamp(acc["start"]).tz_convert("UTC") if acc.get("start") else start
+        trades_by_sym, pars = {}, {}
+        for sym in cfg["symbols"]:
+            if arch[sym] is None or arch[sym].empty:
+                continue
+            p = make_params(cfg, sym, v, rules, acc.get("params"))
+            key = (sym, v, json.dumps(acc.get("params") or {}, sort_keys=True))
+            if key not in cache:
+                cache[key] = run(arch[sym], p, now=now)
+            trades, last = cache[key]
+            results[(sym, name)] = (trades, last)
+            trades_by_sym[sym], pars[sym] = trades, p
             if "bars" in last:
                 bars15[sym] = last["bars"]
             for t in trades:
-                if t["sig_time"] < SIG_FROM:
+                if t["sig_time"] < max(SIG_FROM, acc_start):
                     continue
                 sig_rows.append({
-                    "variante": variant, "symbol": sym, "richtung": "LONG" if t["dir"] == 1 else "SHORT",
+                    "variante": name, "symbol": sym, "richtung": "LONG" if t["dir"] == 1 else "SHORT",
                     "art": t["kind"], "signal_zeit": t["sig_time"], "einstieg_zeit": t["entry_time"] or "",
                     "einstieg": "" if t["entry"] != t["entry"] else round(t["entry"], 5), "stop": round(t["sl"], 5),
                     "ziel": round(t["tp"], 5), "ausstieg_zeit": t["exit_time"] or "",
                     "ausstieg": "" if t["exit"] is None or t["exit"] != t["exit"] else round(t["exit"], 5),
                     "grund": t["why"], "r": "" if t["r"] != t["r"] else round(t["r"], 3)})
-    sig_rows.sort(key=lambda r: (str(r["signal_zeit"]), r["symbol"], r["variante"]))
-    _write(out / "signals.csv", SIG_COLS, sig_rows)
-
-    all_trades, all_days, states = [], [], {}
-    for acc in cfg["accounts"]:
-        v = acc["variant"]
-        trades = {sym: results[(sym, v)][0] for sym in cfg["symbols"] if (sym, v) in results}
-        rows, days, state = simulate(acc["name"], v, rules, start, cfg["symbols"], trades, bars15,
-                                     {s: params_by_var[(s, v)] for s in trades}, now=now)
+        params_by_acc[name] = pars
+        acc_rules = replace(rules, **acc["rules"]) if acc.get("rules") else rules
+        rows, days, state = simulate(name, v, acc_rules, acc_start, cfg["symbols"], trades_by_sym, bars15, pars, now=now)
         all_trades += rows
         all_days += days
-        states[acc["name"]] = state
+        states[name] = state
+    sig_rows.sort(key=lambda r: (str(r["signal_zeit"]), r["symbol"], r["variante"]))
+    _write(out / "signals.csv", SIG_COLS, sig_rows)
     all_trades.sort(key=lambda r: (str(r.get("einstieg_zeit")), r.get("konto", "")))
     _write(out / "trades.csv", TRADE_COLS, all_trades)
     _write(out / "stand.csv", DAY_COLS, all_days)
 
+    # Selbstpruefung: Saldo = Start + Brutto-Ergebnis der geschlossenen Trades - alle Gebuehren
+    selfcheck = {}
+    for name, st in states.items():
+        mine = [r for r in all_trades if r.get("konto") == name and r.get("entscheidung") == "FOLGEN"]
+        calc = rules.balance + sum(float(r["pnl_brutto"]) for r in mine if r.get("pnl_brutto") not in ("", None)) \
+            - sum(float(r["gebuehr"]) for r in mine)
+        selfcheck[name] = bool(abs(calc - st["saldo"]) < 0.05)
+    # Veraltete Daten in der Handelszeit (Mo-Fr 07-17 UTC): neueste fertige Kerze aelter als 45 Minuten
+    stale = []
+    in_hours = now.dayofweek < 5 and 7 <= now.hour < 17
+    for sym in cfg["symbols"]:
+        if arch[sym] is None or arch[sym].empty:
+            continue
+        age = (now - (arch[sym].index[-1] + pd.Timedelta(minutes=5))).total_seconds() / 60
+        if in_hours and age > 45 and not a.offline:
+            stale.append(f"{sym}: letzte Kerze vor {age:.0f} min")
+
     fresh = {sym: (str(arch[sym].index[-1] + pd.Timedelta(minutes=5)) if arch[sym] is not None and len(arch[sym]) else None)
              for sym in cfg["symbols"]}
     state = {"lauf": str(now), "quelle": quelle, "daten_bis": fresh, "abruffehler": fetch_errors, "luecken": gaps,
-             "hinweise": notes, "konten": states,
+             "hinweise": notes, "konten": states, "veraltet": stale, "selbstpruefung": selfcheck,
              "indikator": {f"{s}/{v}": {k: (str(x) if isinstance(x, pd.Timestamp) else x) for k, x in last.items() if k != "bars"}
                            for (s, v), (_, last) in results.items()}}
     (out / "state.json").write_text(json.dumps(state, indent=1, sort_keys=True, default=str), encoding="utf-8")
+    (out / "equity.svg").write_text(equity_svg(all_trades, rules, list(states)), encoding="utf-8")
     (out / "STATUS.md").write_text(status_md(cfg, rules, state, all_trades, sig_rows, now), encoding="utf-8")
 
     for name, st in states.items():
@@ -181,7 +206,16 @@ def main(argv=None) -> int:
         print(f"Hinweis: {n}")
     for sym, e in fetch_errors.items():
         print(f"WARNUNG {sym}: {e}")
-    return 1 if (fetch_errors and not any(arch.get(s) is not None and len(arch[s]) for s in arch)) else 0
+    for x in stale:
+        print(f"FEHLER Daten veraltet: {x}")
+    for n_, ok in selfcheck.items():
+        if not ok:
+            print(f"FEHLER Selbstpruefung {n_}: Saldo passt nicht zu den Trades")
+    if fetch_errors and not any(arch.get(s) is not None and len(arch[s]) for s in arch):
+        return 1
+    if not all(selfcheck.values()):
+        return 3
+    return 2 if stale else 0
 
 
 if __name__ == "__main__":

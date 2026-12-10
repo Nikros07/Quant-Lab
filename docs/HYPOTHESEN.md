@@ -719,3 +719,13 @@ Nicht geprüft (bewusst): Funding-Regime (Daten gesperrt, zu kurz), Fear&Greed (
 
   Zufalls-Konkurrent: Sharpe H2 p95 = 0,63. Nur `rk_alle` erfüllt alle fünf Regeln. Vorbehalte: (1) 5 Varianten auf denselben Daten, Zufallstreffer möglich; (2) die Einzelbausteine `rk_kelly` (schlecht) und `rk_cluster` (bricht Regel b, weil nur 0,49 investiert) tragen den Erfolg nicht allein, die Kombination ist ein Wechselwirkungseffekt; (3) der historische MaxDD H2 von `rk_alle` (15,6 %) ist schlechter als bei `scale70` (10,3 %), nur das Bootstrap-p95 ist besser; (4) Sharpe-Vorsprung klein (0,67 gegen 0,61).
 - Status: **Hinweis, nicht bestätigt**. Gewicht 0,7 bleibt. `rk_alle` braucht einen Vorwärtstest (Papierhandel) oder frische Daten ab 2023 (Holdout nur nach ausdrücklicher Freigabe von Nick/Evelin), bevor es Gewicht 0,7 ersetzt. Cluster-Limit allein ist die einfachste Idee mit dem niedrigsten p95 (12,8 %), kostet aber 0,3 Pp CAGR mehr als erlaubt.
+
+### H-ID5 — Cloud-Papierlauf: Variante B gegen Hauptlinie A (Vorwärtstest ab 2026-12-11, Gold, EURUSD, USDJPY)
+- Datum eingetragen: 2026-12-10, **vor** dem ersten Lauf von Variante B. Es wurde keine Variante auf den 60 Tagen Yahoo-Daten (03.12.–10.12.) gewählt oder getestet.
+- Anlass: Evelin will die Strategie "besser" machen. Alle Backtests 2015–2026 (H-ID1 bis H-ID4) sind verworfen; ein Cloud-Backtest hätte nur 60 Tage 5-min-Daten (Yahoo) und würde nur Überanpassung erzeugen. Darum nur ein reiner Vorwärtstest.
+- Hauptlinie A (`Cloud-Full`, `Cloud-Lite`): Indikator v5.2 unverändert. Bleibt unverändert, solange H-ID5 läuft.
+- Variante B (`Cloud-Full-B`, Start 2026-12-11): Näherung an den Kandidaten aus H-ID1-OPT2 mit den Stellschrauben, die der Cloud-Nachbau hat: Opening Range 15 min, Stop 2,0 ATR, CRV 1,5, höchstens 2 Signale je Tag, Zeitstopp 360 min. Nicht nachgebaut (daher nur Näherung): Tagesrichtung EMA, Bias-Sperre, "weiter Stop" aus ATR und Swing.
+- Erwartung: **kein Vorteil** (frühere Tests verworfen).
+- Auswertung: erst ab 60 abgeschlossenen Trades je Konto, alle drei Symbole zusammen, nach Kosten (Spread pauschal, 5 USD je Lot). Variante B gilt als **bestanden** nur wenn (a) R/Trade von B ≥ +0,10, (b) B minus A ≥ +0,10 R je Trade mit t ≥ 2 (gepaart nach Tag), (c) B in beiden Hälften der Laufzeit nicht negativ ist. Sonst **verworfen**. Bestanden hieße nur: für diesen Zeitraum; Hauptlinie ändert sich erst nach Evelins Ja.
+- Mehrfachtest: genau eine Variante. Weitere Varianten brauchen eine neue Eintragung (H-ID6) vor ihrem Start.
+- Status: läuft.

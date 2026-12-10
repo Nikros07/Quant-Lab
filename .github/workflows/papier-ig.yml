@@ -50,9 +50,41 @@ jobs:
       - run: python -m pytest -q tests -p no:cacheprovider
 
       - name: Lauf (Kerzen holen, Signale, Papierkonten)
+        id: lauf
+        continue-on-error: true   # Ergebnis wird trotzdem gesichert; der Lauf wird am Ende rot (GitHub mailt Fehler)
         env:
           OANDA_TOKEN: ${{ secrets.OANDA_TOKEN }}   # optional; ohne Token rechnet der Lauf mit Yahoo-Kursen
         run: python -m igpaper --dir log
+
+      - name: Log nach papier-ig-log (main und Push auf den Entwicklungszweig)
+        if: github.ref == 'refs/heads/main' || github.event_name == 'push'
+        run: |
+          git config --global user.name "papier-ig[bot]"
+          git config --global user.email "noreply@github.com"
+          git worktree add -q --detach "$RUNNER_TEMP/log"
+          publish() {
+            cd "$RUNNER_TEMP/log"
+            if git fetch -q origin papier-ig-log; then
+              git checkout -q -B papier-ig-log FETCH_HEAD
+            else
+              git checkout -q --orphan papier-ig-log 2>/dev/null || true
+              git rm -r -q --cached . 2>/dev/null; git clean -fdxq
+            fi
+            mkdir -p deploy/papier-ig/log
+            # Kerzen-Archiv nur beim Abschlusslauf (oder wenn es noch fehlt) committen, damit der Zweig klein bleibt.
+            if [ "$(date -u +%H)" -lt 19 ] && [ -d deploy/papier-ig/log/bars ]; then
+              rsync -a --exclude bars "$GITHUB_WORKSPACE/deploy/papier-ig/log/" deploy/papier-ig/log/
+            else
+              rsync -a "$GITHUB_WORKSPACE/deploy/papier-ig/log/" deploy/papier-ig/log/
+            fi
+            git add -f deploy/papier-ig/log
+            git diff --staged --quiet && return 0
+            git commit -q -m "Papier-IG $(date -u +%F-%H%M)"
+            git push -q origin papier-ig-log
+          }
+          # Bis zu 4 Versuche (zwei Laeufe koennen sich ueberschneiden)
+          for i in 1 2 3 4; do publish && exit 0; echo "Push-Versuch $i fehlgeschlagen"; sleep $((i * 5)); done
+          echo "::error::Log konnte nicht gesichert werden"; exit 1
 
       - name: Ergebnis als Artefakt (Probelauf)
         if: github.ref != 'refs/heads/main'
@@ -62,28 +94,8 @@ jobs:
           path: deploy/papier-ig/log
           retention-days: 7
 
-      - name: Log nach papier-ig-log (main und Push auf den Entwicklungszweig)
-        if: github.ref == 'refs/heads/main' || github.event_name == 'push'
+      - name: Lauf rot melden, wenn der Papierlauf Fehler hatte (veraltete Daten, Selbstpruefung, keine Kurse)
+        if: steps.lauf.outcome == 'failure'
         run: |
-          git config --global user.name "papier-ig[bot]"
-          git config --global user.email "noreply@github.com"
-          git worktree add -q --detach "$RUNNER_TEMP/log"
-          cd "$RUNNER_TEMP/log"
-          if git fetch -q origin papier-ig-log; then
-            git checkout -q -B papier-ig-log FETCH_HEAD
-          else
-            git checkout -q --orphan papier-ig-log
-            git rm -r -q --cached . && git clean -fdxq
-          fi
-          mkdir -p deploy/papier-ig/log
-          # Kerzen-Archiv nur beim Abschlusslauf (oder wenn es noch fehlt) committen, damit der Zweig klein bleibt.
-          # Zwischen den Laeufen holt sich jeder Lauf die letzten 60 Tage frisch von Yahoo.
-          if [ "$(date -u +%H)" -lt 19 ] && [ -d deploy/papier-ig/log/bars ]; then
-            rsync -a --exclude bars "$GITHUB_WORKSPACE/deploy/papier-ig/log/" deploy/papier-ig/log/
-          else
-            rsync -a "$GITHUB_WORKSPACE/deploy/papier-ig/log/" deploy/papier-ig/log/
-          fi
-          git add -f deploy/papier-ig/log
-          git diff --staged --quiet && exit 0
-          git commit -q -m "Papier-IG $(date -u +%F-%H%M)"
-          git push -q origin papier-ig-log
+          echo "::error::Papierlauf mit Fehler beendet (Details im Schritt 'Lauf' und in STATUS.md auf dem Zweig papier-ig-log)"
+          exit 1
