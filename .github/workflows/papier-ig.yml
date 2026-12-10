@@ -5,11 +5,19 @@ name: Papier-IG (Intraday Guide v5.2)
 # darum verpasst ein ausgefallener oder verspaeteter Lauf kein Signal.
 # Zeitplan: alle 15 Minuten Mo-Fr 06-17 UTC (nach jedem Kerzenschluss) plus ein Abschlusslauf um 19:17 UTC.
 # GitHub-Cron kann sich verspaeten; schedule laeuft nur, wenn die Datei auf main liegt.
+# Messung 04.-10.12.: GitHub hat nur ca. 12 der ca. 200 geplanten Laeufe gestartet (bei Last werden Zeitplaene verworfen).
+# Darum zusaetzlich eine Kette: der Job "weiter" startet nach jedem Lauf den naechsten (workflow_dispatch durch GITHUB_TOKEN ist
+# erlaubt und loest einen Lauf aus). Der Zeitplan bleibt als Wiederanlauf, falls die Kette einmal abreisst.
 on:
   schedule:
     - cron: "3,18,33,48 6-17 * * 1-5"
     - cron: "17 19 * * 1-5"
   workflow_dispatch:
+    inputs:
+      kette:
+        description: "Kette testen (auch auf einem Entwicklungszweig): nach dem Lauf den naechsten Lauf anstossen"
+        type: boolean
+        default: false
   push:                       # Lauf auf dem Entwicklungszweig: gleiche Schritte, damit sich der erste Lauf testen laesst
     branches: ["claude/project-thread-gzwvwv"]
     paths: ["deploy/papier-ig/**", ".github/workflows/papier-ig.yml"]
@@ -17,12 +25,11 @@ on:
 permissions:
   contents: write             # nur fuer den Log-Zweig papier-ig-log
 
-concurrency:
-  group: papier-ig            # nie zwei Laeufe gleichzeitig
-  cancel-in-progress: false
-
 jobs:
   papierhandel:
+    concurrency:
+      group: papier-ig        # nie zwei Laeufe gleichzeitig (am Job, damit der wartende Kettenjob den Platz nicht belegt)
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 10
     defaults:
@@ -99,3 +106,56 @@ jobs:
         run: |
           echo "::error::Papierlauf mit Fehler beendet (Details im Schritt 'Lauf' und in STATUS.md auf dem Zweig papier-ig-log)"
           exit 1
+
+  weiter:
+    # Kette: wartet bis zum naechsten Kerzenschluss-Termin (Mo-Fr 06-17 UTC :03/:18/:33/:48, sonst stuendlich :17) und stoesst den
+    # naechsten Lauf an. Laeuft nur auf main (oder bei Handstart mit kette=true) und auch nach einem roten Lauf, damit es weitergeht.
+    needs: papierhandel
+    if: ${{ always() && !cancelled() && (github.ref == 'refs/heads/main' || inputs.kette == true) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    permissions:
+      actions: write
+      contents: read
+    concurrency:
+      group: papier-ig-kette
+      cancel-in-progress: false
+    steps:
+      - name: Warten und naechsten Lauf anstossen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REF: ${{ github.ref_name }}
+          RUN_ID: ${{ github.run_id }}
+          REPO: ${{ github.repository }}
+          KETTE: ${{ github.ref == 'refs/heads/main' && 'false' || 'true' }}
+        run: |
+          wait_s=$(python3 - <<'PY'
+          import datetime as d
+          now = d.datetime.now(d.timezone.utc)
+          n = (now + d.timedelta(seconds=90)).replace(second=0, microsecond=0)
+          while True:
+              in_hours = n.weekday() < 5 and 6 <= n.hour <= 17
+              if n.minute in ((3, 18, 33, 48) if in_hours else (17,)):
+                  break
+              n += d.timedelta(minutes=1)
+          print(int((n - now).total_seconds()))
+          PY
+          )
+          echo "Warte ${wait_s} s bis zum naechsten Termin"
+          sleep "$wait_s"
+          # Steht schon ein Lauf in der Warteschlange (z. B. vom Zeitplan), ist die Kette dort gesichert: nichts doppelt anstossen.
+          queued=0
+          for st in queued pending waiting; do
+            n=$(gh api "repos/$REPO/actions/workflows/papier-ig.yml/runs?status=$st&per_page=20" --jq '[.workflow_runs[] | select(.id != (env.RUN_ID | tonumber))] | length' || echo 0)
+            queued=$((queued + ${n:-0}))
+          done
+          if [ "$queued" -gt 0 ]; then echo "Es wartet schon ein Lauf ($queued), kein weiterer noetig"; exit 0; fi
+          for i in 1 2 3 4; do
+            if [ "$KETTE" = "true" ]; then
+              gh workflow run papier-ig.yml --ref "$REF" -f kette=true && exit 0
+            else
+              gh workflow run papier-ig.yml --ref "$REF" && exit 0
+            fi
+            echo "Anstossen fehlgeschlagen (Versuch $i)"; sleep $((i * 10))
+          done
+          echo "::warning::Kette konnte nicht fortgesetzt werden; der Zeitplan startet sie wieder"

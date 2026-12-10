@@ -70,3 +70,26 @@ def test_equity_svg_without_trades_and_with_trades():
            "pnl_netto": "-50"}]
     svg = equity_svg(tr, Rules(), ["A"])
     assert "polyline" in svg and "Boden" in svg
+
+
+def test_run_gap_note_only_within_same_trading_day():
+    now = pd.Timestamp("2026-12-10T14:03:00Z")
+    assert cli.run_gap_note("2026-12-10 08:19:00+00:00", now) is not None           # 5,7 h Luecke am selben Handelstag
+    assert cli.run_gap_note("2026-12-10 13:33:00+00:00", now) is None               # 30 min: normal
+    assert cli.run_gap_note("2026-12-09 19:17:00+00:00", pd.Timestamp("2026-12-10T06:03:00Z")) is None   # ueber Nacht
+    assert cli.run_gap_note("2026-12-11 08:00:00+00:00", pd.Timestamp("2026-12-11T09:45:00Z")) is not None
+    assert cli.run_gap_note("2026-12-12 08:00:00+00:00", pd.Timestamp("2026-12-12T12:00:00Z")) is None   # Samstag
+    assert cli.run_gap_note(None, now) is None and cli.run_gap_note("kaputt", now) is None
+
+
+def test_workflow_chain_is_main_only_and_uses_dispatch_not_cron_changes():
+    import pathlib
+    yaml = pytest.importorskip("yaml")
+    wf = yaml.safe_load((pathlib.Path(__file__).resolve().parents[3] / ".github/workflows/papier-ig.yml").read_text(encoding="utf-8"))
+    job = wf["jobs"]["weiter"]
+    assert job["needs"] == "papierhandel"
+    assert "refs/heads/main" in job["if"] and "inputs.kette" in job["if"]
+    assert job["permissions"]["actions"] == "write"
+    assert wf["jobs"]["papierhandel"]["concurrency"]["cancel-in-progress"] is False
+    on = wf.get("on") or wf[True]
+    assert on["schedule"] and "kette" in on["workflow_dispatch"]["inputs"]

@@ -70,3 +70,11 @@ nur nach Evelins Ja.
 ## Erstlauf
 Der Erstlauf wurde am 03.12.2026 per Push auf den Entwicklungszweig getestet (grün, `papier-ig-log` entstand mit STATUS.md).
 Ein Push auf `claude/project-thread-gzwvwv` schreibt ebenfalls den Log-Zweig; auf main laufen Zeitplan und Handstart.
+
+## Kette gegen verworfene Zeitplan-Läufe (seit 10.12.)
+GitHub hat zwischen 04. und 10.12. nur ca. 12 der ca. 200 geplanten Zeitplan-Läufe gestartet (bei Last werden Zeitpläne verspätet oder verworfen).
+Weil jeder Lauf alles neu rechnet, ging kein Signal verloren, aber STATUS.md war oft Stunden alt. Darum startet der Job `weiter` nach jedem Lauf auf
+`main` den nächsten Lauf selbst (`workflow_dispatch` durch `GITHUB_TOKEN` ist erlaubt): Mo–Fr 06–17 UTC zu :03/:18/:33/:48, sonst stündlich zu :17.
+Der Zeitplan bleibt als Wiederanlauf. Steht schon ein Lauf in der Warteschlange, wird kein zweiter angestoßen (keine Verdopplung).
+`STATUS.md` zeigt eine „Lauflücke“-Notiz, wenn der vorige Lauf am selben Handelstag mehr als 90 min her war. Kosten: keine (öffentliches Repo).
+Testen auf einem Zweig: Workflow von Hand starten mit `kette = true`; zum Stoppen den laufenden Lauf abbrechen.

@@ -276,3 +276,7 @@ recorded_at,hypothesis,strategy,variant,sharpe,n_obs,source
 2026-12-02T13:48:45Z,H-NS39,elliott_w3_fib,korb,0.0034165980788794367,7515,check_hns_vortest
 2026-12-02T13:50:10Z,H-NS39,elliott_w3_fib,kontrolle_fenster_015_035,0.0031873093208298203,7515,check_hns_vortest
 2026-12-02T13:50:11Z,H-NS45,hurst_dfa_ma12_overlay,base,0.03692818405399384,7535,check_hns_vortest
+2026-12-10T19:04:42Z,H-NS20,dollar_zyklus_eem_spy,A_eem_spy,0.03037028850922244,4953,check_hns_r2
+2026-12-10T19:05:02Z,H-NS20,dollar_zyklus_eem_spy,B_eem_dbc,0.027703258178604546,4240,check_hns_r2
+2026-12-10T19:05:20Z,H-NS17,tip_ief_growth_value,base,0.023657444161436832,4659,check_hns_r2
+2026-12-10T19:05:36Z,H-NS38,preholiday_spy,base,-0.0020521375041137493,7536,check_hns_r2

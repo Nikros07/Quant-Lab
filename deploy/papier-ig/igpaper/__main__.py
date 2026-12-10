@@ -48,6 +48,27 @@ def make_params(cfg: dict, sym: str, variant: str, rules: Rules, overrides: dict
     return base.for_variant(variant)
 
 
+def run_gap_note(prev_lauf, now: pd.Timestamp, limit_min: int = 90) -> str | None:
+    """Hinweis, wenn der vorige Lauf am selben Handelstag (Mo-Fr 06-17 UTC) laenger als `limit_min` her ist.
+
+    Ursache ist fast immer GitHub: Zeitplaene werden bei Last verspaetet oder verworfen. Nichts geht verloren, weil jeder Lauf die
+    ganze Historie neu rechnet; die Notiz zeigt nur, dass die Anzeige zwischendurch nicht aktuell war.
+    """
+    if not prev_lauf:
+        return None
+    try:
+        prev = pd.Timestamp(prev_lauf)
+        prev = prev.tz_localize("UTC") if prev.tzinfo is None else prev.tz_convert("UTC")
+    except (ValueError, TypeError):
+        return None
+    same_day = prev.date() == now.date() and now.dayofweek < 5 and 6 <= prev.hour <= 17 and 6 <= now.hour <= 17
+    gap = (now - prev).total_seconds() / 60
+    if same_day and gap > limit_min:
+        return (f"Lauefluecke: der vorige Lauf war vor {gap:.0f} min (GitHub hat Zeitplan-Laeufe verspaetet oder verworfen). "
+                "Signale und Trades sind aus den Kerzen nachgerechnet, nichts verpasst.")
+    return None
+
+
 def _write(path: Path, cols: list[str], rows: list[dict]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", newline="", encoding="utf-8") as f:
@@ -91,6 +112,9 @@ def main(argv=None) -> int:
     prev_source = prev_state.get("quelle")
 
     fetch_errors, notes = {}, []
+    gap_note = run_gap_note(prev_state.get("lauf"), now)
+    if gap_note and not a.offline:
+        notes.append(gap_note)
     arch, used_source = {}, {}
     for sym, s in cfg["symbols"].items():
         src = "oanda" if source == "oanda" and s.get("oanda") else "yahoo"
