@@ -377,3 +377,7 @@ un_v6_tests.ps1. Kompiliert 0 errors.
 - Auftrag Evelin: sicherer laufen, Zusammenfassung sehen, USDJPY dazu, Strategie verbessern. Kurse sind nicht das Problem (OANDA bleibt optional).
 - Neu: USDJPY (Geldwert 100 000 JPY / Kurs, in USD umgerechnet); Selbstprüfung (Saldo = Start + Brutto − Gebühren) und Datenalter-Prüfung lassen den Lauf rot werden (GitHub-Mail); Push auf den Log-Zweig mit 4 Versuchen; `STATUS.md` mit Kurzfassung und Verlaufsbild `equity.svg`. 28 Tests grün.
 - Strategie: nicht auf den 60 Tagen Cloud-Daten "optimiert" (Überanpassung). Stattdessen vorab eingetragen H-ID5: Variante B als Vorwärtstest ab 11.12. neben der unveränderten Hauptlinie.
+## 2026-12-02 — H-NS: 50 neue Strategie-Ideen, Bewertung 1–5, Vorab-Test der Top-6 (Thread „50 neue Strategien“)
+- Arbeitsteilung wie in einer Firma: 4 Researcher (Technik 14, Makro 12, News/Ereignisse 12, Elliott/Muster/Zyklen 12), 1 Reviewer/Risk-Manager (Bewertung 1–5 in 6 Kriterien, `research/neue_strategien/BEWERTUNG.md`), 1 Quant (Vorab-Test, `scripts/check_hns_vortest.py`). Vorab-Eintrag in HYPOTHESEN.md vor der Rechnung.
+- Ergebnis: Top-6 (H-NS3, 19, 25, 34, 39, 45) **alle verworfen**; Register 277 Versuche. Reviewer-Urteil: realistisch ist fast nur Negativ-Evidenz; Elliott/Harmonik als Zufallskontrolle bestätigt (kein Fibonacci-Vorteil). Details `results/SUMMARY_hns_vortest.md`.
+- Offen: 44 Ideen ungetestet (BEWERTUNG.md, Empfehlung TESTEN/SPÄTER/STREICHEN). Steuer im Vorab-Test nicht eingerechnet.
