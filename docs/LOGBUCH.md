@@ -362,6 +362,10 @@ un_v6_tests.ps1. Kompiliert 0 errors.
 - **H-AA8 Test A (Vorperiode 1986–1993, VFINX/VUSTX): bestanden, knapp.** A1 Spread +0,84 Pp, Welch p einseitig 0,072; A2 CAGR 11,8 % gegen Cash 5,9 %. Beschreibend 1993–2022: Alpha-t 1,41, CAGR 4,9 %. Das ist ein Hinweis, kein Beleg: wenige Fenster (31/49), Kalender vor 1998 aus den Datentagen (MLK-Tag-Fehler in `qlab.calendar` für 1986–1997 beachten, der Kalender führt MLK-Tag fälschlich als Feiertag). Nächster Schritt nur mit Nicks Freigabe: Holdout 2023+ einmal öffnen (Regel `aa1_targets(..., "lo")`, nichts anpassen). Ohne Freigabe nicht anfassen.
 - Zwei Zeilen H-AA8 im Versuchs-Register (`H-AA8-PRE`, `H-AA8-IS`).
 
+## 2026-12-02 — H-AA8 Holdout geöffnet (Freigabe Evelin)
+- Vorab-Festlegung zuerst gepusht (Commit 9e45add), dann `scripts/check_haa8_holdout.py` einmalig gelaufen (Eintrag #2 in `results/holdout_log.json`, Skript verweigert einen zweiten Lauf).
+- **Ergebnis: nicht bestätigt.** Spread +0,56 Pp (14 Kauf-Fenster gegen 32), p einseitig 0,18, Alpha-t 0,66; Regel 6,8 % p. a. gegen Cash 4,7 %. Gleiche Richtung wie vorher, aber nicht belastbar. Damit sind alle AA-Ideen (H-AA1–H-AA8) ohne belegten Vorteil abgeschlossen. Der Holdout ist für diese Regel verbraucht und darf dafür nicht erneut genutzt werden.
+
 ## 2026-12-02 — H-NS: 50 neue Strategie-Ideen, Bewertung 1–5, Vorab-Test der Top-6 (Thread „50 neue Strategien“)
 - Arbeitsteilung wie in einer Firma: 4 Researcher (Technik 14, Makro 12, News/Ereignisse 12, Elliott/Muster/Zyklen 12), 1 Reviewer/Risk-Manager (Bewertung 1–5 in 6 Kriterien, `research/neue_strategien/BEWERTUNG.md`), 1 Quant (Vorab-Test, `scripts/check_hns_vortest.py`). Vorab-Eintrag in HYPOTHESEN.md vor der Rechnung.
 - Ergebnis: Top-6 (H-NS3, 19, 25, 34, 39, 45) **alle verworfen**; Register 277 Versuche. Reviewer-Urteil: realistisch ist fast nur Negativ-Evidenz; Elliott/Harmonik als Zufallskontrolle bestätigt (kein Fibonacci-Vorteil). Details `results/SUMMARY_hns_vortest.md`.
