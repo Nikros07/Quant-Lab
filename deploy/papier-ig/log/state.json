@@ -5,9 +5,7 @@
   "USDJPY": "2026-12-11 12:50:00+00:00",
   "XAUUSD": "2026-12-11 12:45:00+00:00"
  },
- "hinweise": [
-  "Lauefluecke: der vorige Lauf war vor 185 min (GitHub hat Zeitplan-Laeufe verspaetet oder verworfen). Signale und Trades sind aus den Kerzen nachgerechnet, nichts verpasst."
- ],
+ "hinweise": [],
  "indikator": {
   "EURUSD/Cloud-Full": {
    "ampel": "ROT",
@@ -221,14 +219,14 @@
   },
   "XAUUSD/Cloud-Full": {
    "ampel": "ROT",
-   "atr": 8.336463872616932,
+   "atr": 8.51503530118836,
    "bar_close": "2026-12-11 12:45:00+00:00",
    "bar_open": "2026-12-11 12:30:00+00:00",
-   "close": 3746.89990234375,
+   "close": 3743.39990234375,
    "d_dn": true,
    "d_up": false,
-   "dir_show": 0,
-   "dist": 12.504695808925398,
+   "dir_show": -1,
+   "dist": 12.77255295178254,
    "ext_ok_l": true,
    "ext_ok_s": true,
    "htf_dn": false,
@@ -246,24 +244,24 @@
    "ready_l": false,
    "ready_s": false,
    "sig_today": 0,
-   "stop": NaN,
-   "target": NaN,
+   "stop": 3756.1724552955325,
+   "target": 3717.854796440185,
    "trig_l": false,
    "trig_s": false,
-   "v_dn": false,
-   "v_up": true,
-   "vwap": 3745.6440743485373
+   "v_dn": true,
+   "v_up": false,
+   "vwap": 3745.6352963627087
   },
   "XAUUSD/Cloud-Full-B": {
    "ampel": "ROT",
-   "atr": 8.336463872616932,
+   "atr": 8.51503530118836,
    "bar_close": "2026-12-11 12:45:00+00:00",
    "bar_open": "2026-12-11 12:30:00+00:00",
-   "close": 3746.89990234375,
+   "close": 3743.39990234375,
    "d_dn": true,
    "d_up": false,
-   "dir_show": 0,
-   "dist": 16.672927745233864,
+   "dir_show": -1,
+   "dist": 17.03007060237672,
    "ext_ok_l": true,
    "ext_ok_s": true,
    "htf_dn": false,
@@ -281,24 +279,24 @@
    "ready_l": false,
    "ready_s": false,
    "sig_today": 0,
-   "stop": NaN,
-   "target": NaN,
+   "stop": 3760.429972946127,
+   "target": 3717.854796440185,
    "trig_l": false,
    "trig_s": false,
-   "v_dn": false,
-   "v_up": true,
-   "vwap": 3745.6440743485373
+   "v_dn": true,
+   "v_up": false,
+   "vwap": 3745.6352963627087
   },
   "XAUUSD/Cloud-Lite": {
    "ampel": "ROT",
-   "atr": 8.336463872616932,
+   "atr": 8.51503530118836,
    "bar_close": "2026-12-11 12:45:00+00:00",
    "bar_open": "2026-12-11 12:30:00+00:00",
-   "close": 3746.89990234375,
+   "close": 3743.39990234375,
    "d_dn": true,
    "d_up": false,
-   "dir_show": 0,
-   "dist": 12.504695808925398,
+   "dir_show": -1,
+   "dist": 12.77255295178254,
    "ext_ok_l": true,
    "ext_ok_s": true,
    "htf_dn": false,
@@ -316,13 +314,13 @@
    "ready_l": false,
    "ready_s": false,
    "sig_today": 0,
-   "stop": NaN,
-   "target": NaN,
+   "stop": 3756.1724552955325,
+   "target": 3717.854796440185,
    "trig_l": false,
    "trig_s": false,
-   "v_dn": false,
-   "v_up": true,
-   "vwap": 3745.6440743485373
+   "v_dn": true,
+   "v_up": false,
+   "vwap": 3745.6352963627087
   }
  },
  "konten": {
@@ -385,7 +383,7 @@
    "verlust_trades_heute": 2
   }
  },
- "lauf": "2026-12-11 12:51:48.896983+00:00",
+ "lauf": "2026-12-11 12:54:17.001333+00:00",
  "luecken": {
   "EURUSD": [],
   "USDJPY": [],

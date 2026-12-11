@@ -1,9 +1,7 @@
-# Papierhandel Intraday Guide v5.2 (Cloud) — Stand 11.12. 13:51 Berlin
+# Papierhandel Intraday Guide v5.2 (Cloud) — Stand 11.12. 13:54 Berlin
 
 Nur Papiergeld. Rechnet den Indikator in Python nach (Full und Lite), FTMO-2-Step-Regeln, 10 000 USD.
 Kursquelle: **Yahoo** (Gold als Futures-Kurs GC=F, ein Aufschlag zum OANDA-Spot; Forex ohne Volumen, VWAP zeitgewichtet). Genauer wird es mit dem GitHub-Secret OANDA_TOKEN.
-
-> Lauefluecke: der vorige Lauf war vor 185 min (GitHub hat Zeitplan-Laeufe verspaetet oder verworfen). Signale und Trades sind aus den Kerzen nachgerechnet, nichts verpasst.
 
 > [!NOTE]
 > Alles in Ordnung: Daten frisch, Selbstpruefung bestanden, alle Konten aktiv.
@@ -41,9 +39,9 @@ Kursquelle: **Yahoo** (Gold als Futures-Kurs GC=F, ein Aufschlag zum OANDA-Spot;
 | USDJPY/Cloud-Full | 11.12. 13:45 | 161.13 | GELB | SHORT | 161.28 | 160.83 | 0.51 (ok) |
 | USDJPY/Cloud-Full-B | 11.12. 13:45 | 161.13 | BLAU | SHORT | 161.33 | 160.83 | 0.38 (ok) |
 | USDJPY/Cloud-Lite | 11.12. 13:45 | 161.13 | GELB | SHORT | 161.28 | 160.83 | 0.51 (ok) |
-| XAUUSD/Cloud-Full | 11.12. 13:45 | 3746.9 | ROT | - |  |  | 0.03 (ok) |
-| XAUUSD/Cloud-Full-B | 11.12. 13:45 | 3746.9 | ROT | - |  |  | 0.02 (ok) |
-| XAUUSD/Cloud-Lite | 11.12. 13:45 | 3746.9 | ROT | - |  |  | 0.03 (ok) |
+| XAUUSD/Cloud-Full | 11.12. 13:45 | 3743.4 | ROT | SHORT | 3756.2 | 3717.9 | 0.03 (ok) |
+| XAUUSD/Cloud-Full-B | 11.12. 13:45 | 3743.4 | ROT | SHORT | 3760.4 | 3717.9 | 0.02 (ok) |
+| XAUUSD/Cloud-Lite | 11.12. 13:45 | 3743.4 | ROT | SHORT | 3756.2 | 3717.9 | 0.03 (ok) |
 
 ## Bilanz (seit Start)
 
