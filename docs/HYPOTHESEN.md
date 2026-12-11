@@ -728,6 +728,7 @@ Nicht geprüft (bewusst): Funding-Regime (Daten gesperrt, zu kurz), Fear&Greed (
 - Erwartung: **kein Vorteil** (frühere Tests verworfen).
 - Auswertung: erst ab 60 abgeschlossenen Trades je Konto, alle drei Symbole zusammen, nach Kosten (Spread pauschal, 5 USD je Lot). Variante B gilt als **bestanden** nur wenn (a) R/Trade von B ≥ +0,10, (b) B minus A ≥ +0,10 R je Trade mit t ≥ 2 (gepaart nach Tag), (c) B in beiden Hälften der Laufzeit nicht negativ ist. Sonst **verworfen**. Bestanden hieße nur: für diesen Zeitraum; Hauptlinie ändert sich erst nach Evelins Ja.
 - Mehrfachtest: genau eine Variante. Weitere Varianten brauchen eine neue Eintragung (H-ID6) vor ihrem Start.
+- Auswertung als Skript fest hinterlegt (2026-12-10, vor dem ersten B-Trade, Kriterien unverändert): `scripts/auswertung_h_id5.py` (R = Netto-PnL / 50 USD Risiko, Paarung nach Berliner Handelstag, Hälften nach Kalendermitte der B-Trades), 4 Tests. Vor 60 Trades gibt es nur „noch keine Aussage“.
 - Status: läuft.
 ### H-NS — 50 neue Ideen (Technik, Makro, News/Ereignis, Wellen/Muster); Vorab-Test von 6 (2026-12-02, VOR jeder Rechnung)
 - Auftrag Evelin 2026-12-02. 50 Ideen H-NS1–50 mit Regeln, Erwartung und Abbruchkriterium stehen in `research/neue_strategien/ideen_*.md`, Bewertung 1–5 in `research/neue_strategien/BEWERTUNG.md` (Reviewer-Urteil vor dem Test). Nur die 6 Top-Kandidaten werden jetzt gerechnet: H-NS3, H-NS19, H-NS25, H-NS34, H-NS39, H-NS45. Die übrigen 44 sind **ungetestet**, nicht widerlegt.
