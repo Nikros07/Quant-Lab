@@ -1,0 +1,161 @@
+name: Papier-IG (Intraday Guide v5.2)
+
+# Papierhandel des Intraday Guide v5.2 (Full und Lite) mit FTMO-2-Step-Konten, unabhaengig vom Laptop.
+# Nur Papiergeld: keine Broker-Zugaenge, keine Orders. Rechnet bei jedem Lauf die ganze Historie neu durch,
+# darum verpasst ein ausgefallener oder verspaeteter Lauf kein Signal.
+# Zeitplan: alle 15 Minuten Mo-Fr 06-17 UTC (nach jedem Kerzenschluss) plus ein Abschlusslauf um 19:17 UTC.
+# GitHub-Cron kann sich verspaeten; schedule laeuft nur, wenn die Datei auf main liegt.
+# Messung 04.-10.12.: GitHub hat nur ca. 12 der ca. 200 geplanten Laeufe gestartet (bei Last werden Zeitplaene verworfen).
+# Darum zusaetzlich eine Kette: der Job "weiter" startet nach jedem Lauf den naechsten (workflow_dispatch durch GITHUB_TOKEN ist
+# erlaubt und loest einen Lauf aus). Der Zeitplan bleibt als Wiederanlauf, falls die Kette einmal abreisst.
+on:
+  schedule:
+    - cron: "3,18,33,48 6-17 * * 1-5"
+    - cron: "17 19 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      kette:
+        description: "Kette testen (auch auf einem Entwicklungszweig): nach dem Lauf den naechsten Lauf anstossen"
+        type: boolean
+        default: false
+  push:                       # Lauf auf dem Entwicklungszweig: gleiche Schritte, damit sich der erste Lauf testen laesst
+    branches: ["claude/project-thread-gzwvwv"]
+    paths: ["deploy/papier-ig/**", ".github/workflows/papier-ig.yml"]
+
+permissions:
+  contents: write             # nur fuer den Log-Zweig papier-ig-log
+
+jobs:
+  papierhandel:
+    concurrency:
+      group: papier-ig        # nie zwei Laeufe gleichzeitig (am Job, damit der wartende Kettenjob den Platz nicht belegt)
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: deploy/papier-ig
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Bisherigen Log vom Zweig papier-ig-log holen
+        run: |
+          if git fetch -q origin papier-ig-log; then
+            git restore --source=FETCH_HEAD --worktree -- log/
+          else
+            echo "Noch kein Log: Archiv und Konten starten neu (Konten ab config.json:start)."
+          fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: deploy/papier-ig/requirements.txt
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q tests -p no:cacheprovider
+
+      - name: Lauf (Kerzen holen, Signale, Papierkonten)
+        id: lauf
+        continue-on-error: true   # Ergebnis wird trotzdem gesichert; der Lauf wird am Ende rot (GitHub mailt Fehler)
+        env:
+          OANDA_TOKEN: ${{ secrets.OANDA_TOKEN }}   # optional; ohne Token rechnet der Lauf mit Yahoo-Kursen
+        run: python -m igpaper --dir log
+
+      - name: Log nach papier-ig-log (main und Push auf den Entwicklungszweig)
+        if: github.ref == 'refs/heads/main' || github.event_name == 'push'
+        run: |
+          git config --global user.name "papier-ig[bot]"
+          git config --global user.email "noreply@github.com"
+          git worktree add -q --detach "$RUNNER_TEMP/log"
+          publish() {
+            cd "$RUNNER_TEMP/log"
+            if git fetch -q origin papier-ig-log; then
+              git checkout -q -B papier-ig-log FETCH_HEAD
+            else
+              git checkout -q --orphan papier-ig-log 2>/dev/null || true
+              git rm -r -q --cached . 2>/dev/null; git clean -fdxq
+            fi
+            mkdir -p deploy/papier-ig/log
+            # Kerzen-Archiv nur beim Abschlusslauf (oder wenn es noch fehlt) committen, damit der Zweig klein bleibt.
+            if [ "$(date -u +%H)" -lt 19 ] && [ -d deploy/papier-ig/log/bars ]; then
+              rsync -a --exclude bars "$GITHUB_WORKSPACE/deploy/papier-ig/log/" deploy/papier-ig/log/
+            else
+              rsync -a "$GITHUB_WORKSPACE/deploy/papier-ig/log/" deploy/papier-ig/log/
+            fi
+            git add -f deploy/papier-ig/log
+            git diff --staged --quiet && return 0
+            git commit -q -m "Papier-IG $(date -u +%F-%H%M)"
+            git push -q origin papier-ig-log
+          }
+          # Bis zu 4 Versuche (zwei Laeufe koennen sich ueberschneiden)
+          for i in 1 2 3 4; do publish && exit 0; echo "Push-Versuch $i fehlgeschlagen"; sleep $((i * 5)); done
+          echo "::error::Log konnte nicht gesichert werden"; exit 1
+
+      - name: Ergebnis als Artefakt (Probelauf)
+        if: github.ref != 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: papier-ig-log
+          path: deploy/papier-ig/log
+          retention-days: 7
+
+      - name: Lauf rot melden, wenn der Papierlauf Fehler hatte (veraltete Daten, Selbstpruefung, keine Kurse)
+        if: steps.lauf.outcome == 'failure'
+        run: |
+          echo "::error::Papierlauf mit Fehler beendet (Details im Schritt 'Lauf' und in STATUS.md auf dem Zweig papier-ig-log)"
+          exit 1
+
+  weiter:
+    # Kette: wartet bis zum naechsten Kerzenschluss-Termin (Mo-Fr 06-17 UTC :03/:18/:33/:48, sonst stuendlich :17) und stoesst den
+    # naechsten Lauf an. Laeuft nur auf main (oder bei Handstart mit kette=true) und auch nach einem roten Lauf, damit es weitergeht.
+    needs: papierhandel
+    if: ${{ always() && !cancelled() && (github.ref == 'refs/heads/main' || inputs.kette == true) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    permissions:
+      actions: write
+      contents: read
+    concurrency:
+      group: papier-ig-kette
+      cancel-in-progress: false
+    steps:
+      - name: Warten und naechsten Lauf anstossen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REF: ${{ github.ref_name }}
+          RUN_ID: ${{ github.run_id }}
+          REPO: ${{ github.repository }}
+          KETTE: ${{ github.ref == 'refs/heads/main' && 'false' || 'true' }}
+        run: |
+          wait_s=$(python3 - <<'PY'
+          import datetime as d
+          now = d.datetime.now(d.timezone.utc)
+          n = (now + d.timedelta(seconds=90)).replace(second=0, microsecond=0)
+          while True:
+              in_hours = n.weekday() < 5 and 6 <= n.hour <= 17
+              if n.minute in ((3, 18, 33, 48) if in_hours else (17,)):
+                  break
+              n += d.timedelta(minutes=1)
+          print(int((n - now).total_seconds()))
+          PY
+          )
+          echo "Warte ${wait_s} s bis zum naechsten Termin"
+          sleep "$wait_s"
+          # Steht schon ein Lauf in der Warteschlange (z. B. vom Zeitplan), ist die Kette dort gesichert: nichts doppelt anstossen.
+          queued=0
+          for st in queued pending waiting; do
+            n=$(gh api "repos/$REPO/actions/workflows/papier-ig.yml/runs?status=$st&per_page=20" --jq '[.workflow_runs[] | select(.id != (env.RUN_ID | tonumber))] | length' || echo 0)
+            queued=$((queued + ${n:-0}))
+          done
+          if [ "$queued" -gt 0 ]; then echo "Es wartet schon ein Lauf ($queued), kein weiterer noetig"; exit 0; fi
+          for i in 1 2 3 4; do
+            if [ "$KETTE" = "true" ]; then
+              gh workflow run papier-ig.yml --ref "$REF" -f kette=true && exit 0
+            else
+              gh workflow run papier-ig.yml --ref "$REF" && exit 0
+            fi
+            echo "Anstossen fehlgeschlagen (Versuch $i)"; sleep $((i * 10))
+          done
+          echo "::warning::Kette konnte nicht fortgesetzt werden; der Zeitplan startet sie wieder"

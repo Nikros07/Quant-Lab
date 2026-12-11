@@ -365,3 +365,28 @@ un_v6_tests.ps1. Kompiliert 0 errors.
 ## 2026-12-02 — H-AA8 Holdout geöffnet (Freigabe Evelin)
 - Vorab-Festlegung zuerst gepusht (Commit 9e45add), dann `scripts/check_haa8_holdout.py` einmalig gelaufen (Eintrag #2 in `results/holdout_log.json`, Skript verweigert einen zweiten Lauf).
 - **Ergebnis: nicht bestätigt.** Spread +0,56 Pp (14 Kauf-Fenster gegen 32), p einseitig 0,18, Alpha-t 0,66; Regel 6,8 % p. a. gegen Cash 4,7 %. Gleiche Richtung wie vorher, aber nicht belastbar. Damit sind alle AA-Ideen (H-AA1–H-AA8) ohne belegten Vorteil abgeschlossen. Der Holdout ist für diese Regel verbraucht und darf dafür nicht erneut genutzt werden.
+
+## 2026-12-02 — H-NS: 50 neue Strategie-Ideen, Bewertung 1–5, Vorab-Test der Top-6 (Thread „50 neue Strategien“)
+- Arbeitsteilung wie in einer Firma: 4 Researcher (Technik 14, Makro 12, News/Ereignisse 12, Elliott/Muster/Zyklen 12), 1 Reviewer/Risk-Manager (Bewertung 1–5 in 6 Kriterien, `research/neue_strategien/BEWERTUNG.md`), 1 Quant (Vorab-Test, `scripts/check_hns_vortest.py`). Vorab-Eintrag in HYPOTHESEN.md vor der Rechnung.
+- Ergebnis: Top-6 (H-NS3, 19, 25, 34, 39, 45) **alle verworfen**; Register 277 Versuche. Reviewer-Urteil: realistisch ist fast nur Negativ-Evidenz; Elliott/Harmonik als Zufallskontrolle bestätigt (kein Fibonacci-Vorteil). Details `results/SUMMARY_hns_vortest.md`.
+- Offen: 44 Ideen ungetestet (BEWERTUNG.md, Empfehlung TESTEN/SPÄTER/STREICHEN). Steuer im Vorab-Test nicht eingerechnet.
+## 2026-12-03 — Papier-IG in der Cloud (Thread „Papierhandel in die Cloud verlegen")
+- Anlass: Der TradingView-Papiertest (IG v5.2 Full/Lite) lief nur mit Laptop, Claude-App und sichtbarem Tab; Ausfälle am 02.12. kosteten Checks und ein Gold-Long.
+- Gebaut: `deploy/papier-ig/` (Python-Nachbau der Signal-Logik, FTMO-2-Step-Papierkonten Cloud-Full und Cloud-Lite, 19 Tests grün) und `.github/workflows/papier-ig.yml` (alle 15 min, volle Neuberechnung je Lauf, Log auf Zweig `papier-ig-log`). Probelauf auf dem Runner grün.
+- Abgleich mit TradingView-Journal: ATR und Ampel stimmen am 03.12. 09:30 UTC; Gold-Signal vom 02.12. weicht in Zeit und Art ab (Futures-Kurs statt OANDA-Spot, siehe README). Dukascopy-Spotdaten sind vom GitHub-Runner nicht erreichbar (Timeout).
+- Offen: Workflow läuft erst nach Merge auf main (Zeitplan). OANDA-Demo-Schlüssel als Datenquelle wäre die genauere Option (Entscheidung Evelin).
+
+## 2026-12-10 — Papier-IG: OANDA-Kursquelle, Lücken-Check, Bilanz
+- Auftrag Evelin: Cloud-Papierhandel "viel besser" machen (PC soll nie nötig sein). Strategie-Logik und Lot-Berechnung unverändert.
+- Neu: OANDA-Demo-Kerzen (wie TradingView, mit Tick-Volumen) über Secret `OANDA_TOKEN`, Yahoo bleibt Rückfall; Quellenwechsel rechnet neu und sichert den alten Stand in `verlauf/`; Lücken-Check; Bilanz und Trade-Tabelle in `STATUS.md`. 24 Tests grün (u. a. Token taucht in keiner Ausgabe auf).
+- Offen: Evelin legt OANDA-Demo-Konto und Secret an (README). Danach Abgleich der Cloud-Signale mit den TradingView-Charts.
+
+## 2026-12-10 (später) — Papier-IG: USDJPY, Selbstprüfung, Fehleralarm, Kurzfassung, Variante B
+- Auftrag Evelin: sicherer laufen, Zusammenfassung sehen, USDJPY dazu, Strategie verbessern. Kurse sind nicht das Problem (OANDA bleibt optional).
+- Neu: USDJPY (Geldwert 100 000 JPY / Kurs, in USD umgerechnet); Selbstprüfung (Saldo = Start + Brutto − Gebühren) und Datenalter-Prüfung lassen den Lauf rot werden (GitHub-Mail); Push auf den Log-Zweig mit 4 Versuchen; `STATUS.md` mit Kurzfassung und Verlaufsbild `equity.svg`. 28 Tests grün.
+- Strategie: nicht auf den 60 Tagen Cloud-Daten "optimiert" (Überanpassung). Stattdessen vorab eingetragen H-ID5: Variante B als Vorwärtstest ab 11.12. neben der unveränderten Hauptlinie.
+## 2026-12-10 — H-NS Runde 2 (Thread „Strategien und Cloud-Lauf autonom verbessern“, Evelin: „teste neue Strategien“, autonom)
+- Drei weitere Ideen aus den 44 ungetesteten: H-NS20 (Dollar-Zyklus), H-NS17 (TIP/IEF), H-NS38 (Pre-Holiday). Vorab-Eintrag in `docs/HYPOTHESEN.md` vor der Rechnung, Skript `scripts/check_hns_r2.py`, 6 Kausalitäts-/Handrechnungstests, Ergebnis `results/SUMMARY_hns_r2.md`.
+- **Alle drei verworfen** (Deflated Sharpe ≤ 0,01). Kein neuer Vorteil; Holdout blieb zu. Register 281 Versuche.
+- Wichtig für die Praxis: Die Hürde (Sharpe ≈ 1,04 bei 281 Versuchen) macht weitere Tagesdaten-ETF-Ideen praktisch aussichtslos; weitere Tests lohnen nur für Ideen mit echtem Mechanismus und neuen Daten (nicht ETF-Trendvarianten).
+- Cloud-Papierhandel (gleicher Thread): GitHub hat vom 04. bis 10.12. nur ca. 12 von ca. 200 geplanten Zeitplan-Läufen gestartet (Läufe am 10.12. nur um 08:19 UTC, danach keiner). Kein Signal ging verloren (jeder Lauf rechnet alles neu aus den Kerzen), aber `STATUS.md` war Stunden alt. Neu: Job `weiter` in `.github/workflows/papier-ig.yml` stößt nach jedem Lauf auf `main` den nächsten per `workflow_dispatch` an (Mo–Fr 06–17 UTC alle 15 min, sonst stündlich), der Zeitplan bleibt als Wiederanlauf; keine Doppelstarts bei wartendem Lauf. `STATUS.md` zeigt „Lauflücke“, wenn der vorige Lauf am selben Handelstag > 90 min her war. 30 Tests grün. **Nicht live getestet**: der Handstart aus der Cloud-Sitzung ist nicht erlaubt (HTTP 403), die Kette läuft erst nach dem Merge auf `main`; Fehlerfall ist harmlos (Warnung, Zeitplan startet neu). Strategie-Logik und Konten unverändert.
