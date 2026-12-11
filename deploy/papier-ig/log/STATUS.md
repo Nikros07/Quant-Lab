@@ -1,4 +1,4 @@
-# Papierhandel Intraday Guide v5.2 (Cloud) — Stand 11.12. 23:17 Berlin
+# Papierhandel Intraday Guide v5.2 (Cloud) — Stand 11.12. 23:58 Berlin
 
 Nur Papiergeld. Rechnet den Indikator in Python nach (Full und Lite), FTMO-2-Step-Regeln, 10 000 USD.
 Kursquelle: **Yahoo** (Gold als Futures-Kurs GC=F, ein Aufschlag zum OANDA-Spot; Forex ohne Volumen, VWAP zeitgewichtet). Genauer wird es mit dem GitHub-Secret OANDA_TOKEN.
@@ -18,7 +18,7 @@ Kursquelle: **Yahoo** (Gold als Futures-Kurs GC=F, ein Aufschlag zum OANDA-Spot;
 
 ## Daten
 - XAUUSD: bis 11.12. 23:00 Berlin
-- EURUSD: bis 11.12. 23:15 Berlin
+- EURUSD: bis 11.12. 23:30 Berlin
 - USDJPY: bis 11.12. 23:00 Berlin
 
 ## Konten
@@ -33,9 +33,9 @@ Kursquelle: **Yahoo** (Gold als Futures-Kurs GC=F, ein Aufschlag zum OANDA-Spot;
 
 | Symbol/Konto | Kerze bis | Kurs | Ampel | Richtung | Stop | Ziel | Groesse |
 |---|---|---|---|---|---|---|---|
-| EURUSD/Cloud-Full | 11.12. 23:15 | 1.0791 | ROT | - |  |  | 0.75 (ok) |
-| EURUSD/Cloud-Full-B | 11.12. 23:15 | 1.0791 | ROT | - |  |  | 0.58 (ok) |
-| EURUSD/Cloud-Lite | 11.12. 23:15 | 1.0791 | ROT | - |  |  | 0.75 (ok) |
+| EURUSD/Cloud-Full | 11.12. 23:30 | 1.0791 | ROT | - |  |  | 0.81 (ok) |
+| EURUSD/Cloud-Full-B | 11.12. 23:30 | 1.0791 | ROT | - |  |  | 0.62 (ok) |
+| EURUSD/Cloud-Lite | 11.12. 23:30 | 1.0791 | ROT | - |  |  | 0.81 (ok) |
 | USDJPY/Cloud-Full | 11.12. 23:00 | 161.34 | ROT | - |  |  | 0.85 (ok) |
 | USDJPY/Cloud-Full-B | 11.12. 23:00 | 161.34 | ROT | - |  |  | 0.65 (ok) |
 | USDJPY/Cloud-Lite | 11.12. 23:00 | 161.34 | ROT | - |  |  | 0.85 (ok) |
