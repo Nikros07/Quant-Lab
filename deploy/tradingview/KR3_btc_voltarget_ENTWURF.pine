@@ -1,0 +1,28 @@
+//@version=5
+// ENTWURF, nicht in TradingView kompiliert, nicht freigegeben. Kein echtes Geld.
+// Holdout 2023-2026 (H-KR3-HO): Sharpe wie Buy&Hold (1,05 vs 1,09), MaxDD -23 % statt -49 %, bei 50 bp schlechter. Nur als Risiko-Daempfer gedacht.
+// H-KR3 (docs/HYPOTHESEN.md): BTC Trend-Ensemble (SMA 20/50/100/200) x Vol-Ziel 40 %, Long/Flat, Cash sonst.
+// Chart: BTCUSD, Tageskerzen. Signal mit Schlusskurs t, Ausfuehrung zur Eroeffnung t+1 (Lab: Kurs t+1).
+// Abweichungen zum Lab: Cash ohne Zins, Kommission 0,2 %/Seite wie Lab-Annahme, taegliches Nachziehen aufs Zielgewicht.
+strategy("KR3 BTC Trend x Vol-Ziel (Entwurf)", overlay=false, initial_capital=10000,
+         commission_type=strategy.commission.percent, commission_value=0.2,
+         default_qty_type=strategy.percent_of_equity, process_orders_on_close=false, calc_on_every_tick=false)
+
+volTarget = input.float(0.40, "Ziel-Vol p.a.", minval=0.05, step=0.05)
+volLen    = input.int(30, "Vol-Fenster (Tage)", minval=10)
+
+votes = 0.0
+for n in array.from(20, 50, 100, 200)
+    votes += close > ta.sma(close, n) ? 0.25 : 0.0
+ready = not na(ta.sma(close, 200))
+sig   = ta.stdev(math.log(close / close[1]), volLen) * math.sqrt(365)
+scale = na(sig) or sig <= 0 ? 0.0 : math.min(1.0, volTarget / sig)
+w     = ready ? votes * scale : 0.0
+
+if barstate.isconfirmed
+    // Zielqty fuer naechste Eroeffnung; Nachziehen nur bei >2 %-Punkten Abweichung (weniger Rauschen als Lab)
+    targetQty = w * strategy.equity / close
+    if math.abs(targetQty - strategy.position_size) * close / strategy.equity > 0.02
+        strategy.order("KR3", targetQty > strategy.position_size ? strategy.long : strategy.short,
+                       qty = math.abs(targetQty - strategy.position_size))
+plot(w, "Zielgewicht", color=color.orange)
