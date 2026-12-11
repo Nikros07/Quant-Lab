@@ -19,7 +19,7 @@ on:
         type: boolean
         default: false
   push:                       # Lauf auf dem Entwicklungszweig: gleiche Schritte, damit sich der erste Lauf testen laesst
-    branches: ["claude/project-thread-gzwvwv"]
+    branches: ["main", "claude/project-thread-gzwvwv"]   # main: jede Aenderung am Papierhandel startet auch einen Lauf und damit die Kette
     paths: ["deploy/papier-ig/**", ".github/workflows/papier-ig.yml"]
 
 permissions:
@@ -152,9 +152,9 @@ jobs:
           if [ "$queued" -gt 0 ]; then echo "Es wartet schon ein Lauf ($queued), kein weiterer noetig"; exit 0; fi
           for i in 1 2 3 4; do
             if [ "$KETTE" = "true" ]; then
-              gh workflow run papier-ig.yml --ref "$REF" -f kette=true && exit 0
+              gh workflow run papier-ig.yml --repo "$REPO" --ref "$REF" -f kette=true && exit 0
             else
-              gh workflow run papier-ig.yml --ref "$REF" && exit 0
+              gh workflow run papier-ig.yml --repo "$REPO" --ref "$REF" && exit 0
             fi
             echo "Anstossen fehlgeschlagen (Versuch $i)"; sleep $((i * 10))
           done
