@@ -8,5 +8,10 @@
     "opened_at": "2026-12-01 22:40:33",
     "ids": "H-KR3-HO ens_voltarget_btc",
     "exec": "close_next"
+  },
+  {
+    "opened_at": "2026-12-02 07:49:16",
+    "ids": "H-AA8-holdout",
+    "exec": "open"
   }
 ]

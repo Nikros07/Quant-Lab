@@ -282,3 +282,4 @@ recorded_at,hypothesis,strategy,variant,sharpe,n_obs,source
 2026-12-10T19:05:02Z,H-NS20,dollar_zyklus_eem_spy,B_eem_dbc,0.027703258178604546,4240,check_hns_r2
 2026-12-10T19:05:20Z,H-NS17,tip_ief_growth_value,base,0.023657444161436832,4659,check_hns_r2
 2026-12-10T19:05:36Z,H-NS38,preholiday_spy,base,-0.0020521375041137493,7536,check_hns_r2
+2026-12-02T07:49:19Z,H-AA8,anti_algo_battery,H-AA8-HOLDOUT,0.03343896709048791,981,check_haa8_holdout 2026-12-02
