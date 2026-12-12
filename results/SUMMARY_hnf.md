@@ -14,3 +14,18 @@ Befunde
 - Holdout 2023+ blieb zu. Öffnung für H-NF1 steht in `ENTSCHEIDUNGEN.md` (Empfehlung: nein, wenig Aussicht und nur eine Episode).
 
 Annahmen: Kosten 5 bp je Seite (NF1) und 10 bp je Seite auf die Faktor-Gewichtsänderung (NF2); Cash = French-RF; Aktien = French Mkt-RF + RF (Gesamtmarkt, nicht SPY).
+
+## H-FR1 Kreditspread-Alarm (Moody's Baa − Aaa, FRED), 1927-09 bis 2022-12 — verworfen
+
+Vorab-Eintrag: `docs/HYPOTHESEN.md` (H-FR1). Skript `scripts/check_hfr1.py`, Rohzahlen `results/H-FR1.csv`, 3 Tests. Register 288.
+
+| Zeile | CAGR / Sharpe / MaxDD |
+|---|---|
+| Alarm (50 % Aktien, sonst 100 %) | 8,7 % / 0,440 / −72,7 % |
+| Aktien Buy&Hold | 9,6 % / 0,436 / −84,1 % |
+| 50/50 dauerhaft | 6,8 % / 0,436 / −57,1 % |
+
+- Sharpe-Differenz +0,003, Bootstrap-p 0,45, nur 73/100 Zufallsverschiebungen geschlagen, Deflated Sharpe 0,000, Alpha-t 0,69. Der Drawdown ist 11 Pp kleiner, aber die Rendite sinkt um 0,9 Pp und der Alarm war in 34 % der Monate an (96 Episoden): zu viele Fehlalarme, die Regel ist zu nervös. Das Drawdown-Ergebnis schlägt nur 79/100 Zufallsverschiebungen.
+- Ab 1963 (gleicher Zeitraum wie H-NF1): Sharpe 0,414 gleich Buy&Hold, MaxDD −48,1 % gegen −54,6 %.
+- Aussage: Der Kreditspread (Baa − Aaa, monatlich mit einem Monat Verzögerung) bringt als einfacher Aktien-Schalter keinen Vorteil. Der Zinskurven-Alarm (H-NF1) bleibt der einzige Hinweis, und der ist klein.
+- CFTC-Positionierung ist weiter nicht nutzbar: `www.cftc.gov` ist freigegeben, liefert aus der Cloud aber eine Cloudflare-Prüfung (HTTP 403). Der Shiller-Host `www.econ.yale.edu` antwortet nicht.

@@ -784,3 +784,4 @@ Auftrag Evelin 2026-12-12: „neue Strategien, auch nicht nur technische“. Nur
 - Kriterien wie H-NF1 (Drawdown-Idee): (1) MaxDD ≥ 10 Pp kleiner bei CAGR-Verlust ≤ 1,5 Pp oder Sharpe > B&H; (2) Bootstrap-p < 0,10 oder MaxDD-Verbesserung schlägt ≥ 90/100 Verschiebungen; (3) Sharpe schlägt ≥ 90/100 Verschiebungen; (4) Deflated Sharpe ≥ 0,90; (5) beide Hälften (1927–1974, 1975–2022) erfüllen (1). (1)–(3) ohne (4)/(5): **beobachten**.
 - Erwartung: größerer Drawdown-Schutz als die Zinskurve (1929–32, 1973–74, 2008), aber viele Fehlalarme; Chance auf „bestanden“ unter 10 %, auf „beobachten“ ca. 40 %. Abbruch: MaxDD nicht ≥ 10 Pp kleiner und Sharpe nicht über Buy&Hold.
 - Mehrfachtest: 1 Trial. Holdout ab 2023 bleibt zu.
+- Ergebnis H-FR1 (2026-12-12, `results/SUMMARY_hnf.md`): **verworfen**. Sharpe 0,440 gegen 0,436, p 0,45, 73/100 Kontrollen, DSR 0,000; MaxDD −72,7 % gegen −84,1 % bei 96 Alarm-Episoden (34 % der Monate). Register 288. Holdout zu.
