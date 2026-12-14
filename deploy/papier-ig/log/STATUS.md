@@ -1,4 +1,4 @@
-# Papierhandel Intraday Guide v5.2 (Cloud) — Stand 14.12. 12:33 Berlin
+# Papierhandel Intraday Guide v5.2 (Cloud) — Stand 14.12. 12:48 Berlin
 
 Nur Papiergeld. Rechnet den Indikator in Python nach (Full und Lite), FTMO-2-Step-Regeln, 10 000 USD.
 Kursquelle: **Yahoo** (Gold als Futures-Kurs GC=F, ein Aufschlag zum OANDA-Spot; Forex ohne Volumen, VWAP zeitgewichtet). Genauer wird es mit dem GitHub-Secret OANDA_TOKEN.
@@ -10,38 +10,38 @@ Kursquelle: **Yahoo** (Gold als Futures-Kurs GC=F, ein Aufschlag zum OANDA-Spot;
 
 | Konto | Saldo | seit Start | Abstand Tagesgrenze | Trades (Treffer) | Offen | Mindesttage |
 |---|---|---|---|---|---|---|
-| **Cloud-Full** | 9861.90 | -103.50 (-1.03 %) | 616 | 18 (7) | EURUSD S | 8/4 |
-| **Cloud-Lite** | 9861.70 | -103.70 (-1.04 %) | 615 | 18 (7) | EURUSD S, XAUUSD S | 8/4 |
-| **Cloud-Full-B** | 10065.98 | +112.58 (+1.13 %) | 608 | 4 (2) | XAUUSD S, EURUSD S | 2/4 |
+| **Cloud-Full** | 9861.90 | -81.63 (-0.82 %) | 637 | 18 (7) | EURUSD S | 8/4 |
+| **Cloud-Lite** | 9861.70 | -81.83 (-0.82 %) | 637 | 18 (7) | EURUSD S, XAUUSD S | 8/4 |
+| **Cloud-Full-B** | 10065.98 | +128.55 (+1.29 %) | 624 | 4 (2) | XAUUSD S, EURUSD S | 2/4 |
 
 ![Verlauf der Konten](equity.svg)
 
 ## Daten
-- XAUUSD: bis 14.12. 12:25 Berlin
-- EURUSD: bis 14.12. 12:30 Berlin
-- USDJPY: bis 14.12. 12:30 Berlin
+- XAUUSD: bis 14.12. 12:40 Berlin
+- EURUSD: bis 14.12. 12:45 Berlin
+- USDJPY: bis 14.12. 12:45 Berlin
 
 ## Konten
 
 | Konto | Status | Saldo | Equity | Abstand Tagesgrenze | Trades heute | Offen | Handelstage |
 |---|---|---|---|---|---|---|---|
-| Cloud-Full | AKTIV | 9861.90 | 9896.50 | 616 (GRUEN) | 2 | EURUSD SHORT 0.63 Lot | 8/4 |
-| Cloud-Lite | AKTIV | 9861.70 | 9896.30 | 615 (GRUEN) | 3 | EURUSD SHORT 0.63 Lot, XAUUSD SHORT 0.04 Lot | 8/4 |
-| Cloud-Full-B | AKTIV | 10065.98 | 10112.58 | 608 (GRUEN) | 3 | XAUUSD SHORT 0.03 Lot, EURUSD SHORT 0.46 Lot | 2/4 |
+| Cloud-Full | AKTIV | 9861.90 | 9918.37 | 637 (GRUEN) | 2 | EURUSD SHORT 0.63 Lot | 8/4 |
+| Cloud-Lite | AKTIV | 9861.70 | 9918.17 | 637 (GRUEN) | 3 | EURUSD SHORT 0.63 Lot, XAUUSD SHORT 0.04 Lot | 8/4 |
+| Cloud-Full-B | AKTIV | 10065.98 | 10128.55 | 624 (GRUEN) | 3 | XAUUSD SHORT 0.03 Lot, EURUSD SHORT 0.46 Lot | 2/4 |
 
 ## Indikator jetzt (letzte fertige 15-min-Kerze)
 
 | Symbol/Konto | Kerze bis | Kurs | Ampel | Richtung | Stop | Ziel | Groesse |
 |---|---|---|---|---|---|---|---|
-| EURUSD/Cloud-Full | 14.12. 12:30 | 1.076 | BLAU | SHORT | 1.0766 | 1.0746 | 0.68 (ok) |
-| EURUSD/Cloud-Full-B | 14.12. 12:30 | 1.076 | BLAU | SHORT | 1.0769 | 1.0746 | 0.52 (ok) |
-| EURUSD/Cloud-Lite | 14.12. 12:30 | 1.076 | BLAU | SHORT | 1.0766 | 1.0746 | 0.68 (ok) |
-| USDJPY/Cloud-Full | 14.12. 12:30 | 161.96 | GELB | LONG | 161.88 | 162.13 | 0.87 (ok) |
-| USDJPY/Cloud-Full-B | 14.12. 12:30 | 161.96 | BLAU | LONG | 161.85 | 162.13 | 0.66 (ok) |
-| USDJPY/Cloud-Lite | 14.12. 12:30 | 161.96 | GELB | LONG | 161.88 | 162.13 | 0.87 (ok) |
-| XAUUSD/Cloud-Full | 14.12. 12:15 | 3706.9 | BLAU | SHORT | 3718.1 | 3684.6 | 0.04 (ok) |
-| XAUUSD/Cloud-Full-B | 14.12. 12:15 | 3706.9 | BLAU | SHORT | 3721.8 | 3684.6 | 0.03 (ok) |
-| XAUUSD/Cloud-Lite | 14.12. 12:15 | 3706.9 | BLAU | SHORT | 3718.1 | 3684.6 | 0.04 (ok) |
+| EURUSD/Cloud-Full | 14.12. 12:45 | 1.0756 | BLAU | SHORT | 1.0763 | 1.0742 | 0.67 (ok) |
+| EURUSD/Cloud-Full-B | 14.12. 12:45 | 1.0756 | BLAU | SHORT | 1.0765 | 1.0742 | 0.51 (ok) |
+| EURUSD/Cloud-Lite | 14.12. 12:45 | 1.0756 | BLAU | SHORT | 1.0763 | 1.0742 | 0.67 (ok) |
+| USDJPY/Cloud-Full | 14.12. 12:45 | 161.95 | GELB | LONG | 161.87 | 162.12 | 0.88 (ok) |
+| USDJPY/Cloud-Full-B | 14.12. 12:45 | 161.95 | BLAU | LONG | 161.84 | 162.12 | 0.67 (ok) |
+| USDJPY/Cloud-Lite | 14.12. 12:45 | 161.95 | GELB | LONG | 161.87 | 162.12 | 0.88 (ok) |
+| XAUUSD/Cloud-Full | 14.12. 12:30 | 3707.8 | BLAU | SHORT | 3718.7 | 3686.1 | 0.04 (ok) |
+| XAUUSD/Cloud-Full-B | 14.12. 12:30 | 3707.8 | BLAU | SHORT | 3722.3 | 3686.1 | 0.03 (ok) |
+| XAUUSD/Cloud-Lite | 14.12. 12:30 | 3707.8 | BLAU | SHORT | 3718.7 | 3686.1 | 0.04 (ok) |
 
 ## Bilanz (seit Start)
 
