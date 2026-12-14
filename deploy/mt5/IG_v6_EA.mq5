@@ -147,7 +147,7 @@ input group "8 Kontrolle und Technik"
 input ENUM_IG_DIR    InpDirMode   = DIR_SIGNAL;    // Richtung (Muenzwurf = Vergleichslauf)
 input int            InpCoinSeed  = 0;             // Muenzwurf-Startwert (fuer Vergleichsreihen)
 input string         InpDumpTag   = "";            // Tester: Trades als CSV in Common\Files speichern (Name, leer = aus)
-input long           InpMagic     = 26110901;      // Magic-Nummer
+input long           InpMagic     = 26112301;      // Magic-Nummer (v6; v5 = 26110901, nie gleich, sonst verwalten sich beide EAs gegenseitig die Positionen)
 input int            InpWarmDays  = 35;            // Vorlauf in Tagen (fuer OR-Median, Noise-Band)
 input bool           InpShowInfo  = true;          // Info-Text im Chart
 

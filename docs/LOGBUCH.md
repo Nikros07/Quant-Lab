@@ -2,6 +2,11 @@
 
 Chronologisch, neueste oben. Jeder Eintrag: was gemacht, was gemessen, was daraus folgt (auch Negatives).
 
+## 2026-12-14 — Offene Punkte lokal erledigt
+- **Cache-Check Open-Fix** (Quant-Lab `data_cache`, 149 Kursdateien): Open ist in allen ETF-/Aktien-Caches mit Close gemeinsam angepasst (kein Drift Open/Close zwischen Anfang und Ende, keine Open-Werte außerhalb High/Low). Auffällig nur Yahoo-Eigenheiten bei FX, Futures (GC=F, CL=F), Indizes (^IRX, ^VIX, ^KS11) und UVXY/SVXY, keine Anpassungsfehler. `long_px_*` haben keine Open-Spalte (nur Close, so gedacht). Nichts geändert.
+- **EAs kompiliert** (MetaEditor64, Kopien im Scratchpad, nichts in Deploy oder MT5-Datenordner überschrieben): IG_v5_Full_EA, IG_v6_EA, IG_PropMC, TrendFilter_MA12_v3 je 0 errors, 0 warnings. `docs/EA-KOMPILIEREN.md` existiert nicht.
+- **Magic-Konflikt IG v5/v6** (beide 26110901): v6 auf 26112301 gesetzt (`IG_v6_EA.mq5` Zeile 150, `make_ini_v6.py` Zeile 34). Handelslogik unverändert, v6 neu kompiliert 0/0. Alte v6-Tester-INIs mit 26110901 laufen weiter (im Tester kein Konflikt). Vor Demo/Live v6 neu in den MT5-Datenordner kopieren und kompilieren; Testläufe danach mit `-Force` (laut `run_v6.ps1` nach jedem Neukompilieren).
+
 ## 2026-12-12 — Deck um P7 ergänzt (20 Folien)
 - Neue Folie 16 "Gleicher Verlust: Korb vorn" nach der P6-Folie: Hauptsicht US-Markt mit Dividenden 8,06 % gegen 4,64 % (+3,42 Pp, Sharpe 0,71 / 0,49), dazu S&P 500 und MSCI World (Preis) und die beiden Hälften 1991–2006 / 2007–2022. Zahlen 1:1 aus `results/SUMMARY_p7_risikogleich.md`, nichts neu gerechnet. Beschriftung: beschreibend, kein Beleg, In-Sample, keine Steuer, keine Anlageberatung.
 - Skript `scripts/update_deck_p7.py` (einmalig); Vorversion als `Quant-Lab_Performance_2026-12-12_vor-P7.pptx` und `.pdf` behalten. PDF neu exportiert, Folie 16 im Render geprüft. Foliennummern sind Felder und zählen automatisch weiter.

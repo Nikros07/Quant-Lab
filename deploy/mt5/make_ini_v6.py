@@ -31,7 +31,7 @@ DEFAULTS = [
     ("InpMaxQty", "0.0"), ("InpMaxSig", "3"), ("InpMaxLoss", "2"),
     ("InpDdMode", "0"), ("InpDdAmt", "0.0"), ("InpDdLock", "true"), ("InpConsOn", "false"),
     ("InpConsPct", "50.0"),
-    ("InpDirMode", "0"), ("InpCoinSeed", "0"), ("InpDumpTag", ""), ("InpMagic", "26110901"),
+    ("InpDirMode", "0"), ("InpCoinSeed", "0"), ("InpDumpTag", ""), ("InpMagic", "26112301"),
     ("InpWarmDays", "35"), ("InpShowInfo", "false"),
     # v6-Eingaben (Standard AUS, Reihenfolge wie im Quelltext)
     ("InpSweepMode", "0"), ("InpLvDay", "true"), ("InpLvAsia", "true"), ("InpLvLon", "true"),
