@@ -86,6 +86,7 @@ def test_causality(variant):
     assert check_causality(lambda pn, _p=p: strat.weights(pn, **_p), panel) == []
 
 
+@pytest.mark.network  # lädt echte Kurse/Zinsen (Yahoo/Ken French), in der CI übersprungen
 @pytest.mark.parametrize("variant", list(VARIANTS))
 @pytest.mark.parametrize("exec_mode", ["open", "close_next"])
 def test_engine_run_exposure_within_cap(variant, exec_mode):

@@ -1,8 +1,8 @@
 # Intraday Guide v5.2 – Anleitung (Lite und Full)
 
 Dateien (Pine v6, Indikator), Stand 2026-11-28 (Lite und Full = v5.2):
-- `Intraday_Guide_v5_Lite.pine` – **ruhige Fassung (v5.3, Stand 2026-12-09)**: Tages-Bias, Marken, Signale mit Stop/Ziel/Größe, kompakte Tabelle mit 5 Zeilen (umschaltbar auf 9), 35 Eingaben in 2 Gruppen (9 Start, 26 Feinheiten). Rechnung und Signale sind unverändert zu v5.2; die alte Fassung liegt als `Intraday_Guide_v52_Lite_alt.pine`.
-- `Intraday_Guide_v5_Full.pine` – **alles**: zusätzlich Tagescheck fürs Prop-Konto, News-Sperre, Drawdown-Grenze, Konsistenz-Hinweis, Prop-Profile, Noise-Band, Statistik mit Münzwurf-Vergleich, viele Marken (106 Eingaben in 12 Gruppen).
+- `Intraday_Guide_v5_Lite.pine` – **ruhige Fassung**: Tages-Bias, Marken, Signale mit Stop/Ziel/Größe, Tabelle mit 9 Zeilen, wenige Eingaben (34 in 5 Gruppen).
+- `Intraday_Guide_v5_Full.pine` – **alles**: zusätzlich Tagescheck fürs Prop-Konto, News-Sperre, Drawdown-Grenze, Konsistenz-Hinweis, Prop-Profile, Noise-Band, Statistik mit Münzwurf-Vergleich, viele Marken (110 Eingaben in 12 Gruppen).
 - `Intraday_Guide_v4.pine` – Vorgänger, bleibt als Rückfall.
 
 **Geprüft:** Beide Dateien kompilieren im TradingView-Compiler mit 0 Fehlern und 0 Warnungen (Stand 2026-11-28, nach Welle 2). Das ist **kein** Test am Chart: Schau bitte selbst, ob Tabelle und Linien auf deinem Gerät gut lesbar sind (Handy, heller und dunkler Hintergrund).
@@ -15,8 +15,8 @@ Namen von Eingaben stehen hier so, wie sie im Code stehen: ASCII-Schreibweise oh
 | | Lite | Full |
 |---|---|---|
 | Für wen | „Sag mir Bias, Richtung, Stop, Größe – fertig“ | Prop-Konto eng überwachen, alles selbst einstellen |
-| Eingaben | Markt, Konto, Anzeige, Session-Zeiten, Handelstage und News-Pause (v5.3: 35 in 2 Gruppen, 9 „Start“ + 26 „Feinheiten“) | 106 in 12 Gruppen |
-| Tabelle | v5.3: 5 Zeilen kompakt (umschaltbar auf 9), Standard unten rechts, Schalter „Grosse Tabellenschrift (Handy)“ | bis zu 32 Zeilen vorgesehen, Standard oben rechts, „Tabelle kompakt (Handy)“ und „Grosse Schrift“ |
+| Eingaben | Markt, Konto, Anzeige, Session-Zeiten, Handelstage und News-Pause (35 in 5 Gruppen) | 110 in 12 Gruppen |
+| Tabelle | 9 Zeilen, Standard unten links (mit Leerzeile unter dem TradingView-Logo), Schalter „Grosse Tabellenschrift (Handy)“ | bis zu 32 Zeilen vorgesehen (plus Leerzeilen oben), Standard oben rechts, Status-Leiste gegenüber, „Tabelle kompakt (Handy)“ und „Grosse Schrift“ |
 | Feste Regeln | OR 30 min, Ausbruch 60 min gültig, max. 3 Signale und 2 Verluste am Tag, Zeitstopp 240 min | alles einstellbar |
 | Prop-Schutz | Tageszähler, Max. Lots, Gebühr, einfache Tagesverlust-Grenze, News-Pause | Tagescheck, Tageslimit, Drawdown-Art, Konsistenz-Hinweis, Prop-Profile, News-Sperre |
 
@@ -24,8 +24,8 @@ Beide rechnen Bias, Opening Range, VWAP und die Richtungsfilter gleich. Lite ist
 
 ## Lite und Full auf einem Chart
 Du kannst beide gleichzeitig auf einen Chart legen, zum Beispiel Full zum Überwachen und Lite als ruhige Übersicht.
-- **Full steht oben rechts, Lite unten rechts.** Das sind die Standardwerte der Eingabe „Tabelle“ (bei Lite „Unten rechts“, bei Full „Oben rechts“). Ändere nicht beide auf dieselbe Ecke, sonst liegen die Tabellen übereinander.
-- Die **Marken-Linien und Signal-Labels sind doppelt**, weil beide dieselben Marken zeichnen. Schalte in einer Version Anzeigen aus (Lite v5.3: Schalter „Signale“ in Gruppe „1 · Start“, Hoch/Tief-Marken in Gruppe „2 · Feinheiten“; Full: Gruppe „10 Anzeige“).
+- **Full steht oben rechts, Lite unten links.** Das sind die Standardwerte der Eingabe „Tabelle“ (bei Lite „Unten links“, bei Full „Oben rechts“). Vorher stand Lite unten rechts; bei rund 620 px Charthöhe lag die 31 Zeilen hohe Full-Tabelle dann über der Lite-Tabelle (Chart-Check 2026-11-30). Die Status-Leiste von Full steht unten in der Mitte. Ändere nicht beide auf dieselbe Seite. Bei kleinem Chart (unter rund 650 px Höhe) Full auf „Tabelle kompakt (Handy)“ stellen, sonst reicht die Full-Tabelle bis zur Lite-Tabelle (Nachtest 2026-11-30).
+- Die **Marken-Linien und Signal-Labels sind doppelt**, weil beide dieselben Marken zeichnen. Schalte in einer Version Anzeigen aus (Lite: Gruppe „3 Anzeige“; Full: Gruppe „10 Anzeige“), z. B. „Signale“ (Lite: `showSig`-Schalter „Signale“) oder die Hoch/Tief-Marken.
 - **Gib in beiden dieselben Konto-Werte ein** (Kontogroesse, Risiko, Geldwert), sonst nennen die Tabellen verschiedene Größen.
 - Alarme: lege sie pro Indikator an und prüfe, dass nicht jedes Signal doppelt kommt. Am einfachsten Alarme nur für **eine** Version einrichten.
 - Auf dem Handy ist der Platz knapp: Dort lieber nur eine Version benutzen.
@@ -33,7 +33,7 @@ Du kannst beide gleichzeitig auf einen Chart legen, zum Beispiel Full zum Überw
 ## Einfügen (beide Versionen)
 1. TradingView → unten **Pine Editor** → **Neu** → *Indikator*.
 2. Alles markieren (Strg+A), Code aus der `.pine`-Datei einfügen (Strg+V), **Speichern**.
-3. **Zum Chart hinzufügen**. Zeiteinheit **5 min bis 1 h**.
+3. **Zum Chart hinzufügen**. Zeiteinheit **5 min bis 1 h** (Full auch 1 min).
 4. Einstellungen (Zahnrad): „Markt / Session“, „Kontogroesse“, „Risiko pro Trade (%)“. Bei CFDs „Geldwert je 1,0 Kursbewegung fuer 1 Lot (0 = automatisch)“ prüfen oder eintragen (siehe unten), sonst zeigt die Tabelle „Größe – (Geldwert fehlt)“.
 
 ## Zeiteinheiten 5 min bis 1 h
@@ -41,17 +41,12 @@ Du kannst beide gleichzeitig auf einen Chart legen, zum Beispiel Full zum Überw
 - Signale entstehen nur **zum Kerzenschluss** des Charts. Auf 1 h kommt dasselbe Signal also bis zu 55 min später als auf 5 min, manchmal gar nicht. Weniger, aber ruhigere Signale.
 - Übergeordneter Trend: EMA(50) der letzten **abgeschlossenen** 1-h-Kerze, auf jeder Zeiteinheit gleich.
 - Rücksetzer-Fenster: mindestens eine Chart-Kerze, damit auf 1 h keine Rücksetzer verloren gehen.
-- Unter 5 min und über 1 h bleibt die Ampel rot („nur 5-min- bis 1-h-Charts“). Heikin Ashi, Renko usw. geben kein Signal („nur normale Kerzen“).
+- **Lite:** unter 5 min und über 1 h bleibt die Ampel rot („nur 5-min- bis 1-h-Charts“). **Full** erlaubt bewusst auch **1 min** (Basis ist dann die 1-min-Kerze); über 1 h rot („Nur 1-min- bis 1-h-Charts“). Heikin Ashi, Renko usw. geben kein Signal („nur normale Kerzen“).
+- Auf nicht erlaubten Zeiteinheiten (4 h, Tag …) fragt der Indikator **keine 5-min- und 15-min-Daten** mehr ab. Vorher zog Full auf 4 h die ganze 5-min-Historie und brach in TradingView Gratis mit „Script exceeded time limit“ ab, statt ROT zu zeigen (Chart-Check 2026-11-30).
 - Empfehlung: **15 min** als Hauptchart, 5 min zum Feinschauen.
 
 ## Die Tabelle
-### Lite v5.3: Gruppe 1 „Start“ und kompakte Tabelle (5 Zeilen)
-Trage in Gruppe „1 · Start (das Wichtigste)“ ein: „Markt / Session“ (Standard automatisch), „Kontogroesse“, „Kontowaehrung“, „Risiko pro Trade (%)“, optional „Tagesverlust-Grenze“ und jeden Tag „Heute realisiert“. Dazu „Signale“ an/aus, „Tabelle“ (Ecke) und „Kompakte Tabelle (5 Zeilen)“ (Standard an). Alles andere steht in Gruppe 2 „Feinheiten“ und muss nur bei Bedarf angefasst werden.
-Die 5 Zeilen: (1) **Ampel** mit Farbe und Grund, bei Warnungen darunter die Warnzeile; (2) **Bias / Druck** (Tages-Bias und wer gerade vorn ist); (3) **Größe / Risiko** (Lots oder Kontrakte und Risiko in Kontowährung; rot bei Problem); (4) **Stop / Ziel** des laufenden oder möglichen Signals; (5) **Tag** (Signale, Verluste, heute realisiert gegen Grenze).
-Hinweis: Für die Signale ist keine Gewinnwirkung belegt. Der Indikator ist ein Werkzeug für Filter und Größe, keine Handelsempfehlung. Standardmäßig ist die 6-h-Kerze aus (Gruppe 2 einschalten, wenn gewünscht).
-Mit „Kompakte Tabelle“ aus erscheint wieder die Tabelle wie in v5.2:
-
-### Lite (9 Zeilen, Kompakt aus)
+### Lite (9 Zeilen)
 1. **Bias heute:** BULLISCH, BAERISCH oder NEUTRAL, mit den drei Teilen (Erklärung unten).
 2. **Druck jetzt:** **KAEUFER vorn**, wenn der Kurs über VWAP **und** über dem Session-Open liegt; **VERKAEUFER vorn** im umgekehrten Fall; sonst gemischt. VWAP = Durchschnittspreis aller Umsätze des Tages. Vor der Session steht hier die Lücke bis jetzt.
 3. **Status:** die Ampel mit Grund.
@@ -67,9 +62,12 @@ Titelzeile mit Ampel, „Markt geschlossen“, „Warnung“, „Grund“ (warum
 - **Tabelle kompakt (Handy)** zeigt nur: Ampel, Warnung, Grund, Stop/Ziel, Größe, Tagesbudget. So bleibt der Grund für Rot oder Gelb sichtbar.
 - **Diagnose-Zeile** (Eingabe „Diagnose-Zeile (Typ, Markt, Geldwert, Wechselkurs)“, Standard aus): zeigt, was der Indikator erkannt hat. Bei Metallen steht dort „Geldwert 100 je Lot angenommen, beim Broker pruefen“.
 - Lange Erklärungen stehen im Tooltip der Zelle (Mauszeiger oder Antippen).
+- **Status-Leiste:** Standard ist eine eigene Leiste in der Mitte, gegenüber der Tabelle (Tabelle oben → Leiste unten, Tabelle unten → Leiste oben). Sie kann die Tabelle nicht überdecken. Mit „Status-Zeile am Kurs statt eigener Leiste“ kommt das alte Label direkt am Kurs zurück; liegt der Kurs oben rechts, überdeckt es dann Tabellenzeilen (Chart-Check 2026-11-30: „Statistik Chart“, „Vergleich Muenzwurf“).
+- **Leerzeilen oben** („Tabelle oben: Leerzeilen davor“, Standard 2): Platz für die TradingView-Kopfzeile, die bei schmalem Fenster über die ganze Breite geht. Bei breitem Fenster auf 0 stellen.
+- Die Zeile **„Prop-Profil“** ist mehrzeilig (Profil, Tageslimit, Drawdown, Konsistenz, Reset, Stand), damit die Tabelle nicht breiter als der Chart wird.
 
 ## Größe, Grund und Geldwert
-- **Größe = Risiko / ((Stop + Spread) × Geldwert je Punkt + Gebühr)**, abgerundet auf den Lot-Schritt. **Futures: ganze Kontrakte.** Die Größe wird auf „Max. Kontrakte/Lots laut Prop-Firm (0 = aus)“ gekappt, die Anzeige sagt dann „(Max-Lots)“.
+- **Größe = Risiko / ((Stop + Spread) × Geldwert je Punkt + Gebühr)**, abgerundet auf den Lot-Schritt. **Futures: ganze Kontrakte.** Die Größe steht immer mit Einheit da: „0.35 Lot“, bei Futures „1 Kontrakt“ / „3 Kontrakte“ (Tabelle, Status, Signal-Label, Alarm). Die Größe wird auf „Max. Kontrakte/Lots laut Prop-Firm (0 = aus)“ gekappt, die Anzeige sagt dann „(Max-Lots)“.
 - **Geldwert je 1,0 Kursbewegung für 1 Lot** (nicht Pip, nicht Tick). Automatisch: Futures laut Börse, Forex 100000, Gold (XAU) 100. EURUSD 1 Lot = 100000, XAUUSD 1 Lot (100 oz) = 100. Bei Gold zeigt der Indikator „Geldwert 100 je Lot angenommen, beim Broker pruefen“; GRÜN bleibt möglich.
 - **Silber (XAG) hat keinen sicheren Standard:** je Broker 1000 oder 5000. Ohne eigenen Eintrag in „Geldwert je 1,0 Kursbewegung fuer 1 Lot (0 = automatisch)“ kommt keine Größe und die Ampel ist höchstens GELB.
 - **Index-CFDs:** Kontraktgröße je Broker (oft 1 oder 10) selbst nachlesen und eintragen; auch „Lot-Schritt (Futures automatisch 1)“ und „Kleinste Groesse (Futures automatisch 1)“ beim Broker prüfen. Ohne sicheren Geldwert gibt es kein GRÜN.
@@ -107,11 +105,9 @@ Summe ≥ +2 = **BULLISCH**, ≤ −2 = **BAERISCH**, sonst **NEUTRAL**. Vor End
 - **Fällt ein Einstieg aus** (Full), zählt er nicht als Tages-Trade.
 
 ## Lite: Eingaben im Überblick
-_Stand v5.3: nur noch zwei Gruppen. Gruppe 1 „Start“ = Markt / Session, Kontogroesse, Kontowaehrung, Risiko pro Trade, Tagesverlust-Grenze, Heute realisiert, Signale, Tabelle, Kompakte Tabelle. Gruppe 2 „Feinheiten“ = alle übrigen Eingaben der folgenden Liste (die Gruppennamen darunter stammen aus v5.2). Hoch/Tief der 6-h-Kerze ist jetzt standardmäßig aus._
-
 - **1 Markt:** „Markt / Session“ (Standard „Automatisch (nach Symbol)“), „Eigene Session“, „Eigene Zeitzone“.
 - **2 Konto und Trade:** „Kontogroesse“ (100000), „Kontowaehrung“ (USD), „Risiko pro Trade (%)“ (0.5), „Tagesverlust-Grenze (% des Kontos, 0 = aus)“ (0.0), „Heute realisiert (Kontowaehrung, Verlust negativ)“ (0.0), „Geldwert je 1,0 Kursbewegung fuer 1 Lot (0 = automatisch)“ (0.0), „Lot-Schritt (Futures automatisch 1)“ (0.01), „Kleinste Groesse (Futures automatisch 1)“ (0.01), „Max. Kontrakte/Lots laut Prop-Firm (0 = aus)“ (0.0), „Max. Hebel (Nominalwert / Konto, 0 = aus)“ (30.0), „Spread je Trade (in Kurs-Einheiten)“ (0.0), „Gebuehr je Lot/Kontrakt hin und zurueck (Kontowaehrung)“ (0.0), „Stop = ATR(15 min) x“ (1.5), „Ziel = Risiko x (CRV)“ (2.0).
-- **3 Anzeige:** Schalter für Linien, Session-Hochs/-Tiefs, Signale, „Tabelle“ (Standard „Unten rechts“), „Grosse Tabellenschrift (Handy)“.
+- **3 Anzeige:** Schalter für Linien, Session-Hochs/-Tiefs, Signale, „Tabelle“ (Standard „Unten links“), „Marken-Namen links vom letzten Balken“ (an), „Grosse Tabellenschrift (Handy)“.
 - **4 Session-Zeiten fuer Hochs/Tiefs:** Asien 0900-1500 (Tokio), London 0800-1630, New York 0930-1600 (jeweils Ortszeit).
 - **5 Handelstage und News-Pause:** „Handelstage“ (Mo-Fr), „Frueher Schluss heute (HH:MM, Session-Zeitzone)“, „News-Pause 1: Beginn (HHMM, Session-Zeitzone)“, „News-Pause 1: Ende (HHMM, Session-Zeitzone)“ und dieselben zwei Eingaben für „News-Pause 2“ (Standard je 0 = aus).
 
@@ -197,7 +193,7 @@ Das sind Verhalten, keine Fehler. Am Code ändert sich dadurch nichts.
 - **1 h bei Session-Ende zur halben Stunde (R2-5):** London und DAX enden um 16:30 (bzw. 17:30). Die letzte 1-h-Kerze läuft über das Ende hinaus. Die Tabelle zeigt dann „ausserhalb deiner Session“, und ein offener Signal-Trade endet dort als „Zeit“. Harmlos. Für die letzte Stunde nimm den 15-min-Chart.
 - **Eigene Session über die Zeitumstellung (R1-9, R2-7):** Wählst du „Eigene Session“ über Mitternacht (z. B. 1800–1700) und läuft sie über den Tag der Zeitumstellung, kann der Session-Beginn an diesem einen Tag um eine Stunde falsch liegen. Die fertigen Sessions („Markt / Session“) sind davon nicht betroffen. An solchen Tagen die Linien nachprüfen.
 - **Alarme: nur ein Weg (R1-18):** Richte pro Indikator **entweder** „Beliebiger alert()-Aufruf“ **oder** die festen Bedingungen („Long-Signal“, „Short-Signal“ …) ein, nie beides. Sonst kommt jedes Signal doppelt. Der alert()-Weg trägt den vollen Text mit Stop und Größe.
-- **Lite am Handy (R5-7):** Seit v5.3 hat Lite eine „Kompakte Tabelle (5 Zeilen)“ (Standard) und den Schalter „Grosse Tabellenschrift (Handy)“. Full hat „Tabelle kompakt (Handy)“.
+- **Lite am Handy (R5-7):** Lite hat keinen Kompakt-Modus. Es gibt nur den Schalter „Grosse Tabellenschrift (Handy)“. Wer die Tabelle knapp will, nimmt Full mit „Tabelle kompakt (Handy)“.
 - **Eigener Tagesstopp und Prop-Restbudget sind zwei getrennte Rechnungen (R4-8):** Der **eigene Tagesstopp** („Eigener Tagesstopp (%)“) zählt nur Verluste: Ein Gewinn am Tag vergrößert dieses Budget nicht, es soll dich nach einem guten Start nicht zum Nachlegen verleiten. Das **Prop-Restbudget** („Prop-Rest“ in der Zeile „Tagesbudget“, aus „Tageslimit der Prop-Firm (%)“ bzw. Profil) rechnet dagegen mit der echten Tages-Equity, Gewinne und Verluste. Das kleinere von beiden gilt als Tagesbudget.
 - **Konsistenz zählt Geschlossenes (R4-10):** „Heute hoechstens +X“ und der Konsistenz-Hinweis nutzen den **realisierten** Tagesgewinn. Ein offener Gewinn zählt erst, wenn du schließt. Wer kurz vor Schluss einen großen offenen Gewinn hat, rechnet ihn selbst dazu.
 - **Bezug des Tageslimits (R4-7):** Das Tageslimit wird immer vom **Startkapital** gerechnet (Eingabe „Kontogroesse laut Prop-Firm (Startkapital)“). Manche Firmen messen vom Kontostand oder von der Equity bei Tagesbeginn (bei FundedNext steigt das Limit nach einem Gewinntag). Dann weicht das Limit der Tabelle ab: Nimm den Wert aus dem Dashboard der Firma und stell „Eigener Tagesstopp (%)“ vorsichtig darunter. Eine Eingabe, die den Bezug des Tageslimits wählt, gibt es bisher nicht (die Eingabe „Bezug“ in Gruppe 9 gilt nur für die Konsistenz).
@@ -211,6 +207,18 @@ Das sind Verhalten, keine Fehler. Am Code ändert sich dadurch nichts.
 - Bei CFDs ist das Volumen nur Tick-Volumen; der VWAP ist brauchbar, aber nicht identisch mit dem Börsen-VWAP.
 - Geldwerte für Forex, Metall- und Index-CFDs sind Annahmen, die du beim Broker prüfen musst (TradingView liefert sie dafür nicht belegt).
 - Lite rechnet kein Tagesbudget, keinen Drawdown und keine Konsistenz.
+
+## Nachtrag v5.2 (2026-11-30, aus dem Chart-Check)
+- **Einheit:** Größe mit „Lot“ bzw. „Kontrakt(e)“ (Lite und Full, gemeinsame Funktion `fmtQU`).
+- **Full Status:** eigene Leiste gegenüber der Tabelle statt Label am Kurs (überdeckte „Statistik Chart“ und „Vergleich Muenzwurf“). Altes Verhalten per Schalter.
+- **Full Tabelle:** Leerzeilen oben gegen die TradingView-Kopfzeile, „Prop-Profil“ mehrzeilig.
+- **Zeiteinheit:** auf 4 h, Tag usw. keine 5-min-/15-min-Abfragen mehr (Full und Lite), damit ROT statt „Script exceeded time limit“ kommt.
+- **Full Rechenlast:** „Basis-Historie (Kerzen der 5-min-/15-min-Abfrage)“, Standard 8000. Full brach auf Gold 1 h in TradingView Gratis am Zeitlimit ab. Ältere Chart-Kerzen bekommen dann keine Signale und zählen nicht in der Statistik. Auf 4 h zeigt die Ampel „ROT - Zeiteinheit (1 min bis 1 h)“ statt „Tagescheck fehlt“.
+- **Marken-Namen** (Lite und Full): Standard links vom letzten Balken, damit sie nicht an der Preisachse abgeschnitten werden („Vorwoc“, „Heute I“). Schalter „Marken-Namen links vom letzten Balken“.
+- **Tabellen-Hintergrund** fast deckend in der Chartfarbe (vorher schienen Kerzen und VWAP durch).
+- **Lite-Tabelle** Standard unten links (vorher unten rechts, überlappte mit Full).
+- **Gleichlauf-Test (R3-10):** `tests/test_pine_gleichlauf.py` prüft, dass die GEMEINSAM-Blöcke in Lite und Full gleich sind.
+- **Compiler:** noch nicht im TradingView-Compiler geprüft (siehe Prüfliste, Abschnitt E). Signal-Logik unverändert.
 
 ## Änderungsverlauf v5.2 (2026-11-28)
 - **Geldwert:** Metalle vor Forex; Silber ohne eigenen Eintrag = keine Größe (Geldwert pruefen), Gold 100 mit Hinweis.

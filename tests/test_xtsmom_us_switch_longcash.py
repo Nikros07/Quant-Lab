@@ -360,6 +360,7 @@ def test_last_data_day_mid_month_is_not_month_end():
 # Engine-Integration (Ausführungstiming, Exposure)
 # --------------------------------------------------------------------------------------
 
+@pytest.mark.network  # lädt echte Kurse/Zinsen (Yahoo/Ken French), in der CI übersprungen
 def test_engine_integration_timing_and_exposure():
     eq, bd, irx = regime_paths(n_months=132, seed=2)
     panel, idx, _ = step_panel(eq, bd, irx)

@@ -181,6 +181,7 @@ def test_last_data_day_mid_month_is_not_month_end():
     assert w.index.max() < pd.Timestamp("2003-06-01")
 
 
+@pytest.mark.network  # lädt echte Kurse/Zinsen (Yahoo/Ken French), in der CI übersprungen
 def test_engine_integration_timing_and_exposure():
     monthly = np.concatenate([np.linspace(100, 160, 18), np.linspace(150, 90, 8), np.linspace(95, 200, 18)])
     panel, _ = _monthly_step_panel(monthly)

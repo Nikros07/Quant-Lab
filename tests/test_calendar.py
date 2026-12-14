@@ -40,6 +40,7 @@ def test_week_end_and_first_day():
     assert list(fd[fd].index.strftime("%Y-%m-%d")) == ["2024-04-01"]
 
 
+@pytest.mark.network  # lädt echte Kurse/Zinsen (Yahoo/Ken French), in der CI übersprungen
 def test_calendar_matches_real_spy_dates():
     """Gegen echte Handelstage: Kalender-Regel muss (fast) immer mit den Daten übereinstimmen."""
     from qlab.data import load_ticker

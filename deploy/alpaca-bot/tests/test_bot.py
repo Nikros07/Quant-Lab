@@ -210,7 +210,10 @@ def test_env_parsing():
     assert (c.dry_run, c.exposure, c.allocation_usd, c.mode, c.enabled) == (False, 0.8, 1500.0, "paper", False)
 
 
-def test_run_and_report_exit_codes():
+def test_run_and_report_exit_codes(monkeypatch):
+    # Uhr festnageln: sonst gelten die Testkurse (bis Okt. 2026) ab Nov. 2026 als veraltet und der Test kippt mit dem Datum.
+    import trendbot.bot as bot_mod
+    monkeypatch.setattr(bot_mod, "run_once", lambda client, cfg, now_utc=None: run_once(client, cfg, now_utc or NOW))
     code, text = run_and_report(cfg(), client=FakeClient(bars_for(UP)))
     assert code == 0 and "BUY" in text
 

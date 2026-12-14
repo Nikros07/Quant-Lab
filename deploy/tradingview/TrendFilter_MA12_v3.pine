@@ -62,6 +62,8 @@ useBudget = input.bool(false, "Risikobudget: Positionsgroesse begrenzen", group 
 budgetPct = input.float(15.0, "Max. tragbarer Verlust in % des Kontos", minval = 1.0, maxval = 50.0, step = 1.0, group = G_NEU)
 expLoss   = input.float(50.0, "Erwarteter Hoechstverlust in %", minval = 10.0, maxval = 90.0, step = 1.0, group = G_NEU,
      tooltip = "Korb aus 17 Maerkten: etwa 32 (Bootstrap 5-%-Fall). Einzelner Markt wie der S&P 500: historisch 33 bis 52, daher 50 als Standard.")
+anteil    = input.float(0.7, "Anteil des Kontos investiert (H22: 0,7)", minval = 0.1, maxval = 1.0, step = 0.05, group = G_NEU,
+     tooltip = "H22 (2026-11-30): Gewicht 0,7 haelt im 17-Maerkte-Korb das 95-%-Perzentil des Bootstrap-Verlusts bei 22 bis 23 % (Grenze 25 %), kostet etwa 2 Pp Rendite. Ein einzelner Markt wie der S&P 500 bleibt deutlich riskanter. 1,0 = alter Pfad mit 97 %.")
 warnPct   = input.float(2.0, "Vorwarnung: Abstand zum Kippen in %", minval = 0.5, maxval = 10.0, step = 0.5, group = G_NEU,
      tooltip = "Alarm in den letzten 7 Kalendertagen vor Monatsende, wenn Kurs und Durchschnitt so nah beieinander liegen.")
 
@@ -230,10 +232,10 @@ if tradingOn and stopMode != SM0 and strategy.position_size > 0 and not na(stopL
 
 // ---------------------------------------------------------------- 4) Monatsentscheidung
 // Wurde der Stop am Monatsende-Balken ausgeloest, wird die Monatsentscheidung uebersprungen (wie im Lab).
-// Ohne eigene Ideen (Standard) laeuft exakt der alte Pfad mit 97 % des Kapitals. Mit Mischung oder Risikobudget
+// Mit Anteil >= 0,97 und ohne eigene Ideen laeuft exakt der alte Pfad mit 97 % des Kapitals. Mit Anteil < 0,97 (Standard 0,7 seit H22), Mischung oder Risikobudget
 // wird die Stueckzahl selbst berechnet und monatlich bei mehr als 15 % Abweichung angepasst.
-float quota   = useBudget ? math.min(0.97, budgetPct / expLoss) : 0.97
-bool customQty = maMix or useBudget
+float quota   = math.min(useBudget ? math.min(0.97, budgetPct / expLoss) : 0.97, anteil)
+bool customQty = maMix or useBudget or anteil < 0.97
 float distLive = na(mMa) ? na : (mClose / mMa - 1.0) * 100.0
 float daysLeft = (time_close("M") - time_close) / 86400000.0
 

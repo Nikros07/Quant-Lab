@@ -1,0 +1,80 @@
+{
+  "start": "2026-12-03T00:00:00+01:00",
+  "ftmo": {
+    "balance": 10000,
+    "daily_pct": 5,
+    "dd_pct": 10,
+    "target_pct": 10,
+    "min_days": 4,
+    "risk_pct": 0.5,
+    "own_day_stop_pct": 2,
+    "max_trades_day": 3,
+    "max_loss_trades_day": 2,
+    "comm_per_lot": 5,
+    "ampel_green": 300,
+    "ampel_yellow": 150,
+    "entry_windows_berlin": [
+      [
+        "08:30",
+        "15:00"
+      ],
+      [
+        "17:00",
+        "20:00"
+      ]
+    ]
+  },
+  "symbols": {
+    "XAUUSD": {
+      "yahoo": "GC=F",
+      "pv": 100,
+      "spread": 0.35,
+      "lev": 50,
+      "lot_step": 0.01,
+      "min_lot": 0.01,
+      "oanda": "XAU_USD"
+    },
+    "EURUSD": {
+      "yahoo": "EURUSD=X",
+      "pv": 100000,
+      "spread": 6e-05,
+      "lev": 100,
+      "lot_step": 0.01,
+      "min_lot": 0.01,
+      "oanda": "EUR_USD"
+    },
+    "USDJPY": {
+      "yahoo": "JPY=X",
+      "oanda": "USD_JPY",
+      "pv": 100000,
+      "pv_jpy": true,
+      "spread": 0.006,
+      "lev": 100,
+      "lot_step": 0.01,
+      "min_lot": 0.01
+    }
+  },
+  "accounts": [
+    {
+      "name": "Cloud-Full",
+      "variant": "full"
+    },
+    {
+      "name": "Cloud-Lite",
+      "variant": "lite"
+    },
+    {
+      "name": "Cloud-Full-B",
+      "variant": "full",
+      "start": "2026-12-11T00:00:00+01:00",
+      "params": {
+        "or_min": 15,
+        "atr_mult": 2.0,
+        "rr": 1.5,
+        "max_sig": 2,
+        "max_hold": 360
+      }
+    }
+  ],
+  "warmup_days": 14
+}

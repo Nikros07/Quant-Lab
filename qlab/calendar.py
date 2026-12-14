@@ -18,6 +18,8 @@ from pandas.tseries.offsets import CustomBusinessDay
 
 # Einmalige Schließungen der NYSE (ohne reguläre Feiertage)
 _SPECIAL_CLOSURES = [
+    "1985-09-27",                                              # Hurricane Gloria (ergänzt 2026-11-30, H-AA8)
+    "1994-04-27",                                              # Nixon (ergänzt 2026-11-30)
     "2001-09-11", "2001-09-12", "2001-09-13", "2001-09-14",   # 9/11
     "2004-06-11",                                              # Reagan
     "2007-01-02",                                              # Ford
@@ -40,7 +42,7 @@ class NYSECalendar(AbstractHolidayCalendar):
 def _new_year_closures() -> list[pd.Timestamp]:
     """1. Januar: Sonntag -> Montag geschlossen; Samstag -> KEIN Ersatztag (NYSE-Regel)."""
     out = []
-    for y in range(1990, 2036):
+    for y in range(1980, 2036):
         d = pd.Timestamp(year=y, month=1, day=1)
         if d.weekday() == 6:
             out.append(d + pd.Timedelta(days=1))
@@ -49,7 +51,7 @@ def _new_year_closures() -> list[pd.Timestamp]:
     return out
 
 
-_HOLIDAYS = (list(NYSECalendar().holidays(start="1990-01-01", end="2035-12-31"))
+_HOLIDAYS = (list(NYSECalendar().holidays(start="1980-01-01", end="2035-12-31"))
              + _new_year_closures() + [pd.Timestamp(d) for d in _SPECIAL_CLOSURES])
 NYSE_BDAY = CustomBusinessDay(holidays=_HOLIDAYS)
 

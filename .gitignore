@@ -13,3 +13,5 @@ pip_install.log
 *.pem
 *.key
 deploy/tradingview/tools/_send/
+deploy/papier-korb/log/*.csv
+deploy/papier-korb/log/state.json*

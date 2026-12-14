@@ -1,0 +1,79 @@
+ticker,von,bis,tage,open_nan,open_null,defekt,anteil,erster,letzter,open_gleich_close,genutzt_von
+CL=F,2000-08-23,2026-11-27,6594,0,1,1,0.00015165301789505612,2020-04-21,2020-04-21,32,MA12-Korb (H5/H6/P2)
+^IRX,1960-01-04,2026-11-27,16705,0,1,1,5.986231667165519e-05,2020-03-30,2020-03-30,10167,"antonacci_gem_lookback_ensemble, bond_composite_3sig_longonly, bond_composite_3sig_longonly_etf, mop2012_tsmom_12m_40vol, xtsmom_us_switch_longcash, xtsmom_us_switch_longcash_etf"
+ACWX,2008-04-01,2026-11-27,4696,0,0,0,0.0,,,85,antonacci_gem_lookback_ensemble
+AGG,2003-09-29,2026-11-27,5829,0,0,0,0.0,,,150,antonacci_gem_lookback_ensemble
+BIL,2007-05-30,2026-11-27,4907,0,0,0,0.0,,,2165,keller_paa_g12
+BTC-USD,2014-09-17,2026-11-27,4455,0,0,0,0.0,,,0,"MA12-Korb (H5/H6/P2), crypto_trend_ens_btc_eth"
+DBC,2006-02-06,2026-11-27,5236,0,0,0,0.0,,,160,"commodity_gold_trend_dbc_gld, faber_gtaa, ivp_risk_parity_unlevered, keller_paa_g12, mop2012_tsmom_12m_40vol"
+EEM,2003-04-14,2026-11-27,5945,0,0,0,0.0,,,68,"MA12-Korb (H5/H6/P2), ivp_risk_parity_unlevered, mop2012_tsmom_12m_40vol"
+EFA,2001-08-27,2026-11-27,6351,0,0,0,0.0,,,74,"MA12-Korb (H5/H6/P2), antonacci_gem_lookback_ensemble, faber_gtaa, halloween_nov_apr_equity_etf, ivp_risk_parity_unlevered, mop2012_tsmom_12m_40vol"
+ETH-USD,2017-11-09,2026-11-27,3306,0,0,0,0.0,,,0,crypto_trend_ens_btc_eth
+EWA,1996-03-18,2026-11-27,7725,0,0,0,0.0,,,547,"country_etf_xsmom_12_1, country_value_cape_faber_proxy"
+EWC,1996-03-18,2026-11-27,7725,0,0,0,0.0,,,694,"country_etf_xsmom_12_1, country_value_cape_faber_proxy"
+EWD,1996-03-18,2026-11-27,7725,0,0,0,0.0,,,646,"country_etf_xsmom_12_1, country_value_cape_faber_proxy"
+EWG,1996-03-18,2026-11-27,7725,0,0,0,0.0,,,432,"country_etf_xsmom_12_1, country_value_cape_faber_proxy"
+EWH,1996-03-18,2026-11-27,7725,0,0,0,0.0,,,522,"country_etf_xsmom_12_1, country_value_cape_faber_proxy"
+EWI,1996-03-18,2026-11-27,7725,0,0,0,0.0,,,466,"country_etf_xsmom_12_1, country_value_cape_faber_proxy"
+EWJ,1996-03-18,2026-11-27,7725,0,0,0,0.0,,,561,"country_etf_xsmom_12_1, country_value_cape_faber_proxy, keller_paa_g12"
+EWK,1996-03-18,2026-11-27,7725,0,0,0,0.0,,,1028,country_etf_xsmom_12_1
+EWL,1996-03-18,2026-11-27,7725,0,0,0,0.0,,,490,"country_etf_xsmom_12_1, country_value_cape_faber_proxy"
+EWM,1996-03-18,2026-11-27,7725,0,0,0,0.0,,,654,country_etf_xsmom_12_1
+EWN,1996-03-18,2026-11-27,7725,0,0,0,0.0,,,612,"country_etf_xsmom_12_1, country_value_cape_faber_proxy"
+EWO,1996-03-18,2026-11-27,7725,0,0,0,0.0,,,1032,country_etf_xsmom_12_1
+EWP,1996-03-18,2026-11-27,7725,0,0,0,0.0,,,559,"country_etf_xsmom_12_1, country_value_cape_faber_proxy"
+EWQ,1996-03-18,2026-11-27,7725,0,0,0,0.0,,,443,"country_etf_xsmom_12_1, country_value_cape_faber_proxy"
+EWS,1996-03-18,2026-11-27,7725,0,0,0,0.0,,,610,"country_etf_xsmom_12_1, country_value_cape_faber_proxy"
+EWT,2000-06-23,2026-11-27,6647,0,0,0,0.0,,,237,country_etf_xsmom_12_1
+EWU,1996-03-18,2026-11-27,7725,0,0,0,0.0,,,482,"country_etf_xsmom_12_1, country_value_cape_faber_proxy"
+EWW,1996-03-18,2026-11-27,7725,0,0,0,0.0,,,207,country_etf_xsmom_12_1
+EWY,2000-05-12,2026-11-27,6676,0,0,0,0.0,,,147,country_etf_xsmom_12_1
+EWZ,2000-07-14,2026-11-27,6633,0,0,0,0.0,,,162,country_etf_xsmom_12_1
+EZA,2003-02-07,2026-11-27,5990,0,0,0,0.0,,,110,country_etf_xsmom_12_1
+FXA,2006-06-26,2026-11-27,5139,0,0,0,0.0,,,99,mop2012_tsmom_12m_40vol
+FXB,2006-06-26,2026-11-27,5139,0,0,0,0.0,,,74,mop2012_tsmom_12m_40vol
+FXE,2005-12-12,2026-11-27,5273,0,0,0,0.0,,,67,mop2012_tsmom_12m_40vol
+FXY,2007-02-13,2026-11-27,4980,0,0,0,0.0,,,99,mop2012_tsmom_12m_40vol
+GC=F,2000-08-30,2026-11-27,6587,0,0,0,0.0,,,950,MA12-Korb (H5/H6/P2)
+GLD,2004-11-18,2026-11-27,5541,0,0,0,0.0,,,35,"commodity_gold_trend_dbc_gld, ivp_risk_parity_unlevered, keller_paa_g12, mop2012_tsmom_12m_40vol"
+HYG,2007-04-11,2026-11-27,4941,0,0,0,0.0,,,97,keller_paa_g12
+IEF,2002-07-30,2026-11-27,6123,0,0,0,0.0,,,106,"antonacci_gem_lookback_ensemble, bond_composite_3sig_longonly, bond_composite_3sig_longonly_etf, faber_gtaa, halloween_nov_apr_equity_etf, ivp_risk_parity_unlevered, keller_paa_g12, mop2012_tsmom_12m_40vol, trend_ma12_bond_substitute_etf, xtsmom_us_switch_longcash, xtsmom_us_switch_longcash_etf"
+IWM,2000-05-26,2026-11-27,6666,0,0,0,0.0,,,26,"index_etf_ibs_rsi2_longonly, keller_paa_g12"
+LQD,2002-07-30,2026-11-27,6123,0,0,0,0.0,,,95,keller_paa_g12
+QQQ,1999-03-10,2026-11-27,6974,0,0,0,0.0,,,54,"index_etf_ibs_rsi2_longonly, keller_paa_g12"
+SHY,2002-07-30,2026-11-27,6123,0,0,0,0.0,,,664,"bond_composite_3sig_longonly_etf, xtsmom_us_switch_longcash_etf"
+SPLV,2011-05-05,2026-11-27,3915,0,0,0,0.0,,,62,lowvol_defensive_longonly_etf
+SPY,1993-01-29,2026-11-27,8516,0,0,0,0.0,,,72,"antonacci_gem_lookback_ensemble, country_value_cape_faber_proxy, eq_voltarget_ewma_harvey_etf, faber_gtaa, halloween_nov_apr_equity_etf, index_etf_ibs_rsi2_longonly, keller_paa_g12, lowvol_defensive_longonly_etf, mop2012_tsmom_12m_40vol, putwrite_vrp_index, sector_etf_top3_12m_etf, svxy_term_structure_filter, tom_spy_m2_p3_etf, trend_ma12_band_etf, trend_ma12_bond_substitute_etf, trend_ma12_us_equity_cash_etf, trend_ma12_volscaled_etf, xtsmom_us_switch_longcash, xtsmom_us_switch_longcash_etf"
+SVXY,2011-10-04,2026-11-27,3810,0,0,0,0.0,,,20,svxy_term_structure_filter
+TIP,2003-12-05,2026-11-27,5781,0,0,0,0.0,,,104,ivp_risk_parity_unlevered
+TLT,2002-07-30,2026-11-27,6123,0,0,0,0.0,,,41,"MA12-Korb (H5/H6/P2), ivp_risk_parity_unlevered, keller_paa_g12, mop2012_tsmom_12m_40vol, xtsmom_us_switch_longcash, xtsmom_us_switch_longcash_etf"
+USMV,2011-10-20,2026-11-27,3798,0,0,0,0.0,,,74,lowvol_defensive_longonly_etf
+VGK,2005-03-10,2026-11-27,5465,0,0,0,0.0,,,73,keller_paa_g12
+VNQ,2004-09-29,2026-11-27,5577,0,0,0,0.0,,,37,"faber_gtaa, ivp_risk_parity_unlevered, keller_paa_g12, mop2012_tsmom_12m_40vol"
+VTI,2001-06-15,2026-11-27,6401,0,0,0,0.0,,,43,ivp_risk_parity_unlevered
+VUSTX,1986-05-19,2026-11-27,10211,0,0,0,0.0,,,9018,trend_ma12_bond_substitute_etf
+VWO,2005-03-10,2026-11-27,5465,0,0,0,0.0,,,88,keller_paa_g12
+XLB,1998-12-22,2026-11-27,7026,0,0,0,0.0,,,101,"lowvol_defensive_longonly_etf, nagel_vix_gated_sector_etf_reversal, sector_etf_top3_12m_etf"
+XLE,1998-12-22,2026-11-27,7026,0,0,0,0.0,,,54,"lowvol_defensive_longonly_etf, nagel_vix_gated_sector_etf_reversal, sector_etf_top3_12m_etf"
+XLF,1998-12-22,2026-11-27,7026,0,0,0,0.0,,,138,"lowvol_defensive_longonly_etf, nagel_vix_gated_sector_etf_reversal, sector_etf_top3_12m_etf"
+XLI,1998-12-22,2026-11-27,7026,0,0,0,0.0,,,86,"lowvol_defensive_longonly_etf, nagel_vix_gated_sector_etf_reversal, sector_etf_top3_12m_etf"
+XLK,1998-12-22,2026-11-27,7026,0,0,0,0.0,,,91,"lowvol_defensive_longonly_etf, nagel_vix_gated_sector_etf_reversal, sector_etf_top3_12m_etf"
+XLP,1998-12-22,2026-11-27,7026,0,0,0,0.0,,,111,"lowvol_defensive_longonly_etf, nagel_vix_gated_sector_etf_reversal, sector_etf_top3_12m_etf"
+XLU,1998-12-22,2026-11-27,7026,0,0,0,0.0,,,92,"lowvol_defensive_longonly_etf, nagel_vix_gated_sector_etf_reversal, sector_etf_top3_12m_etf"
+XLV,1998-12-22,2026-11-27,7026,0,0,0,0.0,,,108,"lowvol_defensive_longonly_etf, nagel_vix_gated_sector_etf_reversal, sector_etf_top3_12m_etf"
+XLY,1998-12-22,2026-11-27,7026,0,0,0,0.0,,,66,"lowvol_defensive_longonly_etf, nagel_vix_gated_sector_etf_reversal, sector_etf_top3_12m_etf"
+^AXJO,1992-11-23,2026-11-27,8601,0,0,0,0.0,,,1876,MA12-Korb (H5/H6/P2)
+^DJI,1992-01-02,2026-11-27,8789,0,0,0,0.0,,,5,MA12-Korb (H5/H6/P2)
+^FCHI,1990-03-01,2026-11-27,9334,0,0,0,0.0,,,15,MA12-Korb (H5/H6/P2)
+^FTSE,1984-01-03,2026-11-27,10840,0,0,0,0.0,,,62,MA12-Korb (H5/H6/P2)
+^GDAXI,1987-12-30,2026-11-27,9842,0,0,0,0.0,,,1490,"MA12-Korb (H5/H6/P2), halloween_nov_apr_equity"
+^GSPC,1960-01-04,2026-11-27,16838,0,0,0,0.0,,,593,"MA12-Korb (H5/H6/P2), trend_ma12_band_etf, trend_ma12_bond_substitute_etf, trend_ma12_us_equity_cash, trend_ma12_us_equity_cash_etf, trend_ma12_volscaled_etf"
+^GSPTSE,1979-06-29,2026-11-27,11906,0,0,0,0.0,,,39,MA12-Korb (H5/H6/P2)
+^HSI,1986-12-31,2026-11-27,9850,0,0,0,0.0,,,578,MA12-Korb (H5/H6/P2)
+^IXIC,1971-02-05,2026-11-27,14071,0,0,0,0.0,,,3522,MA12-Korb (H5/H6/P2)
+^KS11,1996-12-11,2026-11-27,7375,0,0,0,0.0,,,4,MA12-Korb (H5/H6/P2)
+^N225,1965-01-05,2026-11-27,15215,0,0,0,0.0,,,5734,MA12-Korb (H5/H6/P2)
+^STOXX50E,2007-03-30,2026-11-27,4931,0,0,0,0.0,,,11,MA12-Korb (H5/H6/P2)
+^TNX,1962-01-02,2026-11-27,16215,0,0,0,0.0,,,8161,"bond_composite_3sig_longonly, bond_composite_3sig_longonly_etf"
+^VIX,1990-01-02,2026-11-27,9298,0,0,0,0.0,,,560,"nagel_vix_gated_sector_etf_reversal, svxy_term_structure_filter"
+^VIX3M,2006-07-17,2026-11-27,5125,0,0,0,0.0,,,374,svxy_term_structure_filter

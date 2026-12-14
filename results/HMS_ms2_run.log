@@ -1,0 +1,61 @@
+Panel 1995-01-02..2022-12-30, 26 Symbole
+
+===== H-MS2 =====
+Fold 1: Pick (3, 6, 0.0, 60, 0.06, 1.0, 0, 21, 0) Train 0.72 Test 0.71 | Default Train 0.58 Test 0.79 | GA-Genome 297
+Fold 2: Pick (6, 6, 0.0, 40, 0.06, 1.0, 0, 21, 1) Train 0.80 Test 0.26 | Default Train 0.62 Test 0.18 | GA-Genome 287
+Fold 3: Pick (6, 6, 0.0, 60, 0.06, 1.0, 0, 21, 1) Train 0.69 Test 0.67 | Default Train 0.54 Test 0.72 | GA-Genome 266
+Endparameter 2000-2022: (6, 6, 0.25, 40, 0.06, 1.0, 0, 21, 1)  (unterschiedliche Varianten gesamt: 1825)
+/home/user/Quant-Lab/scripts/check_hms_trendmix.py:116: RuntimeWarning: Mean of empty slice
+  ma = np.nanmean(pts, axis=0)
+{
+ "bewertet": "Lehrbuch-Default",
+ "bestanden": false,
+ "kriterien": {
+  "K1_sharpe_ge_60_40": false,
+  "K2_ueber_p95_zufall": true,
+  "K3_dsr_ge_0.95": false,
+  "K4_pbo_le_0.30": false,
+  "K5_p95_maxdd_lt_25": true
+ },
+ "oos_2011_2022": {
+  "cagr": 0.041857628648031886,
+  "vol": 0.06554085530049314,
+  "sharpe": 0.5701517128410403,
+  "max_dd": -0.1153765614921397
+ },
+ "zufall_sharpe_p50_p95": [
+  0.2269943706233504,
+  0.48510679049695205
+ ],
+ "dsr": {
+  "sr_daily": 0.03591618194654534,
+  "sr_annual": 0.5701517128410403,
+  "sr0_daily": 0.02727671754476276,
+  "sr0_annual": 0.4330044672335676,
+  "dsr": 0.6827925979207502,
+  "psr_vs_zero": 0.975970818119113,
+  "n_trials": 1969
+ },
+ "pbo": {
+  "pbo": 0.4761460761460761,
+  "n_strategies": 100,
+  "n_splits": 12870,
+  "median_logit": 0.1786917887433761
+ },
+ "bootstrap_maxdd": {
+  "p50": 0.12427192603715365,
+  "p95": 0.20847262499602784,
+  "p99": 0.2555004972248706
+ },
+ "endparameter": {
+  "lb_a": 6,
+  "lb_b": 6,
+  "w_xs": 0.25,
+  "vol_hl": 40,
+  "port_vol": 0.06,
+  "max_gross": 1.0,
+  "short_eq": 0,
+  "rebal": 21,
+  "cw": 1
+ }
+}

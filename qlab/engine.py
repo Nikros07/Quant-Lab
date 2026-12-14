@@ -84,6 +84,7 @@ class BacktestResult:
     skipped_orders: int
     taxes_paid: pd.Series | None = None      # gezahlte Steuer als Geld, am Zahltag
     tax_if_liquidated: float = 0.0           # Steuer auf unrealisierte Gewinne bei Verkauf zum Schluss (Anteil am End-NAV)
+    open_filled: int = 0                     # Anzahl Open-Werte (NaN/<=0), ersetzt durch den Vortages-Close
 
     @property
     def gross_exposure(self) -> pd.Series:
@@ -134,6 +135,24 @@ def _book_trades(pos, basis, trade, fees, tf) -> float:
     return taxable
 
 
+def _repair_open(open_: pd.DataFrame, close: pd.DataFrame) -> tuple[np.ndarray, int]:
+    """Fehlender (NaN) oder unmöglicher (<= 0) Eröffnungskurs -> letzter gültiger Schlusskurs davor.
+
+    Nur an Tagen mit gültigem Schlusskurs (der Titel wurde gehandelt, nur der Open-Wert fehlt in den
+    Daten). Ohne Reparatur ging der ganze Tagesgewinn verloren (NaN: weder Nacht- noch Tagesschritt)
+    oder der NAV fiel auf 0 (Open 0). Ist auch der Schluss ungültig, bleibt der Tag nicht handelbar.
+    Kein Blick in die Zukunft: der Vortages-Close ist zur Eröffnung bekannt. Prüfstand-Befund 2026-11-30.
+    """
+    op = open_.to_numpy(float).copy()
+    cl = close.to_numpy(float)
+    cl_ok = np.isfinite(cl) & (cl > 0)
+    prev_close = close.where(cl_ok).ffill().shift(1).to_numpy(float)
+    bad = ~(np.isfinite(op) & (op > 0)) & cl_ok & np.isfinite(prev_close)
+    op[bad] = prev_close[bad]
+    op[~(np.isfinite(op) & (op > 0))] = np.nan              # Rest (z. B. Open 0 am ersten Tag): nicht handelbar
+    return op, int(bad.sum())
+
+
 def run_backtest(panel: Panel, target: pd.DataFrame, cost: CostModel | None = None,
                  exec_mode: str = "open", rf: pd.Series | None = None,
                  start: str | None = None, end: str | None = None,
@@ -149,8 +168,14 @@ def run_backtest(panel: Panel, target: pd.DataFrame, cost: CostModel | None = No
     if n < 3:
         raise ValueError("zu wenige Handelstage")
 
-    op = panel.open.to_numpy(float)
+    op, open_filled = _repair_open(panel.open, panel.close)
     cl = panel.close.to_numpy(float)
+    # Fehlender oder nicht positiver Open bei vorhandenem Close (Yahoo-Datenfehler): sonst ginge die
+    # Tagesrendite verloren (NaN) bzw. die Position würde auf 0 gesetzt (Open = 0). Ersatz: Vortagesschluss,
+    # dann liegt die ganze Bewegung im Tagesteil. Tag 0 ohne Vortag: eigener Schluss.
+    prev_cl = np.vstack([cl[:1], cl[:-1]])
+    bad_open = ~(np.isfinite(op) & (op > 0)) & np.isfinite(cl) & (cl > 0)
+    op = np.where(bad_open, np.where(np.isfinite(prev_cl) & (prev_cl > 0), prev_cl, cl), op)
     if rf is None:
         rf = risk_free_daily(idx)
     rf = rf.reindex(idx).ffill().fillna(0.0).to_numpy(float)
@@ -269,6 +294,7 @@ def run_backtest(panel: Panel, target: pd.DataFrame, cost: CostModel | None = No
         turnover=pd.Series(turn_hist, index=idx), cost=pd.Series(cost_hist, index=idx),
         rf=pd.Series(rf, index=idx), n_trades=n_trades, skipped_orders=skipped,
         taxes_paid=pd.Series(tax_paid, index=idx) if tax is not None else None, tax_if_liquidated=tax_liq,
+        open_filled=open_filled,
     )
 
 
