@@ -427,3 +427,17 @@ Anlass: Die unabhängige Prüfung V5 meldet, dass `tp.basket` Tage mit weniger a
   - Pflichtvergleich: Münzwurf-Perzentil (100 Startwerte, `InpDirMode=1`, gleiche Eingaben, gleiches Fenster). Es wird berichtet, ist aber kein zusätzliches Kriterium.
   - Pick: In-Sample 2025-11-01 bis 2026-11-01, Raster 288 (`GRID_WFO`), höchster In-Sample-t (`wfo_pick.py`), berechnet am 2026-11-23. Danach `deploy/mt5/IG_USDJPY_HID4.set`, Auswertung mit `deploy/mt5/hid4_forward.ps1`.
 - Status: **offen**. Kein Live-Geld, nur MetaQuotes-Demo. Nichts wird gehandelt, bevor der Demo-Lauf vom Nutzer bestätigt ist.
+
+### P6 — Exposure-Anteil f gegen MaxDD-Perzentile (base1x, 2026-12-12, VOR dem Lauf festgelegt)
+- Festlegung: `results/PREREG_p6_exposure_dd_2026-12-12.md`, geschrieben vor jeder skalierten Reihe und vor jedem Bootstrap dieser Frage.
+- Frage: Bei welchem Anteil f (Raster 1,0 bis 0,3) liegt das 95-%-Perzentil des MaxDD (Block-Bootstrap wie P5) bei oder unter Nicks Grenze von 20 %? Beschreibend, keine Bestehen-Schwelle, keine Auswahl der günstigsten Zelle.
+- Ergebnis (2026-12-12): größtes f mit p95 ≤ 20 %: 0,7 über 10 Jahre (beide Blocklängen), 0,5 bzw. 0,6 über die volle Länge. p99 liegt bei 0,7 weiter über 20 %. Median-CAGR im Bootstrap bei f = 0,7 etwa 5,6 % gegen 8,0 % bei f = 1,0. Details `results/SUMMARY_p6_exposure_dd.md`.
+- Status: **berichtet, keine Entscheidung.** Kein Renditevorteil, kein Eingriff in Strategie oder EA. Die Wahl des Anteils trifft Nick (Entscheidungsbogen E).
+
+### P7 — Korb gegen Markt bei gleichem Drawdown (base1x, 2026-12-12, VOR dem Lauf festgelegt)
+- Festlegung: `results/PREREG_p7_risikogleich_2026-12-12.md`, geschrieben vor jeder skalierten Benchmark-Reihe.
+- Frage: Bringt `B_base1x` (Anteil f = 1,0 / 0,7 / 0,5, Cash zu RF) mehr CAGR als S&P 500 (Preis), MSCI World (Preis) und US-Gesamtmarkt mit Dividenden (Fama-French Mkt-RF + RF), wenn diese per Cash-Anteil auf denselben historischen MaxDD gebracht werden? Zeitraum bis 2022-12-30.
+- Erwartung: Korb vorn, gegen Preisindizes > 2 Pp/Jahr, gegen den Gesamtmarkt mit Dividenden grob 1–3 Pp/Jahr.
+- Gegenfall: Hauptsicht (Gesamtmarkt mit Dividenden, f = 1,0, voller Zeitraum) mit CAGR-Differenz ≤ 0 = „Erfolgsfall 2 nach Risiko nicht belegt". Positive Differenz = nur beschreibend vorn (In-Sample, MaxDD hängt an einem Ereignis).
+- Ergebnis (2026-12-12): Hauptsicht +3,42 Pp (Korb 8,06 % gegen Markt mit Dividenden 4,64 % bei MaxDD −16,0 %). Alle 27 Zellen positiv, Sharpe 0,71 gegen 0,49. Details `results/SUMMARY_p7_risikogleich.md`.
+- Status: **beschreibend vorn, kein Beleg** (In-Sample; MaxDD des Korbs 2018–2020, w der Vergleiche von 2008 bestimmt). Kein Eingriff in Strategie oder EA.

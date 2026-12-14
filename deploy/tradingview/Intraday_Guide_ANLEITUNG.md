@@ -15,8 +15,8 @@ Namen von Eingaben stehen hier so, wie sie im Code stehen: ASCII-Schreibweise oh
 | | Lite | Full |
 |---|---|---|
 | Für wen | „Sag mir Bias, Richtung, Stop, Größe – fertig“ | Prop-Konto eng überwachen, alles selbst einstellen |
-| Eingaben | Markt, Konto, Anzeige, Session-Zeiten, Handelstage und News-Pause (34 in 5 Gruppen) | 106 in 12 Gruppen |
-| Tabelle | 9 Zeilen, Standard unten rechts, Schalter „Grosse Tabellenschrift (Handy)“ | bis zu 32 Zeilen vorgesehen, Standard oben rechts, „Tabelle kompakt (Handy)“ und „Grosse Schrift“ |
+| Eingaben | Markt, Konto, Anzeige, Session-Zeiten, Handelstage und News-Pause (v5.3: 35 in 2 Gruppen, 9 „Start“ + 26 „Feinheiten“) | 106 in 12 Gruppen |
+| Tabelle | v5.3: 5 Zeilen kompakt (umschaltbar auf 9), Standard unten rechts, Schalter „Grosse Tabellenschrift (Handy)“ | bis zu 32 Zeilen vorgesehen, Standard oben rechts, „Tabelle kompakt (Handy)“ und „Grosse Schrift“ |
 | Feste Regeln | OR 30 min, Ausbruch 60 min gültig, max. 3 Signale und 2 Verluste am Tag, Zeitstopp 240 min | alles einstellbar |
 | Prop-Schutz | Tageszähler, Max. Lots, Gebühr, einfache Tagesverlust-Grenze, News-Pause | Tagescheck, Tageslimit, Drawdown-Art, Konsistenz-Hinweis, Prop-Profile, News-Sperre |
 
@@ -25,7 +25,7 @@ Beide rechnen Bias, Opening Range, VWAP und die Richtungsfilter gleich. Lite ist
 ## Lite und Full auf einem Chart
 Du kannst beide gleichzeitig auf einen Chart legen, zum Beispiel Full zum Überwachen und Lite als ruhige Übersicht.
 - **Full steht oben rechts, Lite unten rechts.** Das sind die Standardwerte der Eingabe „Tabelle“ (bei Lite „Unten rechts“, bei Full „Oben rechts“). Ändere nicht beide auf dieselbe Ecke, sonst liegen die Tabellen übereinander.
-- Die **Marken-Linien und Signal-Labels sind doppelt**, weil beide dieselben Marken zeichnen. Schalte in einer Version Anzeigen aus (Lite: Gruppe „3 Anzeige“; Full: Gruppe „10 Anzeige“), z. B. „Signale“ (Lite: `showSig`-Schalter „Signale“) oder die Hoch/Tief-Marken.
+- Die **Marken-Linien und Signal-Labels sind doppelt**, weil beide dieselben Marken zeichnen. Schalte in einer Version Anzeigen aus (Lite v5.3: Schalter „Signale“ in Gruppe „1 · Start“, Hoch/Tief-Marken in Gruppe „2 · Feinheiten“; Full: Gruppe „10 Anzeige“).
 - **Gib in beiden dieselben Konto-Werte ein** (Kontogroesse, Risiko, Geldwert), sonst nennen die Tabellen verschiedene Größen.
 - Alarme: lege sie pro Indikator an und prüfe, dass nicht jedes Signal doppelt kommt. Am einfachsten Alarme nur für **eine** Version einrichten.
 - Auf dem Handy ist der Platz knapp: Dort lieber nur eine Version benutzen.
