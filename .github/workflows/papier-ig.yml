@@ -143,13 +143,18 @@ jobs:
           )
           echo "Warte ${wait_s} s bis zum naechsten Termin"
           sleep "$wait_s"
-          # Steht schon ein Lauf in der Warteschlange (z. B. vom Zeitplan), ist die Kette dort gesichert: nichts doppelt anstossen.
+          # Steht schon ein Lauf in der Warteschlange, dessen Papierlauf noch nicht gelaufen ist (z. B. vom Zeitplan), ist die Kette dort
+          # gesichert: nichts doppelt anstossen. Gezaehlt wird nur der Job "papierhandel". Ein Lauf, dessen Papierlauf schon fertig ist und
+          # dessen "weiter" nur noch auf den Platz in der Kettenwarteschlange wartet, sichert keinen Termin (sonst faellt ein Termin aus:
+          # 15.12. 14:48 und 01:17 UTC, als ein verspaeteter Zeitplanlauf neben der Kette lief).
           queued=0
           for st in queued pending waiting; do
-            n=$(gh api "repos/$REPO/actions/workflows/papier-ig.yml/runs?status=$st&per_page=20" --jq '[.workflow_runs[] | select(.id != (env.RUN_ID | tonumber))] | length' || echo 0)
-            queued=$((queued + ${n:-0}))
+            for id in $(gh api "repos/$REPO/actions/workflows/papier-ig.yml/runs?status=$st&per_page=20" --jq '.workflow_runs[] | select(.id != (env.RUN_ID | tonumber)) | .id' || true); do
+              n=$(gh api "repos/$REPO/actions/runs/$id/jobs" --jq '[.jobs[] | select(.name == "papierhandel" and .status != "completed")] | length' || echo 0)
+              queued=$((queued + ${n:-0}))
+            done
           done
-          if [ "$queued" -gt 0 ]; then echo "Es wartet schon ein Lauf ($queued), kein weiterer noetig"; exit 0; fi
+          if [ "$queued" -gt 0 ]; then echo "Es wartet schon ein Papierlauf ($queued), kein weiterer noetig"; exit 0; fi
           for i in 1 2 3 4; do
             if [ "$KETTE" = "true" ]; then
               gh workflow run papier-ig.yml --repo "$REPO" --ref "$REF" -f kette=true && exit 0
