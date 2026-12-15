@@ -1,4 +1,4 @@
-# Papierhandel Intraday Guide v5.2 (Cloud) — Stand 15.12. 14:48 Berlin
+# Papierhandel Intraday Guide v5.2 (Cloud) — Stand 15.12. 15:03 Berlin
 
 Nur Papiergeld. Rechnet den Indikator in Python nach (Full und Lite), FTMO-2-Step-Regeln, 10 000 USD.
 Kursquelle: **Yahoo** (Gold als Futures-Kurs GC=F, ein Aufschlag zum OANDA-Spot; Forex ohne Volumen, VWAP zeitgewichtet). Genauer wird es mit dem GitHub-Secret OANDA_TOKEN.
@@ -12,14 +12,14 @@ Kursquelle: **Yahoo** (Gold als Futures-Kurs GC=F, ein Aufschlag zum OANDA-Spot;
 |---|---|---|---|---|---|---|
 | **Cloud-Full** | 9887.44 | -112.56 (-1.13 %) | 531 | 22 (9) | - | 9/4 |
 | **Cloud-Lite** | 9894.85 | -105.15 (-1.05 %) | 531 | 22 (9) | - | 9/4 |
-| **Cloud-Full-B** | 10094.21 | +104.44 (+1.04 %) | 519 | 8 (4) | EURUSD S | 3/4 |
+| **Cloud-Full-B** | 10094.21 | +110.32 (+1.10 %) | 525 | 8 (4) | EURUSD S | 3/4 |
 
 ![Verlauf der Konten](equity.svg)
 
 ## Daten
-- XAUUSD: bis 15.12. 14:40 Berlin
-- EURUSD: bis 15.12. 14:45 Berlin
-- USDJPY: bis 15.12. 14:45 Berlin
+- XAUUSD: bis 15.12. 14:55 Berlin
+- EURUSD: bis 15.12. 15:00 Berlin
+- USDJPY: bis 15.12. 15:00 Berlin
 
 ## Konten
 
@@ -27,21 +27,21 @@ Kursquelle: **Yahoo** (Gold als Futures-Kurs GC=F, ein Aufschlag zum OANDA-Spot;
 |---|---|---|---|---|---|---|---|
 | Cloud-Full | AKTIV | 9887.44 | 9887.44 | 531 (GRUEN) | 2 | - | 9/4 |
 | Cloud-Lite | AKTIV | 9894.85 | 9894.85 | 531 (GRUEN) | 2 | - | 9/4 |
-| Cloud-Full-B | AKTIV | 10094.21 | 10104.44 | 519 (GRUEN) | 3 | EURUSD SHORT 0.51 Lot | 3/4 |
+| Cloud-Full-B | AKTIV | 10094.21 | 10110.32 | 525 (GRUEN) | 3 | EURUSD SHORT 0.51 Lot | 3/4 |
 
 ## Indikator jetzt (letzte fertige 15-min-Kerze)
 
 | Symbol/Konto | Kerze bis | Kurs | Ampel | Richtung | Stop | Ziel | Groesse |
 |---|---|---|---|---|---|---|---|
-| EURUSD/Cloud-Full | 15.12. 14:45 | 1.0738 | ROT | SHORT | 1.0744 | 1.0725 | 0.73 (ok) |
-| EURUSD/Cloud-Full-B | 15.12. 14:45 | 1.0738 | BLAU | SHORT | 1.0746 | 1.0725 | 0.55 (ok) |
-| EURUSD/Cloud-Lite | 15.12. 14:45 | 1.0738 | ROT | SHORT | 1.0744 | 1.0725 | 0.73 (ok) |
-| USDJPY/Cloud-Full | 15.12. 14:45 | 162.04 | ROT | LONG | 161.94 | 162.24 | 0.73 (ok) |
-| USDJPY/Cloud-Full-B | 15.12. 14:45 | 162.04 | ROT | LONG | 161.9 | 162.24 | 0.56 (ok) |
-| USDJPY/Cloud-Lite | 15.12. 14:45 | 162.04 | ROT | LONG | 161.94 | 162.24 | 0.73 (ok) |
-| XAUUSD/Cloud-Full | 15.12. 14:30 | 3729.3 | GELB | LONG | 3719.9 | 3748.1 | 0.05 (ok) |
-| XAUUSD/Cloud-Full-B | 15.12. 14:30 | 3729.3 | GELB | LONG | 3716.8 | 3748.1 | 0.03 (ok) |
-| XAUUSD/Cloud-Lite | 15.12. 14:30 | 3729.3 | GELB | LONG | 3719.9 | 3748.1 | 0.05 (ok) |
+| EURUSD/Cloud-Full | 15.12. 15:00 | 1.0737 | ROT | SHORT | 1.0743 | 1.0724 | 0.74 (ok) |
+| EURUSD/Cloud-Full-B | 15.12. 15:00 | 1.0737 | BLAU | SHORT | 1.0745 | 1.0724 | 0.56 (ok) |
+| EURUSD/Cloud-Lite | 15.12. 15:00 | 1.0737 | ROT | SHORT | 1.0743 | 1.0724 | 0.74 (ok) |
+| USDJPY/Cloud-Full | 15.12. 15:00 | 162.03 | ROT | LONG | 161.93 | 162.23 | 0.75 (ok) |
+| USDJPY/Cloud-Full-B | 15.12. 15:00 | 162.03 | ROT | LONG | 161.9 | 162.23 | 0.57 (ok) |
+| USDJPY/Cloud-Lite | 15.12. 15:00 | 162.03 | ROT | LONG | 161.93 | 162.23 | 0.75 (ok) |
+| XAUUSD/Cloud-Full | 15.12. 14:45 | 3711.8 | ROT | - |  |  | 0.04 (ok) |
+| XAUUSD/Cloud-Full-B | 15.12. 14:45 | 3711.8 | ROT | - |  |  | 0.03 (ok) |
+| XAUUSD/Cloud-Lite | 15.12. 14:45 | 3711.8 | ROT | - |  |  | 0.04 (ok) |
 
 ## Bilanz (seit Start)
 
