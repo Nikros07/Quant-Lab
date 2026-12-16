@@ -1,4 +1,4 @@
-# Papierhandel Intraday Guide v5.2 (Cloud) — Stand 16.12. 10:18 Berlin
+# Papierhandel Intraday Guide v5.2 (Cloud) — Stand 16.12. 10:33 Berlin
 
 Nur Papiergeld. Rechnet den Indikator in Python nach (Full und Lite), FTMO-2-Step-Regeln, 10 000 USD.
 Kursquelle: **Yahoo** (Gold als Futures-Kurs GC=F, ein Aufschlag zum OANDA-Spot; Forex ohne Volumen, VWAP zeitgewichtet). Genauer wird es mit dem GitHub-Secret OANDA_TOKEN.
@@ -10,38 +10,38 @@ Kursquelle: **Yahoo** (Gold als Futures-Kurs GC=F, ein Aufschlag zum OANDA-Spot;
 
 | Konto | Saldo | seit Start | Abstand Tagesgrenze | Trades (Treffer) | Offen | Mindesttage |
 |---|---|---|---|---|---|---|
-| **Cloud-Full** | 9883.79 | -94.49 (-0.94 %) | 518 | 22 (9) | XAUUSD S, EURUSD S | 10/4 |
-| **Cloud-Lite** | 9891.20 | -87.08 (-0.87 %) | 518 | 22 (9) | XAUUSD S, EURUSD S | 10/4 |
-| **Cloud-Full-B** | 10040.90 | +80.48 (+0.80 %) | 536 | 9 (4) | EURUSD S, XAUUSD S | 4/4 |
+| **Cloud-Full** | 9883.79 | -126.21 (-1.26 %) | 486 | 22 (9) | XAUUSD S, EURUSD S | 10/4 |
+| **Cloud-Lite** | 9891.20 | -118.80 (-1.19 %) | 486 | 22 (9) | XAUUSD S, EURUSD S | 10/4 |
+| **Cloud-Full-B** | 10040.90 | +52.90 (+0.53 %) | 509 | 9 (4) | EURUSD S, XAUUSD S | 4/4 |
 
 ![Verlauf der Konten](equity.svg)
 
 ## Daten
-- XAUUSD: bis 16.12. 10:10 Berlin
-- EURUSD: bis 16.12. 10:15 Berlin
-- USDJPY: bis 16.12. 10:15 Berlin
+- XAUUSD: bis 16.12. 10:25 Berlin
+- EURUSD: bis 16.12. 10:30 Berlin
+- USDJPY: bis 16.12. 10:30 Berlin
 
 ## Konten
 
 | Konto | Status | Saldo | Equity | Abstand Tagesgrenze | Trades heute | Offen | Handelstage |
 |---|---|---|---|---|---|---|---|
-| Cloud-Full | AKTIV | 9883.79 | 9905.51 | 518 (GRUEN) | 2 | XAUUSD SHORT 0.04 Lot, EURUSD SHORT 0.69 Lot | 10/4 |
-| Cloud-Lite | AKTIV | 9891.20 | 9912.92 | 518 (GRUEN) | 2 | XAUUSD SHORT 0.04 Lot, EURUSD SHORT 0.69 Lot | 10/4 |
-| Cloud-Full-B | AKTIV | 10040.90 | 10080.48 | 536 (GRUEN) | 2 | EURUSD SHORT 0.6 Lot, XAUUSD SHORT 0.03 Lot | 4/4 |
+| Cloud-Full | AKTIV | 9883.79 | 9873.79 | 486 (GRUEN) | 2 | XAUUSD SHORT 0.04 Lot, EURUSD SHORT 0.69 Lot | 10/4 |
+| Cloud-Lite | AKTIV | 9891.20 | 9881.20 | 486 (GRUEN) | 2 | XAUUSD SHORT 0.04 Lot, EURUSD SHORT 0.69 Lot | 10/4 |
+| Cloud-Full-B | AKTIV | 10040.90 | 10052.90 | 509 (GRUEN) | 2 | EURUSD SHORT 0.6 Lot, XAUUSD SHORT 0.03 Lot | 4/4 |
 
 ## Indikator jetzt (letzte fertige 15-min-Kerze)
 
 | Symbol/Konto | Kerze bis | Kurs | Ampel | Richtung | Stop | Ziel | Groesse |
 |---|---|---|---|---|---|---|---|
-| EURUSD/Cloud-Full | 16.12. 10:15 | 1.0718 | BLAU | SHORT | 1.0725 | 1.0704 | 0.66 (ok) |
-| EURUSD/Cloud-Full-B | 16.12. 10:15 | 1.0718 | BLAU | SHORT | 1.0728 | 1.0704 | 0.5 (ok) |
-| EURUSD/Cloud-Lite | 16.12. 10:15 | 1.0718 | BLAU | SHORT | 1.0725 | 1.0704 | 0.66 (ok) |
-| USDJPY/Cloud-Full | 16.12. 10:15 | 162.07 | ROT | LONG | 161.95 | 162.29 | 0.68 (ok) |
-| USDJPY/Cloud-Full-B | 16.12. 10:15 | 162.07 | ROT | LONG | 161.92 | 162.29 | 0.51 (ok) |
-| USDJPY/Cloud-Lite | 16.12. 10:15 | 162.07 | ROT | LONG | 161.95 | 162.29 | 0.68 (ok) |
-| XAUUSD/Cloud-Full | 16.12. 10:00 | 3685.8 | BLAU | SHORT | 3697 | 3663.4 | 0.04 (ok) |
-| XAUUSD/Cloud-Full-B | 16.12. 10:00 | 3685.8 | BLAU | SHORT | 3700.7 | 3663.4 | 0.03 (ok) |
-| XAUUSD/Cloud-Lite | 16.12. 10:00 | 3685.8 | BLAU | SHORT | 3697 | 3663.4 | 0.04 (ok) |
+| EURUSD/Cloud-Full | 16.12. 10:30 | 1.0723 | BLAU | SHORT | 1.073 | 1.0708 | 0.62 (ok) |
+| EURUSD/Cloud-Full-B | 16.12. 10:30 | 1.0723 | BLAU | SHORT | 1.0733 | 1.0708 | 0.47 (ok) |
+| EURUSD/Cloud-Lite | 16.12. 10:30 | 1.0723 | BLAU | SHORT | 1.073 | 1.0708 | 0.62 (ok) |
+| USDJPY/Cloud-Full | 16.12. 10:30 | 162.08 | ROT | LONG | 161.98 | 162.3 | 0.69 (ok) |
+| USDJPY/Cloud-Full-B | 16.12. 10:30 | 162.08 | ROT | LONG | 161.94 | 162.3 | 0.52 (ok) |
+| USDJPY/Cloud-Lite | 16.12. 10:30 | 162.08 | ROT | LONG | 161.98 | 162.3 | 0.69 (ok) |
+| XAUUSD/Cloud-Full | 16.12. 10:15 | 3682.4 | BLAU | SHORT | 3693.5 | 3660.2 | 0.04 (ok) |
+| XAUUSD/Cloud-Full-B | 16.12. 10:15 | 3682.4 | BLAU | SHORT | 3697.2 | 3660.2 | 0.03 (ok) |
+| XAUUSD/Cloud-Lite | 16.12. 10:15 | 3682.4 | BLAU | SHORT | 3693.5 | 3660.2 | 0.04 (ok) |
 
 ## Bilanz (seit Start)
 
