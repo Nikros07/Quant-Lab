@@ -1,4 +1,4 @@
-# Papierhandel Intraday Guide v5.2 (Cloud) — Stand 16.12. 17:47 Berlin
+# Papierhandel Intraday Guide v5.2 (Cloud) — Stand 16.12. 17:48 Berlin
 
 Nur Papiergeld. Rechnet den Indikator in Python nach (Full und Lite), FTMO-2-Step-Regeln, 10 000 USD.
 Kursquelle: **Yahoo** (Gold als Futures-Kurs GC=F, ein Aufschlag zum OANDA-Spot; Forex ohne Volumen, VWAP zeitgewichtet). Genauer wird es mit dem GitHub-Secret OANDA_TOKEN.
@@ -10,9 +10,9 @@ Kursquelle: **Yahoo** (Gold als Futures-Kurs GC=F, ein Aufschlag zum OANDA-Spot;
 
 | Konto | Saldo | seit Start | Abstand Tagesgrenze | Trades (Treffer) | Offen | Mindesttage |
 |---|---|---|---|---|---|---|
-| **Cloud-Full** | 10036.38 | +36.38 (+0.36 %) | 649 | 25 (12) | - | 10/4 |
-| **Cloud-Lite** | 10043.79 | +43.79 (+0.44 %) | 649 | 25 (12) | - | 10/4 |
-| **Cloud-Full-B** | 10199.17 | +199.17 (+1.99 %) | 655 | 12 (7) | - | 4/4 |
+| **Cloud-Full** | 10033.88 | +33.88 (+0.34 %) | 646 | 25 (12) | - | 10/4 |
+| **Cloud-Lite** | 10041.29 | +41.29 (+0.41 %) | 646 | 25 (12) | - | 10/4 |
+| **Cloud-Full-B** | 10198.57 | +198.57 (+1.99 %) | 655 | 12 (7) | - | 4/4 |
 
 ![Verlauf der Konten](equity.svg)
 
@@ -25,9 +25,9 @@ Kursquelle: **Yahoo** (Gold als Futures-Kurs GC=F, ein Aufschlag zum OANDA-Spot;
 
 | Konto | Status | Saldo | Equity | Abstand Tagesgrenze | Trades heute | Offen | Handelstage |
 |---|---|---|---|---|---|---|---|
-| Cloud-Full | AKTIV | 10036.38 | 10036.38 | 649 (GRUEN) | 3 | - | 10/4 |
-| Cloud-Lite | AKTIV | 10043.79 | 10043.79 | 649 (GRUEN) | 3 | - | 10/4 |
-| Cloud-Full-B | AKTIV | 10199.17 | 10199.17 | 655 (GRUEN) | 3 | - | 4/4 |
+| Cloud-Full | AKTIV | 10033.88 | 10033.88 | 646 (GRUEN) | 3 | - | 10/4 |
+| Cloud-Lite | AKTIV | 10041.29 | 10041.29 | 646 (GRUEN) | 3 | - | 10/4 |
+| Cloud-Full-B | AKTIV | 10198.57 | 10198.57 | 655 (GRUEN) | 3 | - | 4/4 |
 
 ## Indikator jetzt (letzte fertige 15-min-Kerze)
 
@@ -47,9 +47,9 @@ Kursquelle: **Yahoo** (Gold als Futures-Kurs GC=F, ein Aufschlag zum OANDA-Spot;
 
 | Konto | Trades | Treffer | Summe netto | Bester | Schlechtester | Uebersprungen |
 |---|---|---|---|---|---|---|
-| Cloud-Full | 25 | 12 von 25 | 36.40 | 89.95 | -53.90 | 5 |
-| Cloud-Lite | 25 | 12 von 25 | 43.81 | 89.95 | -53.90 | 5 |
-| Cloud-Full-B | 12 | 7 von 12 | 199.19 | 67.76 | -52.88 | 2 |
+| Cloud-Full | 25 | 12 von 25 | 33.90 | 89.95 | -53.90 | 5 |
+| Cloud-Lite | 25 | 12 von 25 | 41.31 | 89.95 | -53.90 | 5 |
+| Cloud-Full-B | 12 | 7 von 12 | 198.59 | 67.76 | -52.88 | 2 |
 
 Wenige Trades sagen nichts ueber einen Vorteil. Kein Edge belegt; Spread ist nur pauschal abgebildet.
 
@@ -57,9 +57,9 @@ Wenige Trades sagen nichts ueber einen Vorteil. Kein Edge belegt; Spread ist nur
 
 | Zeit (Berlin) | Symbol | Richtung | Art | Entscheidung | Lots | Einstieg | Ausstieg | Grund | PnL netto |
 |---|---|---|---|---|---|---|---|---|---|
-| 16.12. 14:15 | XAUUSD | SHORT | Ruecksetzer | FOLGEN | 0.03 | 3661.0 | 3648.30005 | Zeit | 36.9 |
+| 16.12. 14:15 | XAUUSD | SHORT | Ruecksetzer | FOLGEN | 0.03 | 3660.69995 | 3648.30005 | Zeit | 36.0 |
 | 16.12. 10:00 | EURUSD | SHORT | Ausbruch | FOLGEN | 0.69 | 1.07216 | 1.07082 | Ziel | 84.44 |
-| 16.12. 09:45 | XAUUSD | SHORT | Ausbruch | FOLGEN | 0.04 | 3686.5 | 3679.19995 | Zeit | 27.6 |
+| 16.12. 09:45 | XAUUSD | SHORT | Ausbruch | FOLGEN | 0.04 | 3686.5 | 3679.6001 | Zeit | 26.0 |
 | 15.12. 11:15 | USDJPY | LONG | Ausbruch | FOLGEN | 0.79 | 161.894 | 162.08245 | Ziel | 84.98 |
 | 15.12. 10:15 | EURUSD | SHORT | Ruecksetzer | FOLGEN | 0.72 | 1.07388 | 1.07452 | Stopp | -53.9 |
 | 14.12. 14:15 | EURUSD | SHORT | Ruecksetzer | UEBERSPRUNGEN (Tageslimit Trades) | 0 | 1.07585 |  | uebersprungen |  |

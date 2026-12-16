@@ -145,7 +145,7 @@
    "trig_s": false,
    "v_dn": false,
    "v_up": false,
-   "vwap": 162.0511995702008
+   "vwap": 162.0512061025582
   },
   "USDJPY/Cloud-Full-B": {
    "ampel": "ROT",
@@ -180,7 +180,7 @@
    "trig_s": false,
    "v_dn": false,
    "v_up": false,
-   "vwap": 162.0511995702008
+   "vwap": 162.0512061025582
   },
   "USDJPY/Cloud-Lite": {
    "ampel": "ROT",
@@ -215,18 +215,18 @@
    "trig_s": false,
    "v_dn": false,
    "v_up": false,
-   "vwap": 162.0511995702008
+   "vwap": 162.0512061025582
   },
   "XAUUSD/Cloud-Full": {
    "ampel": "ROT",
-   "atr": 11.30818223070883,
+   "atr": 11.306389047003748,
    "bar_close": "2026-12-16 16:30:00+00:00",
    "bar_open": "2026-12-16 16:15:00+00:00",
    "close": 3636.5,
    "d_dn": true,
    "d_up": false,
    "dir_show": -1,
-   "dist": 16.962273346063245,
+   "dist": 16.95958357050562,
    "ext_ok_l": true,
    "ext_ok_s": false,
    "htf_dn": true,
@@ -244,24 +244,24 @@
    "ready_l": false,
    "ready_s": false,
    "sig_today": 2,
-   "stop": 3653.4622733460633,
-   "target": 3602.5754533078734,
+   "stop": 3653.4595835705054,
+   "target": 3602.5808328589887,
    "trig_l": false,
    "trig_s": true,
    "v_dn": true,
    "v_up": false,
-   "vwap": 3664.4436734281126
+   "vwap": 3664.446192836815
   },
   "XAUUSD/Cloud-Full-B": {
    "ampel": "ROT",
-   "atr": 11.30818223070883,
+   "atr": 11.306389047003748,
    "bar_close": "2026-12-16 16:30:00+00:00",
    "bar_open": "2026-12-16 16:15:00+00:00",
    "close": 3636.5,
    "d_dn": true,
    "d_up": false,
    "dir_show": -1,
-   "dist": 22.61636446141766,
+   "dist": 22.612778094007496,
    "ext_ok_l": true,
    "ext_ok_s": false,
    "htf_dn": true,
@@ -279,24 +279,24 @@
    "ready_l": false,
    "ready_s": false,
    "sig_today": 2,
-   "stop": 3659.1163644614176,
-   "target": 3602.5754533078734,
+   "stop": 3659.1127780940074,
+   "target": 3602.5808328589887,
    "trig_l": false,
    "trig_s": true,
    "v_dn": true,
    "v_up": false,
-   "vwap": 3664.4436734281126
+   "vwap": 3664.446192836815
   },
   "XAUUSD/Cloud-Lite": {
    "ampel": "ROT",
-   "atr": 11.30818223070883,
+   "atr": 11.306389047003748,
    "bar_close": "2026-12-16 16:30:00+00:00",
    "bar_open": "2026-12-16 16:15:00+00:00",
    "close": 3636.5,
    "d_dn": true,
    "d_up": false,
    "dir_show": -1,
-   "dist": 16.962273346063245,
+   "dist": 16.95958357050562,
    "ext_ok_l": true,
    "ext_ok_s": false,
    "htf_dn": true,
@@ -314,25 +314,25 @@
    "ready_l": false,
    "ready_s": false,
    "sig_today": 2,
-   "stop": 3653.4622733460633,
-   "target": 3602.5754533078734,
+   "stop": 3653.4595835705054,
+   "target": 3602.5808328589887,
    "trig_l": false,
    "trig_s": true,
    "v_dn": true,
    "v_up": false,
-   "vwap": 3664.4436734281126
+   "vwap": 3664.446192836815
   }
  },
  "konten": {
   "Cloud-Full": {
-   "equity": 10036.38,
+   "equity": 10033.88,
    "gebuehren_kum": 58.1,
    "gesamtgrenze": 9000.0,
    "handelstage": 10,
    "konto": "Cloud-Full",
    "letzte_kerze": "2026-12-16 16:30:00+00:00",
    "offene_positionen": [],
-   "saldo": 10036.38,
+   "saldo": 10033.88,
    "status": "AKTIV",
    "tagesgrenze": 9387.44,
    "tagesstart_saldo": 9887.44,
@@ -341,14 +341,14 @@
    "verlust_trades_heute": 0
   },
   "Cloud-Full-B": {
-   "equity": 10199.17,
+   "equity": 10198.57,
    "gebuehren_kum": 22.75,
    "gesamtgrenze": 9000.0,
    "handelstage": 4,
    "konto": "Cloud-Full-B",
    "letzte_kerze": "2026-12-16 16:30:00+00:00",
    "offene_positionen": [],
-   "saldo": 10199.17,
+   "saldo": 10198.57,
    "status": "AKTIV",
    "tagesgrenze": 9544.05,
    "tagesstart_saldo": 10044.05,
@@ -357,14 +357,14 @@
    "verlust_trades_heute": 0
   },
   "Cloud-Lite": {
-   "equity": 10043.79,
+   "equity": 10041.29,
    "gebuehren_kum": 54.15,
    "gesamtgrenze": 9000.0,
    "handelstage": 10,
    "konto": "Cloud-Lite",
    "letzte_kerze": "2026-12-16 16:30:00+00:00",
    "offene_positionen": [],
-   "saldo": 10043.79,
+   "saldo": 10041.29,
    "status": "AKTIV",
    "tagesgrenze": 9394.85,
    "tagesstart_saldo": 9894.85,
@@ -373,7 +373,7 @@
    "verlust_trades_heute": 0
   }
  },
- "lauf": "2026-12-16 16:47:58.294250+00:00",
+ "lauf": "2026-12-16 16:48:29.499990+00:00",
  "luecken": {
   "EURUSD": [],
   "USDJPY": [],
