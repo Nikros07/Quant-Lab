@@ -1,4 +1,4 @@
-# Papierhandel Intraday Guide v5.2 (Cloud) — Stand 17.12. 13:48 Berlin
+# Papierhandel Intraday Guide v5.2 (Cloud) — Stand 17.12. 14:03 Berlin
 
 Nur Papiergeld. Rechnet den Indikator in Python nach (Full und Lite), FTMO-2-Step-Regeln, 10 000 USD.
 Kursquelle: **Yahoo** (Gold als Futures-Kurs GC=F, ein Aufschlag zum OANDA-Spot; Forex ohne Volumen, VWAP zeitgewichtet). Genauer wird es mit dem GitHub-Secret OANDA_TOKEN.
@@ -10,45 +10,45 @@ Kursquelle: **Yahoo** (Gold als Futures-Kurs GC=F, ein Aufschlag zum OANDA-Spot;
 
 | Konto | Saldo | seit Start | Abstand Tagesgrenze | Trades (Treffer) | Offen | Mindesttage |
 |---|---|---|---|---|---|---|
-| **Cloud-Full** | 10076.93 | +76.93 (+0.77 %) | 541 | 27 (13) | XAUUSD L | 11/4 |
-| **Cloud-Lite** | 10084.34 | +84.34 (+0.84 %) | 541 | 27 (13) | XAUUSD L | 11/4 |
+| **Cloud-Full** | 10076.99 | +76.99 (+0.77 %) | 541 | 27 (13) | XAUUSD L | 11/4 |
+| **Cloud-Lite** | 10084.40 | +84.40 (+0.84 %) | 541 | 27 (13) | XAUUSD L | 11/4 |
 | **Cloud-Full-B** | 10263.72 | +263.72 (+2.64 %) | 565 | 13 (8) | XAUUSD L | 5/4 |
 
 ![Verlauf der Konten](equity.svg)
 
 ## Daten
-- XAUUSD: bis 17.12. 13:40 Berlin
-- EURUSD: bis 17.12. 13:45 Berlin
-- USDJPY: bis 17.12. 13:45 Berlin
+- XAUUSD: bis 17.12. 13:55 Berlin
+- EURUSD: bis 17.12. 14:00 Berlin
+- USDJPY: bis 17.12. 14:00 Berlin
 
 ## Konten
 
 | Konto | Status | Saldo | Equity | Abstand Tagesgrenze | Trades heute | Offen | Handelstage |
 |---|---|---|---|---|---|---|---|
-| Cloud-Full | AKTIV | 10076.93 | 10076.93 | 541 (GRUEN) | 3 | XAUUSD LONG 0.05 Lot | 11/4 |
-| Cloud-Lite | AKTIV | 10084.34 | 10084.34 | 541 (GRUEN) | 3 | XAUUSD LONG 0.05 Lot | 11/4 |
+| Cloud-Full | AKTIV | 10076.99 | 10076.99 | 541 (GRUEN) | 3 | XAUUSD LONG 0.05 Lot | 11/4 |
+| Cloud-Lite | AKTIV | 10084.40 | 10084.40 | 541 (GRUEN) | 3 | XAUUSD LONG 0.05 Lot | 11/4 |
 | Cloud-Full-B | AKTIV | 10263.72 | 10263.72 | 565 (GRUEN) | 2 | XAUUSD LONG 0.03 Lot | 5/4 |
 
 ## Indikator jetzt (letzte fertige 15-min-Kerze)
 
 | Symbol/Konto | Kerze bis | Kurs | Ampel | Richtung | Stop | Ziel | Groesse |
 |---|---|---|---|---|---|---|---|
-| EURUSD/Cloud-Full | 17.12. 13:45 | 1.0709 | ROT | LONG | 1.0701 | 1.0725 | 0.58 (ok) |
-| EURUSD/Cloud-Full-B | 17.12. 13:45 | 1.0709 | ROT | LONG | 1.0698 | 1.0725 | 0.44 (ok) |
-| EURUSD/Cloud-Lite | 17.12. 13:45 | 1.0709 | ROT | LONG | 1.0701 | 1.0725 | 0.58 (ok) |
-| USDJPY/Cloud-Full | 17.12. 13:45 | 161.73 | GELB | SHORT | 161.84 | 161.52 | 0.71 (ok) |
-| USDJPY/Cloud-Full-B | 17.12. 13:45 | 161.73 | GELB | SHORT | 161.87 | 161.52 | 0.54 (ok) |
-| USDJPY/Cloud-Lite | 17.12. 13:45 | 161.73 | GELB | SHORT | 161.84 | 161.52 | 0.71 (ok) |
-| XAUUSD/Cloud-Full | 17.12. 13:30 | 3703.8 | BLAU | LONG | 3693.2 | 3725 | 0.04 (ok) |
-| XAUUSD/Cloud-Full-B | 17.12. 13:30 | 3703.8 | BLAU | LONG | 3689.6 | 3725 | 0.03 (ok) |
-| XAUUSD/Cloud-Lite | 17.12. 13:30 | 3703.8 | BLAU | LONG | 3693.2 | 3725 | 0.04 (ok) |
+| EURUSD/Cloud-Full | 17.12. 14:00 | 1.0722 | ROT | LONG | 1.0713 | 1.0739 | 0.53 (ok) |
+| EURUSD/Cloud-Full-B | 17.12. 14:00 | 1.0722 | ROT | LONG | 1.071 | 1.0739 | 0.4 (ok) |
+| EURUSD/Cloud-Lite | 17.12. 14:00 | 1.0722 | ROT | LONG | 1.0713 | 1.0739 | 0.53 (ok) |
+| USDJPY/Cloud-Full | 17.12. 14:00 | 161.11 | GELB | SHORT | 161.28 | 160.76 | 0.44 (ok) |
+| USDJPY/Cloud-Full-B | 17.12. 14:00 | 161.11 | GELB | SHORT | 161.34 | 160.76 | 0.33 (ok) |
+| USDJPY/Cloud-Lite | 17.12. 14:00 | 161.11 | GELB | SHORT | 161.28 | 160.76 | 0.44 (ok) |
+| XAUUSD/Cloud-Full | 17.12. 13:45 | 3701.8 | BLAU | LONG | 3691.2 | 3723 | 0.04 (ok) |
+| XAUUSD/Cloud-Full-B | 17.12. 13:45 | 3701.8 | BLAU | LONG | 3687.7 | 3723 | 0.03 (ok) |
+| XAUUSD/Cloud-Lite | 17.12. 13:45 | 3701.8 | BLAU | LONG | 3691.2 | 3723 | 0.04 (ok) |
 
 ## Bilanz (seit Start)
 
 | Konto | Trades | Treffer | Summe netto | Bester | Schlechtester | Uebersprungen |
 |---|---|---|---|---|---|---|
-| Cloud-Full | 27 | 13 von 27 | 77.20 | 89.95 | -53.90 | 5 |
-| Cloud-Lite | 27 | 13 von 27 | 84.61 | 89.95 | -53.90 | 5 |
+| Cloud-Full | 27 | 13 von 27 | 77.25 | 89.95 | -53.90 | 5 |
+| Cloud-Lite | 27 | 13 von 27 | 84.66 | 89.95 | -53.90 | 5 |
 | Cloud-Full-B | 13 | 8 von 13 | 263.89 | 67.76 | -52.88 | 2 |
 
 Wenige Trades sagen nichts ueber einen Vorteil. Kein Edge belegt; Spread ist nur pauschal abgebildet.
@@ -57,9 +57,9 @@ Wenige Trades sagen nichts ueber einen Vorteil. Kein Edge belegt; Spread ist nur
 
 | Zeit (Berlin) | Symbol | Richtung | Art | Entscheidung | Lots | Einstieg | Ausstieg | Grund | PnL netto |
 |---|---|---|---|---|---|---|---|---|---|
-| 17.12. 13:00 | XAUUSD | LONG | Ruecksetzer | FOLGEN | 0.05 | 3697.3999 |  | offen |  |
+| 17.12. 13:00 | XAUUSD | LONG | Ruecksetzer | FOLGEN | 0.05 | 3697.6001 |  | offen |  |
 | 17.12. 11:15 | USDJPY | SHORT | Ruecksetzer | FOLGEN | 0.77 | 161.925 | 161.73355 | Ziel | 84.44 |
-| 17.12. 10:30 | XAUUSD | LONG | Ausbruch | FOLGEN | 0.04 | 3702.6001 | 3692.08897 | Stopp | -43.64 |
+| 17.12. 10:30 | XAUUSD | LONG | Ausbruch | FOLGEN | 0.04 | 3702.6001 | 3692.10353 | Stopp | -43.59 |
 | 16.12. 14:15 | XAUUSD | SHORT | Ruecksetzer | FOLGEN | 0.03 | 3661.0 | 3648.3 | Zeit | 36.9 |
 | 16.12. 10:00 | EURUSD | SHORT | Ausbruch | FOLGEN | 0.69 | 1.07216 | 1.07082 | Ziel | 84.44 |
 | 16.12. 09:45 | XAUUSD | SHORT | Ausbruch | FOLGEN | 0.04 | 3686.5 | 3679.2 | Zeit | 27.6 |
