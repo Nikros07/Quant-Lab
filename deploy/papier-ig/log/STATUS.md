@@ -1,4 +1,4 @@
-# Papierhandel Intraday Guide v5.2 (Cloud) — Stand 18.12. 11:48 Berlin
+# Papierhandel Intraday Guide v5.2 (Cloud) — Stand 18.12. 12:03 Berlin
 
 Nur Papiergeld. Rechnet den Indikator in Python nach (Full und Lite), FTMO-2-Step-Regeln, 10 000 USD.
 Kursquelle: **Yahoo** (Gold als Futures-Kurs GC=F, ein Aufschlag zum OANDA-Spot; Forex ohne Volumen, VWAP zeitgewichtet). Genauer wird es mit dem GitHub-Secret OANDA_TOKEN.
@@ -10,38 +10,38 @@ Kursquelle: **Yahoo** (Gold als Futures-Kurs GC=F, ein Aufschlag zum OANDA-Spot;
 
 | Konto | Saldo | seit Start | Abstand Tagesgrenze | Trades (Treffer) | Offen | Mindesttage |
 |---|---|---|---|---|---|---|
-| **Cloud-Full** | 10256.01 | +229.56 (+2.30 %) | 557 | 29 (15) | XAUUSD S, EURUSD L | 12/4 |
-| **Cloud-Lite** | 10263.43 | +236.97 (+2.37 %) | 557 | 29 (15) | XAUUSD S, EURUSD L | 12/4 |
-| **Cloud-Full-B** | 10287.85 | +267.76 (+2.68 %) | 547 | 15 (9) | XAUUSD S, EURUSD L | 6/4 |
+| **Cloud-Full** | 10256.01 | +223.35 (+2.23 %) | 551 | 29 (15) | XAUUSD S, EURUSD L | 12/4 |
+| **Cloud-Lite** | 10263.43 | +230.76 (+2.31 %) | 551 | 29 (15) | XAUUSD S, EURUSD L | 12/4 |
+| **Cloud-Full-B** | 10287.85 | +263.05 (+2.63 %) | 542 | 15 (9) | XAUUSD S, EURUSD L | 6/4 |
 
 ![Verlauf der Konten](equity.svg)
 
 ## Daten
-- XAUUSD: bis 18.12. 11:40 Berlin
-- EURUSD: bis 18.12. 11:45 Berlin
-- USDJPY: bis 18.12. 11:45 Berlin
+- XAUUSD: bis 18.12. 11:55 Berlin
+- EURUSD: bis 18.12. 12:00 Berlin
+- USDJPY: bis 18.12. 12:00 Berlin
 
 ## Konten
 
 | Konto | Status | Saldo | Equity | Abstand Tagesgrenze | Trades heute | Offen | Handelstage |
 |---|---|---|---|---|---|---|---|
-| Cloud-Full | AKTIV | 10256.01 | 10229.56 | 557 (GRUEN) | 3 | XAUUSD SHORT 0.04 Lot, EURUSD LONG 0.54 Lot | 12/4 |
-| Cloud-Lite | AKTIV | 10263.43 | 10236.97 | 557 (GRUEN) | 3 | XAUUSD SHORT 0.04 Lot, EURUSD LONG 0.54 Lot | 12/4 |
-| Cloud-Full-B | AKTIV | 10287.85 | 10267.76 | 547 (GRUEN) | 3 | XAUUSD SHORT 0.03 Lot, EURUSD LONG 0.41 Lot | 6/4 |
+| Cloud-Full | AKTIV | 10256.01 | 10223.35 | 551 (GRUEN) | 3 | XAUUSD SHORT 0.04 Lot, EURUSD LONG 0.54 Lot | 12/4 |
+| Cloud-Lite | AKTIV | 10263.43 | 10230.76 | 551 (GRUEN) | 3 | XAUUSD SHORT 0.04 Lot, EURUSD LONG 0.54 Lot | 12/4 |
+| Cloud-Full-B | AKTIV | 10287.85 | 10263.05 | 542 (GRUEN) | 3 | XAUUSD SHORT 0.03 Lot, EURUSD LONG 0.41 Lot | 6/4 |
 
 ## Indikator jetzt (letzte fertige 15-min-Kerze)
 
 | Symbol/Konto | Kerze bis | Kurs | Ampel | Richtung | Stop | Ziel | Groesse |
 |---|---|---|---|---|---|---|---|
-| EURUSD/Cloud-Full | 18.12. 11:45 | 1.072 | BLAU | - |  |  | 0.55 (ok) |
-| EURUSD/Cloud-Full-B | 18.12. 11:45 | 1.072 | BLAU | - |  |  | 0.42 (ok) |
-| EURUSD/Cloud-Lite | 18.12. 11:45 | 1.072 | BLAU | - |  |  | 0.55 (ok) |
-| USDJPY/Cloud-Full | 18.12. 11:45 | 161.48 | ROT | SHORT | 161.66 | 161.1 | 0.41 (ok) |
-| USDJPY/Cloud-Full-B | 18.12. 11:45 | 161.48 | ROT | SHORT | 161.73 | 161.1 | 0.31 (ok) |
-| USDJPY/Cloud-Lite | 18.12. 11:45 | 161.48 | ROT | SHORT | 161.66 | 161.1 | 0.41 (ok) |
-| XAUUSD/Cloud-Full | 18.12. 11:30 | 3665.2 | BLAU | SHORT | 3675.1 | 3645.4 | 0.05 (ok) |
-| XAUUSD/Cloud-Full-B | 18.12. 11:30 | 3665.2 | BLAU | SHORT | 3678.4 | 3645.4 | 0.03 (ok) |
-| XAUUSD/Cloud-Lite | 18.12. 11:30 | 3665.2 | BLAU | SHORT | 3675.1 | 3645.4 | 0.05 (ok) |
+| EURUSD/Cloud-Full | 18.12. 12:00 | 1.0719 | BLAU | - |  |  | 0.56 (ok) |
+| EURUSD/Cloud-Full-B | 18.12. 12:00 | 1.0719 | BLAU | - |  |  | 0.43 (ok) |
+| EURUSD/Cloud-Lite | 18.12. 12:00 | 1.0719 | BLAU | - |  |  | 0.56 (ok) |
+| USDJPY/Cloud-Full | 18.12. 12:00 | 161.45 | ROT | SHORT | 161.63 | 161.09 | 0.42 (ok) |
+| USDJPY/Cloud-Full-B | 18.12. 12:00 | 161.45 | ROT | SHORT | 161.69 | 161.09 | 0.32 (ok) |
+| USDJPY/Cloud-Lite | 18.12. 12:00 | 161.45 | ROT | SHORT | 161.63 | 161.09 | 0.42 (ok) |
+| XAUUSD/Cloud-Full | 18.12. 11:45 | 3665.1 | BLAU | SHORT | 3674.7 | 3645.8 | 0.05 (ok) |
+| XAUUSD/Cloud-Full-B | 18.12. 11:45 | 3665.1 | BLAU | SHORT | 3677.9 | 3645.8 | 0.03 (ok) |
+| XAUUSD/Cloud-Lite | 18.12. 11:45 | 3665.1 | BLAU | SHORT | 3674.7 | 3645.8 | 0.05 (ok) |
 
 ## Bilanz (seit Start)
 
