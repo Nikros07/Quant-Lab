@@ -1,4 +1,4 @@
-# Papierhandel Intraday Guide v5.2 (Cloud) — Stand 21.12. 15:28 Berlin
+# Papierhandel Intraday Guide v5.2 (Cloud) — Stand 21.12. 15:33 Berlin
 
 Nur Papiergeld. Rechnet den Indikator in Python nach (Full und Lite), FTMO-2-Step-Regeln, 10 000 USD.
 Kursquelle: **Yahoo** (Gold als Futures-Kurs GC=F, ein Aufschlag zum OANDA-Spot; Forex ohne Volumen, VWAP zeitgewichtet). Genauer wird es mit dem GitHub-Secret OANDA_TOKEN.
@@ -17,9 +17,9 @@ Kursquelle: **Yahoo** (Gold als Futures-Kurs GC=F, ein Aufschlag zum OANDA-Spot;
 ![Verlauf der Konten](equity.svg)
 
 ## Daten
-- XAUUSD: bis 21.12. 15:20 Berlin
-- EURUSD: bis 21.12. 15:25 Berlin
-- USDJPY: bis 21.12. 15:25 Berlin
+- XAUUSD: bis 21.12. 15:25 Berlin
+- EURUSD: bis 21.12. 15:30 Berlin
+- USDJPY: bis 21.12. 15:30 Berlin
 
 ## Konten
 
@@ -33,12 +33,12 @@ Kursquelle: **Yahoo** (Gold als Futures-Kurs GC=F, ein Aufschlag zum OANDA-Spot;
 
 | Symbol/Konto | Kerze bis | Kurs | Ampel | Richtung | Stop | Ziel | Groesse |
 |---|---|---|---|---|---|---|---|
-| EURUSD/Cloud-Full | 21.12. 15:15 | 1.0711 | ROT | LONG | 1.0703 | 1.0728 | 0.55 (ok) |
-| EURUSD/Cloud-Full-B | 21.12. 15:15 | 1.0711 | ROT | LONG | 1.07 | 1.0728 | 0.42 (ok) |
-| EURUSD/Cloud-Lite | 21.12. 15:15 | 1.0711 | ROT | LONG | 1.0703 | 1.0728 | 0.55 (ok) |
-| USDJPY/Cloud-Full | 21.12. 15:15 | 161.76 | ROT | LONG | 161.65 | 161.99 | 0.66 (ok) |
-| USDJPY/Cloud-Full-B | 21.12. 15:15 | 161.76 | ROT | LONG | 161.61 | 161.99 | 0.5 (ok) |
-| USDJPY/Cloud-Lite | 21.12. 15:15 | 161.76 | ROT | LONG | 161.65 | 161.99 | 0.66 (ok) |
+| EURUSD/Cloud-Full | 21.12. 15:30 | 1.0709 | ROT | LONG | 1.07 | 1.0726 | 0.55 (ok) |
+| EURUSD/Cloud-Full-B | 21.12. 15:30 | 1.0709 | ROT | LONG | 1.0698 | 1.0726 | 0.42 (ok) |
+| EURUSD/Cloud-Lite | 21.12. 15:30 | 1.0709 | ROT | LONG | 1.07 | 1.0726 | 0.55 (ok) |
+| USDJPY/Cloud-Full | 21.12. 15:30 | 161.73 | ROT | LONG | 161.62 | 161.95 | 0.68 (ok) |
+| USDJPY/Cloud-Full-B | 21.12. 15:30 | 161.73 | ROT | LONG | 161.58 | 161.95 | 0.51 (ok) |
+| USDJPY/Cloud-Lite | 21.12. 15:30 | 161.73 | ROT | LONG | 161.62 | 161.95 | 0.68 (ok) |
 | XAUUSD/Cloud-Full | 21.12. 15:15 | 3640.6 | ROT | SHORT | 3650.3 | 3621.2 | 0.05 (ok) |
 | XAUUSD/Cloud-Full-B | 21.12. 15:15 | 3640.6 | ROT | SHORT | 3653.6 | 3621.2 | 0.03 (ok) |
 | XAUUSD/Cloud-Lite | 21.12. 15:15 | 3640.6 | ROT | SHORT | 3650.3 | 3621.2 | 0.05 (ok) |
