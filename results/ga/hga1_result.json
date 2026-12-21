@@ -1,0 +1,68 @@
+{
+ "verdict": "VERWORFEN",
+ "pooled": {
+  "n": 323,
+  "mean": 0.008259461671082867,
+  "t": 0.2013351998050656,
+  "hit": 0.4613003095975232
+ },
+ "dsr": 0.00181946258044887,
+ "pbo": 0.47241647241647244,
+ "pct_k3": 41.0,
+ "k4_median": 0.03027559742302014,
+ "n_genomes": 23677,
+ "selected": [
+  {
+   "or_min": 60,
+   "atr_mult": 2.5,
+   "rr": 2.0,
+   "max_sig": 3,
+   "max_loss": 1,
+   "max_hold": 120,
+   "bo_fresh": 60,
+   "max_ext": 1.5,
+   "htf_len": 100,
+   "min_left": 180,
+   "atr_len": 10
+  },
+  {
+   "or_min": 60,
+   "atr_mult": 1.25,
+   "rr": 3.0,
+   "max_sig": 1,
+   "max_loss": 3,
+   "max_hold": 180,
+   "bo_fresh": 120,
+   "max_ext": 2.0,
+   "htf_len": 100,
+   "min_left": 180,
+   "atr_len": 10
+  },
+  {
+   "or_min": 60,
+   "atr_mult": 2.0,
+   "rr": 3.0,
+   "max_sig": 3,
+   "max_loss": 2,
+   "max_hold": 180,
+   "bo_fresh": 180,
+   "max_ext": 1.5,
+   "htf_len": 100,
+   "min_left": 180,
+   "atr_len": 10
+  },
+  {
+   "or_min": 60,
+   "atr_mult": 2.5,
+   "rr": 1.0,
+   "max_sig": 3,
+   "max_loss": 3,
+   "max_hold": 480,
+   "bo_fresh": 120,
+   "max_ext": 1.5,
+   "htf_len": 100,
+   "min_left": 180,
+   "atr_len": 10
+  }
+ ]
+}

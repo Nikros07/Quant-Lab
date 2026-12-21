@@ -20,6 +20,7 @@ import pandas as pd
 from . import data
 from .engine import Params, run
 from .ledger import Rules, simulate
+from . import ranking
 from .report import equity_svg, status_md
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -67,6 +68,33 @@ def run_gap_note(prev_lauf, now: pd.Timestamp, limit_min: int = 90) -> str | Non
         return (f"Lauefluecke: der vorige Lauf war vor {gap:.0f} min (GitHub hat Zeitplan-Laeufe verspaetet oder verworfen). "
                 "Signale und Trades sind aus den Kerzen nachgerechnet, nichts verpasst.")
     return None
+
+
+def _berlin(ts: pd.Timestamp) -> str:
+    return ts.tz_convert("Europe/Berlin").strftime("%d.%m. %H:%M")
+
+
+def variants_section(rows, top_state, var_names, coin_names, trades) -> list[str]:
+    """Kurzer Abschnitt fuer STATUS.md: Top 2 der Varianten und der Muenzwurf als Vergleich."""
+    by = {r["konto"]: r for r in rows}
+    L = ["## Varianten im Hintergrund", "",
+         f"{len(var_names)} Varianten laufen mit; hier nur die Top 2 (erst ab {ranking.MIN_TRADES} Trades, Wechsel hoechstens einmal je Woche). "
+         "Alle: RANGLISTE.md.", ""]
+    if top_state.get("top"):
+        L += ["| Top | Trades | Mittel-R | untere Grenze |", "|---|---|---|---|"]
+        for n in top_state["top"]:
+            r = by.get(n)
+            if r:
+                L.append(f"| {n} | {r['n']} | {r['mean']:+.2f} | {r['lcb']:+.2f} |")
+    else:
+        best = max((r["n"] for r in rows), default=0)
+        L.append(f"Noch keine Top 2: {top_state.get('hinweis', '')} (meiste Trades bei einer Variante: {best}).")
+    c = ranking.rank_table(trades, coin_names)
+    if c:
+        L += ["", "Vergleich Muenzwurf (Zufalls-Einstiege, gleiche Stop/Ziel-Regeln): " +
+              "; ".join(f"{r['konto']}: {r['n']} Trades, Mittel-R {'-' if r['n'] == 0 else format(r['mean'], '+.2f')}" for r in c)]
+    L.append("")
+    return L
 
 
 def _write(path: Path, cols: list[str], rows: list[dict]) -> None:
@@ -196,7 +224,8 @@ def main(argv=None) -> int:
         mine = [r for r in all_trades if r.get("konto") == name and r.get("entscheidung") == "FOLGEN"]
         calc = rules.balance + sum(float(r["pnl_brutto"]) for r in mine if r.get("pnl_brutto") not in ("", None)) \
             - sum(float(r["gebuehr"]) for r in mine)
-        selfcheck[name] = bool(abs(calc - st["saldo"]) < 0.05)
+        # Rundung auf Cent je Zeile (PnL und Gebuehr) summiert sich bei vielen Trades: Toleranz waechst mit der Zahl der Trades
+        selfcheck[name] = bool(abs(calc - st["saldo"]) < 0.05 + 0.01 * len(mine))
     # Veraltete Daten in der Handelszeit (Mo-Fr 07-17 UTC): neueste fertige Kerze aelter als 45 Minuten
     stale = []
     in_hours = now.dayofweek < 5 and 7 <= now.hour < 17
@@ -213,9 +242,27 @@ def main(argv=None) -> int:
              "hinweise": notes, "konten": states, "veraltet": stale, "selbstpruefung": selfcheck,
              "indikator": {f"{s}/{v}": {k: (str(x) if isinstance(x, pd.Timestamp) else x) for k, x in last.items() if k != "bars"}
                            for (s, v), (_, last) in results.items()}}
+    # Rangliste: Gruppen "haupt" (Standard), "variante" (Hintergrund-Konten), "muenze" (Zufalls-Vergleich)
+    groups = {a["name"]: a.get("gruppe", "haupt") for a in cfg["accounts"]}
+    names_of = lambda g: [n for n in states if groups.get(n) == g]  # noqa: E731
+    rank_rows = ranking.rank_table(all_trades, names_of("variante"))
+    top_state = ranking.update_top(rank_rows, prev_state.get("rangliste"), now)
+    state["rangliste"] = top_state
+    shown = names_of("haupt") + [n for n in top_state.get("top", []) if n in states] + names_of("muenze")
+    desc = {a["name"]: a.get("beschreibung", "") for a in cfg["accounts"]}
+    acc_info = {n: {"saldo": st["saldo"]} for n, st in states.items()}
+    if names_of("variante") or names_of("muenze"):
+        (out / "RANGLISTE.md").write_text(ranking.ranking_md(
+            rank_rows, top_state, desc, ranking.rank_table(all_trades, names_of("muenze")),
+            ranking.rank_table(all_trades, names_of("haupt")), acc_info, _berlin(now)), encoding="utf-8")
+    view = dict(state)
+    view["konten"] = {n: st for n, st in states.items() if n in shown}
+    view["indikator"] = {k: v for k, v in state["indikator"].items() if k.split("/", 1)[-1] in shown}
+    view["selbstpruefung"] = {n: ok for n, ok in selfcheck.items() if n in shown}
+    extra = variants_section(rank_rows, top_state, names_of("variante"), names_of("muenze"), all_trades) if names_of("variante") else None
     (out / "state.json").write_text(json.dumps(state, indent=1, sort_keys=True, default=str), encoding="utf-8")
-    (out / "equity.svg").write_text(equity_svg(all_trades, rules, list(states)), encoding="utf-8")
-    (out / "STATUS.md").write_text(status_md(cfg, rules, state, all_trades, sig_rows, now), encoding="utf-8")
+    (out / "equity.svg").write_text(equity_svg(all_trades, rules, shown), encoding="utf-8")
+    (out / "STATUS.md").write_text(status_md(cfg, rules, view, all_trades, sig_rows, now, extra=extra), encoding="utf-8")
 
     for name, st in states.items():
         print(f"{name}: {st['status']}  Saldo {st['saldo']:.2f}  Equity {st['equity']:.2f}  "
