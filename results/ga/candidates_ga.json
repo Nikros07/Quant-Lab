@@ -1,0 +1,752 @@
+[
+ {
+  "key": [
+   0,
+   4,
+   2,
+   1,
+   1,
+   4,
+   1,
+   1,
+   2,
+   2,
+   0
+  ],
+  "fitness": 0.025970340294864787,
+  "plateau": 0.017173310283206296,
+  "genome": {
+   "or_min": 60,
+   "atr_mult": 2.5,
+   "rr": 2.0,
+   "max_sig": 2,
+   "max_loss": 2,
+   "max_hold": 480,
+   "bo_fresh": 120,
+   "max_ext": 1.5,
+   "htf_len": 100,
+   "min_left": 180,
+   "atr_len": 10
+  }
+ },
+ {
+  "key": [
+   0,
+   4,
+   2,
+   1,
+   1,
+   3,
+   1,
+   1,
+   2,
+   2,
+   0
+  ],
+  "fitness": 0.025970340294864787,
+  "plateau": 0.016826504843729672,
+  "genome": {
+   "or_min": 60,
+   "atr_mult": 2.5,
+   "rr": 2.0,
+   "max_sig": 2,
+   "max_loss": 2,
+   "max_hold": 360,
+   "bo_fresh": 120,
+   "max_ext": 1.5,
+   "htf_len": 100,
+   "min_left": 180,
+   "atr_len": 10
+  }
+ },
+ {
+  "key": [
+   0,
+   4,
+   2,
+   1,
+   0,
+   4,
+   1,
+   1,
+   2,
+   2,
+   0
+  ],
+  "fitness": 0.025970340294864787,
+  "plateau": 0.0167019460050835,
+  "genome": {
+   "or_min": 60,
+   "atr_mult": 2.5,
+   "rr": 2.0,
+   "max_sig": 2,
+   "max_loss": 1,
+   "max_hold": 480,
+   "bo_fresh": 120,
+   "max_ext": 1.5,
+   "htf_len": 100,
+   "min_left": 180,
+   "atr_len": 10
+  }
+ },
+ {
+  "key": [
+   0,
+   4,
+   2,
+   0,
+   1,
+   4,
+   1,
+   1,
+   2,
+   2,
+   0
+  ],
+  "fitness": 0.025970340294864787,
+  "plateau": 0.016683158477378446,
+  "genome": {
+   "or_min": 60,
+   "atr_mult": 2.5,
+   "rr": 2.0,
+   "max_sig": 1,
+   "max_loss": 2,
+   "max_hold": 480,
+   "bo_fresh": 120,
+   "max_ext": 1.5,
+   "htf_len": 100,
+   "min_left": 180,
+   "atr_len": 10
+  }
+ },
+ {
+  "key": [
+   0,
+   4,
+   2,
+   2,
+   1,
+   4,
+   1,
+   1,
+   2,
+   2,
+   0
+  ],
+  "fitness": 0.025970340294864787,
+  "plateau": 0.016655837929579323,
+  "genome": {
+   "or_min": 60,
+   "atr_mult": 2.5,
+   "rr": 2.0,
+   "max_sig": 3,
+   "max_loss": 2,
+   "max_hold": 480,
+   "bo_fresh": 120,
+   "max_ext": 1.5,
+   "htf_len": 100,
+   "min_left": 180,
+   "atr_len": 10
+  }
+ },
+ {
+  "key": [
+   0,
+   4,
+   2,
+   1,
+   2,
+   4,
+   1,
+   1,
+   2,
+   2,
+   0
+  ],
+  "fitness": 0.025970340294864787,
+  "plateau": 0.016655837929579323,
+  "genome": {
+   "or_min": 60,
+   "atr_mult": 2.5,
+   "rr": 2.0,
+   "max_sig": 2,
+   "max_loss": 3,
+   "max_hold": 480,
+   "bo_fresh": 120,
+   "max_ext": 1.5,
+   "htf_len": 100,
+   "min_left": 180,
+   "atr_len": 10
+  }
+ },
+ {
+  "key": [
+   0,
+   4,
+   2,
+   1,
+   0,
+   3,
+   1,
+   1,
+   2,
+   2,
+   0
+  ],
+  "fitness": 0.025970340294864787,
+  "plateau": 0.016362060501087225,
+  "genome": {
+   "or_min": 60,
+   "atr_mult": 2.5,
+   "rr": 2.0,
+   "max_sig": 2,
+   "max_loss": 1,
+   "max_hold": 360,
+   "bo_fresh": 120,
+   "max_ext": 1.5,
+   "htf_len": 100,
+   "min_left": 180,
+   "atr_len": 10
+  }
+ },
+ {
+  "key": [
+   0,
+   4,
+   2,
+   0,
+   1,
+   3,
+   1,
+   1,
+   2,
+   2,
+   0
+  ],
+  "fitness": 0.025970340294864787,
+  "plateau": 0.01634431672492134,
+  "genome": {
+   "or_min": 60,
+   "atr_mult": 2.5,
+   "rr": 2.0,
+   "max_sig": 1,
+   "max_loss": 2,
+   "max_hold": 360,
+   "bo_fresh": 120,
+   "max_ext": 1.5,
+   "htf_len": 100,
+   "min_left": 180,
+   "atr_len": 10
+  }
+ },
+ {
+  "key": [
+   0,
+   4,
+   2,
+   2,
+   1,
+   3,
+   1,
+   1,
+   2,
+   2,
+   0
+  ],
+  "fitness": 0.025970340294864787,
+  "plateau": 0.01631851398533328,
+  "genome": {
+   "or_min": 60,
+   "atr_mult": 2.5,
+   "rr": 2.0,
+   "max_sig": 3,
+   "max_loss": 2,
+   "max_hold": 360,
+   "bo_fresh": 120,
+   "max_ext": 1.5,
+   "htf_len": 100,
+   "min_left": 180,
+   "atr_len": 10
+  }
+ },
+ {
+  "key": [
+   0,
+   4,
+   2,
+   1,
+   2,
+   3,
+   1,
+   1,
+   2,
+   2,
+   0
+  ],
+  "fitness": 0.025970340294864787,
+  "plateau": 0.01631851398533328,
+  "genome": {
+   "or_min": 60,
+   "atr_mult": 2.5,
+   "rr": 2.0,
+   "max_sig": 2,
+   "max_loss": 3,
+   "max_hold": 360,
+   "bo_fresh": 120,
+   "max_ext": 1.5,
+   "htf_len": 100,
+   "min_left": 180,
+   "atr_len": 10
+  }
+ },
+ {
+  "key": [
+   0,
+   4,
+   2,
+   2,
+   0,
+   4,
+   1,
+   1,
+   2,
+   2,
+   0
+  ],
+  "fitness": 0.025970340294864787,
+  "plateau": 0.01612267136197217,
+  "genome": {
+   "or_min": 60,
+   "atr_mult": 2.5,
+   "rr": 2.0,
+   "max_sig": 3,
+   "max_loss": 1,
+   "max_hold": 480,
+   "bo_fresh": 120,
+   "max_ext": 1.5,
+   "htf_len": 100,
+   "min_left": 180,
+   "atr_len": 10
+  }
+ },
+ {
+  "key": [
+   0,
+   4,
+   2,
+   0,
+   2,
+   4,
+   1,
+   1,
+   2,
+   2,
+   0
+  ],
+  "fitness": 0.025970340294864787,
+  "plateau": 0.016102709613785553,
+  "genome": {
+   "or_min": 60,
+   "atr_mult": 2.5,
+   "rr": 2.0,
+   "max_sig": 1,
+   "max_loss": 3,
+   "max_hold": 480,
+   "bo_fresh": 120,
+   "max_ext": 1.5,
+   "htf_len": 100,
+   "min_left": 180,
+   "atr_len": 10
+  }
+ },
+ {
+  "key": [
+   0,
+   4,
+   2,
+   0,
+   0,
+   4,
+   1,
+   1,
+   2,
+   2,
+   0
+  ],
+  "fitness": 0.025970340294864787,
+  "plateau": 0.016102709613785553,
+  "genome": {
+   "or_min": 60,
+   "atr_mult": 2.5,
+   "rr": 2.0,
+   "max_sig": 1,
+   "max_loss": 1,
+   "max_hold": 480,
+   "bo_fresh": 120,
+   "max_ext": 1.5,
+   "htf_len": 100,
+   "min_left": 180,
+   "atr_len": 10
+  }
+ },
+ {
+  "key": [
+   0,
+   4,
+   2,
+   2,
+   2,
+   4,
+   1,
+   1,
+   2,
+   2,
+   0
+  ],
+  "fitness": 0.025970340294864787,
+  "plateau": 0.016073681531748985,
+  "genome": {
+   "or_min": 60,
+   "atr_mult": 2.5,
+   "rr": 2.0,
+   "max_sig": 3,
+   "max_loss": 3,
+   "max_hold": 480,
+   "bo_fresh": 120,
+   "max_ext": 1.5,
+   "htf_len": 100,
+   "min_left": 180,
+   "atr_len": 10
+  }
+ },
+ {
+  "key": [
+   0,
+   4,
+   2,
+   1,
+   0,
+   4,
+   0,
+   1,
+   2,
+   2,
+   0
+  ],
+  "fitness": 0.02537247583937858,
+  "plateau": 0.016029303120387493,
+  "genome": {
+   "or_min": 60,
+   "atr_mult": 2.5,
+   "rr": 2.0,
+   "max_sig": 2,
+   "max_loss": 1,
+   "max_hold": 480,
+   "bo_fresh": 60,
+   "max_ext": 1.5,
+   "htf_len": 100,
+   "min_left": 180,
+   "atr_len": 10
+  }
+ },
+ {
+  "key": [
+   0,
+   4,
+   2,
+   2,
+   1,
+   4,
+   0,
+   1,
+   2,
+   2,
+   0
+  ],
+  "fitness": 0.02537247583937858,
+  "plateau": 0.01598038342283398,
+  "genome": {
+   "or_min": 60,
+   "atr_mult": 2.5,
+   "rr": 2.0,
+   "max_sig": 3,
+   "max_loss": 2,
+   "max_hold": 480,
+   "bo_fresh": 60,
+   "max_ext": 1.5,
+   "htf_len": 100,
+   "min_left": 180,
+   "atr_len": 10
+  }
+ },
+ {
+  "key": [
+   0,
+   4,
+   2,
+   2,
+   0,
+   3,
+   1,
+   1,
+   2,
+   2,
+   0
+  ],
+  "fitness": 0.025970340294864787,
+  "plateau": 0.015796867572041486,
+  "genome": {
+   "or_min": 60,
+   "atr_mult": 2.5,
+   "rr": 2.0,
+   "max_sig": 3,
+   "max_loss": 1,
+   "max_hold": 360,
+   "bo_fresh": 120,
+   "max_ext": 1.5,
+   "htf_len": 100,
+   "min_left": 180,
+   "atr_len": 10
+  }
+ },
+ {
+  "key": [
+   0,
+   4,
+   2,
+   0,
+   0,
+   3,
+   1,
+   1,
+   2,
+   2,
+   0
+  ],
+  "fitness": 0.025970340294864787,
+  "plateau": 0.01577808004433643,
+  "genome": {
+   "or_min": 60,
+   "atr_mult": 2.5,
+   "rr": 2.0,
+   "max_sig": 1,
+   "max_loss": 1,
+   "max_hold": 360,
+   "bo_fresh": 120,
+   "max_ext": 1.5,
+   "htf_len": 100,
+   "min_left": 180,
+   "atr_len": 10
+  }
+ },
+ {
+  "key": [
+   0,
+   4,
+   2,
+   0,
+   2,
+   3,
+   1,
+   1,
+   2,
+   2,
+   0
+  ],
+  "fitness": 0.025970340294864787,
+  "plateau": 0.01577808004433643,
+  "genome": {
+   "or_min": 60,
+   "atr_mult": 2.5,
+   "rr": 2.0,
+   "max_sig": 1,
+   "max_loss": 3,
+   "max_hold": 360,
+   "bo_fresh": 120,
+   "max_ext": 1.5,
+   "htf_len": 100,
+   "min_left": 180,
+   "atr_len": 10
+  }
+ },
+ {
+  "key": [
+   0,
+   4,
+   2,
+   2,
+   2,
+   3,
+   1,
+   1,
+   2,
+   2,
+   0
+  ],
+  "fitness": 0.025970340294864787,
+  "plateau": 0.015750759496537307,
+  "genome": {
+   "or_min": 60,
+   "atr_mult": 2.5,
+   "rr": 2.0,
+   "max_sig": 3,
+   "max_loss": 3,
+   "max_hold": 360,
+   "bo_fresh": 120,
+   "max_ext": 1.5,
+   "htf_len": 100,
+   "min_left": 180,
+   "atr_len": 10
+  }
+ },
+ {
+  "key": [
+   0,
+   4,
+   2,
+   1,
+   0,
+   3,
+   0,
+   1,
+   2,
+   2,
+   0
+  ],
+  "fitness": 0.02537247583937858,
+  "plateau": 0.015670839206410075,
+  "genome": {
+   "or_min": 60,
+   "atr_mult": 2.5,
+   "rr": 2.0,
+   "max_sig": 2,
+   "max_loss": 1,
+   "max_hold": 360,
+   "bo_fresh": 60,
+   "max_ext": 1.5,
+   "htf_len": 100,
+   "min_left": 180,
+   "atr_len": 10
+  }
+ },
+ {
+  "key": [
+   0,
+   4,
+   2,
+   2,
+   1,
+   3,
+   0,
+   1,
+   2,
+   2,
+   0
+  ],
+  "fitness": 0.02537247583937858,
+  "plateau": 0.015624797138124417,
+  "genome": {
+   "or_min": 60,
+   "atr_mult": 2.5,
+   "rr": 2.0,
+   "max_sig": 3,
+   "max_loss": 2,
+   "max_hold": 360,
+   "bo_fresh": 60,
+   "max_ext": 1.5,
+   "htf_len": 100,
+   "min_left": 180,
+   "atr_len": 10
+  }
+ },
+ {
+  "key": [
+   0,
+   4,
+   2,
+   2,
+   0,
+   4,
+   0,
+   1,
+   2,
+   2,
+   0
+  ],
+  "fitness": 0.02537247583937858,
+  "plateau": 0.015406424939121421,
+  "genome": {
+   "or_min": 60,
+   "atr_mult": 2.5,
+   "rr": 2.0,
+   "max_sig": 3,
+   "max_loss": 1,
+   "max_hold": 480,
+   "bo_fresh": 60,
+   "max_ext": 1.5,
+   "htf_len": 100,
+   "min_left": 180,
+   "atr_len": 10
+  }
+ },
+ {
+  "key": [
+   0,
+   4,
+   2,
+   0,
+   2,
+   4,
+   0,
+   1,
+   2,
+   2,
+   0
+  ],
+  "fitness": 0.02537247583937858,
+  "plateau": 0.01538502750612729,
+  "genome": {
+   "or_min": 60,
+   "atr_mult": 2.5,
+   "rr": 2.0,
+   "max_sig": 1,
+   "max_loss": 3,
+   "max_hold": 480,
+   "bo_fresh": 60,
+   "max_ext": 1.5,
+   "htf_len": 100,
+   "min_left": 180,
+   "atr_len": 10
+  }
+ },
+ {
+  "key": [
+   0,
+   4,
+   2,
+   2,
+   2,
+   4,
+   0,
+   1,
+   2,
+   2,
+   0
+  ],
+  "fitness": 0.02537247583937858,
+  "plateau": 0.015354243928397677,
+  "genome": {
+   "or_min": 60,
+   "atr_mult": 2.5,
+   "rr": 2.0,
+   "max_sig": 3,
+   "max_loss": 3,
+   "max_hold": 480,
+   "bo_fresh": 60,
+   "max_ext": 1.5,
+   "htf_len": 100,
+   "min_left": 180,
+   "atr_len": 10
+  }
+ }
+]

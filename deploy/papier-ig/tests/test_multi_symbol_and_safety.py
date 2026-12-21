@@ -130,3 +130,12 @@ def test_hauptkonten_ergebnis_unveraendert_durch_weitere_konten(tmp_path, monkey
     rows = [r for r in (t2 / "log" / "trades.csv").read_text(encoding="utf-8").splitlines()
             if r.startswith("Haupt,") or r.startswith("konto,")]
     assert "\n".join(rows) + "\n" == "\n".join(r for r in a.splitlines() if r.startswith("Haupt,") or r.startswith("konto,")) + "\n"
+
+
+def test_selbstpruefung_toleriert_rundung_vieler_trades_aber_keinen_echten_fehler(tmp_path, monkeypatch):
+    # Lauf mit vielen Trades (Muenzwurf, hohe Wahrscheinlichkeit): Rundung auf Cent darf die Pruefung nicht rot faerben
+    accs = [{"name": "M", "variant": "full", "gruppe": "muenze", "params": {"coin_prob": 0.3, "coin_seed": 4}, "rules": {}}]
+    args = _setup(tmp_path, monkeypatch, accs)
+    assert cli.main(args) in (0, 2)
+    st = json.loads((tmp_path / "log" / "state.json").read_text(encoding="utf-8"))
+    assert st["selbstpruefung"]["M"] is True

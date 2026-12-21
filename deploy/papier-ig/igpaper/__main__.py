@@ -224,7 +224,8 @@ def main(argv=None) -> int:
         mine = [r for r in all_trades if r.get("konto") == name and r.get("entscheidung") == "FOLGEN"]
         calc = rules.balance + sum(float(r["pnl_brutto"]) for r in mine if r.get("pnl_brutto") not in ("", None)) \
             - sum(float(r["gebuehr"]) for r in mine)
-        selfcheck[name] = bool(abs(calc - st["saldo"]) < 0.05)
+        # Rundung auf Cent je Zeile (PnL und Gebuehr) summiert sich bei vielen Trades: Toleranz waechst mit der Zahl der Trades
+        selfcheck[name] = bool(abs(calc - st["saldo"]) < 0.05 + 0.01 * len(mine))
     # Veraltete Daten in der Handelszeit (Mo-Fr 07-17 UTC): neueste fertige Kerze aelter als 45 Minuten
     stale = []
     in_hours = now.dayofweek < 5 and 7 <= now.hour < 17

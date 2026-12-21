@@ -74,6 +74,196 @@
         "max_sig": 2,
         "max_hold": 360
       }
+    },
+    {
+      "name": "V01-FruehErnte",
+      "variant": "full",
+      "gruppe": "variante",
+      "start": "2026-12-22T00:00:00+01:00",
+      "beschreibung": "Ziel 1,0 R, Stop 1,5 ATR (hohe Trefferquote)",
+      "params": {
+        "rr": 1.0
+      }
+    },
+    {
+      "name": "V02-WeiterStop",
+      "variant": "full",
+      "gruppe": "variante",
+      "start": "2026-12-22T00:00:00+01:00",
+      "beschreibung": "Stop 2,5 ATR, Ziel 2 R, Haltedauer 480",
+      "params": {
+        "atr_mult": 2.5,
+        "max_hold": 480
+      }
+    },
+    {
+      "name": "V03-EinSignal",
+      "variant": "full",
+      "gruppe": "variante",
+      "start": "2026-12-22T00:00:00+01:00",
+      "beschreibung": "hoechstens 1 Signal je Tag",
+      "params": {
+        "max_sig": 1
+      }
+    },
+    {
+      "name": "V04-B-Ziel2",
+      "variant": "full",
+      "gruppe": "variante",
+      "start": "2026-12-22T00:00:00+01:00",
+      "beschreibung": "wie Full-B, Ziel 2 R",
+      "params": {
+        "or_min": 15,
+        "atr_mult": 2.0,
+        "rr": 2.0,
+        "max_sig": 2,
+        "max_hold": 360
+      }
+    },
+    {
+      "name": "V05-B-Kurz",
+      "variant": "full",
+      "gruppe": "variante",
+      "start": "2026-12-22T00:00:00+01:00",
+      "beschreibung": "wie Full-B, 1 Signal, Haltedauer 240",
+      "params": {
+        "or_min": 15,
+        "atr_mult": 2.0,
+        "rr": 1.5,
+        "max_sig": 1,
+        "max_hold": 240
+      }
+    },
+    {
+      "name": "V06-SpaeteOR",
+      "variant": "full",
+      "gruppe": "variante",
+      "start": "2026-12-22T00:00:00+01:00",
+      "beschreibung": "Opening Range 60 min",
+      "params": {
+        "or_min": 60
+      }
+    },
+    {
+      "name": "V07-Streng",
+      "variant": "full",
+      "gruppe": "variante",
+      "start": "2026-12-22T00:00:00+01:00",
+      "beschreibung": "nicht weit vom VWAP (1,0 ATR), 1 Verlust-Trade, 2 Signale",
+      "params": {
+        "max_ext": 1.0,
+        "max_loss": 1,
+        "max_sig": 2
+      }
+    },
+    {
+      "name": "V08-Frisch",
+      "variant": "full",
+      "gruppe": "variante",
+      "start": "2026-12-22T00:00:00+01:00",
+      "beschreibung": "nur frische Ausbrueche (30 min)",
+      "params": {
+        "bo_fresh": 30
+      }
+    },
+    {
+      "name": "V09-TrendLangsam",
+      "variant": "full",
+      "gruppe": "variante",
+      "start": "2026-12-22T00:00:00+01:00",
+      "beschreibung": "Stunden-EMA 100",
+      "params": {
+        "htf_len": 100
+      }
+    },
+    {
+      "name": "V10-TrendSchnell",
+      "variant": "full",
+      "gruppe": "variante",
+      "start": "2026-12-22T00:00:00+01:00",
+      "beschreibung": "Stunden-EMA 20",
+      "params": {
+        "htf_len": 20
+      }
+    },
+    {
+      "name": "V11-GA1",
+      "variant": "full",
+      "gruppe": "variante",
+      "start": "2026-12-22T00:00:00+01:00",
+      "beschreibung": "GA-Plateau (1h): OR 60, Stop 4 ATR (gedeckelt), Ziel 2 R, Haltedauer 480",
+      "params": {
+        "or_min": 60,
+        "atr_mult": 4.0,
+        "rr": 2.0,
+        "max_sig": 2,
+        "max_loss": 2,
+        "max_hold": 480,
+        "bo_fresh": 120,
+        "max_ext": 1.5,
+        "htf_len": 100,
+        "min_left": 180
+      }
+    },
+    {
+      "name": "V12-GA2",
+      "variant": "full",
+      "gruppe": "variante",
+      "start": "2026-12-22T00:00:00+01:00",
+      "beschreibung": "GA-Nachbar: 3 Signale, 1 Verlust-Trade, Haltedauer 360",
+      "params": {
+        "or_min": 60,
+        "atr_mult": 4.0,
+        "rr": 2.0,
+        "max_sig": 3,
+        "max_loss": 1,
+        "max_hold": 360,
+        "bo_fresh": 120,
+        "max_ext": 1.5,
+        "htf_len": 100,
+        "min_left": 180
+      }
+    },
+    {
+      "name": "V13-GA3",
+      "variant": "full",
+      "gruppe": "variante",
+      "start": "2026-12-22T00:00:00+01:00",
+      "beschreibung": "GA-Nachbar: 1 Signal, 3 Verlust-Trades, frisch 60",
+      "params": {
+        "or_min": 60,
+        "atr_mult": 4.0,
+        "rr": 2.0,
+        "max_sig": 1,
+        "max_loss": 3,
+        "max_hold": 480,
+        "bo_fresh": 60,
+        "max_ext": 1.5,
+        "htf_len": 100,
+        "min_left": 180
+      }
+    },
+    {
+      "name": "Muenze-1",
+      "variant": "full",
+      "gruppe": "muenze",
+      "start": "2026-12-22T00:00:00+01:00",
+      "beschreibung": "Muenzwurf: Zufalls-Einstiege, gleiche Stop/Ziel-Regeln wie Guide (Seed 1)",
+      "params": {
+        "coin_prob": 0.04,
+        "coin_seed": 1
+      }
+    },
+    {
+      "name": "Muenze-2",
+      "variant": "full",
+      "gruppe": "muenze",
+      "start": "2026-12-22T00:00:00+01:00",
+      "beschreibung": "Muenzwurf, Seed 2",
+      "params": {
+        "coin_prob": 0.04,
+        "coin_seed": 2
+      }
     }
   ],
   "warmup_days": 14

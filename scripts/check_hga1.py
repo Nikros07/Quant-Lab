@@ -256,9 +256,52 @@ def stage_report():
         "pct_k3": pct, "k4_median": float(np.median(rs_means)), "n_genomes": n_gen, "selected": [igga.genome_from_key(k) for k in sel_keys]}, indent=1, default=float))
 
 
+def _cand_task(seed):
+    out = OUT / f"cand_s{seed}.json"
+    if out.exists():
+        return json.loads(out.read_text())
+    ts, te = igga.folds()[0][0], igga.HOLDOUT_START
+    fit = igga.make_fitness(_G["cache"], ts, te, min_trades=150)
+    res = run_ga(igga.GRID, fit, pop=POP, gens=GENS, seed=424_242 + seed)
+    top = sorted(res.history.items(), key=lambda kv: -kv[1])[:30]
+    d = {"seed": seed, "top": [[list(k), v] for k, v in top]}
+    out.write_text(json.dumps(d))
+    return d
+
+
+def stage_cand():
+    """H-GA2 (a): GA auf der ganzen Zeit vor dem Holdout, Plateau-Auswahl (Mittel der Nachbarn im Raster)."""
+    with mp.Pool(4, initializer=_init) as pool:
+        res = pool.map(_cand_task, range(N_SEEDS))
+        pool_top = {}
+        for d in res:
+            for k, v in d["top"]:
+                pool_top[tuple(k)] = v
+        cand = sorted(pool_top, key=lambda k: -pool_top[k])[:25]
+        nbs = sorted({n for k in cand for n in igga.neighbors(k)})
+        list(pool.imap_unordered(_k3_task_key, nbs, chunksize=8))
+    cache = igga.GenomeCache(CACHE_DIR, igga.load_bars(BARS), igga.load_config())
+    fit = igga.make_fitness(cache, igga.folds()[0][0], igga.HOLDOUT_START, min_trades=150)
+    rows = []
+    for k in cand:
+        nb = [fit(igga.genome_from_key(n)) for n in igga.neighbors(k)]
+        nb = [x if np.isfinite(x) else -0.2 for x in nb]
+        rows.append({"key": list(k), "fitness": pool_top[k], "plateau": float(np.mean([pool_top[k]] + nb)),
+                     "genome": igga.genome_from_key(k)})
+    rows.sort(key=lambda r: -r["plateau"])
+    (OUT / "candidates_ga.json").write_text(json.dumps(rows, indent=1))
+    for r in rows[:12]:
+        print(round(r["plateau"], 4), round(r["fitness"], 4), list(r["genome"].values()))
+
+
+def _k3_task_key(k):
+    _G["cache"].get(tuple(k))
+    return 1
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--stage", required=True, choices=["ga", "rs", "k3", "report", "all"])
+    ap.add_argument("--stage", required=True, choices=["ga", "rs", "k3", "report", "all", "cand"])
     a = ap.parse_args()
     t0 = time.time()
     if a.stage in ("ga", "all"):
@@ -269,4 +312,6 @@ if __name__ == "__main__":
         stage_k3()
     if a.stage in ("report", "all"):
         stage_report()
+    if a.stage == "cand":
+        stage_cand()
     print("Dauer", round(time.time() - t0), "s")
