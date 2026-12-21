@@ -1,4 +1,4 @@
-# Papierhandel Intraday Guide v5.2 (Cloud) — Stand 21.12. 22:17 Berlin
+# Papierhandel Intraday Guide v5.2 (Cloud) — Stand 21.12. 22:52 Berlin
 
 Nur Papiergeld. Rechnet den Indikator in Python nach (Full und Lite), FTMO-2-Step-Regeln, 10 000 USD.
 Kursquelle: **Yahoo** (Gold als Futures-Kurs GC=F, ein Aufschlag zum OANDA-Spot; Forex ohne Volumen, VWAP zeitgewichtet). Genauer wird es mit dem GitHub-Secret OANDA_TOKEN.
@@ -13,13 +13,23 @@ Kursquelle: **Yahoo** (Gold als Futures-Kurs GC=F, ein Aufschlag zum OANDA-Spot;
 | **Cloud-Full** | 10061.15 | +61.15 (+0.61 %) | 397 | 33 (15) | - | 13/4 |
 | **Cloud-Lite** | 10068.56 | +68.56 (+0.69 %) | 397 | 33 (15) | - | 13/4 |
 | **Cloud-Full-B** | 10201.60 | +201.60 (+2.02 %) | 505 | 19 (10) | - | 7/4 |
+| **Muenze-1** | 10000.00 | +0.00 (+0.00 %) | 500 | 0 (0) | - | 0/4 |
+| **Muenze-2** | 10000.00 | +0.00 (+0.00 %) | 500 | 0 (0) | - | 0/4 |
 
 ![Verlauf der Konten](equity.svg)
 
+## Varianten im Hintergrund
+
+13 Varianten laufen mit; hier nur die Top 2 (erst ab 30 Trades, Wechsel hoechstens einmal je Woche). Alle: RANGLISTE.md.
+
+Noch keine Top 2: Noch zu wenige Trades: Top 2 gibt es ab 30 abgeschlossenen Trades je Variante. (meiste Trades bei einer Variante: 0).
+
+Vergleich Muenzwurf (Zufalls-Einstiege, gleiche Stop/Ziel-Regeln): Muenze-1: 0 Trades, Mittel-R -; Muenze-2: 0 Trades, Mittel-R -
+
 ## Daten
-- XAUUSD: bis 21.12. 22:10 Berlin
-- EURUSD: bis 21.12. 22:15 Berlin
-- USDJPY: bis 21.12. 22:15 Berlin
+- XAUUSD: bis 21.12. 22:45 Berlin
+- EURUSD: bis 21.12. 22:50 Berlin
+- USDJPY: bis 21.12. 22:50 Berlin
 
 ## Konten
 
@@ -28,20 +38,28 @@ Kursquelle: **Yahoo** (Gold als Futures-Kurs GC=F, ein Aufschlag zum OANDA-Spot;
 | Cloud-Full | AKTIV | 10061.15 | 10061.15 | 397 (GRUEN) | 2 | - | 13/4 |
 | Cloud-Lite | AKTIV | 10068.56 | 10068.56 | 397 (GRUEN) | 2 | - | 13/4 |
 | Cloud-Full-B | AKTIV | 10201.60 | 10201.60 | 505 (GRUEN) | 2 | - | 7/4 |
+| Muenze-1 | AKTIV | 10000.00 | 10000.00 | 500 (GRUEN) | 0 | - | 0/4 |
+| Muenze-2 | AKTIV | 10000.00 | 10000.00 | 500 (GRUEN) | 0 | - | 0/4 |
 
 ## Indikator jetzt (letzte fertige 15-min-Kerze)
 
 | Symbol/Konto | Kerze bis | Kurs | Ampel | Richtung | Stop | Ziel | Groesse |
 |---|---|---|---|---|---|---|---|
-| EURUSD/Cloud-Full | 21.12. 22:15 | 1.0697 | ROT | - |  |  | 0.75 (ok) |
-| EURUSD/Cloud-Full-B | 21.12. 22:15 | 1.0697 | ROT | - |  |  | 0.57 (ok) |
-| EURUSD/Cloud-Lite | 21.12. 22:15 | 1.0697 | ROT | - |  |  | 0.75 (ok) |
-| USDJPY/Cloud-Full | 21.12. 22:15 | 161.71 | ROT | - |  |  | 0.87 (ok) |
-| USDJPY/Cloud-Full-B | 21.12. 22:15 | 161.71 | ROT | - |  |  | 0.67 (ok) |
-| USDJPY/Cloud-Lite | 21.12. 22:15 | 161.71 | ROT | - |  |  | 0.87 (ok) |
-| XAUUSD/Cloud-Full | 21.12. 22:00 | 3634.7 | ROT | - |  |  | 0.05 (ok) |
-| XAUUSD/Cloud-Full-B | 21.12. 22:00 | 3634.7 | ROT | - |  |  | 0.04 (ok) |
-| XAUUSD/Cloud-Lite | 21.12. 22:00 | 3634.7 | ROT | - |  |  | 0.05 (ok) |
+| EURUSD/Cloud-Full | 21.12. 22:45 | 1.0702 | ROT | - |  |  | 0.79 (ok) |
+| EURUSD/Cloud-Full-B | 21.12. 22:45 | 1.0702 | ROT | - |  |  | 0.61 (ok) |
+| EURUSD/Cloud-Lite | 21.12. 22:45 | 1.0702 | ROT | - |  |  | 0.79 (ok) |
+| EURUSD/Muenze-1 | 21.12. 22:45 | 1.0702 | ROT | - |  |  | 0.79 (ok) |
+| EURUSD/Muenze-2 | 21.12. 22:45 | 1.0702 | ROT | - |  |  | 0.79 (ok) |
+| USDJPY/Cloud-Full | 21.12. 22:45 | 161.69 | ROT | - |  |  | 0.94 (ok) |
+| USDJPY/Cloud-Full-B | 21.12. 22:45 | 161.69 | ROT | - |  |  | 0.72 (ok) |
+| USDJPY/Cloud-Lite | 21.12. 22:45 | 161.69 | ROT | - |  |  | 0.94 (ok) |
+| USDJPY/Muenze-1 | 21.12. 22:45 | 161.69 | ROT | - |  |  | 0.94 (ok) |
+| USDJPY/Muenze-2 | 21.12. 22:45 | 161.69 | ROT | - |  |  | 0.94 (ok) |
+| XAUUSD/Cloud-Full | 21.12. 22:45 | 3634.1 | ROT | - |  |  | 0.06 (ok) |
+| XAUUSD/Cloud-Full-B | 21.12. 22:45 | 3634.1 | ROT | - |  |  | 0.04 (ok) |
+| XAUUSD/Cloud-Lite | 21.12. 22:45 | 3634.1 | ROT | - |  |  | 0.06 (ok) |
+| XAUUSD/Muenze-1 | 21.12. 22:45 | 3634.1 | ROT | - |  |  | 0.06 (ok) |
+| XAUUSD/Muenze-2 | 21.12. 22:45 | 3634.1 | ROT | - |  |  | 0.06 (ok) |
 
 ## Bilanz (seit Start)
 
@@ -50,6 +68,8 @@ Kursquelle: **Yahoo** (Gold als Futures-Kurs GC=F, ein Aufschlag zum OANDA-Spot;
 | Cloud-Full | 33 | 15 von 33 | 61.16 | 94.96 | -53.90 | 9 |
 | Cloud-Lite | 33 | 15 von 33 | 68.57 | 94.96 | -53.90 | 9 |
 | Cloud-Full-B | 19 | 10 von 19 | 201.62 | 69.30 | -52.88 | 3 |
+| Muenze-1 | 0 | - | 0.00 | - | - | 0 |
+| Muenze-2 | 0 | - | 0.00 | - | - | 0 |
 
 Wenige Trades sagen nichts ueber einen Vorteil. Kein Edge belegt; Spread ist nur pauschal abgebildet.
 
