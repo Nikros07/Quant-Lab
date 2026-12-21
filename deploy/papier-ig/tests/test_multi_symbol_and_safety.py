@@ -93,3 +93,40 @@ def test_workflow_chain_is_main_only_and_uses_dispatch_not_cron_changes():
     assert wf["jobs"]["papierhandel"]["concurrency"]["cancel-in-progress"] is False
     on = wf.get("on") or wf[True]
     assert on["schedule"] and "kette" in on["workflow_dispatch"]["inputs"]
+
+
+def test_varianten_muenze_und_rangliste_ende_zu_ende(tmp_path, monkeypatch):
+    accs = [{"name": "Haupt", "variant": "full"},
+            {"name": "Var-1", "variant": "full", "gruppe": "variante", "params": {"rr": 1.5}},
+            {"name": "Var-2", "variant": "full", "gruppe": "variante", "params": {"atr_mult": 2.0}},
+            {"name": "Muenze-1", "variant": "full", "gruppe": "muenze", "params": {"coin_prob": 0.05, "coin_seed": 1}}]
+    args = _setup(tmp_path, monkeypatch, accs)
+    assert cli.main(args) in (0, 2)
+    log = tmp_path / "log"
+    st = json.loads((log / "state.json").read_text(encoding="utf-8"))
+    assert set(st["konten"]) == {"Haupt", "Var-1", "Var-2", "Muenze-1"}      # alle laufen und stehen im Zustand
+    assert st["rangliste"]["top"] == []                                       # noch keine 30 Trades
+    status = (log / "STATUS.md").read_text(encoding="utf-8")
+    assert "Haupt" in status and "Muenze-1" in status
+    assert "| Var-1 |" not in status and "| Var-2 |" not in status           # Varianten ohne Top-Platz nicht in der Anzeige
+    assert "Noch keine Top 2" in status
+    rl = (log / "RANGLISTE.md").read_text(encoding="utf-8")
+    assert "Var-1" in rl and "Var-2" in rl and "Muenze-1" in rl
+    # zweiter Lauf behaelt den Zustand der Rangliste
+    assert cli.main(args) in (0, 2)
+    assert json.loads((log / "state.json").read_text(encoding="utf-8"))["rangliste"]["top"] == []
+
+
+def test_hauptkonten_ergebnis_unveraendert_durch_weitere_konten(tmp_path, monkeypatch):
+    base = [{"name": "Haupt", "variant": "full"}]
+    args = _setup(tmp_path, monkeypatch, base)
+    cli.main(args)
+    a = (tmp_path / "log" / "trades.csv").read_text(encoding="utf-8")
+    t2 = tmp_path / "zwei"
+    t2.mkdir()
+    args2 = _setup(t2, monkeypatch, base + [{"name": "V", "variant": "full", "gruppe": "variante", "params": {"rr": 1.2}},
+                                           {"name": "M", "variant": "full", "gruppe": "muenze", "params": {"coin_prob": 0.05}}])
+    cli.main(args2)
+    rows = [r for r in (t2 / "log" / "trades.csv").read_text(encoding="utf-8").splitlines()
+            if r.startswith("Haupt,") or r.startswith("konto,")]
+    assert "\n".join(rows) + "\n" == "\n".join(r for r in a.splitlines() if r.startswith("Haupt,") or r.startswith("konto,")) + "\n"

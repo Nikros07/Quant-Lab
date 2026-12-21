@@ -53,6 +53,10 @@ class Params:
     risk_money: float = 50.0         # nur fuer die Ampel-Anzeige (Nennwert)
     max_lev: float = 0.0             # 0 = aus (Hebel-Hinweis)
     acct: float = 10_000.0
+    # Muenzwurf-Vergleich (nur wenn coin_prob > 0): statt Filter und Ausloeser entscheidet ein Zufallswert je Kerze (deterministisch aus
+    # coin_seed und Kerzenzeit); Stop, Ziel, Haltedauer, Zeitfenster und Tageslimits bleiben wie beim Guide. Standard 0 = aus.
+    coin_prob: float = 0.0
+    coin_seed: int = 0
 
     def pv_at(self, price: float) -> float:
         """Geldwert je 1,0 Kursbewegung und Lot in USD zum Kurs `price` (nur bei JPY-Paaren vom Kurs abhaengig)."""
@@ -107,6 +111,18 @@ def aggregate(df5: pd.DataFrame, minutes: int) -> pd.DataFrame:
         "close": g["close"].last(), "volume": g["volume"].sum(),
     }).dropna(subset=["open", "close"])
     return out
+
+
+_MASK = (1 << 64) - 1
+
+
+def coin_unit(seed: int, t: int, salt: int) -> float:
+    """Deterministischer Zufallswert in [0, 1) aus (Seed, Kerzenzeit, Salz) (SplitMix64). Nutzt nur die Kerzenzeit, nie die Zukunft."""
+    x = (seed * 0x9E3779B97F4A7C15 + int(t) * 0xBF58476D1CE4E5B9 + salt * 0x94D049BB133111EB + 0x2545F4914F6CDD1D) & _MASK
+    x = ((x ^ (x >> 30)) * 0xBF58476D1CE4E5B9) & _MASK
+    x = ((x ^ (x >> 27)) * 0x94D049BB133111EB) & _MASK
+    x ^= x >> 31
+    return x / float(1 << 64)
 
 
 def _ema(x: np.ndarray, length: int) -> np.ndarray:
@@ -398,6 +414,10 @@ def run(df5: pd.DataFrame, p: Params, now: pd.Timestamp | None = None):
         gates = bool(a > 0 and gate_time and risk_ok)
         ready_l = gates and filt_l and trig_l and ext_ok_l
         ready_s = gates and filt_s and trig_s and ext_ok_s
+        if p.coin_prob > 0:  # Muenzwurf-Vergleich: Zufall statt Indikator, gleiche Tor- und Tageslimit-Regeln
+            flip = gates and coin_unit(p.coin_seed, Tc, 1) < p.coin_prob
+            up = coin_unit(p.coin_seed, Tc, 2) < 0.5
+            ready_l, ready_s = bool(flip and up), bool(flip and not up)
 
         if not ready_l:
             used_l = False
@@ -413,7 +433,7 @@ def run(df5: pd.DataFrame, p: Params, now: pd.Timestamp | None = None):
         if sig_l or sig_s:
             d = 1 if sig_l else -1
             is_bo = bool(bo_l if sig_l else bo_s)
-            kind = "Ausbruch" if is_bo else "Ruecksetzer"
+            kind = "Muenzwurf" if p.coin_prob > 0 else "Ausbruch" if is_bo else "Ruecksetzer"
             tch = tc_u if sig_l else tc_d
             pend = (d, dist, kind, is_bo, tch, Tc, c[i], a)
             if p.count_at == "signal":  # Lite
@@ -426,7 +446,7 @@ def run(df5: pd.DataFrame, p: Params, now: pd.Timestamp | None = None):
                     bo_taken_s = bo_taken_s or is_bo
 
         # Ampel (nur Anzeige): 3 = Trade laeuft, 2 = Gruen, 1 = Gelb, 0 = Rot
-        q_l, why_l = size_info(dist, p.risk_money, replace(p, pv=p.pv_at(c[i]))) if a > 0 else (0.0, "ATR fehlt")
+        q_l, why_l = size_info(dist, p.risk_money, replace(p, pv=p.pv_at(c[i])) if p.pv_jpy else p) if a > 0 else (0.0, "ATR fehlt")
         running = trd is not None or pend is not None
         dir_show = 0 if not in_sess else 1 if filt_l else -1 if filt_s else (
             1 if (int(htf_up) + int(d_up) + int(v_up)) > (int(htf_dn) + int(d_dn) + int(v_dn)) else

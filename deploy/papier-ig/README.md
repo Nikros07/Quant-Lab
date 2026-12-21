@@ -10,6 +10,15 @@ Kein echtes Geld, kein Broker, keine Schlüssel, keine Orders (`test_paper_only_
   und schreibt Status und Konten. Ein ausgefallener oder verspäteter Lauf verpasst deshalb nie ein Signal; der nächste holt es nach.
 - Signale und Einstieg wie im Pine-Code: Signal zum Kerzenschluss (15 min), Einstieg zur Eröffnung der nächsten Kerze.
 
+## Varianten im Hintergrund, Münzwurf und Rangliste (seit 21.12.)
+- Konten tragen in `config.json` eine **Gruppe**: `haupt` (Standard, wie bisher: `Cloud-Full`, `Cloud-Lite`, `Cloud-Full-B`), `variante` (Hintergrund-Konten) und `muenze`.
+  Die Hauptkonten sind unverändert (`test_hauptkonten_ergebnis_unveraendert_durch_weitere_konten`).
+- Variantenkonten haben `params` (gleiche Stellschrauben wie `Cloud-Full-B`: `or_min`, `atr_mult`, `rr`, `max_sig`, `max_loss`, `max_hold`, `bo_fresh`, `max_ext`, `htf_len`, `min_left`, `atr_len`) und eine `beschreibung`. Jede läuft mit den gleichen FTMO-Regeln und Kosten.
+- **Münzwurf** (`coin_prob`, `coin_seed` in `params`): Zufalls-Einstiege (Richtung per Münzwurf, Wahrscheinlichkeit je 15-min-Kerze, deterministisch aus Seed und Kerzenzeit) mit den gleichen Stop/Ziel/Zeit-Regeln, Zeitfenstern und Tageslimits wie der Guide. Wer den Münzwurf nicht klar schlägt, hat keinen Vorteil.
+- **Rangliste** (`igpaper/ranking.py`, Ausgabe `RANGLISTE.md` und `state.json`): Netto-R je Trade (pnl_netto / 50 USD), Rang nach unterer Vertrauensgrenze (Mittel − 1 Standardfehler). **Top 2 erst ab 30 abgeschlossenen Trades**, Wechsel der Top 2 **höchstens einmal je 7 Tage**, Münzwurf nie in den Top 2.
+- `STATUS.md` zeigt nur die Hauptkonten, die aktuellen Top 2 und den Münzwurf; alles andere steht in `RANGLISTE.md`.
+- Mit vielen Varianten liegt eine allein durch Zufall vorn. Bewertet wird eine Variante erst nach 60 Trades gegen Hauptlinie und Münzwurf (siehe `docs/HYPOTHESEN.md`, H-GA2). Kein Edge belegt.
+
 ## Bausteine
 | Datei | Inhalt |
 |---|---|

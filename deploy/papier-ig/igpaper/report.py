@@ -13,7 +13,7 @@ def _b(ts) -> str:
         return str(ts)
 
 
-def status_md(cfg, rules, state, trades, sigs, now) -> str:
+def status_md(cfg, rules, state, trades, sigs, now, extra=None) -> str:
     L = [f"# Papierhandel Intraday Guide v5.2 (Cloud) — Stand {_b(now)} Berlin", "",
          "Nur Papiergeld. Rechnet den Indikator in Python nach (Full und Lite), FTMO-2-Step-Regeln, 10 000 USD.",
          {"oanda": "Kursquelle: **OANDA** (wie TradingView, mit Tick-Volumen).",
@@ -23,6 +23,8 @@ def status_md(cfg, rules, state, trades, sigs, now) -> str:
     for n in state.get("hinweise", []):
         L += [f"> {n}", ""]
     L += kurzfassung(rules, state, trades)
+    if extra:
+        L += extra
     if state["abruffehler"]:
         L += ["## Datenwarnung", *[f"- {s}: {e}" for s, e in state["abruffehler"].items()], ""]
     L += ["## Daten", *[f"- {s}: bis {_b(t) if t else 'keine Daten'} Berlin" for s, t in state["daten_bis"].items()]]
@@ -109,7 +111,7 @@ def kurzfassung(rules, state, trades) -> list[str]:
 def equity_svg(trades, rules, names) -> str:
     """Saldo-Verlauf je Konto nach geschlossenen Trades (reines SVG, ohne Zusatzpakete). Linien: Start, Boden, Ziel."""
     W, H, ml, mr, mt, mb = 760, 250, 56, 16, 16, 28
-    pal = ["#2f81f7", "#f0883e", "#3fb950", "#a371f7", "#d29922"]
+    pal = ["#2f81f7", "#f0883e", "#3fb950", "#a371f7", "#d29922", "#8b949e", "#f778ba"]
     pts = {n: [] for n in names}
     for t in trades:
         if t.get("entscheidung") == "FOLGEN" and t.get("status") == "geschlossen" and t.get("konto") in pts:
@@ -140,6 +142,6 @@ def equity_svg(trades, rules, names) -> str:
         dash = ' stroke-dasharray="6 3"' if i % 2 else ""
         o.append('<polyline fill="none" stroke="%s" stroke-width="2"%s points="%s"/>' % (
             pal[i % len(pal)], dash, " ".join(f"{X(t):.1f},{Y(v):.1f}" for t, v in path)))
-        o.append(f'<text x="{ml + 6 + i * 130}" y="{mt + 10}" fill="{pal[i % len(pal)]}">{n} {bal:,.0f}</text>')
+        o.append(f'<text x="{ml + 6 + i * 106}" y="{mt + 10}" fill="{pal[i % len(pal)]}">{n} {bal:,.0f}</text>')
     o.append("</svg>")
     return "\n".join(o) + "\n"
