@@ -1,4 +1,4 @@
-# Rangliste der Varianten — Stand 22.12. 13:48 Berlin
+# Rangliste der Varianten — Stand 22.12. 14:03 Berlin
 
 Nur Papiergeld. R = Netto-Ergebnis je Trade durch 50 USD Risiko, nach Spread und Gebuehr. Rang nach unterer Vertrauensgrenze (Mittel-R minus 1 Standardfehler). Top 2 erst ab 30 abgeschlossenen Trades, Wechsel hoechstens einmal je 7 Tage.
 
@@ -18,9 +18,9 @@ Nur Papiergeld. R = Netto-Ergebnis je Trade durch 50 USD Risiko, nach Spread und
 | V09-TrendLangsam | 2 (noch 28 bis zur Wertung) | -1.05 | -1.07 | 9895 | Stunden-EMA 100 |
 | V10-TrendSchnell | 2 (noch 28 bis zur Wertung) | -1.05 | -1.07 | 9895 | Stunden-EMA 20 |
 | V06-SpaeteOR | 1 (noch 29 bis zur Wertung) | -1.06 | - | 9947 | Opening Range 60 min |
-| V11-GA1 | 0 (noch 30 bis zur Wertung) | - | - | 9999 | GA-Plateau (1h): OR 60, Stop 4 ATR (gedeckelt), Ziel 2 R, Haltedauer 480 |
-| V12-GA2 | 0 (noch 30 bis zur Wertung) | - | - | 9999 | GA-Nachbar: 3 Signale, 1 Verlust-Trade, Haltedauer 360 |
-| V13-GA3 | 0 (noch 30 bis zur Wertung) | - | - | 9999 | GA-Nachbar: 1 Signal, 3 Verlust-Trades, frisch 60 |
+| V11-GA1 | 1 (noch 29 bis zur Wertung) | -1.00 | - | 9950 | GA-Plateau (1h): OR 60, Stop 4 ATR (gedeckelt), Ziel 2 R, Haltedauer 480 |
+| V12-GA2 | 1 (noch 29 bis zur Wertung) | -1.00 | - | 9950 | GA-Nachbar: 3 Signale, 1 Verlust-Trade, Haltedauer 360 |
+| V13-GA3 | 1 (noch 29 bis zur Wertung) | -1.00 | - | 9950 | GA-Nachbar: 1 Signal, 3 Verlust-Trades, frisch 60 |
 
 ## Vergleich: Hauptkonten und Muenzwurf
 
