@@ -1,4 +1,4 @@
-# Papierhandel Intraday Guide v5.2 (Cloud) — Stand 22.12. 14:33 Berlin
+# Papierhandel Intraday Guide v5.2 (Cloud) — Stand 22.12. 14:37 Berlin
 
 Nur Papiergeld. Rechnet den Indikator in Python nach (Full und Lite), FTMO-2-Step-Regeln, 10 000 USD.
 Kursquelle: **Yahoo** (Gold als Futures-Kurs GC=F, ein Aufschlag zum OANDA-Spot; Forex ohne Volumen, VWAP zeitgewichtet). Genauer wird es mit dem GitHub-Secret OANDA_TOKEN.
@@ -10,9 +10,9 @@ Kursquelle: **Yahoo** (Gold als Futures-Kurs GC=F, ein Aufschlag zum OANDA-Spot;
 
 | Konto | Saldo | seit Start | Abstand Tagesgrenze | Trades (Treffer) | Offen | Mindesttage |
 |---|---|---|---|---|---|---|
-| **Cloud-Full** | 9956.17 | -43.83 (-0.44 %) | 395 | 35 (15) | XAUUSD S | 14/4 |
-| **Cloud-Lite** | 9963.58 | -36.42 (-0.36 %) | 395 | 35 (15) | XAUUSD S | 14/4 |
-| **Cloud-Full-B** | 10098.77 | +98.77 (+0.99 %) | 397 | 21 (10) | XAUUSD S | 8/4 |
+| **Cloud-Full** | 9956.17 | -34.53 (-0.35 %) | 404 | 35 (15) | XAUUSD S | 14/4 |
+| **Cloud-Lite** | 9963.58 | -27.12 (-0.27 %) | 404 | 35 (15) | XAUUSD S | 14/4 |
+| **Cloud-Full-B** | 10098.77 | +105.74 (+1.06 %) | 404 | 21 (10) | XAUUSD S | 8/4 |
 | **Muenze-1** | 10000.00 | +0.00 (+0.00 %) | 500 | 0 (0) | - | 0/4 |
 | **Muenze-2** | 10000.00 | +0.00 (+0.00 %) | 500 | 0 (0) | - | 0/4 |
 
@@ -27,17 +27,17 @@ Noch keine Top 2: Noch zu wenige Trades: Top 2 gibt es ab 30 abgeschlossenen Tra
 Vergleich Muenzwurf (Zufalls-Einstiege, gleiche Stop/Ziel-Regeln): Muenze-1: 0 Trades, Mittel-R -; Muenze-2: 0 Trades, Mittel-R -
 
 ## Daten
-- XAUUSD: bis 22.12. 14:25 Berlin
-- EURUSD: bis 22.12. 14:30 Berlin
-- USDJPY: bis 22.12. 14:30 Berlin
+- XAUUSD: bis 22.12. 14:30 Berlin
+- EURUSD: bis 22.12. 14:35 Berlin
+- USDJPY: bis 22.12. 14:35 Berlin
 
 ## Konten
 
 | Konto | Status | Saldo | Equity | Abstand Tagesgrenze | Trades heute | Offen | Handelstage |
 |---|---|---|---|---|---|---|---|
-| Cloud-Full | AKTIV | 9956.17 | 9956.17 | 395 (GRUEN) | 3 | XAUUSD SHORT 0.04 Lot | 14/4 |
-| Cloud-Lite | AKTIV | 9963.58 | 9963.58 | 395 (GRUEN) | 3 | XAUUSD SHORT 0.04 Lot | 14/4 |
-| Cloud-Full-B | AKTIV | 10098.77 | 10098.77 | 397 (GRUEN) | 3 | XAUUSD SHORT 0.03 Lot | 8/4 |
+| Cloud-Full | AKTIV | 9956.17 | 9965.47 | 404 (GRUEN) | 3 | XAUUSD SHORT 0.04 Lot | 14/4 |
+| Cloud-Lite | AKTIV | 9963.58 | 9972.88 | 404 (GRUEN) | 3 | XAUUSD SHORT 0.04 Lot | 14/4 |
+| Cloud-Full-B | AKTIV | 10098.77 | 10105.74 | 404 (GRUEN) | 3 | XAUUSD SHORT 0.03 Lot | 8/4 |
 | Muenze-1 | AKTIV | 10000.00 | 10000.00 | 500 (GRUEN) | 0 | - | 0/4 |
 | Muenze-2 | AKTIV | 10000.00 | 10000.00 | 500 (GRUEN) | 0 | - | 0/4 |
 
@@ -55,11 +55,11 @@ Vergleich Muenzwurf (Zufalls-Einstiege, gleiche Stop/Ziel-Regeln): Muenze-1: 0 T
 | USDJPY/Cloud-Lite | 22.12. 14:30 | 161.57 | ROT | - |  |  | 0.68 (ok) |
 | USDJPY/Muenze-1 | 22.12. 14:30 | 161.57 | BLAU | - |  |  | 0.68 (ok) |
 | USDJPY/Muenze-2 | 22.12. 14:30 | 161.57 | ROT | - |  |  | 0.68 (ok) |
-| XAUUSD/Cloud-Full | 22.12. 14:15 | 3590.7 | BLAU | SHORT | 3601.4 | 3569.3 | 0.04 (ok) |
-| XAUUSD/Cloud-Full-B | 22.12. 14:15 | 3590.7 | BLAU | SHORT | 3605 | 3569.3 | 0.03 (ok) |
-| XAUUSD/Cloud-Lite | 22.12. 14:15 | 3590.7 | BLAU | SHORT | 3601.4 | 3569.3 | 0.04 (ok) |
-| XAUUSD/Muenze-1 | 22.12. 14:15 | 3590.7 | GELB | SHORT | 3601.4 | 3569.3 | 0.04 (ok) |
-| XAUUSD/Muenze-2 | 22.12. 14:15 | 3590.7 | GELB | SHORT | 3601.4 | 3569.3 | 0.04 (ok) |
+| XAUUSD/Cloud-Full | 22.12. 14:30 | 3601 | BLAU | SHORT | 3612.4 | 3578.2 | 0.04 (ok) |
+| XAUUSD/Cloud-Full-B | 22.12. 14:30 | 3601 | BLAU | SHORT | 3616.2 | 3578.2 | 0.03 (ok) |
+| XAUUSD/Cloud-Lite | 22.12. 14:30 | 3601 | BLAU | SHORT | 3612.4 | 3578.2 | 0.04 (ok) |
+| XAUUSD/Muenze-1 | 22.12. 14:30 | 3601 | BLAU | SHORT | 3612.4 | 3578.2 | 0.04 (ok) |
+| XAUUSD/Muenze-2 | 22.12. 14:30 | 3601 | GELB | SHORT | 3612.4 | 3578.2 | 0.04 (ok) |
 
 ## Bilanz (seit Start)
 
@@ -77,7 +77,7 @@ Wenige Trades sagen nichts ueber einen Vorteil. Kein Edge belegt; Spread ist nur
 
 | Zeit (Berlin) | Symbol | Richtung | Art | Entscheidung | Lots | Einstieg | Ausstieg | Grund | PnL netto |
 |---|---|---|---|---|---|---|---|---|---|
-| 22.12. 11:00 | XAUUSD | SHORT | Ausbruch | FOLGEN | 0.04 | 3603.19995 |  | offen |  |
+| 22.12. 11:00 | XAUUSD | SHORT | Ausbruch | FOLGEN | 0.04 | 3603.5 |  | offen |  |
 | 22.12. 10:15 | EURUSD | LONG | Ausbruch | FOLGEN | 0.6 | 1.07181 | 1.07103 | Stopp | -53.3 |
 | 22.12. 10:00 | USDJPY | SHORT | Ausbruch | FOLGEN | 0.59 | 161.425 | 161.55188 | Stopp | -51.48 |
 | 21.12. 14:30 | XAUUSD | SHORT | Ruecksetzer | UEBERSPRUNGEN (Tageslimit Verlust-Trades) | 0 | 3657.8 |  | uebersprungen |  |
