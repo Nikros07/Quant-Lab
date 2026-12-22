@@ -1,4 +1,4 @@
-# Papierhandel Intraday Guide v5.2 (Cloud) — Stand 22.12. 14:03 Berlin
+# Papierhandel Intraday Guide v5.2 (Cloud) — Stand 22.12. 14:18 Berlin
 
 Nur Papiergeld. Rechnet den Indikator in Python nach (Full und Lite), FTMO-2-Step-Regeln, 10 000 USD.
 Kursquelle: **Yahoo** (Gold als Futures-Kurs GC=F, ein Aufschlag zum OANDA-Spot; Forex ohne Volumen, VWAP zeitgewichtet). Genauer wird es mit dem GitHub-Secret OANDA_TOKEN.
@@ -22,14 +22,14 @@ Kursquelle: **Yahoo** (Gold als Futures-Kurs GC=F, ein Aufschlag zum OANDA-Spot;
 
 13 Varianten laufen mit; hier nur die Top 2 (erst ab 30 Trades, Wechsel hoechstens einmal je Woche). Alle: RANGLISTE.md.
 
-Noch keine Top 2: Noch zu wenige Trades: Top 2 gibt es ab 30 abgeschlossenen Trades je Variante. (meiste Trades bei einer Variante: 2).
+Noch keine Top 2: Noch zu wenige Trades: Top 2 gibt es ab 30 abgeschlossenen Trades je Variante. (meiste Trades bei einer Variante: 3).
 
 Vergleich Muenzwurf (Zufalls-Einstiege, gleiche Stop/Ziel-Regeln): Muenze-1: 0 Trades, Mittel-R -; Muenze-2: 0 Trades, Mittel-R -
 
 ## Daten
-- XAUUSD: bis 22.12. 13:55 Berlin
-- EURUSD: bis 22.12. 14:00 Berlin
-- USDJPY: bis 22.12. 14:00 Berlin
+- XAUUSD: bis 22.12. 14:10 Berlin
+- EURUSD: bis 22.12. 14:15 Berlin
+- USDJPY: bis 22.12. 14:15 Berlin
 
 ## Konten
 
@@ -45,21 +45,21 @@ Vergleich Muenzwurf (Zufalls-Einstiege, gleiche Stop/Ziel-Regeln): Muenze-1: 0 T
 
 | Symbol/Konto | Kerze bis | Kurs | Ampel | Richtung | Stop | Ziel | Groesse |
 |---|---|---|---|---|---|---|---|
-| EURUSD/Cloud-Full | 22.12. 14:00 | 1.0693 | GELB | SHORT | 1.0701 | 1.0677 | 0.6 (ok) |
-| EURUSD/Cloud-Full-B | 22.12. 14:00 | 1.0693 | GELB | SHORT | 1.0703 | 1.0677 | 0.46 (ok) |
-| EURUSD/Cloud-Lite | 22.12. 14:00 | 1.0693 | GELB | SHORT | 1.0701 | 1.0677 | 0.6 (ok) |
-| EURUSD/Muenze-1 | 22.12. 14:00 | 1.0693 | GELB | SHORT | 1.0701 | 1.0677 | 0.6 (ok) |
-| EURUSD/Muenze-2 | 22.12. 14:00 | 1.0693 | GELB | SHORT | 1.0701 | 1.0677 | 0.6 (ok) |
-| USDJPY/Cloud-Full | 22.12. 14:00 | 161.66 | ROT | - |  |  | 0.7 (ok) |
-| USDJPY/Cloud-Full-B | 22.12. 14:00 | 161.66 | ROT | - |  |  | 0.54 (ok) |
-| USDJPY/Cloud-Lite | 22.12. 14:00 | 161.66 | ROT | - |  |  | 0.7 (ok) |
-| USDJPY/Muenze-1 | 22.12. 14:00 | 161.66 | ROT | - |  |  | 0.7 (ok) |
-| USDJPY/Muenze-2 | 22.12. 14:00 | 161.66 | ROT | - |  |  | 0.7 (ok) |
-| XAUUSD/Cloud-Full | 22.12. 13:45 | 3599 | BLAU | SHORT | 3608.7 | 3579.7 | 0.05 (ok) |
-| XAUUSD/Cloud-Full-B | 22.12. 13:45 | 3599 | BLAU | SHORT | 3611.9 | 3579.7 | 0.03 (ok) |
-| XAUUSD/Cloud-Lite | 22.12. 13:45 | 3599 | BLAU | SHORT | 3608.7 | 3579.7 | 0.05 (ok) |
-| XAUUSD/Muenze-1 | 22.12. 13:45 | 3599 | GELB | SHORT | 3608.7 | 3579.7 | 0.05 (ok) |
-| XAUUSD/Muenze-2 | 22.12. 13:45 | 3599 | GELB | SHORT | 3608.7 | 3579.7 | 0.05 (ok) |
+| EURUSD/Cloud-Full | 22.12. 14:15 | 1.0694 | GELB | SHORT | 1.0702 | 1.0679 | 0.62 (ok) |
+| EURUSD/Cloud-Full-B | 22.12. 14:15 | 1.0694 | GELB | SHORT | 1.0704 | 1.0679 | 0.47 (ok) |
+| EURUSD/Cloud-Lite | 22.12. 14:15 | 1.0694 | GELB | SHORT | 1.0702 | 1.0679 | 0.62 (ok) |
+| EURUSD/Muenze-1 | 22.12. 14:15 | 1.0694 | GELB | SHORT | 1.0702 | 1.0679 | 0.62 (ok) |
+| EURUSD/Muenze-2 | 22.12. 14:15 | 1.0694 | GELB | SHORT | 1.0702 | 1.0679 | 0.62 (ok) |
+| USDJPY/Cloud-Full | 22.12. 14:15 | 161.67 | GELB | LONG | 161.56 | 161.88 | 0.72 (ok) |
+| USDJPY/Cloud-Full-B | 22.12. 14:15 | 161.67 | GELB | LONG | 161.53 | 161.88 | 0.55 (ok) |
+| USDJPY/Cloud-Lite | 22.12. 14:15 | 161.67 | GELB | LONG | 161.56 | 161.88 | 0.72 (ok) |
+| USDJPY/Muenze-1 | 22.12. 14:15 | 161.67 | GELB | LONG | 161.56 | 161.88 | 0.72 (ok) |
+| USDJPY/Muenze-2 | 22.12. 14:15 | 161.67 | GELB | LONG | 161.56 | 161.88 | 0.72 (ok) |
+| XAUUSD/Cloud-Full | 22.12. 14:00 | 3588.2 | BLAU | SHORT | 3598.6 | 3567.5 | 0.04 (ok) |
+| XAUUSD/Cloud-Full-B | 22.12. 14:00 | 3588.2 | BLAU | SHORT | 3602 | 3567.5 | 0.03 (ok) |
+| XAUUSD/Cloud-Lite | 22.12. 14:00 | 3588.2 | BLAU | SHORT | 3598.6 | 3567.5 | 0.04 (ok) |
+| XAUUSD/Muenze-1 | 22.12. 14:00 | 3588.2 | GELB | SHORT | 3598.6 | 3567.5 | 0.04 (ok) |
+| XAUUSD/Muenze-2 | 22.12. 14:00 | 3588.2 | GELB | SHORT | 3598.6 | 3567.5 | 0.04 (ok) |
 
 ## Bilanz (seit Start)
 
