@@ -1,4 +1,4 @@
-# Papierhandel Intraday Guide v5.2 (Cloud) — Stand 22.12. 12:03 Berlin
+# Papierhandel Intraday Guide v5.2 (Cloud) — Stand 22.12. 12:18 Berlin
 
 Nur Papiergeld. Rechnet den Indikator in Python nach (Full und Lite), FTMO-2-Step-Regeln, 10 000 USD.
 Kursquelle: **Yahoo** (Gold als Futures-Kurs GC=F, ein Aufschlag zum OANDA-Spot; Forex ohne Volumen, VWAP zeitgewichtet). Genauer wird es mit dem GitHub-Secret OANDA_TOKEN.
@@ -12,7 +12,7 @@ Kursquelle: **Yahoo** (Gold als Futures-Kurs GC=F, ein Aufschlag zum OANDA-Spot;
 |---|---|---|---|---|---|---|
 | **Cloud-Full** | 9956.17 | -43.83 (-0.44 %) | 395 | 35 (15) | XAUUSD S | 14/4 |
 | **Cloud-Lite** | 9963.58 | -36.42 (-0.36 %) | 395 | 35 (15) | XAUUSD S | 14/4 |
-| **Cloud-Full-B** | 10147.55 | +112.17 (+1.12 %) | 411 | 20 (10) | USDJPY S, XAUUSD S | 8/4 |
+| **Cloud-Full-B** | 10098.77 | +98.77 (+0.99 %) | 397 | 21 (10) | XAUUSD S | 8/4 |
 | **Muenze-1** | 10000.00 | +0.00 (+0.00 %) | 500 | 0 (0) | - | 0/4 |
 | **Muenze-2** | 10000.00 | +0.00 (+0.00 %) | 500 | 0 (0) | - | 0/4 |
 
@@ -27,9 +27,9 @@ Noch keine Top 2: Noch zu wenige Trades: Top 2 gibt es ab 30 abgeschlossenen Tra
 Vergleich Muenzwurf (Zufalls-Einstiege, gleiche Stop/Ziel-Regeln): Muenze-1: 0 Trades, Mittel-R -; Muenze-2: 0 Trades, Mittel-R -
 
 ## Daten
-- XAUUSD: bis 22.12. 11:55 Berlin
-- EURUSD: bis 22.12. 12:00 Berlin
-- USDJPY: bis 22.12. 12:00 Berlin
+- XAUUSD: bis 22.12. 12:10 Berlin
+- EURUSD: bis 22.12. 12:15 Berlin
+- USDJPY: bis 22.12. 12:15 Berlin
 
 ## Konten
 
@@ -37,7 +37,7 @@ Vergleich Muenzwurf (Zufalls-Einstiege, gleiche Stop/Ziel-Regeln): Muenze-1: 0 T
 |---|---|---|---|---|---|---|---|
 | Cloud-Full | AKTIV | 9956.17 | 9956.17 | 395 (GRUEN) | 3 | XAUUSD SHORT 0.04 Lot | 14/4 |
 | Cloud-Lite | AKTIV | 9963.58 | 9963.58 | 395 (GRUEN) | 3 | XAUUSD SHORT 0.04 Lot | 14/4 |
-| Cloud-Full-B | AKTIV | 10147.55 | 10112.17 | 411 (GRUEN) | 3 | USDJPY SHORT 0.45 Lot, XAUUSD SHORT 0.03 Lot | 8/4 |
+| Cloud-Full-B | AKTIV | 10098.77 | 10098.77 | 397 (GRUEN) | 3 | XAUUSD SHORT 0.03 Lot | 8/4 |
 | Muenze-1 | AKTIV | 10000.00 | 10000.00 | 500 (GRUEN) | 0 | - | 0/4 |
 | Muenze-2 | AKTIV | 10000.00 | 10000.00 | 500 (GRUEN) | 0 | - | 0/4 |
 
@@ -45,21 +45,21 @@ Vergleich Muenzwurf (Zufalls-Einstiege, gleiche Stop/Ziel-Regeln): Muenze-1: 0 T
 
 | Symbol/Konto | Kerze bis | Kurs | Ampel | Richtung | Stop | Ziel | Groesse |
 |---|---|---|---|---|---|---|---|
-| EURUSD/Cloud-Full | 22.12. 12:00 | 1.0703 | ROT | SHORT | 1.0711 | 1.0687 | 0.57 (ok) |
-| EURUSD/Cloud-Full-B | 22.12. 12:00 | 1.0703 | ROT | SHORT | 1.0714 | 1.0687 | 0.43 (ok) |
-| EURUSD/Cloud-Lite | 22.12. 12:00 | 1.0703 | ROT | SHORT | 1.0711 | 1.0687 | 0.57 (ok) |
-| EURUSD/Muenze-1 | 22.12. 12:00 | 1.0703 | ROT | SHORT | 1.0711 | 1.0687 | 0.57 (ok) |
-| EURUSD/Muenze-2 | 22.12. 12:00 | 1.0703 | ROT | SHORT | 1.0711 | 1.0687 | 0.57 (ok) |
-| USDJPY/Cloud-Full | 22.12. 12:00 | 161.55 | ROT | SHORT | 161.67 | 161.3 | 0.61 (ok) |
-| USDJPY/Cloud-Full-B | 22.12. 12:00 | 161.55 | BLAU | SHORT | 161.71 | 161.3 | 0.47 (ok) |
-| USDJPY/Cloud-Lite | 22.12. 12:00 | 161.55 | ROT | SHORT | 161.67 | 161.3 | 0.61 (ok) |
-| USDJPY/Muenze-1 | 22.12. 12:00 | 161.55 | ROT | SHORT | 161.67 | 161.3 | 0.61 (ok) |
-| USDJPY/Muenze-2 | 22.12. 12:00 | 161.55 | ROT | SHORT | 161.67 | 161.3 | 0.61 (ok) |
-| XAUUSD/Cloud-Full | 22.12. 11:45 | 3606.8 | BLAU | SHORT | 3617.6 | 3585.2 | 0.04 (ok) |
-| XAUUSD/Cloud-Full-B | 22.12. 11:45 | 3606.8 | BLAU | SHORT | 3621.2 | 3585.2 | 0.03 (ok) |
-| XAUUSD/Cloud-Lite | 22.12. 11:45 | 3606.8 | BLAU | SHORT | 3617.6 | 3585.2 | 0.04 (ok) |
-| XAUUSD/Muenze-1 | 22.12. 11:45 | 3606.8 | GELB | SHORT | 3617.6 | 3585.2 | 0.04 (ok) |
-| XAUUSD/Muenze-2 | 22.12. 11:45 | 3606.8 | GELB | SHORT | 3617.6 | 3585.2 | 0.04 (ok) |
+| EURUSD/Cloud-Full | 22.12. 12:15 | 1.0701 | ROT | SHORT | 1.0709 | 1.0684 | 0.56 (ok) |
+| EURUSD/Cloud-Full-B | 22.12. 12:15 | 1.0701 | ROT | SHORT | 1.0712 | 1.0684 | 0.42 (ok) |
+| EURUSD/Cloud-Lite | 22.12. 12:15 | 1.0701 | ROT | SHORT | 1.0709 | 1.0684 | 0.56 (ok) |
+| EURUSD/Muenze-1 | 22.12. 12:15 | 1.0701 | ROT | SHORT | 1.0709 | 1.0684 | 0.56 (ok) |
+| EURUSD/Muenze-2 | 22.12. 12:15 | 1.0701 | ROT | SHORT | 1.0709 | 1.0684 | 0.56 (ok) |
+| USDJPY/Cloud-Full | 22.12. 12:15 | 161.58 | ROT | SHORT | 161.7 | 161.34 | 0.62 (ok) |
+| USDJPY/Cloud-Full-B | 22.12. 12:15 | 161.58 | ROT | SHORT | 161.74 | 161.34 | 0.47 (ok) |
+| USDJPY/Cloud-Lite | 22.12. 12:15 | 161.58 | ROT | SHORT | 161.7 | 161.34 | 0.62 (ok) |
+| USDJPY/Muenze-1 | 22.12. 12:15 | 161.58 | ROT | SHORT | 161.7 | 161.34 | 0.62 (ok) |
+| USDJPY/Muenze-2 | 22.12. 12:15 | 161.58 | ROT | SHORT | 161.7 | 161.34 | 0.62 (ok) |
+| XAUUSD/Cloud-Full | 22.12. 12:00 | 3605.2 | BLAU | SHORT | 3615.6 | 3584.3 | 0.04 (ok) |
+| XAUUSD/Cloud-Full-B | 22.12. 12:00 | 3605.2 | BLAU | SHORT | 3619.1 | 3584.3 | 0.03 (ok) |
+| XAUUSD/Cloud-Lite | 22.12. 12:00 | 3605.2 | BLAU | SHORT | 3615.6 | 3584.3 | 0.04 (ok) |
+| XAUUSD/Muenze-1 | 22.12. 12:00 | 3605.2 | GELB | SHORT | 3615.6 | 3584.3 | 0.04 (ok) |
+| XAUUSD/Muenze-2 | 22.12. 12:00 | 3605.2 | GELB | SHORT | 3615.6 | 3584.3 | 0.04 (ok) |
 
 ## Bilanz (seit Start)
 
@@ -67,7 +67,7 @@ Vergleich Muenzwurf (Zufalls-Einstiege, gleiche Stop/Ziel-Regeln): Muenze-1: 0 T
 |---|---|---|---|---|---|---|
 | Cloud-Full | 35 | 15 von 35 | -43.62 | 94.96 | -53.90 | 9 |
 | Cloud-Lite | 35 | 15 von 35 | -36.21 | 94.96 | -53.90 | 9 |
-| Cloud-Full-B | 20 | 10 von 20 | 149.97 | 69.30 | -52.88 | 3 |
+| Cloud-Full-B | 21 | 10 von 21 | 98.94 | 69.30 | -52.88 | 3 |
 | Muenze-1 | 0 | - | 0.00 | - | - | 0 |
 | Muenze-2 | 0 | - | 0.00 | - | - | 0 |
 
