@@ -1,4 +1,4 @@
-# Rangliste der Varianten — Stand 23.12. 13:18 Berlin
+# Rangliste der Varianten — Stand 23.12. 13:33 Berlin
 
 Nur Papiergeld. R = Netto-Ergebnis je Trade durch 50 USD Risiko, nach Spread und Gebuehr. Rang nach unterer Vertrauensgrenze (Mittel-R minus 1 Standardfehler). Top 2 erst ab 30 abgeschlossenen Trades, Wechsel hoechstens einmal je 7 Tage.
 
@@ -29,7 +29,7 @@ Nur Papiergeld. R = Netto-Ergebnis je Trade durch 50 USD Risiko, nach Spread und
 | Cloud-Lite | 36 | -0.02 | -0.20 | 9966 |  |
 | Cloud-Full | 36 | -0.02 | -0.21 | 9959 |  |
 | Cloud-Full-B | 23 (noch 7 bis zur Wertung) | -0.00 | -0.23 | 9996 |  |
-| Muenze-1 | 3 (noch 27 bis zur Wertung) | -1.03 | -1.08 | 9845 | Muenzwurf: Zufalls-Einstiege, gleiche Stop/Ziel-Regeln wie Guide (Seed 1) |
+| Muenze-1 | 3 (noch 27 bis zur Wertung) | -1.03 | -1.08 | 9837 | Muenzwurf: Zufalls-Einstiege, gleiche Stop/Ziel-Regeln wie Guide (Seed 1) |
 | Muenze-2 | 0 (noch 30 bis zur Wertung) | - | - | 9992 | Muenzwurf, Seed 2 |
 
 Hinweis: Mit vielen Varianten liegt eine allein durch Zufall vorn; der Muenzwurf zeigt, wie weit Zufall traegt. Ein Vorteil gilt erst, wenn eine Variante nach 60 Trades die Hauptlinie und die Muenzwuerfe schlaegt (Kriterien H-ID5/H-GA2).
