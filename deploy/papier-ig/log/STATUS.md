@@ -1,4 +1,4 @@
-# Papierhandel Intraday Guide v5.2 (Cloud) — Stand 24.12. 20:38 Berlin
+# Papierhandel Intraday Guide v5.2 (Cloud) — Stand 24.12. 21:17 Berlin
 
 Nur Papiergeld. Rechnet den Indikator in Python nach (Full und Lite), FTMO-2-Step-Regeln, 10 000 USD.
 Kursquelle: **Yahoo** (Gold als Futures-Kurs GC=F, ein Aufschlag zum OANDA-Spot; Forex ohne Volumen, VWAP zeitgewichtet). Genauer wird es mit dem GitHub-Secret OANDA_TOKEN.
@@ -28,8 +28,8 @@ Vergleich Muenzwurf (Zufalls-Einstiege, gleiche Stop/Ziel-Regeln): Muenze-1: 6 T
 
 ## Daten
 - XAUUSD: bis 24.12. 19:05 Berlin
-- EURUSD: bis 24.12. 20:35 Berlin
-- USDJPY: bis 24.12. 20:35 Berlin
+- EURUSD: bis 24.12. 21:15 Berlin
+- USDJPY: bis 24.12. 21:15 Berlin
 - **Luecken XAUUSD:** 1 (Handelszeit 07-17 UTC), zuletzt 24.12. 08:00 bis 24.12. 15:30 Berlin
 
 ## Konten
@@ -46,16 +46,16 @@ Vergleich Muenzwurf (Zufalls-Einstiege, gleiche Stop/Ziel-Regeln): Muenze-1: 6 T
 
 | Symbol/Konto | Kerze bis | Kurs | Ampel | Richtung | Stop | Ziel | Groesse |
 |---|---|---|---|---|---|---|---|
-| EURUSD/Cloud-Full | 24.12. 20:30 | 1.071 | ROT | - |  |  | 0.86 (ok) |
-| EURUSD/Cloud-Full-B | 24.12. 20:30 | 1.071 | ROT | - |  |  | 0.66 (ok) |
-| EURUSD/Cloud-Lite | 24.12. 20:30 | 1.071 | ROT | - |  |  | 0.86 (ok) |
-| EURUSD/Muenze-1 | 24.12. 20:30 | 1.071 | ROT | - |  |  | 0.86 (ok) |
-| EURUSD/Muenze-2 | 24.12. 20:30 | 1.071 | ROT | - |  |  | 0.86 (ok) |
-| USDJPY/Cloud-Full | 24.12. 20:30 | 161.9 | ROT | - |  |  | 0.97 (ok) |
-| USDJPY/Cloud-Full-B | 24.12. 20:30 | 161.9 | ROT | - |  |  | 0.74 (ok) |
-| USDJPY/Cloud-Lite | 24.12. 20:30 | 161.9 | ROT | - |  |  | 0.97 (ok) |
-| USDJPY/Muenze-1 | 24.12. 20:30 | 161.9 | ROT | - |  |  | 0.97 (ok) |
-| USDJPY/Muenze-2 | 24.12. 20:30 | 161.9 | ROT | - |  |  | 0.97 (ok) |
+| EURUSD/Cloud-Full | 24.12. 21:15 | 1.0708 | ROT | - |  |  | 0.88 (ok) |
+| EURUSD/Cloud-Full-B | 24.12. 21:15 | 1.0708 | ROT | - |  |  | 0.67 (ok) |
+| EURUSD/Cloud-Lite | 24.12. 21:15 | 1.0708 | ROT | - |  |  | 0.88 (ok) |
+| EURUSD/Muenze-1 | 24.12. 21:15 | 1.0708 | ROT | - |  |  | 0.88 (ok) |
+| EURUSD/Muenze-2 | 24.12. 21:15 | 1.0708 | ROT | - |  |  | 0.88 (ok) |
+| USDJPY/Cloud-Full | 24.12. 21:15 | 161.92 | ROT | - |  |  | 1.03 (ok) |
+| USDJPY/Cloud-Full-B | 24.12. 21:15 | 161.92 | ROT | - |  |  | 0.79 (ok) |
+| USDJPY/Cloud-Lite | 24.12. 21:15 | 161.92 | ROT | - |  |  | 1.03 (ok) |
+| USDJPY/Muenze-1 | 24.12. 21:15 | 161.92 | ROT | - |  |  | 1.03 (ok) |
+| USDJPY/Muenze-2 | 24.12. 21:15 | 161.92 | ROT | - |  |  | 1.03 (ok) |
 | XAUUSD/Cloud-Full | 24.12. 19:00 | 3644.8 | ROT | - |  |  | 0.05 (ok) |
 | XAUUSD/Cloud-Full-B | 24.12. 19:00 | 3644.8 | ROT | - |  |  | 0.03 (ok) |
 | XAUUSD/Cloud-Lite | 24.12. 19:00 | 3644.8 | ROT | - |  |  | 0.05 (ok) |
