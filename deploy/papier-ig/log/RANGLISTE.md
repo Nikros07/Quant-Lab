@@ -1,4 +1,4 @@
-# Rangliste der Varianten — Stand 24.12. 09:18 Berlin
+# Rangliste der Varianten — Stand 24.12. 09:33 Berlin
 
 Nur Papiergeld. R = Netto-Ergebnis je Trade durch 50 USD Risiko, nach Spread und Gebuehr. Rang nach unterer Vertrauensgrenze (Mittel-R minus 1 Standardfehler). Top 2 erst ab 30 abgeschlossenen Trades, Wechsel hoechstens einmal je 7 Tage.
 
