@@ -1,4 +1,4 @@
-# Papierhandel Intraday Guide v5.2 (Cloud) — Stand 27.12. 23:17 Berlin
+# Papierhandel Intraday Guide v5.2 (Cloud) — Stand 28.12. 00:17 Berlin
 
 Nur Papiergeld. Rechnet den Indikator in Python nach (Full und Lite), FTMO-2-Step-Regeln, 10 000 USD.
 Kursquelle: **Yahoo** (Gold als Futures-Kurs GC=F, ein Aufschlag zum OANDA-Spot; Forex ohne Volumen, VWAP zeitgewichtet). Genauer wird es mit dem GitHub-Secret OANDA_TOKEN.
@@ -27,7 +27,7 @@ Noch keine Top 2: Noch zu wenige Trades: Top 2 gibt es ab 30 abgeschlossenen Tra
 Vergleich Muenzwurf (Zufalls-Einstiege, gleiche Stop/Ziel-Regeln): Muenze-1: 6 Trades, Mittel-R -0.60; Muenze-2: 3 Trades, Mittel-R +0.80
 
 ## Daten
-- XAUUSD: bis 24.12. 19:05 Berlin
+- XAUUSD: bis 28.12. 00:10 Berlin
 - EURUSD: bis 25.12. 23:30 Berlin
 - USDJPY: bis 25.12. 09:20 Berlin
 - **Luecken XAUUSD:** 2 (Handelszeit 07-17 UTC), zuletzt 25.12. 08:00 bis 25.12. 18:00 Berlin
@@ -58,11 +58,11 @@ Vergleich Muenzwurf (Zufalls-Einstiege, gleiche Stop/Ziel-Regeln): Muenze-1: 6 T
 | USDJPY/Cloud-Lite | 25.12. 09:15 | 161.75 | ROT | SHORT | 161.85 | 161.54 | 0.72 (ok) |
 | USDJPY/Muenze-1 | 25.12. 09:15 | 161.75 | ROT | SHORT | 161.85 | 161.54 | 0.72 (ok) |
 | USDJPY/Muenze-2 | 25.12. 09:15 | 161.75 | ROT | SHORT | 161.85 | 161.54 | 0.72 (ok) |
-| XAUUSD/Cloud-Full | 24.12. 19:00 | 3644.8 | ROT | - |  |  | 0.05 (ok) |
-| XAUUSD/Cloud-Full-B | 24.12. 19:00 | 3644.8 | ROT | - |  |  | 0.03 (ok) |
-| XAUUSD/Cloud-Lite | 24.12. 19:00 | 3644.8 | ROT | - |  |  | 0.05 (ok) |
-| XAUUSD/Muenze-1 | 24.12. 19:00 | 3644.8 | ROT | - |  |  | 0.05 (ok) |
-| XAUUSD/Muenze-2 | 24.12. 19:00 | 3644.8 | ROT | - |  |  | 0.05 (ok) |
+| XAUUSD/Cloud-Full | 24.12. 19:15 | 3646.1 | ROT | - |  |  | 0.05 (ok) |
+| XAUUSD/Cloud-Full-B | 24.12. 19:15 | 3646.1 | ROT | - |  |  | 0.04 (ok) |
+| XAUUSD/Cloud-Lite | 24.12. 19:15 | 3646.1 | ROT | - |  |  | 0.05 (ok) |
+| XAUUSD/Muenze-1 | 24.12. 19:15 | 3646.1 | ROT | - |  |  | 0.05 (ok) |
+| XAUUSD/Muenze-2 | 24.12. 19:15 | 3646.1 | ROT | - |  |  | 0.05 (ok) |
 
 ## Bilanz (seit Start)
 
