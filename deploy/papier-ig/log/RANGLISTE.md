@@ -1,4 +1,4 @@
-# Rangliste der Varianten — Stand 28.12. 10:48 Berlin
+# Rangliste der Varianten — Stand 28.12. 11:18 Berlin
 
 Nur Papiergeld. R = Netto-Ergebnis je Trade durch 50 USD Risiko, nach Spread und Gebuehr. Rang nach unterer Vertrauensgrenze (Mittel-R minus 1 Standardfehler). Top 2 erst ab 30 abgeschlossenen Trades, Wechsel hoechstens einmal je 7 Tage.
 
@@ -17,10 +17,10 @@ Nur Papiergeld. R = Netto-Ergebnis je Trade durch 50 USD Risiko, nach Spread und
 | V09-TrendLangsam | 7 (noch 23 bis zur Wertung) | -0.39 | -0.77 | 9862 | Stunden-EMA 100 |
 | V02-WeiterStop | 6 (noch 24 bis zur Wertung) | -0.17 | -0.68 | 9947 | Stop 2,5 ATR, Ziel 2 R, Haltedauer 480 |
 | V07-Streng | 6 (noch 24 bis zur Wertung) | -0.72 | -0.94 | 9782 | nicht weit vom VWAP (1,0 ATR), 1 Verlust-Trade, 2 Signale |
-| V06-SpaeteOR | 4 (noch 26 bis zur Wertung) | -0.09 | -0.73 | 9983 | Opening Range 60 min |
-| V11-GA1 | 3 (noch 27 bis zur Wertung) | -0.50 | -0.83 | 9925 | GA-Plateau (1h): OR 60, Stop 4 ATR (gedeckelt), Ziel 2 R, Haltedauer 480 |
-| V12-GA2 | 3 (noch 27 bis zur Wertung) | -0.50 | -0.83 | 9925 | GA-Nachbar: 3 Signale, 1 Verlust-Trade, Haltedauer 360 |
-| V13-GA3 | 3 (noch 27 bis zur Wertung) | -0.50 | -0.83 | 9925 | GA-Nachbar: 1 Signal, 3 Verlust-Trades, frisch 60 |
+| V06-SpaeteOR | 4 (noch 26 bis zur Wertung) | -0.09 | -0.73 | 9980 | Opening Range 60 min |
+| V11-GA1 | 3 (noch 27 bis zur Wertung) | -0.50 | -0.83 | 9924 | GA-Plateau (1h): OR 60, Stop 4 ATR (gedeckelt), Ziel 2 R, Haltedauer 480 |
+| V12-GA2 | 3 (noch 27 bis zur Wertung) | -0.50 | -0.83 | 9924 | GA-Nachbar: 3 Signale, 1 Verlust-Trade, Haltedauer 360 |
+| V13-GA3 | 3 (noch 27 bis zur Wertung) | -0.50 | -0.83 | 9924 | GA-Nachbar: 1 Signal, 3 Verlust-Trades, frisch 60 |
 
 ## Vergleich: Hauptkonten und Muenzwurf
 
@@ -30,7 +30,7 @@ Nur Papiergeld. R = Netto-Ergebnis je Trade durch 50 USD Risiko, nach Spread und
 | Cloud-Full | 41 | +0.00 | -0.17 | 10006 |  |
 | Cloud-Full-B | 27 (noch 3 bis zur Wertung) | +0.00 | -0.21 | 10003 |  |
 | Muenze-1 | 6 (noch 24 bis zur Wertung) | -0.60 | -1.04 | 9821 | Muenzwurf: Zufalls-Einstiege, gleiche Stop/Ziel-Regeln wie Guide (Seed 1) |
-| Muenze-2 | 3 (noch 27 bis zur Wertung) | +0.80 | -0.14 | 10120 | Muenzwurf, Seed 2 |
+| Muenze-2 | 3 (noch 27 bis zur Wertung) | +0.80 | -0.14 | 10114 | Muenzwurf, Seed 2 |
 
 Hinweis: Mit vielen Varianten liegt eine allein durch Zufall vorn; der Muenzwurf zeigt, wie weit Zufall traegt. Ein Vorteil gilt erst, wenn eine Variante nach 60 Trades die Hauptlinie und die Muenzwuerfe schlaegt (Kriterien H-ID5/H-GA2).
 
