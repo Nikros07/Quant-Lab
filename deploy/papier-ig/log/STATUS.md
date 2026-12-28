@@ -1,4 +1,4 @@
-# Papierhandel Intraday Guide v5.2 (Cloud) — Stand 28.12. 10:48 Berlin
+# Papierhandel Intraday Guide v5.2 (Cloud) — Stand 28.12. 11:03 Berlin
 
 Nur Papiergeld. Rechnet den Indikator in Python nach (Full und Lite), FTMO-2-Step-Regeln, 10 000 USD.
 Kursquelle: **Yahoo** (Gold als Futures-Kurs GC=F, ein Aufschlag zum OANDA-Spot; Forex ohne Volumen, VWAP zeitgewichtet). Genauer wird es mit dem GitHub-Secret OANDA_TOKEN.
@@ -10,11 +10,11 @@ Kursquelle: **Yahoo** (Gold als Futures-Kurs GC=F, ein Aufschlag zum OANDA-Spot;
 
 | Konto | Saldo | seit Start | Abstand Tagesgrenze | Trades (Treffer) | Offen | Mindesttage |
 |---|---|---|---|---|---|---|
-| **Cloud-Full** | 10005.62 | +4.06 (+0.04 %) | 444 | 41 (18) | USDJPY L | 17/4 |
-| **Cloud-Lite** | 10013.04 | +11.47 (+0.11 %) | 444 | 41 (18) | USDJPY L | 17/4 |
-| **Cloud-Full-B** | 10003.34 | +3.12 (+0.03 %) | 446 | 27 (12) | USDJPY L | 11/4 |
+| **Cloud-Full** | 10005.62 | +13.45 (+0.13 %) | 453 | 41 (18) | USDJPY L | 17/4 |
+| **Cloud-Lite** | 10013.04 | +20.86 (+0.21 %) | 453 | 41 (18) | USDJPY L | 17/4 |
+| **Cloud-Full-B** | 10003.34 | +9.57 (+0.10 %) | 452 | 27 (12) | USDJPY L | 11/4 |
 | **Muenze-1** | 9821.10 | -178.90 (-1.79 %) | 500 | 6 (1) | - | 2/4 |
-| **Muenze-2** | 10119.64 | +119.64 (+1.20 %) | 500 | 3 (2) | - | 1/4 |
+| **Muenze-2** | 10114.49 | +101.15 (+1.01 %) | 482 | 3 (2) | EURUSD S, USDJPY S | 2/4 |
 
 ![Verlauf der Konten](equity.svg)
 
@@ -27,9 +27,9 @@ Noch keine Top 2: Noch zu wenige Trades: Top 2 gibt es ab 30 abgeschlossenen Tra
 Vergleich Muenzwurf (Zufalls-Einstiege, gleiche Stop/Ziel-Regeln): Muenze-1: 6 Trades, Mittel-R -0.60; Muenze-2: 3 Trades, Mittel-R +0.80
 
 ## Daten
-- XAUUSD: bis 28.12. 10:40 Berlin
-- EURUSD: bis 28.12. 10:45 Berlin
-- USDJPY: bis 28.12. 10:45 Berlin
+- XAUUSD: bis 28.12. 10:55 Berlin
+- EURUSD: bis 28.12. 11:00 Berlin
+- USDJPY: bis 28.12. 11:00 Berlin
 - **Luecken XAUUSD:** 2 (Handelszeit 07-17 UTC), zuletzt 25.12. 08:00 bis 25.12. 18:00 Berlin
 - **Luecken EURUSD:** 2 (Handelszeit 07-17 UTC), zuletzt 25.12. 08:50 bis 25.12. 18:00 Berlin
 - **Luecken USDJPY:** 1 (Handelszeit 07-17 UTC), zuletzt 25.12. 09:20 bis 25.12. 18:00 Berlin
@@ -38,31 +38,31 @@ Vergleich Muenzwurf (Zufalls-Einstiege, gleiche Stop/Ziel-Regeln): Muenze-1: 6 T
 
 | Konto | Status | Saldo | Equity | Abstand Tagesgrenze | Trades heute | Offen | Handelstage |
 |---|---|---|---|---|---|---|---|
-| Cloud-Full | AKTIV | 10005.62 | 10004.06 | 444 (GRUEN) | 2 | USDJPY LONG 0.51 Lot | 17/4 |
-| Cloud-Lite | AKTIV | 10013.04 | 10011.47 | 444 (GRUEN) | 2 | USDJPY LONG 0.51 Lot | 17/4 |
-| Cloud-Full-B | AKTIV | 10003.34 | 10003.12 | 446 (GRUEN) | 2 | USDJPY LONG 0.35 Lot | 11/4 |
+| Cloud-Full | AKTIV | 10005.62 | 10013.45 | 453 (GRUEN) | 2 | USDJPY LONG 0.51 Lot | 17/4 |
+| Cloud-Lite | AKTIV | 10013.04 | 10020.86 | 453 (GRUEN) | 2 | USDJPY LONG 0.51 Lot | 17/4 |
+| Cloud-Full-B | AKTIV | 10003.34 | 10009.57 | 452 (GRUEN) | 2 | USDJPY LONG 0.35 Lot | 11/4 |
 | Muenze-1 | AKTIV | 9821.10 | 9821.10 | 500 (GRUEN) | 0 | - | 2/4 |
-| Muenze-2 | AKTIV | 10119.64 | 10119.64 | 500 (GRUEN) | 0 | - | 1/4 |
+| Muenze-2 | AKTIV | 10114.49 | 10101.15 | 482 (GRUEN) | 2 | EURUSD SHORT 0.51 Lot, USDJPY SHORT 0.52 Lot | 2/4 |
 
 ## Indikator jetzt (letzte fertige 15-min-Kerze)
 
 | Symbol/Konto | Kerze bis | Kurs | Ampel | Richtung | Stop | Ziel | Groesse |
 |---|---|---|---|---|---|---|---|
-| EURUSD/Cloud-Full | 28.12. 10:45 | 1.0686 | ROT | SHORT | 1.0695 | 1.0668 | 0.51 (ok) |
-| EURUSD/Cloud-Full-B | 28.12. 10:45 | 1.0686 | ROT | SHORT | 1.0698 | 1.0668 | 0.39 (ok) |
-| EURUSD/Cloud-Lite | 28.12. 10:45 | 1.0686 | ROT | SHORT | 1.0695 | 1.0668 | 0.51 (ok) |
-| EURUSD/Muenze-1 | 28.12. 10:45 | 1.0686 | ROT | SHORT | 1.0695 | 1.0668 | 0.51 (ok) |
-| EURUSD/Muenze-2 | 28.12. 10:45 | 1.0686 | BLAU | SHORT | 1.0695 | 1.0668 | 0.51 (ok) |
-| USDJPY/Cloud-Full | 28.12. 10:45 | 162.85 | BLAU | LONG | 162.71 | 163.15 | 0.52 (ok) |
-| USDJPY/Cloud-Full-B | 28.12. 10:45 | 162.85 | BLAU | LONG | 162.66 | 163.15 | 0.4 (ok) |
-| USDJPY/Cloud-Lite | 28.12. 10:45 | 162.85 | BLAU | LONG | 162.71 | 163.15 | 0.52 (ok) |
-| USDJPY/Muenze-1 | 28.12. 10:45 | 162.85 | GELB | LONG | 162.71 | 163.15 | 0.52 (ok) |
-| USDJPY/Muenze-2 | 28.12. 10:45 | 162.85 | BLAU | LONG | 162.71 | 163.15 | 0.52 (ok) |
-| XAUUSD/Cloud-Full | 28.12. 10:30 | 3616.6 | ROT | SHORT | 3627.3 | 3595.2 | 0.04 (ok) |
-| XAUUSD/Cloud-Full-B | 28.12. 10:30 | 3616.6 | ROT | SHORT | 3630.8 | 3595.2 | 0.03 (ok) |
-| XAUUSD/Cloud-Lite | 28.12. 10:30 | 3616.6 | ROT | SHORT | 3627.3 | 3595.2 | 0.04 (ok) |
-| XAUUSD/Muenze-1 | 28.12. 10:30 | 3616.6 | ROT | SHORT | 3627.3 | 3595.2 | 0.04 (ok) |
-| XAUUSD/Muenze-2 | 28.12. 10:30 | 3616.6 | ROT | SHORT | 3627.3 | 3595.2 | 0.04 (ok) |
+| EURUSD/Cloud-Full | 28.12. 11:00 | 1.0686 | ROT | SHORT | 1.0695 | 1.0668 | 0.53 (ok) |
+| EURUSD/Cloud-Full-B | 28.12. 11:00 | 1.0686 | ROT | SHORT | 1.0698 | 1.0668 | 0.4 (ok) |
+| EURUSD/Cloud-Lite | 28.12. 11:00 | 1.0686 | ROT | SHORT | 1.0695 | 1.0668 | 0.53 (ok) |
+| EURUSD/Muenze-1 | 28.12. 11:00 | 1.0686 | ROT | SHORT | 1.0695 | 1.0668 | 0.53 (ok) |
+| EURUSD/Muenze-2 | 28.12. 11:00 | 1.0686 | BLAU | SHORT | 1.0695 | 1.0668 | 0.53 (ok) |
+| USDJPY/Cloud-Full | 28.12. 11:00 | 162.88 | BLAU | LONG | 162.74 | 163.17 | 0.54 (ok) |
+| USDJPY/Cloud-Full-B | 28.12. 11:00 | 162.88 | BLAU | LONG | 162.69 | 163.17 | 0.41 (ok) |
+| USDJPY/Cloud-Lite | 28.12. 11:00 | 162.88 | BLAU | LONG | 162.74 | 163.17 | 0.54 (ok) |
+| USDJPY/Muenze-1 | 28.12. 11:00 | 162.88 | GELB | LONG | 162.74 | 163.17 | 0.54 (ok) |
+| USDJPY/Muenze-2 | 28.12. 11:00 | 162.88 | BLAU | LONG | 162.74 | 163.17 | 0.54 (ok) |
+| XAUUSD/Cloud-Full | 28.12. 10:45 | 3613.9 | ROT | SHORT | 3624.3 | 3593.1 | 0.04 (ok) |
+| XAUUSD/Cloud-Full-B | 28.12. 10:45 | 3613.9 | ROT | SHORT | 3627.8 | 3593.1 | 0.03 (ok) |
+| XAUUSD/Cloud-Lite | 28.12. 10:45 | 3613.9 | ROT | SHORT | 3624.3 | 3593.1 | 0.04 (ok) |
+| XAUUSD/Muenze-1 | 28.12. 10:45 | 3613.9 | ROT | SHORT | 3624.3 | 3593.1 | 0.04 (ok) |
+| XAUUSD/Muenze-2 | 28.12. 10:45 | 3613.9 | BLAU | SHORT | 3624.3 | 3593.1 | 0.04 (ok) |
 
 ## Bilanz (seit Start)
 
