@@ -1,4 +1,4 @@
-# Rangliste der Varianten — Stand 29.12. 11:03 Berlin
+# Rangliste der Varianten — Stand 29.12. 11:18 Berlin
 
 Nur Papiergeld. R = Netto-Ergebnis je Trade durch 50 USD Risiko, nach Spread und Gebuehr. Rang nach unterer Vertrauensgrenze (Mittel-R minus 1 Standardfehler). Top 2 erst ab 30 abgeschlossenen Trades, Wechsel hoechstens einmal je 7 Tage.
 
@@ -8,10 +8,10 @@ Nur Papiergeld. R = Netto-Ergebnis je Trade durch 50 USD Risiko, nach Spread und
 
 | Konto | Trades | Mittel-R | untere Grenze | Saldo | Einstellung |
 |---|---|---|---|---|---|
+| V04-B-Ziel2 | 10 (noch 20 bis zur Wertung) | -0.53 | -0.85 | 9736 | wie Full-B, Ziel 2 R |
+| V05-B-Kurz | 10 (noch 20 bis zur Wertung) | -0.55 | -0.80 | 9724 | wie Full-B, 1 Signal, Haltedauer 240 |
 | V01-FruehErnte | 9 (noch 21 bis zur Wertung) | -0.35 | -0.64 | 9839 | Ziel 1,0 R, Stop 1,5 ATR (hohe Trefferquote) |
 | V02-WeiterStop | 9 (noch 21 bis zur Wertung) | -0.34 | -0.70 | 9843 | Stop 2,5 ATR, Ziel 2 R, Haltedauer 480 |
-| V04-B-Ziel2 | 9 (noch 21 bis zur Wertung) | -0.50 | -0.85 | 9776 | wie Full-B, Ziel 2 R |
-| V05-B-Kurz | 9 (noch 21 bis zur Wertung) | -0.52 | -0.80 | 9764 | wie Full-B, 1 Signal, Haltedauer 240 |
 | V08-Frisch | 9 (noch 21 bis zur Wertung) | -0.23 | -0.61 | 9892 | nur frische Ausbrueche (30 min) |
 | V10-TrendSchnell | 9 (noch 21 bis zur Wertung) | -0.23 | -0.61 | 9896 | Stunden-EMA 20 |
 | V03-EinSignal | 8 (noch 22 bis zur Wertung) | -0.46 | -0.80 | 9812 | hoechstens 1 Signal je Tag |
@@ -28,9 +28,9 @@ Nur Papiergeld. R = Netto-Ergebnis je Trade durch 50 USD Risiko, nach Spread und
 |---|---|---|---|---|---|
 | Cloud-Lite | 42 | -0.02 | -0.19 | 9961 |  |
 | Cloud-Full | 42 | -0.02 | -0.19 | 9953 |  |
-| Cloud-Full-B | 28 (noch 2 bis zur Wertung) | -0.03 | -0.24 | 9955 |  |
+| Cloud-Full-B | 29 (noch 1 bis zur Wertung) | -0.06 | -0.26 | 9915 |  |
+| Muenze-2 | 7 (noch 23 bis zur Wertung) | +0.69 | +0.21 | 10238 | Muenzwurf, Seed 2 |
 | Muenze-1 | 6 (noch 24 bis zur Wertung) | -0.60 | -1.04 | 9821 | Muenzwurf: Zufalls-Einstiege, gleiche Stop/Ziel-Regeln wie Guide (Seed 1) |
-| Muenze-2 | 6 (noch 24 bis zur Wertung) | +0.99 | +0.54 | 10296 | Muenzwurf, Seed 2 |
 
 Hinweis: Mit vielen Varianten liegt eine allein durch Zufall vorn; der Muenzwurf zeigt, wie weit Zufall traegt. Ein Vorteil gilt erst, wenn eine Variante nach 60 Trades die Hauptlinie und die Muenzwuerfe schlaegt (Kriterien H-ID5/H-GA2).
 
