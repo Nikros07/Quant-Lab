@@ -1,4 +1,4 @@
-# Rangliste der Varianten — Stand 29.12. 11:18 Berlin
+# Rangliste der Varianten — Stand 29.12. 11:33 Berlin
 
 Nur Papiergeld. R = Netto-Ergebnis je Trade durch 50 USD Risiko, nach Spread und Gebuehr. Rang nach unterer Vertrauensgrenze (Mittel-R minus 1 Standardfehler). Top 2 erst ab 30 abgeschlossenen Trades, Wechsel hoechstens einmal je 7 Tage.
 
@@ -13,11 +13,11 @@ Nur Papiergeld. R = Netto-Ergebnis je Trade durch 50 USD Risiko, nach Spread und
 | V01-FruehErnte | 9 (noch 21 bis zur Wertung) | -0.35 | -0.64 | 9839 | Ziel 1,0 R, Stop 1,5 ATR (hohe Trefferquote) |
 | V02-WeiterStop | 9 (noch 21 bis zur Wertung) | -0.34 | -0.70 | 9843 | Stop 2,5 ATR, Ziel 2 R, Haltedauer 480 |
 | V08-Frisch | 9 (noch 21 bis zur Wertung) | -0.23 | -0.61 | 9892 | nur frische Ausbrueche (30 min) |
-| V10-TrendSchnell | 9 (noch 21 bis zur Wertung) | -0.23 | -0.61 | 9896 | Stunden-EMA 20 |
+| V10-TrendSchnell | 9 (noch 21 bis zur Wertung) | -0.23 | -0.61 | 9892 | Stunden-EMA 20 |
 | V03-EinSignal | 8 (noch 22 bis zur Wertung) | -0.46 | -0.80 | 9812 | hoechstens 1 Signal je Tag |
 | V09-TrendLangsam | 8 (noch 22 bis zur Wertung) | -0.47 | -0.80 | 9809 | Stunden-EMA 100 |
 | V06-SpaeteOR | 7 (noch 23 bis zur Wertung) | -0.34 | -0.73 | 9876 | Opening Range 60 min |
-| V07-Streng | 7 (noch 23 bis zur Wertung) | -0.76 | -0.95 | 9733 | nicht weit vom VWAP (1,0 ATR), 1 Verlust-Trade, 2 Signale |
+| V07-Streng | 7 (noch 23 bis zur Wertung) | -0.76 | -0.95 | 9729 | nicht weit vom VWAP (1,0 ATR), 1 Verlust-Trade, 2 Signale |
 | V11-GA1 | 6 (noch 24 bis zur Wertung) | -0.42 | -0.63 | 9874 | GA-Plateau (1h): OR 60, Stop 4 ATR (gedeckelt), Ziel 2 R, Haltedauer 480 |
 | V12-GA2 | 6 (noch 24 bis zur Wertung) | -0.42 | -0.63 | 9874 | GA-Nachbar: 3 Signale, 1 Verlust-Trade, Haltedauer 360 |
 | V13-GA3 | 6 (noch 24 bis zur Wertung) | -0.42 | -0.63 | 9874 | GA-Nachbar: 1 Signal, 3 Verlust-Trades, frisch 60 |
