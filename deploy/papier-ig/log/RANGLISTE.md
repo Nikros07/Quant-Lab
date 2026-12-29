@@ -1,4 +1,4 @@
-# Rangliste der Varianten — Stand 29.12. 18:48 Berlin
+# Rangliste der Varianten — Stand 29.12. 19:17 Berlin
 
 Nur Papiergeld. R = Netto-Ergebnis je Trade durch 50 USD Risiko, nach Spread und Gebuehr. Rang nach unterer Vertrauensgrenze (Mittel-R minus 1 Standardfehler). Top 2 erst ab 30 abgeschlossenen Trades, Wechsel hoechstens einmal je 7 Tage.
 
@@ -8,7 +8,7 @@ Nur Papiergeld. R = Netto-Ergebnis je Trade durch 50 USD Risiko, nach Spread und
 
 | Konto | Trades | Mittel-R | untere Grenze | Saldo | Einstellung |
 |---|---|---|---|---|---|
-| V04-B-Ziel2 | 11 (noch 19 bis zur Wertung) | -0.57 | -0.87 | 9684 | wie Full-B, Ziel 2 R |
+| V04-B-Ziel2 | 11 (noch 19 bis zur Wertung) | -0.57 | -0.87 | 9685 | wie Full-B, Ziel 2 R |
 | V05-B-Kurz | 11 (noch 19 bis zur Wertung) | -0.54 | -0.77 | 9702 | wie Full-B, 1 Signal, Haltedauer 240 |
 | V10-TrendSchnell | 11 (noch 19 bis zur Wertung) | -0.31 | -0.63 | 9830 | Stunden-EMA 20 |
 | V01-FruehErnte | 10 (noch 20 bis zur Wertung) | -0.32 | -0.58 | 9842 | Ziel 1,0 R, Stop 1,5 ATR (hohe Trefferquote) |
