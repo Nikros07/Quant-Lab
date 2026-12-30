@@ -50,6 +50,20 @@ def je_konto(c: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(z)
 
 
+def ohne_gebuehr(c: pd.DataFrame) -> pd.DataFrame:
+    """Was-wäre-wenn: Ergebnis ohne die 5-USD-je-Lot-Gebühr (der Spread steckt weiter im Kurs, wie live)."""
+    z = []
+    for k, g in c.groupby("konto"):
+        r = g.R_brutto.to_numpy()
+        n = len(r)
+        sd = r.std(ddof=1) if n > 1 else float("nan")
+        se = sd / np.sqrt(n) if n > 1 else float("nan")
+        lo, hi = boot_band(r) if n > 2 else (float("nan"), float("nan"))
+        z.append(dict(konto=k, n=n, ergebnis_usd=g.pnl_brutto.sum(), mittel_R=r.mean(), t=r.mean() / se if se and se > 0 else float("nan"),
+                      band_lo=lo, band_hi=hi))
+    return pd.DataFrame(z)
+
+
 def trennschaerfe(sd: float, edge: float = 0.10, z_alpha: float = 1.96, z_power: float = 0.84) -> int:
     """Trades, damit ein wahrer Vorteil `edge` (in R) mit 80 % Macht bei 5 % Fehlalarm erkannt wird."""
     return int(np.ceil(((z_alpha + z_power) * sd / edge) ** 2))
@@ -88,6 +102,7 @@ def main(pfad: Path, ziel: Path | None) -> str:
     h = k[k.konto == "Cloud-Full"].iloc[0]
     zeilen += [f"Kosten: Brutto {h.brutto:.1f} USD, Gebühr {h.gebuehr:.1f} USD → Gebühr frisst {h.gebuehr / h.brutto * 100:.0f} % des Brutto "
                f"(Cloud-Full). Brutto je Trade {h.brutto / RISK / h.n:+.3f} R, Gebühr je Trade {h.gebuehr / RISK / h.n:.3f} R.", ""]
+    zeilen += ["## Was-wäre-wenn: ohne Gebühr (Spread bleibt drin)", "", fmt(ohne_gebuehr(c)), ""]
     sd = h.sd_R
     zeilen += [f"Trennschärfe: Streuung je Trade {sd:.2f} R. Um einen echten Vorteil von +0,10 R je Trade zu erkennen "
                f"(80 % Macht, 5 % Fehlalarm), braucht man **{trennschaerfe(sd)} Trades** pro Konto; für +0,20 R {trennschaerfe(sd, 0.20)}. "

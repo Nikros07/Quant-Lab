@@ -27,6 +27,29 @@ Datei: /tmp/plog/deploy/papier-ig/log/trades.csv  ·  Trades (FOLGEN, geschlosse
 
 Kosten: Brutto 115.6 USD, Gebühr 110.9 USD → Gebühr frisst 96 % des Brutto (Cloud-Full). Brutto je Trade +0.050 R, Gebühr je Trade 0.048 R.
 
+## Was-wäre-wenn: ohne Gebühr (Spread bleibt drin)
+
+| konto            |   n |   ergebnis_usd |   mittel_R |     t |   band_lo |   band_hi |
+|:-----------------|----:|---------------:|-----------:|------:|----------:|----------:|
+| Cloud-Full       |  46 |         115.56 |       0.05 |  0.3  |     -0.26 |      0.38 |
+| Cloud-Full-B     |  33 |           7.16 |       0    |  0.02 |     -0.36 |      0.38 |
+| Cloud-Lite       |  46 |         119.02 |       0.05 |  0.31 |     -0.26 |      0.38 |
+| Muenze-1         |   9 |        -303.34 |      -0.67 | -2.25 |     -1    |     -0.07 |
+| Muenze-2         |   9 |         358.37 |       0.8  |  2.06 |      0.06 |      1.44 |
+| V01-FruehErnte   |  13 |         -14.74 |      -0.02 | -0.1  |     -0.47 |      0.41 |
+| V02-WeiterStop   |  12 |         -71.44 |      -0.12 | -0.38 |     -0.66 |      0.51 |
+| V03-EinSignal    |  11 |         -49.06 |      -0.09 | -0.29 |     -0.63 |      0.52 |
+| V04-B-Ziel2      |  14 |        -296.19 |      -0.42 | -1.47 |     -0.95 |      0.17 |
+| V05-B-Kurz       |  14 |        -230.24 |      -0.33 | -1.43 |     -0.74 |      0.14 |
+| V06-SpaeteOR     |  10 |          82.79 |       0.17 |  0.43 |     -0.5  |      0.91 |
+| V07-Streng       |  10 |         -92.73 |      -0.19 | -0.56 |     -0.74 |      0.48 |
+| V08-Frisch       |  13 |         -14.45 |      -0.02 | -0.07 |     -0.58 |      0.57 |
+| V09-TrendLangsam |  12 |        -101.02 |      -0.17 | -0.57 |     -0.68 |      0.41 |
+| V10-TrendSchnell |  14 |         -76.2  |      -0.11 | -0.37 |     -0.63 |      0.48 |
+| V11-GA1          |   8 |        -128.3  |      -0.32 | -1.86 |     -0.64 |     -0.02 |
+| V12-GA2          |   9 |        -114.55 |      -0.25 | -1.59 |     -0.57 |      0.01 |
+| V13-GA3          |   8 |        -128.3  |      -0.32 | -1.86 |     -0.64 |     -0.02 |
+
 Trennschärfe: Streuung je Trade 1.12 R. Um einen echten Vorteil von +0,10 R je Trade zu erkennen (80 % Macht, 5 % Fehlalarm), braucht man **982 Trades** pro Konto; für +0,20 R 246. Aktuell: 46.
 
 ## Hauptlinie nach Gruppen (nur beschreibend, kleine Zahlen, nicht zum Auswählen verwenden)
