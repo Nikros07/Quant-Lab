@@ -294,3 +294,8 @@ recorded_at,hypothesis,strategy,variant,sharpe,n_obs,source
 2026-12-21T17:15:41Z,H-GA1,ig_ga_1h,K1_A,0.02428724413581513,229,check_hga1 2026-12-21
 2026-12-21T17:15:41Z,H-GA1,ig_ga_1h,K2_B,0.040853850805985414,229,check_hga1 2026-12-21
 2026-12-21T17:15:41Z,H-GA1,ig_ga_1h,suchraum_23677_genome,-0.014158010481125556,424,check_hga1 2026-12-21
+2026-12-30T17:03:05Z,H-BW1,stundendrift_Gold,walkforward9m,-0.08020580644101542,168,check_hbw 2026-12-30
+2026-12-30T17:03:05Z,H-BW1,stundendrift_EURUSD,walkforward9m,-0.11178385063995895,370,check_hbw 2026-12-30
+2026-12-30T17:03:05Z,H-BW1,stundendrift_USDJPY,walkforward9m,-0.15753197162619068,372,check_hbw 2026-12-30
+2026-12-30T17:03:05Z,H-BW2,tagesmomentum_spy,normal,-0.08088816134163611,517,check_hbw 2026-12-30
+2026-12-30T17:03:05Z,H-BW2,tagesmomentum_spy,umgekehrt,-0.021574457558365474,517,check_hbw 2026-12-30
