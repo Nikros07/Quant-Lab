@@ -420,3 +420,8 @@ un_v6_tests.ps1. Kompiliert 0 errors.
 - Fehler gefunden und behoben: Die Selbstprüfung (Saldo = Start + Brutto − Gebühren) hatte eine feste Toleranz von 0,05 USD; bei vielen Trades (hier 132) summiert sich die Cent-Rundung darüber und hätte den Lauf rot gefärbt. Toleranz wächst jetzt mit der Zahl der Trades (0,05 + 0,01 je Trade). Das betrifft später auch die Hauptkonten.
 - Nachrechnung Okt–Dez der 13 Varianten und 2 Münzwürfe (nur Plausibilität, **keine Auswahl**; Parameter standen vorher fest): Münzwurf −0,17 und −0,26 R je Trade, Hauptlinie 0,00, Varianten −0,05 bis +0,07. Die Hauptkonten rechnen mit den neuen Konten identisch zum Live-Stand (Regressionsvergleich 39/39/20 Trades gleich).
 - Offen: MT5-Historie vom PC (längere 5-min-Daten für einen Test, der der Live-Engine entspricht) wartet auf Evelins Start von MT5. Merge entscheidet Evelin.
+
+## 2026-12-30 — H-GA3: 5-min-Backtest der Live-Konten auf MT5-Historie (kein Vorteil)
+- Evelin fragte, ob man schon jetzt per MT5-Backtest schließen kann. Vorab-Eintrag (Commit 39618d3) vor Export und Rechnung; `qlab/igbt.py`, `scripts/check_hga3.py`, `tests/test_igbt.py` (5 Tests); Lauf auf Evelins PC nach Export per Python-Paket MetaTrader5 (M5 ab 2019-01-02, dafür `MaxBars` im Terminal auf 10 000 000 gesetzt, MT5 sauber neu gestartet, Positionen unverändert, `common.ini.bak_20261230` gesichert).
+- Ergebnis: **kein Vorteil bei 16 Konten** (siehe HYPOTHESEN, `results/ga3/SUMMARY_hga3.md`). Hauptlinie −0,10 R je Trade bei 4333 Trades; Münzwurf −0,12 R.
+- Hinweis: Auf dem Terminal hängt aktuell kein EA an einem Chart (Profil Default: 4 Indikator-Charts); die 2 EURUSD-Positionen (Magic 0) sind unverändert.
