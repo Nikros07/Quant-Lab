@@ -57,6 +57,12 @@ class Params:
     # coin_seed und Kerzenzeit); Stop, Ziel, Haltedauer, Zeitfenster und Tageslimits bleiben wie beim Guide. Standard 0 = aus.
     coin_prob: float = 0.0
     coin_seed: int = 0
+    # Logik-Schalter (nur fuer die Optimierung H-GA4; Standard = Guide v5.2 unveraendert): Filter und Ausloeser einzeln abschaltbar
+    use_htf: bool = True      # Stunden-EMA-Trendfilter
+    use_dref: bool = True     # Tagesrichtung ueber Vortagesschluss
+    use_vwap: bool = True     # Preis auf der richtigen Seite des VWAP
+    allow_bo: bool = True     # Ausbruch als Ausloeser
+    allow_pb: bool = True     # Ruecksetzer als Ausloeser
 
     def pv_at(self, price: float) -> float:
         """Geldwert je 1,0 Kursbewegung und Lot in USD zum Kurs `price` (nur bei JPY-Paaren vom Kurs abhaengig)."""
@@ -394,8 +400,8 @@ def run(df5: pd.DataFrame, p: Params, now: pd.Timestamp | None = None):
         d_up, d_dn = c[i] > d_ref, c[i] < d_ref
         v_up = in_sess and not math.isnan(vw) and c[i] > vw
         v_dn = in_sess and not math.isnan(vw) and c[i] < vw
-        filt_l = bool(htf_up and d_up and v_up)
-        filt_s = bool(htf_dn and d_dn and v_dn)
+        filt_l = bool((htf_up or not p.use_htf) and (d_up or not p.use_dref) and (v_up or not p.use_vwap))
+        filt_s = bool((htf_dn or not p.use_htf) and (d_dn or not p.use_dref) and (v_dn or not p.use_vwap))
         ext = (c[i] - vw) / a if a > 0 and not math.isnan(vw) else 0.0
         ext_ok_l, ext_ok_s = ext <= p.max_ext, -ext <= p.max_ext
 
@@ -407,7 +413,7 @@ def run(df5: pd.DataFrame, p: Params, now: pd.Timestamp | None = None):
                     and c[i] > o[i] and c[i] > ema_f)
         pb_s = bool(o_d and last_dn and tc_d > pb_used_d and (Tc - tc_d) <= pb_win * 60
                     and c[i] < o[i] and c[i] < ema_f)
-        trig_l, trig_s = bool(bo_l or pb_l), bool(bo_s or pb_s)
+        trig_l, trig_s = bool((bo_l and p.allow_bo) or (pb_l and p.allow_pb)), bool((bo_s and p.allow_bo) or (pb_s and p.allow_pb))
 
         gate_time = in_sess and o_d and mins_left >= p.min_left
         risk_ok = sig_today < p.max_sig and loss_today < p.max_loss
@@ -432,7 +438,7 @@ def run(df5: pd.DataFrame, p: Params, now: pd.Timestamp | None = None):
         dist = min(max(dist_raw, 0.5 * a), 4.0 * a) if a > 0 else NAN  # Full: Begrenzung 0,5 bis 4 ATR
         if sig_l or sig_s:
             d = 1 if sig_l else -1
-            is_bo = bool(bo_l if sig_l else bo_s)
+            is_bo = bool((bo_l if sig_l else bo_s) and p.allow_bo)
             kind = "Muenzwurf" if p.coin_prob > 0 else "Ausbruch" if is_bo else "Ruecksetzer"
             tch = tc_u if sig_l else tc_d
             pend = (d, dist, kind, is_bo, tch, Tc, c[i], a)
