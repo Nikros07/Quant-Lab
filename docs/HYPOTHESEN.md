@@ -834,3 +834,6 @@ Auftrag Evelin 2026-12-12: „neue Strategien, auch nicht nur technische“. Nur
 - Mehrfachtest: 2 Trials (normal + umgekehrt).
 
 Gesamt neue Trials in diesem Block: 6 (3 + 1 + 2), alle ins Register (`results/trials_ledger.csv`, Präfix H-BW).
+- **Ergebnis H-BW1 (2026-12-30, `results/SUMMARY_hbw.md`): verworfen, alle drei Symbole.** Walk-forward-Netto je Trade: Gold −2,26 bp (168 Trades), EURUSD −0,83 bp (370), USDJPY −1,26 bp (372); Brutto im Mittel ≈ 0 (−1,06 / +0,37 / −0,06 bp), also nicht einmal vor Kosten ein Vorteil. Placebos geschlagen: 22, 5, 2 von 100. In EURUSD/USDJPY wählte das Training immer wieder dieselbe Stunde (20/21 UTC, Rollover-Zeit); außerhalb des Trainings blieb davon nichts übrig. Holdout ab 2026-09-01 blieb zu.
+- **Ergebnis H-BW2 (2026-12-30): verworfen.** Normal: 517 Trades, Brutto −0,69 bp, Netto −1,89 bp (p 0,97), 63/200 Placebos geschlagen. Gegenprobe (umgekehrt): Brutto +0,69 bp, Netto −0,51 bp, nicht signifikant. Kein Tages-Momentum-Effekt, der nach Kosten übrig bleibt. Holdout blieb zu.
+- Register: 5 neue Versuche (H-BW1 ×3, H-BW2 ×2; die gepoolte Zeile ist nur beschreibend und zählt nicht). Beide Erwartungen („verworfen“) trafen ein.
