@@ -1,4 +1,4 @@
-# Rangliste der Varianten — Stand 30.12. 14:18 Berlin
+# Rangliste der Varianten — Stand 30.12. 14:46 Berlin
 
 Nur Papiergeld. R = Netto-Ergebnis je Trade durch 50 USD Risiko, nach Spread und Gebuehr. Rang nach unterer Vertrauensgrenze (Mittel-R minus 1 Standardfehler). Top 2 erst ab 30 abgeschlossenen Trades, Wechsel hoechstens einmal je 7 Tage.
 
@@ -8,9 +8,9 @@ Nur Papiergeld. R = Netto-Ergebnis je Trade durch 50 USD Risiko, nach Spread und
 
 | Konto | Trades | Mittel-R | untere Grenze | Saldo | Einstellung |
 |---|---|---|---|---|---|
-| V05-B-Kurz | 14 (noch 16 bis zur Wertung) | -0.37 | -0.60 | 9740 | wie Full-B, 1 Signal, Haltedauer 240 |
+| V05-B-Kurz | 14 (noch 16 bis zur Wertung) | -0.37 | -0.61 | 9739 | wie Full-B, 1 Signal, Haltedauer 240 |
 | V01-FruehErnte | 13 (noch 17 bis zur Wertung) | -0.08 | -0.32 | 9947 | Ziel 1,0 R, Stop 1,5 ATR (hohe Trefferquote) |
-| V04-B-Ziel2 | 13 (noch 17 bis zur Wertung) | -0.42 | -0.73 | 9723 | wie Full-B, Ziel 2 R |
+| V04-B-Ziel2 | 13 (noch 17 bis zur Wertung) | -0.42 | -0.73 | 9722 | wie Full-B, Ziel 2 R |
 | V10-TrendSchnell | 13 (noch 17 bis zur Wertung) | -0.10 | -0.41 | 9929 | Stunden-EMA 20 |
 | V08-Frisch | 12 (noch 18 bis zur Wertung) | -0.00 | -0.32 | 9994 | nur frische Ausbrueche (30 min) |
 | V02-WeiterStop | 11 (noch 19 bis zur Wertung) | -0.18 | -0.52 | 9897 | Stop 2,5 ATR, Ziel 2 R, Haltedauer 480 |
@@ -28,7 +28,7 @@ Nur Papiergeld. R = Netto-Ergebnis je Trade durch 50 USD Risiko, nach Spread und
 |---|---|---|---|---|---|
 | Cloud-Lite | 45 | +0.03 | -0.14 | 10062 |  |
 | Cloud-Full | 45 | +0.03 | -0.14 | 10055 |  |
-| Cloud-Full-B | 33 | -0.03 | -0.22 | 9946 |  |
+| Cloud-Full-B | 33 | -0.03 | -0.23 | 9945 |  |
 | Muenze-1 | 9 (noch 21 bis zur Wertung) | -0.72 | -1.02 | 9674 | Muenzwurf: Zufalls-Einstiege, gleiche Stop/Ziel-Regeln wie Guide (Seed 1) |
 | Muenze-2 | 9 (noch 21 bis zur Wertung) | +0.75 | +0.35 | 10337 | Muenzwurf, Seed 2 |
 
