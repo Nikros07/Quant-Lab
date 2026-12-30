@@ -1,4 +1,4 @@
-# Papierhandel Intraday Guide v5.2 (Cloud) — Stand 30.12. 10:18 Berlin
+# Papierhandel Intraday Guide v5.2 (Cloud) — Stand 30.12. 10:33 Berlin
 
 Nur Papiergeld. Rechnet den Indikator in Python nach (Full und Lite), FTMO-2-Step-Regeln, 10 000 USD.
 Kursquelle: **Yahoo** (Gold als Futures-Kurs GC=F, ein Aufschlag zum OANDA-Spot; Forex ohne Volumen, VWAP zeitgewichtet). Genauer wird es mit dem GitHub-Secret OANDA_TOKEN.
@@ -27,9 +27,9 @@ Noch keine Top 2: Noch zu wenige Trades: Top 2 gibt es ab 30 abgeschlossenen Tra
 Vergleich Muenzwurf (Zufalls-Einstiege, gleiche Stop/Ziel-Regeln): Muenze-1: 9 Trades, Mittel-R -0.72; Muenze-2: 9 Trades, Mittel-R +0.75
 
 ## Daten
-- XAUUSD: bis 30.12. 10:10 Berlin
-- EURUSD: bis 30.12. 10:15 Berlin
-- USDJPY: bis 30.12. 10:15 Berlin
+- XAUUSD: bis 30.12. 10:25 Berlin
+- EURUSD: bis 30.12. 10:30 Berlin
+- USDJPY: bis 30.12. 10:30 Berlin
 - **Luecken XAUUSD:** 2 (Handelszeit 07-17 UTC), zuletzt 25.12. 08:00 bis 25.12. 18:00 Berlin
 - **Luecken EURUSD:** 2 (Handelszeit 07-17 UTC), zuletzt 25.12. 08:50 bis 25.12. 18:00 Berlin
 - **Luecken USDJPY:** 1 (Handelszeit 07-17 UTC), zuletzt 25.12. 09:20 bis 25.12. 18:00 Berlin
@@ -48,21 +48,21 @@ Vergleich Muenzwurf (Zufalls-Einstiege, gleiche Stop/Ziel-Regeln): Muenze-1: 9 T
 
 | Symbol/Konto | Kerze bis | Kurs | Ampel | Richtung | Stop | Ziel | Groesse |
 |---|---|---|---|---|---|---|---|
-| EURUSD/Cloud-Full | 30.12. 10:15 | 1.0612 | BLAU | SHORT | 1.0619 | 1.0599 | 0.68 (ok) |
-| EURUSD/Cloud-Full-B | 30.12. 10:15 | 1.0612 | BLAU | SHORT | 1.0621 | 1.0599 | 0.51 (ok) |
-| EURUSD/Cloud-Lite | 30.12. 10:15 | 1.0612 | BLAU | SHORT | 1.0619 | 1.0599 | 0.68 (ok) |
-| EURUSD/Muenze-1 | 30.12. 10:15 | 1.0612 | GELB | SHORT | 1.0619 | 1.0599 | 0.68 (ok) |
-| EURUSD/Muenze-2 | 30.12. 10:15 | 1.0612 | GELB | SHORT | 1.0619 | 1.0599 | 0.68 (ok) |
-| USDJPY/Cloud-Full | 30.12. 10:15 | 162.45 | GELB | SHORT | 162.58 | 162.2 | 0.6 (ok) |
-| USDJPY/Cloud-Full-B | 30.12. 10:15 | 162.45 | GELB | SHORT | 162.62 | 162.2 | 0.45 (ok) |
-| USDJPY/Cloud-Lite | 30.12. 10:15 | 162.45 | GELB | SHORT | 162.58 | 162.2 | 0.6 (ok) |
-| USDJPY/Muenze-1 | 30.12. 10:15 | 162.45 | GELB | SHORT | 162.58 | 162.2 | 0.6 (ok) |
-| USDJPY/Muenze-2 | 30.12. 10:15 | 162.45 | GELB | SHORT | 162.58 | 162.2 | 0.6 (ok) |
-| XAUUSD/Cloud-Full | 30.12. 10:00 | 3563.9 | BLAU | SHORT | 3572.1 | 3547.4 | 0.06 (ok) |
-| XAUUSD/Cloud-Full-B | 30.12. 10:00 | 3563.9 | BLAU | SHORT | 3574.9 | 3547.4 | 0.04 (ok) |
-| XAUUSD/Cloud-Lite | 30.12. 10:00 | 3563.9 | BLAU | SHORT | 3572.1 | 3547.4 | 0.06 (ok) |
-| XAUUSD/Muenze-1 | 30.12. 10:00 | 3563.9 | GELB | SHORT | 3572.1 | 3547.4 | 0.06 (ok) |
-| XAUUSD/Muenze-2 | 30.12. 10:00 | 3563.9 | GELB | SHORT | 3572.1 | 3547.4 | 0.06 (ok) |
+| EURUSD/Cloud-Full | 30.12. 10:30 | 1.0612 | BLAU | SHORT | 1.0619 | 1.0599 | 0.69 (ok) |
+| EURUSD/Cloud-Full-B | 30.12. 10:30 | 1.0612 | BLAU | SHORT | 1.0621 | 1.0599 | 0.52 (ok) |
+| EURUSD/Cloud-Lite | 30.12. 10:30 | 1.0612 | BLAU | SHORT | 1.0619 | 1.0599 | 0.69 (ok) |
+| EURUSD/Muenze-1 | 30.12. 10:30 | 1.0612 | GELB | SHORT | 1.0619 | 1.0599 | 0.69 (ok) |
+| EURUSD/Muenze-2 | 30.12. 10:30 | 1.0612 | GELB | SHORT | 1.0619 | 1.0599 | 0.69 (ok) |
+| USDJPY/Cloud-Full | 30.12. 10:30 | 162.45 | GELB | SHORT | 162.57 | 162.2 | 0.61 (ok) |
+| USDJPY/Cloud-Full-B | 30.12. 10:30 | 162.45 | GELB | SHORT | 162.61 | 162.2 | 0.47 (ok) |
+| USDJPY/Cloud-Lite | 30.12. 10:30 | 162.45 | GELB | SHORT | 162.57 | 162.2 | 0.61 (ok) |
+| USDJPY/Muenze-1 | 30.12. 10:30 | 162.45 | GELB | SHORT | 162.57 | 162.2 | 0.61 (ok) |
+| USDJPY/Muenze-2 | 30.12. 10:30 | 162.45 | GELB | SHORT | 162.57 | 162.2 | 0.61 (ok) |
+| XAUUSD/Cloud-Full | 30.12. 10:15 | 3564.9 | BLAU | SHORT | 3573 | 3548.7 | 0.06 (ok) |
+| XAUUSD/Cloud-Full-B | 30.12. 10:15 | 3564.9 | BLAU | SHORT | 3575.7 | 3548.7 | 0.04 (ok) |
+| XAUUSD/Cloud-Lite | 30.12. 10:15 | 3564.9 | BLAU | SHORT | 3573 | 3548.7 | 0.06 (ok) |
+| XAUUSD/Muenze-1 | 30.12. 10:15 | 3564.9 | GELB | SHORT | 3573 | 3548.7 | 0.06 (ok) |
+| XAUUSD/Muenze-2 | 30.12. 10:15 | 3564.9 | GELB | SHORT | 3573 | 3548.7 | 0.06 (ok) |
 
 ## Bilanz (seit Start)
 
