@@ -41,7 +41,7 @@ Die Strategie hatte in 10 von 31 Jahren ein Minus (S&P 500 und MSCI World je 9),
 |---|---|
 | `qlab/` | Prüfstand: Daten, Engine, Kennzahlen, Kalender, Kontrollen |
 | `strategies/`, `scripts/` | Strategiemodule, Audits, Härtetests und Hypothesen-Läufe H5–H21 |
-| `tests/` | rund 1525 Tests im Hauptordner (pytest, Stand 2026-12-30), dazu je ein eigener Satz in `deploy/papier-ig/`, `deploy/papier-korb/` und `deploy/alpaca-bot/` |
+| `tests/` | rund 1550 Tests im Hauptordner (19 davon mit Netz) (pytest, Stand 2026-12-30), dazu je ein eigener Satz in `deploy/papier-ig/`, `deploy/papier-korb/` und `deploy/alpaca-bot/` |
 | `docs/` | Übersicht [`docs/README.md`](docs/README.md), Workflows [`docs/WORKFLOWS.md`](docs/WORKFLOWS.md), Hypothesenregister, Logbuch ([`LOGBUCH.md`](docs/LOGBUCH.md)), Strategiebericht ([`STRATEGIE-TRENDFILTER.md`](docs/STRATEGIE-TRENDFILTER.md)), Audits, Demo-Anleitung ([`DEMO-TRENDFILTER.md`](docs/DEMO-TRENDFILTER.md)), Freigabe-Checkliste ([`FREIGABE-CHECKLISTE.md`](docs/FREIGABE-CHECKLISTE.md)) |
 | `research/` | Literatur- und Repo-Recherche (Rohdaten) |
 | `results/` | Ergebnisdateien der Läufe |
