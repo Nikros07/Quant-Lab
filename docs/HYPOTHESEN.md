@@ -811,3 +811,26 @@ Auftrag Evelin 2026-12-12: „neue Strategien, auch nicht nur technische“. Nur
 - Erwartung: **keine Variante besteht** (H-ID1–4, H-TR1, H-GA1: kein Vorteil nach Kosten). Der Münzwurf verliert voraussichtlich etwa 0,1–0,25 R je Trade an Kosten (Nachrechnung Okt–Dez zur Plausibilität: −0,17 und −0,26 R), die Hauptlinie liegt nahe 0. Chance, dass eine Variante (c) UND (b) erfüllt: unter 5 %.
 - Mehrfachtest: 13 Varianten (Bonferroni in (b)). Laufzeit: bis die meisten Varianten 60 Trades haben (ca. 2–3 Monate bei ca. 0,3 Trades je Tag und Konto, Hauptkonten ca. 3 je Woche je Symbol).
 - Status: Konfiguration in `deploy/papier-ig/config.json` (Draft-PR), läuft erst nach Merge auf main (wie alle Cloud-Läufe).
+
+## Block H-BW (2026-12-30, VOR jeder Rechnung): neue Ansätze nach der Bot-Diagnose (Thread „Bessere Strategien für die Bots finden“)
+- Anlass: Evelin findet, die Cloud-Papierkonten laufen schlecht. Diagnose (`scripts/diagnose_cloud_bots.py`, Stand 30.12.): Hauptlinie 46 Trades, Mittel-R 0,00, Gebühr frisst 96 % des Brutto, Streuung 1,12 R je Trade, für +0,10 R Vorteil bräuchte man ca. 980 Trades. Alle Varianten gleichen der Hauptlinie zu 25–100 %. Das ist keine Verschlechterung, sondern „kein Vorteil, nach Kosten null“. Neue Ideen müssen einen **anderen Mechanismus** haben als Ausbruch/Rücksetzer (H-ID1–6, H-GA1, H-TR1 verworfen) und dürfen keine Parameter-Suche sein.
+- Daten (Yahoo 1h, Cloud erreichbar): GC=F ab 2024-08, EURUSD=X und JPY=X ab 2024-03, SPY ab 2024-02, bis 2026-12-30. **Holdout (versiegelt): Einstiege ab 2026-09-01.** Er wird nur geöffnet, wenn alle Kriterien auf der Vorperiode bestehen; Eintrag in `results/holdout_log.json`.
+- Kosten fest: 1,2 Basispunkte Rundlauf (Spread + 5 USD/Lot Gebühr umgerechnet; Gold ca. 1,1, EURUSD ca. 1,1, USDJPY ca. 0,9 bp; aufgerundet), im Stresstest doppelt. Einstieg zur Eröffnung der Stundenkerze, Ausstieg zum Schluss derselben Kerze (kein Blick nach vorn).
+
+### H-BW1 — Tageszeit-Drift (Stundeneffekt) bei Gold, EURUSD, USDJPY
+- Mechanismus: Hedge-, Fixing- und Zentralbankflüsse zu festen Uhrzeiten verschieben den Preis gleichgerichtet (z. B. Fixing-Zeiten, Ölpreis-/Dollar-Nachfrage der Asien-Sitzung). Kein Chart-Muster, sondern Kalender-/Fluss-Effekt.
+- Regel (ein Auswahlverfahren, keine Alternative): Zeit in UTC. Für jeden Kalendermonat M (Test) werden in den **9 Monaten davor** je UTC-Stunde h die Stundenrenditen (Close/Open der Kerze, nur Mo–Fr) gemittelt und der t-Wert berechnet. Gewählt wird die Stunde mit dem größten |t|, wenn |t| ≥ 2,5, Richtung = Vorzeichen des Mittels. In M wird diese Stunde jeden Handelstag gehandelt, sonst NO TRADE. Erster Testmonat: 9 Monate nach Datenbeginn.
+- Kontrollen: (K1) 200 Platzebos: die 24 Stundenrenditen **innerhalb jedes Tages** zufällig vermischt (zerstört Uhrzeit-Effekte, behält Tagesvolatilität), gleiche Auswahlregel; (K2) Bootstrap über Handelstage.
+- Bestanden nur, wenn ALLE gelten (je Symbol, Bonferroni 3 Symbole): (1) Netto-Mittel je Trade > 0 mit Bootstrap-p ≤ 0,05/3 (einseitig); (2) Netto-Mittel ≥ +1,0 bp je Trade; (3) schlägt ≥ 95 von 100 Platzebos im gepoolten Netto-Ergebnis; (4) beide Hälften der Testzeit Netto > 0; (5) mit doppelten Kosten Netto > 0. Sonst **verworfen**. Erfüllt (1)–(3) aber nicht (4)/(5): **beobachten**.
+- Erwartung: **verworfen** (Chance auf Bestehen unter 5 %). Stundeneffekte schwanken von Jahr zu Jahr; Kosten von ca. 1 bp entsprechen etwa der halben Standardabweichung eines Stundenmittels auf 9 Monaten.
+- Mehrfachtest: 3 Trials (ein je Symbol) + 1 gepoolt (nur beschreibend).
+
+### H-BW2 — Tages-Momentum: Anfangsstunde sagt die letzte halbe Stunde voraus (SPY)
+- Mechanismus: Gao/Han/Li/Zhou (2018): Hedger und Leverage-ETFs rebalancieren zum Handelsende in Richtung des Tagestrends; belegt für S&P-Futures/SPY. Anderer Mechanismus als alle bisherigen Tests.
+- Regel: Signal = Vorzeichen von (Schluss der ersten Stundenkerze 09:30–10:30 New York ÷ Vortagesschluss − 1). Handel: Einstieg zur Eröffnung der letzten Kerze (15:30 New York), Ausstieg zum Schluss (16:00), Richtung = Signal. Kein Handel bei |Signal| < 0,1 % (festgelegt, nicht optimiert). Abweichung von der Literatur (30-min-Signal): nur Stundenkerzen verfügbar.
+- Kontrollen: (K1) 200 Platzebos mit zufälligen Vorzeichen bei gleichen Handelstagen; (K2) Bootstrap über Tage; (K3) gleiche Regel mit umgekehrtem Vorzeichen zählt als Trial (Gegenprobe).
+- Bestanden nur, wenn ALLE gelten: (1) Netto-Mittel je Trade > 0, Bootstrap-p ≤ 0,05; (2) ≥ +0,5 bp je Trade netto; (3) ≥ 95/100 Platzebos geschlagen; (4) beide Hälften > 0; (5) doppelte Kosten > 0.
+- Erwartung: **verworfen** (Effekt nach Veröffentlichung klein, Kosten nehmen ihn fast ganz weg). Chance unter 10 %.
+- Mehrfachtest: 2 Trials (normal + umgekehrt).
+
+Gesamt neue Trials in diesem Block: 6 (3 + 1 + 2), alle ins Register (`results/trials_ledger.csv`, Präfix H-BW).
