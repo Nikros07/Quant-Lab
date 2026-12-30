@@ -36,7 +36,6 @@ import pandas as pd
 import check_h12_robust_basket as h12
 import check_trend_portfolio as tp
 import check_trend_vt_basket as vt
-from qlab import metrics
 from qlab.calendar import month_end_flags
 from qlab.data import risk_free_daily
 

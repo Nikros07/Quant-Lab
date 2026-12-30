@@ -25,6 +25,12 @@ def test_workflows_haben_name_on_und_jobs():
         assert re.search(r"timeout-minutes:", t), f"{f.name}: kein Job-Timeout"
 
 
+def test_netz_tests_haben_einen_eigenen_workflow():
+    """CI laeuft mit "not network"; ohne den woechentlichen Datenquellen-Check wuerde ein Quellenbruch unbemerkt bleiben."""
+    t = _text(".github/workflows/datenquellen.yml")
+    assert "-m network" in t and "workflow_dispatch" in t
+
+
 def test_papier_ig_zeitplan_passt_zur_kette():
     """Die Ketten-Wartezeit im Job 'weiter' muss dieselben Minuten benutzen wie der Zeitplan (sonst faellt ein Termin aus)."""
     t = _text(".github/workflows/papier-ig.yml")
@@ -74,3 +80,49 @@ def test_relative_doku_links_zeigen_auf_vorhandene_dateien():
             if pfad and not (f.parent / pfad).exists():
                 kaputt.append(f"{f.relative_to(ROOT)} -> {ziel}")
     assert not kaputt, "kaputte Links:\n" + "\n".join(kaputt)
+
+
+def test_docs_index_nennt_jede_doku_datei():
+    index = _text("docs/README.md")
+    fehlt = [f.name for f in sorted((ROOT / "docs").glob("*.md")) if f.name != "README.md" and f"]({f.name})" not in index]
+    assert not fehlt, f"nicht in docs/README.md aufgefuehrt: {fehlt}"
+
+
+def test_workflows_doku_nennt_jeden_workflow():
+    doc = _text("docs/WORKFLOWS.md")
+    fehlt = [f.name for f in sorted((ROOT / ".github" / "workflows").glob("*.yml")) if f"`{f.name}`" not in doc]
+    assert not fehlt, f"nicht in docs/WORKFLOWS.md beschrieben: {fehlt}"
+
+
+def test_alle_py_dateien_kompilieren_ohne_warnung():
+    """Syntaxfehler und kuenftig fehlerhafte Escape-Folgen (SyntaxWarning) fallen sofort auf, auch in Skripten ohne eigenen Test."""
+    import warnings
+    skip = {".git", ".venv", "__pycache__", "data_cache", ".ruff_cache", ".pytest_cache"}
+    probleme = []
+    for f in sorted(ROOT.rglob("*.py")):
+        if skip & set(f.relative_to(ROOT).parts):
+            continue
+        with warnings.catch_warnings():
+            warnings.simplefilter("error")
+            try:
+                compile(f.read_text(encoding="utf-8"), str(f), "exec")
+            except (SyntaxError, UnicodeDecodeError, ValueError) as e:  # SyntaxWarning wird hier zum Fehler
+                probleme.append(f"{f.relative_to(ROOT)}: {e}")
+    assert not probleme, "\n".join(probleme)
+
+
+def test_skript_index_ist_aktuell():
+    import make_index
+    assert make_index.main(["--check"]) == 0, "python scripts/make_index.py ausfuehren und scripts/README.md committen"
+    assert "(keine Beschreibung)" not in (ROOT / "scripts" / "README.md").read_text(encoding="utf-8"), "Skript ohne Docstring"
+
+
+def test_workflows_sind_gueltiges_yaml_mit_timeout_je_job():
+    yaml = __import__("pytest").importorskip("yaml")      # steht in requirements-dev.txt
+    dateien = sorted((ROOT / ".github" / "workflows").glob("*.yml")) + [ROOT / ".github" / "dependabot.yml"]
+    for f in dateien:
+        d = yaml.safe_load(f.read_text(encoding="utf-8"))
+        assert isinstance(d, dict), f.name
+        for name, job in (d.get("jobs") or {}).items():
+            assert "timeout-minutes" in job, f"{f.name}: Job {name} ohne timeout-minutes"
+            assert job.get("steps"), f"{f.name}: Job {name} ohne Schritte"

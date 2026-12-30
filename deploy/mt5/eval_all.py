@@ -1,3 +1,4 @@
+"""Wertet mehrere MT5-Testlaeufe nacheinander aus (Optimierung und Handelsliste); Pfade gelten fuer Evelins Rechner."""
 import csv
 import subprocess
 import sys

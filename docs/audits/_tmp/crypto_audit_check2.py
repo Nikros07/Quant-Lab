@@ -1,6 +1,6 @@
 import sys
 from pathlib import Path
-import numpy as np, pandas as pd
+import pandas as pd
 ROOT = Path("C:/Users/spide/Desktop/Projekte/Quant-Lab")
 sys.path.insert(0, str(ROOT))
 from qlab.data import load_panel, risk_free_daily

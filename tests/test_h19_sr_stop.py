@@ -112,7 +112,6 @@ def test_initial_stop_distance_between_1R_and_4R():
     checked = 0
     for i in range(1, len(df)):
         if pos[i] > 0 and pos[i - 1] == 0 and np.isfinite(stop[i]):
-            gi = df.index.get_loc(df.index[i])
             E = cv[i - 1]
             f_glob = c.index.get_loc(df.index[i]) - 2
             R = 2.0 * sigma[f_glob] / SQRT12 * E

@@ -4,7 +4,6 @@ import numpy as np, pandas as pd
 ROOT = Path("C:/Users/spide/Desktop/Projekte/Quant-Lab")
 sys.path.insert(0, str(ROOT))
 from qlab.data import Panel, risk_free_daily, CACHE
-from qlab.engine import CostModel, run_backtest
 from qlab import metrics
 from strategies import crypto_trend_ens_btc_eth as s
 

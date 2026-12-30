@@ -122,7 +122,7 @@ def const_keys(g):
 
 def stage_report():
     from qlab.stats import deflated_sharpe, pbo_cscv
-    from qlab.trials import load_trials, n_trials, record_trial
+    from qlab.trials import n_trials, record_trial
     cache = igga.GenomeCache(CACHE_DIR, igga.load_bars(BARS), igga.load_config())
     F = igga.folds()
     days = pd.bdate_range(F[0][2].tz_localize(None).normalize(), (F[-1][3] - pd.Timedelta(days=1)).tz_localize(None).normalize())

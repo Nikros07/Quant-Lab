@@ -7,7 +7,7 @@ inp = {"InpSymbol":"","InpMaMonths":"12","InpExposure":"1.0","InpFixedLots":lots
 "InpTrailMode":"1","InpTrailMult":"2.0","InpUseRR":"false","InpRR":"3.0","InpStopMode":"0","InpPivotK":"10","InpZoneBuf":"0.5",
 "InpZoneLookback":"120","InpDrawZones":"false"}
 inp.update(extra)
-rows=[f";Mechaniktest {name}","[Tester]",f"Expert=QuantLab\{expert}",f"Symbol={sym}","Period=D1","Model=1",f"FromDate={fr}",f"ToDate={to}",
+rows=[f";Mechaniktest {name}","[Tester]",f"Expert=QuantLab\\{expert}",f"Symbol={sym}","Period=D1","Model=1",f"FromDate={fr}",f"ToDate={to}",
 "ForwardMode=0",f"Deposit={dep}","Currency=USD","Leverage=1:100","ExecutionMode=0","Optimization=0",f"Report=QLMech_{name}","ReplaceReport=1","ShutdownTerminal=1","Visual=0","[TesterInputs]"]
 for k,v in inp.items():
     if k=="InpSymbol": rows.append(f"{k}={v}")

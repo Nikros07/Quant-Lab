@@ -119,7 +119,7 @@ def main():
         print(f)
 
     all_keys: set = set()
-    fold_rows, chosen_by_model, ga_sharpes = [], {}, []
+    fold_rows, chosen_by_model, _ga_sharpes = [], {}, []
     for mi, (mname, fixed) in enumerate(MODELS.items()):
         chosen = []
         for f in folds:
@@ -255,7 +255,7 @@ def main():
         for _, row in fr.iterrows():
             record_trial("H-MA", row["model"], f"fold{row['fold']}_ga_best_s{args.seed_offset}", float(row["test_sharpe"]) / np.sqrt(252),
                          int(len(dev_idx)), "scripts/run_macro_regime.py")
-        record_trial("H-MA", "fester_trendfilter", f"L10_k5", shFIX / np.sqrt(252), len(FIX), "scripts/run_macro_regime.py")
+        record_trial("H-MA", "fester_trendfilter", "L10_k5", shFIX / np.sqrt(252), len(FIX), "scripts/run_macro_regime.py")
     if args.final:
         log = RES / "holdout_log.json"
         entries = json.loads(log.read_text(encoding="utf-8"))

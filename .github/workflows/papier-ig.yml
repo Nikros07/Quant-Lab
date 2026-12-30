@@ -55,6 +55,8 @@ jobs:
           cache-dependency-path: deploy/papier-ig/requirements.txt
       - run: pip install -r requirements.txt
       - run: python -m pytest -q tests -p no:cacheprovider
+      - name: config.json pruefen (Tippfehler sofort in Klartext statt Absturz mitten im Lauf)
+        run: python -m igpaper --check-config
 
       - name: Lauf (Kerzen holen, Signale, Papierkonten)
         id: lauf

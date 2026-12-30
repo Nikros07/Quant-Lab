@@ -18,6 +18,7 @@ from pathlib import Path
 import pandas as pd
 
 from . import data
+from .configcheck import validate
 from .engine import Params, run
 from .ledger import Rules, simulate
 from . import ranking
@@ -40,7 +41,7 @@ def make_rules(cfg: dict) -> Rules:
 def make_params(cfg: dict, sym: str, variant: str, rules: Rules, overrides: dict | None = None) -> Params:
     s = cfg["symbols"][sym]
     base = Params(pv=s["pv"], lot_step=s.get("lot_step", 0.01), min_lot=s.get("min_lot", 0.01),
-                  comm_lot=rules.comm_per_lot if variant == "full" else rules.comm_per_lot,
+                  comm_lot=rules.comm_per_lot,   # Full und Lite zahlen gleich viel
                   risk_money=rules.balance * rules.risk_pct / 100.0, max_lev=s.get("lev", 0), acct=rules.balance)
     if s.get("pv_jpy"):
         base = replace(base, pv_jpy=True)
@@ -121,9 +122,17 @@ def main(argv=None) -> int:
     ap.add_argument("--config", default=None)
     ap.add_argument("--offline", action="store_true", help="nur Archiv, kein Abruf (Tests, Wiederholung)")
     ap.add_argument("--now", default=None, help="Rechenzeitpunkt (UTC), Standard: jetzt")
+    ap.add_argument("--check-config", action="store_true", help="nur config.json pruefen und beenden (0 = in Ordnung, 4 = Fehler)")
     a = ap.parse_args(argv)
     out = Path(a.dir)
     cfg = load_config(Path(a.config) if a.config else None)
+    probleme = validate(cfg)
+    if probleme:
+        print("FEHLER config.json:\n" + "\n".join(f"- {p}" for p in probleme))
+        return 4
+    if a.check_config:
+        print(f"config.json in Ordnung: {len(cfg['accounts'])} Konten, {len(cfg['symbols'])} Symbole")
+        return 0
     rules = make_rules(cfg)
     now = pd.Timestamp(a.now, tz="UTC") if a.now and pd.Timestamp(a.now).tzinfo is None else (
         pd.Timestamp(a.now).tz_convert("UTC") if a.now else pd.Timestamp.now(tz="UTC"))

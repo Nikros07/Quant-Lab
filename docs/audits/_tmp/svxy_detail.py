@@ -1,6 +1,6 @@
 import sys
 sys.path.insert(0, r"C:\Users\spide\Desktop\Projekte\Quant-Lab")
-import numpy as np, pandas as pd
+import numpy as np
 from qlab.data import load_panel, risk_free_daily
 from qlab.engine import CostModel, run_backtest
 from strategies import svxy_term_structure_filter as s

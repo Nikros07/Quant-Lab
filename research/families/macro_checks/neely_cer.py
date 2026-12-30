@@ -67,7 +67,6 @@ def evaluate(fcst, label, a, b, cost):
         sh = (rp_net - rf_m[sel][ok]).mean() / (rp_net - rf_m[sel][ok]).std(ddof=1)
         out[nm] = (cer, sh, to.mean(), ww.mean(), rp_net)
     gain = (out["model"][0] - out["HA"][0]) * 1200
-    bh = y[ok] + rf_m[sel][ok]
     bh_sh = y[ok].mean() / y[ok].std(ddof=1)
     # annualisierte Rendite/Vol des Modellportfolios
     rp = out["model"][4]; eq = (1 + rp).cumprod()

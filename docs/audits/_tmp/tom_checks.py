@@ -1,7 +1,7 @@
 import sys; sys.path.insert(0, ".")
 import pandas as pd, numpy as np
 from qlab.calendar import NYSE_BDAY
-from qlab.data import Panel, french, load_ticker
+from qlab.data import french, load_ticker
 from qlab.engine import check_causality
 from strategies import tom_spy_m2_p3 as main, tom_spy_m2_p3_etf as etf
 

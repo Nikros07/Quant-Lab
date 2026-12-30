@@ -1,8 +1,8 @@
 import sys; sys.path.insert(0, ".")
-import pandas as pd, numpy as np
+import pandas as pd
 from qlab.calendar import NYSE_BDAY
 from qlab.data import french, load_ticker
-from strategies import tom_spy_m2_p3 as main, tom_spy_m2_p3_etf as etf
+from strategies import tom_spy_m2_p3_etf as etf
 fdf = french("F-F_Research_Data_Factors", daily=True)
 idx = fdf.index
 cal = pd.date_range("1990-01-01", idx[-1], freq=NYSE_BDAY)

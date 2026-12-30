@@ -1,5 +1,4 @@
 import sys, time; sys.path.insert(0, ".")
-import pandas as pd
 from qlab.data import load_ticker
 from strategies import tom_spy_m2_p3_etf as etf
 t=time.time()

@@ -1,8 +1,8 @@
+"""Rauchtest Ken-French- und Shiller-Download: laedt jede benutzte Datei und meldet Form oder Fehler (braucht Netz)."""
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from qlab.data import french, shiller, risk_free_daily
-import pandas as pd
+from qlab.data import french, shiller
 
 for name, kw in [("F-F_Research_Data_Factors", dict(daily=True)), ("F-F_Research_Data_Factors", {}),
                  ("F-F_Research_Data_5_Factors_2x3", {}), ("F-F_Research_Data_5_Factors_2x3", dict(daily=True)),

@@ -8,7 +8,6 @@ Spalten: die Branchen der gewählten French-Datei, `MKT` (Mkt-RF + RF, handelbar
 """
 from __future__ import annotations
 
-import numpy as np
 import pandas as pd
 
 from qlab.calendar import month_end_flags

@@ -1,8 +1,7 @@
 import sys
 sys.path.insert(0, ".")
-import numpy as np, pandas as pd
+import pandas as pd
 import strategies.xtsmom_us_switch_longcash_etf as E
-from qlab.calendar import month_end_flags
 
 p = E.load()
 w = E.weights(p)

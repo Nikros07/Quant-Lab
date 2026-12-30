@@ -14,7 +14,6 @@ Aufruf:  .venv/bin/python scripts/check_crypto_kr.py [--no-record] [--n-ctrl 100
 from __future__ import annotations
 
 import argparse
-import io
 import sys
 from pathlib import Path
 

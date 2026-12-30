@@ -21,8 +21,9 @@ jobs:
           cache: pip
           cache-dependency-path: |
             requirements.txt
+            requirements-dev.txt
             deploy/alpaca-bot/requirements.txt
-      - run: pip install -r requirements.txt -r deploy/alpaca-bot/requirements.txt ruff
+      - run: pip install -r requirements-dev.txt -r deploy/alpaca-bot/requirements.txt
       - name: Lint (ruff, nur harte Fehler)
         run: ruff check --output-format github .
       - name: Prüfstand-Tests (offline)
@@ -30,7 +31,8 @@ jobs:
         env:
           HTTPS_PROXY: http://127.0.0.1:9
           HTTP_PROXY: http://127.0.0.1:9
-        run: python -m pytest tests -q -m "not network" -p no:cacheprovider
+        # Abdeckung des Prüfstands (qlab/): Untergrenze gegen schleichenden Verfall (Stand 2026-12-30: 94 %)
+        run: python -m pytest tests -q -m "not network" -p no:cacheprovider --durations=10 --cov=qlab --cov-report=term --cov-fail-under=90
       - name: Alpaca-Bot-Tests
         working-directory: deploy/alpaca-bot
         run: python -m pytest tests -q -p no:cacheprovider

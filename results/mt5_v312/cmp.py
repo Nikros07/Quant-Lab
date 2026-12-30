@@ -1,4 +1,4 @@
-import re, sys
+import re
 # cmp.py: Deals je Lauf (v3.11 vs v3.12) aus _full_<lauf>.log ziehen und inhaltlich vergleichen.
 # Inhalt = Zeit, Richtung, Volumen, Symbol, Preis; Log-Praefix und Versionsstring bleiben aussen vor.
 def load(n):

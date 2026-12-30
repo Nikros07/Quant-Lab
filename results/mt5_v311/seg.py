@@ -1,4 +1,4 @@
-import sys,re
+import sys
 n=sys.argv[1]
 b=open(f"_full_{n}.log","rb").read().replace(b"\0",b"").decode("utf-8","replace").splitlines()
 i=max(k for k,l in enumerate(b) if "expert file added" in l)

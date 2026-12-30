@@ -103,7 +103,8 @@ def fetch_oanda(instrument: str, token: str, since: pd.Timestamp, now: pd.Timest
                 payload = r.json()
                 break
             except Exception as e:  # noqa: BLE001
-                last_err = type(e).__name__ + (f" {getattr(getattr(e, 'response', None), 'status_code', '')}" or "")
+                code = getattr(getattr(e, "response", None), "status_code", None)
+                last_err = type(e).__name__ + (f" {code}" if code else "")
                 time.sleep(2 * (k + 1))
         if payload is None:
             raise RuntimeError(f"OANDA-Abruf {instrument} fehlgeschlagen: {last_err}")  # Token steht nie in der Meldung

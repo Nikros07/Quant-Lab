@@ -1,7 +1,7 @@
 import sys; sys.path.insert(0, ".")
 import pandas as pd, numpy as np
 from qlab.calendar import NYSE_BDAY
-from qlab.data import french, risk_free_daily
+from qlab.data import french
 from qlab.data import load_ticker
 fdf = french("F-F_Research_Data_Factors", daily=True)
 idx = fdf.index

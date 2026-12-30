@@ -312,7 +312,6 @@ def test_engine_integration_timing_and_exposure():
 
 def test_engine_exposure_is_about_half_the_time_and_cash_in_summer():
     panel = _panel(cols=(ASSET,))
-    idx = panel.close.index
     res = _engine_run(panel, strat.weights(panel))
     wd = res.weights[ASSET]
     inner = wd.loc["2002-01-01":"2013-12-31"]
