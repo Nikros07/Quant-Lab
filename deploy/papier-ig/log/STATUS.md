@@ -1,4 +1,4 @@
-# Papierhandel Intraday Guide v5.2 (Cloud) — Stand 30.12. 14:46 Berlin
+# Papierhandel Intraday Guide v5.2 (Cloud) — Stand 30.12. 14:48 Berlin
 
 Nur Papiergeld. Rechnet den Indikator in Python nach (Full und Lite), FTMO-2-Step-Regeln, 10 000 USD.
 Kursquelle: **Yahoo** (Gold als Futures-Kurs GC=F, ein Aufschlag zum OANDA-Spot; Forex ohne Volumen, VWAP zeitgewichtet). Genauer wird es mit dem GitHub-Secret OANDA_TOKEN.
@@ -12,7 +12,7 @@ Kursquelle: **Yahoo** (Gold als Futures-Kurs GC=F, ein Aufschlag zum OANDA-Spot;
 |---|---|---|---|---|---|---|
 | **Cloud-Full** | 10055.01 | +32.55 (+0.33 %) | 576 | 45 (20) | EURUSD S | 19/4 |
 | **Cloud-Lite** | 10062.42 | +39.96 (+0.40 %) | 576 | 45 (20) | EURUSD S | 19/4 |
-| **Cloud-Full-B** | 9945.19 | -54.81 (-0.55 %) | 582 | 33 (14) | - | 13/4 |
+| **Cloud-Full-B** | 9946.17 | -53.83 (-0.54 %) | 583 | 33 (14) | - | 13/4 |
 | **Muenze-1** | 9674.40 | -325.60 (-3.26 %) | 500 | 9 (1) | - | 3/4 |
 | **Muenze-2** | 10337.08 | +337.08 (+3.37 %) | 500 | 9 (7) | - | 3/4 |
 
@@ -40,7 +40,7 @@ Vergleich Muenzwurf (Zufalls-Einstiege, gleiche Stop/Ziel-Regeln): Muenze-1: 9 T
 |---|---|---|---|---|---|---|---|
 | Cloud-Full | AKTIV | 10055.01 | 10032.55 | 576 (GRUEN) | 3 | EURUSD SHORT 0.88 Lot | 19/4 |
 | Cloud-Lite | AKTIV | 10062.42 | 10039.96 | 576 (GRUEN) | 3 | EURUSD SHORT 0.88 Lot | 19/4 |
-| Cloud-Full-B | AKTIV | 9945.19 | 9945.19 | 582 (GRUEN) | 3 | - | 13/4 |
+| Cloud-Full-B | AKTIV | 9946.17 | 9946.17 | 583 (GRUEN) | 3 | - | 13/4 |
 | Muenze-1 | AKTIV | 9674.40 | 9674.40 | 500 (GRUEN) | 0 | - | 3/4 |
 | Muenze-2 | AKTIV | 10337.08 | 10337.08 | 500 (GRUEN) | 0 | - | 3/4 |
 
@@ -70,7 +70,7 @@ Vergleich Muenzwurf (Zufalls-Einstiege, gleiche Stop/Ziel-Regeln): Muenze-1: 9 T
 |---|---|---|---|---|---|---|
 | Cloud-Full | 45 | 20 von 45 | 59.41 | 94.96 | -53.97 | 10 |
 | Cloud-Lite | 45 | 20 von 45 | 66.82 | 94.96 | -53.97 | 10 |
-| Cloud-Full-B | 33 | 14 von 33 | -54.77 | 69.30 | -53.26 | 4 |
+| Cloud-Full-B | 33 | 14 von 33 | -53.79 | 69.30 | -53.26 | 4 |
 | Muenze-1 | 9 | 1 von 9 | -325.59 | 80.58 | -55.48 | 0 |
 | Muenze-2 | 9 | 7 von 9 | 337.07 | 90.32 | -53.84 | 2 |
 
