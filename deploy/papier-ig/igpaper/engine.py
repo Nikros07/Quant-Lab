@@ -148,7 +148,7 @@ def core5(df5: pd.DataFrame, p: Params) -> dict[str, np.ndarray]:
     bm = (loc.hour * 60 + loc.minute).to_numpy()
     m_open = (bm - p.sess_start_min) % 1440
     open_t = sec - m_open * 60
-    wd = pd.to_datetime(open_t, unit="s", utc=True).tz_convert(p.tz).dayofweek.to_numpy()
+    wd = pd.to_datetime(open_t, unit="s", utc=True).tz_convert(p.tz).day_of_week.to_numpy()
     in_s_arr = (m_open < p.sess_len) & (wd < 5)
 
     o, h, l, c = (df5[k].to_numpy(float) for k in ("open", "high", "low", "close"))

@@ -298,7 +298,7 @@ def main():
     mat = mat.loc[COMMON_START:]
     # Reihen mit Wochenendtagen (Krypto, 7 Tage/Woche) blähen die Zeilen-Union auf und machen alle Börsentag-Reihen
     # an Wochenenden zu NaN (dann bliebe keine Reihe übrig): sie nehmen am PBO-Fenster nicht teil.
-    weekend_cols = [c for c in mat.columns if (mat[c].dropna().index.dayofweek >= 5).any()]
+    weekend_cols = [c for c in mat.columns if (mat[c].dropna().index.day_of_week >= 5).any()]
     mat = mat.drop(columns=weekend_cols).dropna(how="all")
     mat = mat.dropna(axis=1, how="any")
     pbo = stats.pbo_cscv(mat) if mat.shape[1] >= 3 else {"pbo": float("nan"), "note": "zu wenige Strategien im gemeinsamen Fenster"}

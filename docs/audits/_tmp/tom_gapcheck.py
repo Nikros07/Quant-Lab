@@ -13,7 +13,7 @@ print("French Mo-Fr-Lücken ab 1990:", len(miss), [str(d.date()) for d in miss[:
 extra = idx[idx >= "1990-01-01"].difference(NYSE_BDAY.__class__ and pd.date_range("1990-01-01", idx[-1], freq=NYSE_BDAY))
 print("French Daten an Nicht-Handelstagen (NYSE-Kalender, ab 1990):", len(extra), [str(d.date()) for d in extra[:15]])
 pre = idx[idx < "1952-05-26"]
-print("French Samstage vor 1952-05-26:", int((pre.dayofweek == 5).sum()), "letzter Samstag:", str(pre[pre.dayofweek==5][-1].date()) if (pre.dayofweek==5).any() else None)
+print("French Samstage vor 1952-05-26:", int((pre.day_of_week == 5).sum()), "letzter Samstag:", str(pre[pre.day_of_week==5][-1].date()) if (pre.day_of_week==5).any() else None)
 spy = load_ticker("SPY", start="1993-01-01", max_age_days=1e9)
 si = spy.index
 cal = pd.date_range(si[0], si[-1], freq=NYSE_BDAY)

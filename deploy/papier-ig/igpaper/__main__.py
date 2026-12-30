@@ -62,7 +62,7 @@ def run_gap_note(prev_lauf, now: pd.Timestamp, limit_min: int = 90) -> str | Non
         prev = prev.tz_localize("UTC") if prev.tzinfo is None else prev.tz_convert("UTC")
     except (ValueError, TypeError):
         return None
-    same_day = prev.date() == now.date() and now.dayofweek < 5 and 6 <= prev.hour <= 17 and 6 <= now.hour <= 17
+    same_day = prev.date() == now.date() and now.day_of_week < 5 and 6 <= prev.hour <= 17 and 6 <= now.hour <= 17
     gap = (now - prev).total_seconds() / 60
     if same_day and gap > limit_min:
         return (f"Lauefluecke: der vorige Lauf war vor {gap:.0f} min (GitHub hat Zeitplan-Laeufe verspaetet oder verworfen). "
@@ -228,7 +228,7 @@ def main(argv=None) -> int:
         selfcheck[name] = bool(abs(calc - st["saldo"]) < 0.05 + 0.01 * len(mine))
     # Veraltete Daten in der Handelszeit (Mo-Fr 07-17 UTC): neueste fertige Kerze aelter als 45 Minuten
     stale = []
-    in_hours = now.dayofweek < 5 and 7 <= now.hour < 17
+    in_hours = now.day_of_week < 5 and 7 <= now.hour < 17
     for sym in cfg["symbols"]:
         if arch[sym] is None or arch[sym].empty:
             continue

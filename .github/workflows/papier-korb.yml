@@ -48,6 +48,16 @@ jobs:
       - name: Tageslauf (bewerten, Signale, Umschichtung am Monatsanfang)
         run: python -m korb --dir log
 
+      - name: Letzte Bewertung auf die Seite des Laufs legen
+        if: always()
+        run: |
+          {
+            echo "### Papier-Korb MA12 (letzte Zeilen von nav.csv)"
+            echo '```'
+            if [ -f log/nav.csv ]; then head -1 log/nav.csv; tail -3 log/nav.csv; else echo "keine nav.csv"; fi
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Log nach papier-korb-log (Historie bleibt erhalten)
         run: |
           git config --global user.name "papier-korb[bot]"

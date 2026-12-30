@@ -130,7 +130,7 @@ def find_gaps(df: pd.DataFrame | None, since: pd.Timestamp, now: pd.Timestamp, b
         return [(str(since), str(now))]
     want = pd.date_range(since.ceil(f"{bar_min}min"), now.floor(f"{bar_min}min") - pd.Timedelta(minutes=bar_min),
                          freq=f"{bar_min}min", tz="UTC")
-    want = want[(want.dayofweek < 5) & (want.hour >= hours_utc[0]) & (want.hour < hours_utc[1])]
+    want = want[(want.day_of_week < 5) & (want.hour >= hours_utc[0]) & (want.hour < hours_utc[1])]
     miss = want[~want.isin(df.index)]
     gaps, run = [], []
     for t in miss:

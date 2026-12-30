@@ -1,0 +1,12 @@
+# Nur die Versionen der GitHub-Actions (checkout, setup-python, upload-artifact) aktuell halten.
+# Monatlich, ein gesammelter Pull Request; Python-Pakete bewusst nicht (Rechenergebnisse sollen sich nicht still ändern).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+    open-pull-requests-limit: 1

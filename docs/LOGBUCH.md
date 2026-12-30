@@ -420,3 +420,12 @@ un_v6_tests.ps1. Kompiliert 0 errors.
 - Fehler gefunden und behoben: Die Selbstprüfung (Saldo = Start + Brutto − Gebühren) hatte eine feste Toleranz von 0,05 USD; bei vielen Trades (hier 132) summiert sich die Cent-Rundung darüber und hätte den Lauf rot gefärbt. Toleranz wächst jetzt mit der Zahl der Trades (0,05 + 0,01 je Trade). Das betrifft später auch die Hauptkonten.
 - Nachrechnung Okt–Dez der 13 Varianten und 2 Münzwürfe (nur Plausibilität, **keine Auswahl**; Parameter standen vorher fest): Münzwurf −0,17 und −0,26 R je Trade, Hauptlinie 0,00, Varianten −0,05 bis +0,07. Die Hauptkonten rechnen mit den neuen Konten identisch zum Live-Stand (Regressionsvergleich 39/39/20 Trades gleich).
 - Offen: MT5-Historie vom PC (längere 5-min-Daten für einen Test, der der Live-Engine entspricht) wartet auf Evelins Start von MT5. Merge entscheidet Evelin.
+
+## 2026-12-30 — Viele kleine Verbesserungen an Workflows und Werkzeugen (Thread „Viele kleine Verbesserungen an Workflows umsetzen“; nur lokal, kein Push)
+- Auftrag Evelin: „ganz viele Micro-Improvements, bessere Workflows“. Regel: **Handelslogik, Konten, Gebühren und Rechenergebnisse bleiben unverändert**; Basis vorher und nachher: 1473 Tests Hauptordner, 44 Papier-IG (1 übersprungen), 24 Papier-Korb grün.
+- CI (`ci.yml`): neuer Job `papier-tests` testet `deploy/papier-ig` und `deploy/papier-korb` schon im Pull Request (vorher liefen diese Tests nur beim Papierlauf selbst), offline mit totem Proxy.
+- `papier-ig.yml` und `papier-korb.yml`: Schritt „Seite des Laufs“ schreibt `STATUS.md` bzw. die letzten `nav.csv`-Zeilen in die GitHub-Zusammenfassung des Laufs (`$GITHUB_STEP_SUMMARY`), `if: always()`; Zeitplan, Kette und Log-Push unverändert.
+- `scripts/test_all.py`: alle vier Test-Suiten mit einem Aufruf (wie CI), Zusammenfassung, `--nur`, `--netz`.
+- `tests/test_ci_konsistenz.py` (6): Workflows haben Name/Trigger/Jobs/Timeout; Minuten des Papier-IG-Zeitplans stimmen mit der Wartezeit der Kette überein (sonst fiele ein Termin aus); CI deckt alle Pakete ab; `test_all` kennt nur vorhandene Ordner; relative Links in README, CLAUDE.md und `docs/*.md` zeigen auf vorhandene Dateien.
+- Pandas-Warnungen: `.dayofweek` → `.day_of_week` (gleiche Werte, nur der neue Name) in 11 Dateien; 227 Warnungen im Papier-IG-Testlauf und 27 im Hauptlauf weg.
+- `.github/dependabot.yml` (nur GitHub-Actions-Versionen, monatlich, ein gesammelter PR), `.gitattributes` (YAML und Shell immer LF, wegen Windows-Checkout). README: Testzahl, Papier-Ordner, Test-Aufruf aktualisiert.
