@@ -1,4 +1,4 @@
-# Rangliste der Varianten — Stand 30.12. 16:48 Berlin
+# Rangliste der Varianten — Stand 30.12. 17:33 Berlin
 
 Nur Papiergeld. R = Netto-Ergebnis je Trade durch 50 USD Risiko, nach Spread und Gebuehr. Rang nach unterer Vertrauensgrenze (Mittel-R minus 1 Standardfehler). Top 2 erst ab 30 abgeschlossenen Trades, Wechsel hoechstens einmal je 7 Tage.
 
@@ -13,14 +13,14 @@ Nur Papiergeld. R = Netto-Ergebnis je Trade durch 50 USD Risiko, nach Spread und
 | V10-TrendSchnell | 14 (noch 16 bis zur Wertung) | -0.17 | -0.47 | 9879 | Stunden-EMA 20 |
 | V01-FruehErnte | 13 (noch 17 bis zur Wertung) | -0.08 | -0.32 | 9947 | Ziel 1,0 R, Stop 1,5 ATR (hohe Trefferquote) |
 | V08-Frisch | 13 (noch 17 bis zur Wertung) | -0.09 | -0.39 | 9943 | nur frische Ausbrueche (30 min) |
+| V02-WeiterStop | 12 (noch 18 bis zur Wertung) | -0.15 | -0.47 | 9908 | Stop 2,5 ATR, Ziel 2 R, Haltedauer 480 |
 | V09-TrendLangsam | 12 (noch 18 bis zur Wertung) | -0.23 | -0.53 | 9861 | Stunden-EMA 100 |
-| V02-WeiterStop | 11 (noch 19 bis zur Wertung) | -0.18 | -0.52 | 9897 | Stop 2,5 ATR, Ziel 2 R, Haltedauer 480 |
 | V03-EinSignal | 11 (noch 19 bis zur Wertung) | -0.15 | -0.46 | 9918 | hoechstens 1 Signal je Tag |
 | V06-SpaeteOR | 10 (noch 20 bis zur Wertung) | +0.11 | -0.27 | 10057 | Opening Range 60 min |
 | V07-Streng | 10 (noch 20 bis zur Wertung) | -0.24 | -0.58 | 9878 | nicht weit vom VWAP (1,0 ATR), 1 Verlust-Trade, 2 Signale |
-| V12-GA2 | 8 (noch 22 bis zur Wertung) | -0.32 | -0.50 | 9870 | GA-Nachbar: 3 Signale, 1 Verlust-Trade, Haltedauer 360 |
-| V11-GA1 | 7 (noch 23 bis zur Wertung) | -0.41 | -0.59 | 9856 | GA-Plateau (1h): OR 60, Stop 4 ATR (gedeckelt), Ziel 2 R, Haltedauer 480 |
-| V13-GA3 | 7 (noch 23 bis zur Wertung) | -0.41 | -0.59 | 9856 | GA-Nachbar: 1 Signal, 3 Verlust-Trades, frisch 60 |
+| V12-GA2 | 9 (noch 21 bis zur Wertung) | -0.27 | -0.43 | 9877 | GA-Nachbar: 3 Signale, 1 Verlust-Trade, Haltedauer 360 |
+| V11-GA1 | 8 (noch 22 bis zur Wertung) | -0.34 | -0.51 | 9863 | GA-Plateau (1h): OR 60, Stop 4 ATR (gedeckelt), Ziel 2 R, Haltedauer 480 |
+| V13-GA3 | 8 (noch 22 bis zur Wertung) | -0.34 | -0.51 | 9863 | GA-Nachbar: 1 Signal, 3 Verlust-Trades, frisch 60 |
 
 ## Vergleich: Hauptkonten und Muenzwurf
 
