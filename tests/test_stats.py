@@ -119,7 +119,7 @@ def test_summarize_annualisation_with_six_day_weeks():
     """Regression: alte French-Tagesdaten enthalten Samstage (~263 Zeilen/Jahr). CAGR darf nicht
     von der Zeilenzahl/252 abhängen, sondern von Kalenderjahren."""
     idx = pd.date_range("1930-01-01", periods=263 * 10, freq="D")
-    idx = idx[idx.dayofweek < 6][: 313 * 3]            # Mo-Sa
+    idx = idx[idx.day_of_week < 6][: 313 * 3]            # Mo-Sa
     n = len(idx)
     years = (idx[-1] - idx[0]).days / 365.25
     daily = 1.10 ** (years / n) - 1                     # genau 10 % pro Kalenderjahr

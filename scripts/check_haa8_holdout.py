@@ -64,7 +64,6 @@ def main():
           f"G>0 n={len(hi)} mittel={100*hi.mean():.3f}% | Spread={100*spread:.3f}% | Welch t={t:.2f} p einseitig={p1:.3f}")
     b1 = bool(spread > 0 and p1 <= 0.10)
 
-    last_full = w.index[-1] + pd.Timedelta(days=45)
     tgt = aa.aa1_targets(cl, bond, "lo", left=left).loc[START:]
     rf = risk_free_daily(idx)
     r = run_backtest(p, tgt, cost=CostModel(default_bps=10.0), exec_mode="open", rf=rf)

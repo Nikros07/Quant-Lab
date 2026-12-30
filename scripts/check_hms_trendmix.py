@@ -52,7 +52,7 @@ def load_universe():
     close = close.loc[START:END]
     assert close.index.max() <= END, "Holdout-Daten im Panel"
     # Vereinigung der Handelstage, nur Werktage; vorwärts füllen (Feiertag = Rendite 0), nie rückwärts
-    close = close[close.index.dayofweek < 5].ffill()
+    close = close[close.index.day_of_week < 5].ffill()
     rf = risk_free_daily(close.index)
     raw = close.pct_change(fill_method=None)
     ex = pd.DataFrame(index=close.index, columns=close.columns, dtype=float)

@@ -1,6 +1,5 @@
 import sys; sys.path.insert(0, ".")
-import pandas as pd
-from qlab.data import french, risk_free_daily
+from qlab.data import french
 from qlab.engine import CostModel, run_backtest
 from qlab import metrics
 from strategies import tom_spy_m2_p3 as main

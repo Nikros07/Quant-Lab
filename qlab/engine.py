@@ -183,7 +183,6 @@ def run_backtest(panel: Panel, target: pd.DataFrame, cost: CostModel | None = No
 
     tgt = _normalise_target(target, tickers, idx)
     tgt_arr = {d: row.to_numpy(float) for d, row in tgt.iterrows()}
-    day_pos = {d: i for i, d in enumerate(idx)}
 
     pos = np.zeros(m)           # Positionswerte in Geldeinheiten
     cash = 1.0

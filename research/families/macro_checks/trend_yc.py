@@ -1,7 +1,7 @@
 # UNGETESTET - nur Plausibilitaetscheck fuer research/families/macro.md (2026-10-11). Vor Nutzung im Quant-Lab neu implementieren + Tests (Regel 2).
 # Daten: French F-F_Research_Data_Factors_daily (Cache), Yahoo ^TNX, ^IRX. Markt = Mkt-RF + RF (Total Return, US-Gesamtmarkt).
 # Ausfuehrung: Signal am Schlusskurs des letzten Handelstags t eines Monats, Handel zum Schluss t+1, neue Position verdient ab t+2.
-import sys, warnings
+import warnings
 import numpy as np, pandas as pd, yfinance as yf
 warnings.filterwarnings("ignore")
 ROOT = r"C:\Users\spide\Desktop\Projekte\Quant-Lab"

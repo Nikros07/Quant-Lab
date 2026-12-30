@@ -6,7 +6,6 @@ import pytest
 from qlab.calendar import NYSE_BDAY, month_end_flags
 from qlab.data import Panel
 from qlab.engine import CostModel, check_causality, run_backtest
-from strategies import mop2012_tsmom_12m_40vol as mod
 from strategies.mop2012_tsmom_12m_40vol import RATE_TICKER, SPEC, UNIVERSE, weights
 
 ZERO = CostModel(default_bps=0.0, short_fee_annual=0.0, lever_spread_annual=0.0)

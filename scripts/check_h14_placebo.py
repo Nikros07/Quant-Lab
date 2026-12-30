@@ -296,7 +296,7 @@ def main() -> None:
     print(show.to_string(index=False))
 
     v = verdict(base["upi"], base["max_dd"], res["upi"], res["max_dd"])
-    print(f"\n(3) Kriterium H14:")
+    print("\n(3) Kriterium H14:")
     print(f"  UPI(base1x) {base['upi']:.3f} >= 95. Perzentil der Placebo-UPI {v['q_upi']:.3f}: "
           f"{'ERFUELLT' if v['ok_upi'] else 'NICHT erfuellt'} (Rang {percentile_rank(res['upi'], base['upi']):.1f})")
     print(f"  MaxDD(base1x) {_pct(base['max_dd'])} besser als 75. Perzentil der Placebo-MaxDD {_pct(v['q_dd'])}: "

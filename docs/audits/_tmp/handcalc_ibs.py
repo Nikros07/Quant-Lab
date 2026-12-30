@@ -6,7 +6,6 @@ import pandas as pd
 sys.path.insert(0, r"C:\Users\spide\Desktop\Projekte\Quant-Lab")
 from qlab.calendar import NYSE_BDAY
 from qlab.engine import run_backtest
-from qlab.data import Panel
 from strategies.index_etf_ibs_rsi2_longonly import OHLCPanel, weights
 
 rng = np.random.default_rng(42)

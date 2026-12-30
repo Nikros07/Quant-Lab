@@ -1,4 +1,4 @@
-import yfinance as yf, pandas as pd, sys
+import yfinance as yf, pandas as pd
 tick = ["BTC-USD","ETH-USD","GC=F","GLD","SLV","DBC","DBA","DBB","USO","UNG","CPER","PPLT","PALL","IAU","BIL","SHY","XRP-USD","LTC-USD","DOGE-USD","BCH-USD","ADA-USD","XLM-USD","BNB-USD","LINK-USD","SPY","BITO","IBIT","FBTC","GBTC","BTC=F","ETH=F","COMT","PDBC","GSG"]
 out = {}
 for t in tick:

@@ -102,7 +102,6 @@ def test_full_run_writes_outputs(tmp_path):
 
 def test_run_aborts_on_holdout_date(tmp_path):
     d = _make_results(tmp_path)
-    idx = pd.bdate_range("2022-12-20", periods=10)
     df = pd.read_csv(d / "H11_basket_returns.csv", index_col=0, parse_dates=True)
     bad = pd.concat([df, pd.DataFrame(0.0, index=pd.DatetimeIndex(["2023-01-03"]), columns=df.columns)])
     bad.rename_axis("date").to_csv(d / "H11_basket_returns.csv")

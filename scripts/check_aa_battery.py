@@ -383,7 +383,6 @@ def run_aa6(seeds, workers):
     for s in range(1, seeds + 1):
         pick = np.random.default_rng(s).random(len(nm)) < 0.5
         rng_sr.append(sharpe_ann(pd.Series(np.where(pick, nm, dm.reindex(nm.index)), index=nm.index), rf_all))
-    bm_tax = aa.annual_tax(bm, tf=0.30)    # Näherung: jährliche Besteuerung (für B&H ungünstig, siehe Bericht)
     row = evaluate("AA6-M", nm, rf_all, bm, rng_sr, aa.annual_tax(nm), bench_tax.reindex(nm.index).fillna(0.0),
                    {"trades": int(2 * len(nm) * 4), "exposure": float("nan"), "cost_pa": 2 * AA6_BPS_MAIN / 1e4 * 252,
                     "stale_years": ",".join(map(str, bad_years)) or "-"})

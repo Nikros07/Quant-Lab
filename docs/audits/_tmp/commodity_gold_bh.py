@@ -8,7 +8,6 @@ sys.path.insert(0, str(ROOT))
 from qlab import metrics
 from qlab.data import load_panel, risk_free_daily
 from qlab.engine import CostModel, run_backtest
-from qlab.controls import buy_and_hold, fixed_mix
 from strategies import commodity_gold_trend_dbc_gld as S
 
 p = load_panel(["DBC", "GLD"], start="2004-01-01").truncate("2022-12-31")

@@ -12,7 +12,7 @@ from qlab.genetic import run_ga
 def _bars(days=70, seed=3, start="2025-01-01"):
     rng = np.random.default_rng(seed)
     idx = pd.date_range(start, periods=days * 24, freq="1h", tz="UTC")
-    idx = idx[idx.dayofweek < 5]
+    idx = idx[idx.day_of_week < 5]
     c = 100 + np.cumsum(rng.normal(0.01, 0.25, len(idx)))
     o = np.concatenate([[c[0]], c[:-1]])
     h = np.maximum(o, c) + rng.random(len(idx)) * 0.1

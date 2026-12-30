@@ -103,7 +103,8 @@ def fetch_oanda(instrument: str, token: str, since: pd.Timestamp, now: pd.Timest
                 payload = r.json()
                 break
             except Exception as e:  # noqa: BLE001
-                last_err = type(e).__name__ + (f" {getattr(getattr(e, 'response', None), 'status_code', '')}" or "")
+                code = getattr(getattr(e, "response", None), "status_code", None)
+                last_err = type(e).__name__ + (f" {code}" if code else "")
                 time.sleep(2 * (k + 1))
         if payload is None:
             raise RuntimeError(f"OANDA-Abruf {instrument} fehlgeschlagen: {last_err}")  # Token steht nie in der Meldung
@@ -130,7 +131,7 @@ def find_gaps(df: pd.DataFrame | None, since: pd.Timestamp, now: pd.Timestamp, b
         return [(str(since), str(now))]
     want = pd.date_range(since.ceil(f"{bar_min}min"), now.floor(f"{bar_min}min") - pd.Timedelta(minutes=bar_min),
                          freq=f"{bar_min}min", tz="UTC")
-    want = want[(want.dayofweek < 5) & (want.hour >= hours_utc[0]) & (want.hour < hours_utc[1])]
+    want = want[(want.day_of_week < 5) & (want.hour >= hours_utc[0]) & (want.hour < hours_utc[1])]
     miss = want[~want.isin(df.index)]
     gaps, run = [], []
     for t in miss:

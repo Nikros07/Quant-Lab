@@ -2,7 +2,6 @@
 import sys
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 import pytest
 
@@ -53,7 +52,6 @@ def test_full_year_returns_drops_partial_first_year():
 
 def test_stats_end100_and_negative_years():
     idx = pd.bdate_range("2019-01-02", "2021-12-31")
-    n = len(idx)
     r = pd.Series(0.0, index=idx)
     r.loc["2020-06-01"] = -0.10          # 2020 im Minus
     r.loc["2021-06-01"] = 0.10           # 2021 im Plus

@@ -148,7 +148,7 @@ def core5(df5: pd.DataFrame, p: Params) -> dict[str, np.ndarray]:
     bm = (loc.hour * 60 + loc.minute).to_numpy()
     m_open = (bm - p.sess_start_min) % 1440
     open_t = sec - m_open * 60
-    wd = pd.to_datetime(open_t, unit="s", utc=True).tz_convert(p.tz).dayofweek.to_numpy()
+    wd = pd.to_datetime(open_t, unit="s", utc=True).tz_convert(p.tz).day_of_week.to_numpy()
     in_s_arr = (m_open < p.sess_len) & (wd < 5)
 
     o, h, l, c = (df5[k].to_numpy(float) for k in ("open", "high", "low", "close"))
@@ -171,7 +171,6 @@ def core5(df5: pd.DataFrame, p: Params) -> dict[str, np.ndarray]:
     t_up = t_dn = tc_u = tc_d = 0
     prev_in = False
     prev_open_t = None
-    prev_od = False
     for i in range(n):
         ins = bool(in_s_arr[i])
         t_close = int(sec[i]) + step
@@ -220,7 +219,7 @@ def core5(df5: pd.DataFrame, p: Params) -> dict[str, np.ndarray]:
         out["bUp"][i], out["bDn"][i] = float(b_up), float(b_dn)
         out["tUp"][i], out["tDn"][i] = t_up, t_dn
         out["tcU"][i], out["tcD"][i] = tc_u, tc_d
-        prev_in, prev_open_t, prev_od = ins, open_t[i], o_d
+        prev_in, prev_open_t = ins, open_t[i]
     return out
 
 
@@ -286,7 +285,6 @@ def run(df5: pd.DataFrame, p: Params, now: pd.Timestamp | None = None):
 
     pb_win = max(p.pb_min, cm)
     trades: list[_Trade] = []
-    sigs_out: list[dict] = []
     trd: _Trade | None = None
     pend = None            # (dir, dist, kind, is_bo, tch, sig_time, sig_close, atr)
     used_l = used_s = False

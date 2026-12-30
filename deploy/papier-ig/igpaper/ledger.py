@@ -120,7 +120,6 @@ def simulate(account: str, variant: str, rules: Rules, start: pd.Timestamp, symb
     trades_today = loss_today = 0
     day_realized = 0.0
     day_traded = False
-    worst_day_dist = None
     low_eq_total = balance
     last_t = None
 

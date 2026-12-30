@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import check_hns_vortest as base  # noqa: E402
-from qlab import controls, stats, trials  # noqa: E402
+from qlab import controls, trials  # noqa: E402
 from qlab.calendar import month_end_flags  # noqa: E402
 from qlab.data import load_panel  # noqa: E402
 from qlab.engine import run_backtest  # noqa: E402
@@ -198,14 +198,12 @@ def daily_series_from_events(df: pd.DataFrame, ev: pd.DataFrame, cost: float, rf
 
 
 def idea_ns38() -> list[dict]:
-    idea = base.Idea("H-NS38")
     df = base.load_df("SPY")
     cost = 5e-4
     days = preholiday_days(df.index)
     ev = event_returns(df, days, cost)
     rf = base.rf_on(df.index)
     strat = daily_series_from_events(df, ev, cost, rf)
-    bh = (df["Close"].pct_change()).dropna()
     s_ev = base.sharpe_ann(strat.loc[ev["d"].min():], rf)
     trials.record_trial("H-NS38", "preholiday_spy", "base", float((strat - rf).mean() / (strat - rf).std(ddof=1)), len(strat), SOURCE)
     # Placebo: je Ereignis zufaelliger Handelstag gleichen Wochentags im selben Jahr, kein Pre-Holiday-Tag
@@ -215,7 +213,7 @@ def idea_ns38() -> list[dict]:
     for d in df.index[:-1]:
         if d not in pre:
             cand.setdefault((d.year, d.day_of_week), []).append(d)
-    pl_means, pl_cov = [], []
+    pl_means, _pl_cov = [], []
     for _ in range(N_CTRL):
         picks = []
         for d in ev["d"]:

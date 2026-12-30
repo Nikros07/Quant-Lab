@@ -248,7 +248,7 @@ def test_sector_no_signal_until_all_nine_have_a_full_window_and_no_weight_on_nan
 
 def test_sector_month_end_without_price_gets_no_signal(panel):
     idx = panel.close.index
-    wk, me = week_end_flags(idx), month_end_flags(idx)
+    wk, _me = week_end_flags(idx), month_end_flags(idx)
     base = m.weights(panel, mode="sector_lowvol")
     cand = [d for d in base.index[10:40] if not wk.loc[d]]               # Monatsende, das kein Wochenschluss ist
     assert cand, "synthetische Daten brauchen ein Monatsende mitten in der Woche"

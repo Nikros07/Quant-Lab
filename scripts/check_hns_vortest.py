@@ -455,7 +455,6 @@ def run_basket(idea: Idea, hyp: str, tickers: list[str], sig_fn, warm: int, tag:
         gross_parts[t] = res.weights.abs().sum(axis=1).loc[start:]
         ntr += res.n_trades
         ctrl_w[t] = (w.reindex(df.index).to_frame(t), start)
-        k = kpis(strat_parts[t], gross_parts[t], res.n_trades)
         kb = kpis(bh_parts[t])
         idea.add_line(f"einzeln:{t}", strat_parts[t], gross_parts[t], res.n_trades,
                       sharpe_bh=kb["sharpe"], cagr_bh=kb["cagr"], maxdd_bh=kb["maxdd"], n_signal_rows=len(w))
@@ -556,7 +555,7 @@ def idea_ns34() -> list[dict]:
         ret = res.ret.loc[start:].iloc[1:]
         gross = res.weights.abs().sum(axis=1).loc[ret.index]
         bh = run_one(spy, "SPY", pd.Series({spy.index[0]: 1.0})).ret.loc[ret.index]
-        trial("H-NS34", f"panik_kauf_spy_vix", f"hold_{hold}", ret)
+        trial("H-NS34", "panik_kauf_spy_vix", f"hold_{hold}", ret)
         wf = w.reindex(spy.index).to_frame("SPY")
         ctrl = [run_one(spy, "SPY", controls.random_exposure_matched(wf, seed=s)).ret.loc[ret.index] for s in range(N_CTRL)]
         # Cluster-Auswertung: jede zusammenhaengende investierte Strecke = ein Cluster-Trade
@@ -667,8 +666,6 @@ def idea_ns45() -> list[dict]:
     bh = bt(pd.DataFrame({"SPY": [1.0]}, index=[first])).ret.loc[start:]
     trial("H-NS45", "hurst_dfa_ma12_overlay", "base", ret)
     ctrl = [bt(controls.random_exposure_matched(ov, seed=s)).ret.loc[start:] for s in range(N_CTRL)]
-    rf = rf_on(ret.index)
-    cs_ma = sharpe_ann(r_ma, rf)
     row = evaluate(idea, "Overlay", ret, gross, r_ov.n_trades, {"ma12": r_ma, "spy_bh": bh}, ctrl,
                    cond_extra={"h_mean": float(h.mean()), "h_std": float(h.std()), "h_min": float(h.min()), "h_max": float(h.max()),
                                "anteil_H_ueber_Schwelle": float((h >= h.expanding().median().shift(1)).mean())})

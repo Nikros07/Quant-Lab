@@ -99,7 +99,7 @@ def idea_nf1() -> list[dict]:
     start = ret.index[0]
     bh = eq.loc[start:]
     half = mix_return(pd.Series(0.5, index=eq.index), eq, rf).loc[start:]
-    trial_s = base.trial("H-NF1", "zinskurve_alarm", "lang_1963", ret)
+    base.trial("H-NF1", "zinskurve_alarm", "lang_1963", ret)
     ctrl, ctrl_dd = [], []
     vals = state.to_numpy(bool)
     for k in np.linspace(3, len(vals) - 3, N_CTRL).astype(int):

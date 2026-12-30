@@ -85,7 +85,7 @@ dw=W.diff().abs().fillna(W.iloc[0]); c=pd.Series(0.0,index=spy.index); c.loc[dw.
 n=g-c.loc[f:]
 def st2(x,label):
     x=x.dropna(); ex=x-rf2.reindex(x.index); nn=len(x)
-    eq=(1+x).cumprod(); 
+    eq=(1+x).cumprod() 
     return dict(label=label,cagr=round(((1+x).prod()**(252/nn)-1)*100,2),vol=round(x.std()*np.sqrt(252)*100,2),sharpe=round(ex.mean()/ex.std()*np.sqrt(252),2),maxdd=round((eq/eq.cummax()-1).min()*100,1))
 out=[]
 for a,b in [("1993-01-01","2026-12-31"),("1993-01-01","2006-12-31"),("2007-01-01","2026-12-31"),("2015-01-01","2026-12-31")]:

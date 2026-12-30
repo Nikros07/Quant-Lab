@@ -1,0 +1,31 @@
+name: Datenquellen-Check
+
+# Einmal pro Woche die Tests mit Netzzugriff (Yahoo, Ken French, Shiller) laufen lassen, damit eine geaenderte oder
+# gesperrte Datenquelle auffaellt, bevor ein Papierlauf oder ein Test daran scheitert. Nur lesen: keine Secrets, kein Push.
+# GitHub kann Zeitplaene verwerfen (siehe papier-ig.yml); ein ausgefallener Check ist harmlos, per Hand startbar.
+on:
+  schedule:
+    - cron: "41 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: datenquellen
+  cancel-in-progress: false
+
+jobs:
+  netz-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: pip install -r requirements.txt
+      - name: Tests mit Netzzugriff
+        run: python -m pytest tests -q -m network -p no:cacheprovider

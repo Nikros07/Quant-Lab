@@ -472,7 +472,6 @@ def test_future_prices_do_not_change_past_weights(name):
 
 def test_weights_use_data_through_signal_day_including_that_close():
     p = random_panel()
-    idx = p.close.index
     w = M.weights(p)
     t = w.index[10]
     close, open_ = p.close.copy(), p.open.copy()

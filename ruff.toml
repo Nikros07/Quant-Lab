@@ -1,4 +1,6 @@
-# Blockierend nur Fehler, die Code kaputt machen (Syntax, undefinierte Namen).
+# Blockierend nur Fehler, die Code kaputt machen (Syntax, undefinierte Namen) und toter Code
+# (unbenutzte Importe/Variablen, f-Strings ohne Platzhalter), den man sonst beim Lesen für wichtig hält.
 extend-exclude = ["research/intraday/R8_code"]  # Skizzen mit exec(), keine Module
+
 [lint]
-select = ["E9", "F63", "F7", "F82"]
+select = ["E9", "F63", "F7", "F82", "F401", "F541", "F841", "E703"]

@@ -261,7 +261,7 @@ def test_mixed_sleeves_drift_and_december_reset():
 
 
 def test_drift_targets_hand_calculation():
-    K, A = 2, 3
+    _K, A = 2, 3
     on = np.ones((7, A))
     intr = np.ones((7, A))
     intr[1] = [1.10, 0.90, 1.0]

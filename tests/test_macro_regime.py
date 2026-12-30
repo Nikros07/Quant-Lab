@@ -1,7 +1,6 @@
 """Tests H-MA: GA, Makro-Merkmale, Regel (NO TRADE, Kausalität), schneller Bewerter gegen Engine."""
 import numpy as np
 import pandas as pd
-import pytest
 
 from qlab.data import Panel
 from qlab.engine import CostModel, check_causality, run_backtest

@@ -32,7 +32,6 @@ def exec_date(m):
     return idx[i+1] if i+1 < len(idx) else None
 def build(kind, longshort=True, tvol=0.10, cap=3.0):
     W = {}
-    prevN=None
     for j,m in enumerate(me):
         if m < start + pd.Timedelta(days=380): continue
         sig = pd.Series(0.0,index=U)

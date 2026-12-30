@@ -55,6 +55,8 @@ jobs:
           cache-dependency-path: deploy/papier-ig/requirements.txt
       - run: pip install -r requirements.txt
       - run: python -m pytest -q tests -p no:cacheprovider
+      - name: config.json pruefen (Tippfehler sofort in Klartext statt Absturz mitten im Lauf)
+        run: python -m igpaper --check-config
 
       - name: Lauf (Kerzen holen, Signale, Papierkonten)
         id: lauf
@@ -62,6 +64,11 @@ jobs:
         env:
           OANDA_TOKEN: ${{ secrets.OANDA_TOKEN }}   # optional; ohne Token rechnet der Lauf mit Yahoo-Kursen
         run: python -m igpaper --dir log
+
+      - name: STATUS.md auf die Seite des Laufs legen (ohne Zweig-Wechsel lesbar)
+        if: always()
+        run: |
+          if [ -f log/STATUS.md ]; then cat log/STATUS.md >> "$GITHUB_STEP_SUMMARY"; else echo "Kein STATUS.md erzeugt (Lauf vor dem Schreiben abgebrochen)." >> "$GITHUB_STEP_SUMMARY"; fi
 
       - name: Log nach papier-ig-log (main und Push auf den Entwicklungszweig)
         if: github.ref == 'refs/heads/main' || github.event_name == 'push'

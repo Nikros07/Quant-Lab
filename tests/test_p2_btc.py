@@ -19,7 +19,7 @@ def _block(days=14, seed=0):
     idx = pd.date_range("2024-01-01", periods=days, freq="D")
     rng = np.random.default_rng(seed)
     df = pd.DataFrame(rng.normal(0.0, 0.01, size=(days, 4)), index=idx, columns=["a", "b", "c", "btc"])
-    weekend = idx.dayofweek >= 5
+    weekend = idx.day_of_week >= 5
     df.loc[weekend, ["a", "b", "c"]] = np.nan
     return df
 

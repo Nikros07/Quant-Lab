@@ -41,22 +41,33 @@ Die Strategie hatte in 10 von 31 Jahren ein Minus (S&P 500 und MSCI World je 9),
 |---|---|
 | `qlab/` | Prüfstand: Daten, Engine, Kennzahlen, Kalender, Kontrollen |
 | `strategies/`, `scripts/` | Strategiemodule, Audits, Härtetests und Hypothesen-Läufe H5–H21 |
-| `tests/` | 1264 Tests (pytest, Stand 2026-11-30) |
-| `docs/` | Hypothesenregister, Logbuch ([`LOGBUCH.md`](docs/LOGBUCH.md)), Strategiebericht ([`STRATEGIE-TRENDFILTER.md`](docs/STRATEGIE-TRENDFILTER.md)), Audits, Demo-Anleitung ([`DEMO-TRENDFILTER.md`](docs/DEMO-TRENDFILTER.md)), Freigabe-Checkliste ([`FREIGABE-CHECKLISTE.md`](docs/FREIGABE-CHECKLISTE.md)) |
+| `tests/` | rund 1550 Tests im Hauptordner (19 davon mit Netz) (pytest, Stand 2026-12-30), dazu je ein eigener Satz in `deploy/papier-ig/`, `deploy/papier-korb/` und `deploy/alpaca-bot/` |
+| `docs/` | Übersicht [`docs/README.md`](docs/README.md), Workflows [`docs/WORKFLOWS.md`](docs/WORKFLOWS.md), Hypothesenregister, Logbuch ([`LOGBUCH.md`](docs/LOGBUCH.md)), Strategiebericht ([`STRATEGIE-TRENDFILTER.md`](docs/STRATEGIE-TRENDFILTER.md)), Audits, Demo-Anleitung ([`DEMO-TRENDFILTER.md`](docs/DEMO-TRENDFILTER.md)), Freigabe-Checkliste ([`FREIGABE-CHECKLISTE.md`](docs/FREIGABE-CHECKLISTE.md)) |
 | `research/` | Literatur- und Repo-Recherche (Rohdaten) |
 | `results/` | Ergebnisdateien der Läufe |
 | `deploy/tradingview/` | Pine Script v6: Strategie (v1.2, v2, v3 mit Zonen und Fair Value Gaps; TradingView-Compiler 0 Fehler, 2026-11-23), Plus, Alarm, 17-Märkte-Dashboard |
 | `deploy/mt5/` | MQL5-Expert-Advisor (v1.10, v2, v3.12 mit Zonen-Zeichnung, schaltbaren Struktur-/FVG-Stops und Robustheits-Korrekturen aus dem Review) und Tester-Konfigurationen, nur Demokonto |
 | `deploy/alpaca-bot/` | geparkter Papierhandels-Bot (nicht in Betrieb) |
+| `deploy/papier-ig/` | Cloud-Papierhandel Intraday Guide v5.2 (GitHub Actions, Log auf Zweig `papier-ig-log`), siehe dortige README |
+| `deploy/papier-korb/` | täglicher Cloud-Papierhandel des MA12-Korbs (Log auf Zweig `papier-korb-log`), siehe dortige README |
 
 ## Starten
 
 ```bash
 python -m venv .venv
-.venv/Scripts/pip install -r requirements.txt
+.venv/Scripts/pip install -r requirements-dev.txt   # Laufzeit + ruff + pytest-cov
 .venv/Scripts/python -m pytest tests -q
 .venv/Scripts/python scripts/check_h12_robust_basket.py
 ```
+
+Alle vier Test-Suiten wie in der CI (Prüfstand, Alpaca-Bot, Papier-IG, Papier-Korb) mit einem Aufruf und einer Zusammenfassung:
+
+```bash
+.venv/Scripts/python scripts/test_all.py            # alles, ohne Netz-Tests
+.venv/Scripts/python scripts/test_all.py --nur korb # nur Suiten mit "korb" im Namen
+```
+
+Pull Requests laufen automatisch durch `.github/workflows/ci.yml` (Lint, alle Suiten offline, Pine/MQL5-Strukturcheck).
 
 Marktdaten kommen aus öffentlichen Quellen (Yahoo, Ken French, Shiller) und werden lokal in `data_cache/` zwischengespeichert, der nicht im Repo liegt.
 

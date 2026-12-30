@@ -319,7 +319,7 @@ def test_causality_in_the_saturday_era():
     """Alte French-Daten: Samstage sind Handelstage; die Kalenderverlängerung nutzt dort Mo-Sa."""
     panel, _ = _panel("1932-06-01", "1934-06-15", freq=SAT_BDAY)
     idx = panel.close.index
-    assert (idx.dayofweek == 5).any()
+    assert (idx.day_of_week == 5).any()
     w = strat.weights(panel)[ASSET]
     entries, exits = _expected_signals(idx, "base")
     assert list(w.index[w == 1.0]) == entries and list(w.index[w == 0.0]) == exits
@@ -330,7 +330,7 @@ def test_causality_in_the_saturday_era():
 def test_causality_across_the_end_of_saturday_trading_1952():
     idx = _mixed_index()
     panel = strat.build_panel(_returns(idx))
-    assert (idx[idx > "1952-05-24"].dayofweek < 5).all() and (idx[idx <= "1952-05-24"].dayofweek == 5).any()
+    assert (idx[idx > "1952-05-24"].day_of_week < 5).all() and (idx[idx <= "1952-05-24"].day_of_week == 5).any()
     w = strat.weights(panel)[ASSET]
     entries, exits = _expected_signals(idx, "base")
     assert list(w.index[w == 1.0]) == entries and list(w.index[w == 0.0]) == exits

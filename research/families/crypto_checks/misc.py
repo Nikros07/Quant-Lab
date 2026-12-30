@@ -31,4 +31,4 @@ for t in ["BTCE.DE","VBTC.DE","ZBTC.DE","ABTC.DE","BTC1.SW","ABTC.SW","CETH.DE",
     try:
         d=yf.download(t,start="2015-01-01",auto_adjust=True,progress=False)
         print(t, (d.index[0].date(), len(d)) if len(d) else "EMPTY")
-    except Exception as ex: print(t,"ERR")
+    except Exception: print(t,"ERR")

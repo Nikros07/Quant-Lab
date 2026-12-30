@@ -9,7 +9,6 @@ Monatsschlusskurse -> 20 % Gewicht, sonst Cash. Gleichgewichtet über 5 Klassen.
 """
 from __future__ import annotations
 
-import numpy as np
 import pandas as pd
 
 from qlab.calendar import month_end_flags

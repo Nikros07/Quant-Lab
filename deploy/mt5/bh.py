@@ -1,3 +1,4 @@
+"""Buy&Hold-Vergleich EURUSD und Gold (Yahoo) fuer die Fenster der MT5-Tests: Gesamtzeit und Vorwaertsfenster."""
 import yfinance as yf
 
 for t in ("EURUSD=X", "GC=F"):

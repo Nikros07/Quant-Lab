@@ -27,7 +27,6 @@ def main():
     log.write_text(json.dumps(entries, indent=2))
     print(f"[holdout] Öffnung #{len(entries)} protokolliert")
 
-    raw = kr.load_coin("btc", refresh=True) if False else None
     import requests
     r = requests.get(kr.CM_URL.format(coin="btc"), timeout=120); r.raise_for_status()
     p = kr.CACHE / "btc_holdout.csv"; p.write_bytes(r.content)

@@ -1,0 +1,4 @@
+# Zeilenenden: Workflows und Skripte immer LF (Windows-Checkout soll sie nicht zu CRLF machen)
+*.yml text eol=lf
+*.yaml text eol=lf
+*.sh text eol=lf

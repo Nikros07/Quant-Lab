@@ -21,8 +21,9 @@ jobs:
           cache: pip
           cache-dependency-path: |
             requirements.txt
+            requirements-dev.txt
             deploy/alpaca-bot/requirements.txt
-      - run: pip install -r requirements.txt -r deploy/alpaca-bot/requirements.txt ruff
+      - run: pip install -r requirements-dev.txt -r deploy/alpaca-bot/requirements.txt
       - name: Lint (ruff, nur harte Fehler)
         run: ruff check --output-format github .
       - name: Prüfstand-Tests (offline)
@@ -30,10 +31,36 @@ jobs:
         env:
           HTTPS_PROXY: http://127.0.0.1:9
           HTTP_PROXY: http://127.0.0.1:9
-        run: python -m pytest tests -q -m "not network" -p no:cacheprovider
+        # Abdeckung des Prüfstands (qlab/): Untergrenze gegen schleichenden Verfall (Stand 2026-12-30: 94 %)
+        run: python -m pytest tests -q -m "not network" -p no:cacheprovider --durations=10 --cov=qlab --cov-report=term --cov-fail-under=90
       - name: Alpaca-Bot-Tests
         working-directory: deploy/alpaca-bot
         run: python -m pytest tests -q -p no:cacheprovider
+  papier-tests:
+    # Die Papierhandel-Workflows testen sich erst beim Lauf selbst; hier schon im Pull Request (kein Netz, keine Secrets).
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Untergrenze der Abdeckung je Paket (Stand 2026-12-30: igpaper 95 %, korb 99 %), gegen schleichenden Verfall
+          - {paket: papier-ig, modul: igpaper, cov_min: 90}
+          - {paket: papier-korb, modul: korb, cov_min: 95}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: deploy/${{ matrix.paket }}/requirements.txt
+      - run: pip install -r deploy/${{ matrix.paket }}/requirements.txt pytest-cov
+      - name: Tests ${{ matrix.paket }} (offline)
+        working-directory: deploy/${{ matrix.paket }}
+        env:
+          HTTPS_PROXY: http://127.0.0.1:9
+          HTTP_PROXY: http://127.0.0.1:9
+        run: python -m pytest tests -q -p no:cacheprovider --cov=${{ matrix.modul }} --cov-report=term --cov-fail-under=${{ matrix.cov_min }}
   pine-mql5:
     runs-on: ubuntu-latest
     timeout-minutes: 5

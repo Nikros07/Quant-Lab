@@ -6,7 +6,7 @@ wird protokolliert (`history`), damit die Versuchszahl für Deflated Sharpe/PBO 
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Callable, Hashable, Mapping, Sequence
+from typing import Callable, Mapping, Sequence
 
 import numpy as np
 

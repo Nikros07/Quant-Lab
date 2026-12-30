@@ -1,8 +1,6 @@
 import sys
 sys.path.insert(0, ".")
-import numpy as np, pandas as pd
 from qlab.calendar import month_end_flags
-from qlab.data import CACHE
 import strategies.xtsmom_us_switch_longcash as M
 import strategies.xtsmom_us_switch_longcash_etf as E
 

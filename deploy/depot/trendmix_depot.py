@@ -48,7 +48,7 @@ def main():
     d = json.loads(Path(a.params).read_text(encoding="utf-8"))["endparameter"]
     p = tm.Params(**{k: d[k] for k in tm.GENES})
     close = pd.DataFrame({t: load_ticker(t, start="2000-01-01")["Close"] for t in h.CLASSES}).sort_index()
-    close = close[close.index.dayofweek < 5]
+    close = close[close.index.day_of_week < 5]
     w = weights_from(close, h.CLASSES, p)
     out = {ETF[t]: round(float(v), 4) for t, v in w.items() if ETF.get(t) and v > 0}
     out["CASH"] = round(1.0 - sum(out.values()), 4)

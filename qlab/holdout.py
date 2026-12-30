@@ -5,7 +5,6 @@ results/holdout_log.json), übergibt `allow_holdout=True`. Alles andere bricht a
 """
 from __future__ import annotations
 
-import numpy as np
 import pandas as pd
 
 HOLDOUT_START = pd.Timestamp("2023-01-01")
