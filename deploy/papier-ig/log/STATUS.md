@@ -1,4 +1,4 @@
-# Papierhandel Intraday Guide v5.2 (Cloud) — Stand 30.12. 15:33 Berlin
+# Papierhandel Intraday Guide v5.2 (Cloud) — Stand 30.12. 15:48 Berlin
 
 Nur Papiergeld. Rechnet den Indikator in Python nach (Full und Lite), FTMO-2-Step-Regeln, 10 000 USD.
 Kursquelle: **Yahoo** (Gold als Futures-Kurs GC=F, ein Aufschlag zum OANDA-Spot; Forex ohne Volumen, VWAP zeitgewichtet). Genauer wird es mit dem GitHub-Secret OANDA_TOKEN.
@@ -27,9 +27,9 @@ Noch keine Top 2: Noch zu wenige Trades: Top 2 gibt es ab 30 abgeschlossenen Tra
 Vergleich Muenzwurf (Zufalls-Einstiege, gleiche Stop/Ziel-Regeln): Muenze-1: 9 Trades, Mittel-R -0.72; Muenze-2: 9 Trades, Mittel-R +0.75
 
 ## Daten
-- XAUUSD: bis 30.12. 15:25 Berlin
-- EURUSD: bis 30.12. 15:30 Berlin
-- USDJPY: bis 30.12. 15:30 Berlin
+- XAUUSD: bis 30.12. 15:40 Berlin
+- EURUSD: bis 30.12. 15:45 Berlin
+- USDJPY: bis 30.12. 15:45 Berlin
 - **Luecken XAUUSD:** 2 (Handelszeit 07-17 UTC), zuletzt 25.12. 08:00 bis 25.12. 18:00 Berlin
 - **Luecken EURUSD:** 2 (Handelszeit 07-17 UTC), zuletzt 25.12. 08:50 bis 25.12. 18:00 Berlin
 - **Luecken USDJPY:** 1 (Handelszeit 07-17 UTC), zuletzt 25.12. 09:20 bis 25.12. 18:00 Berlin
@@ -48,21 +48,21 @@ Vergleich Muenzwurf (Zufalls-Einstiege, gleiche Stop/Ziel-Regeln): Muenze-1: 9 T
 
 | Symbol/Konto | Kerze bis | Kurs | Ampel | Richtung | Stop | Ziel | Groesse |
 |---|---|---|---|---|---|---|---|
-| EURUSD/Cloud-Full | 30.12. 15:30 | 1.0615 | ROT | SHORT | 1.0621 | 1.0602 | 0.72 (ok) |
-| EURUSD/Cloud-Full-B | 30.12. 15:30 | 1.0615 | ROT | SHORT | 1.0623 | 1.0602 | 0.55 (ok) |
-| EURUSD/Cloud-Lite | 30.12. 15:30 | 1.0615 | ROT | SHORT | 1.0621 | 1.0602 | 0.72 (ok) |
-| EURUSD/Muenze-1 | 30.12. 15:30 | 1.0615 | ROT | SHORT | 1.0621 | 1.0602 | 0.72 (ok) |
-| EURUSD/Muenze-2 | 30.12. 15:30 | 1.0615 | ROT | SHORT | 1.0621 | 1.0602 | 0.72 (ok) |
-| USDJPY/Cloud-Full | 30.12. 15:30 | 162.41 | ROT | SHORT | 162.5 | 162.22 | 0.79 (ok) |
-| USDJPY/Cloud-Full-B | 30.12. 15:30 | 162.41 | ROT | SHORT | 162.53 | 162.22 | 0.6 (ok) |
-| USDJPY/Cloud-Lite | 30.12. 15:30 | 162.41 | ROT | SHORT | 162.5 | 162.22 | 0.79 (ok) |
-| USDJPY/Muenze-1 | 30.12. 15:30 | 162.41 | ROT | SHORT | 162.5 | 162.22 | 0.79 (ok) |
-| USDJPY/Muenze-2 | 30.12. 15:30 | 162.41 | ROT | SHORT | 162.5 | 162.22 | 0.79 (ok) |
-| XAUUSD/Cloud-Full | 30.12. 15:15 | 3557.4 | ROT | SHORT | 3567.2 | 3537.8 | 0.05 (ok) |
-| XAUUSD/Cloud-Full-B | 30.12. 15:15 | 3557.4 | ROT | SHORT | 3570.5 | 3537.8 | 0.03 (ok) |
-| XAUUSD/Cloud-Lite | 30.12. 15:15 | 3557.4 | ROT | SHORT | 3567.2 | 3537.8 | 0.05 (ok) |
-| XAUUSD/Muenze-1 | 30.12. 15:15 | 3557.4 | ROT | SHORT | 3567.2 | 3537.8 | 0.05 (ok) |
-| XAUUSD/Muenze-2 | 30.12. 15:15 | 3557.4 | ROT | SHORT | 3567.2 | 3537.8 | 0.05 (ok) |
+| EURUSD/Cloud-Full | 30.12. 15:45 | 1.0621 | ROT | SHORT | 1.0628 | 1.0607 | 0.66 (ok) |
+| EURUSD/Cloud-Full-B | 30.12. 15:45 | 1.0621 | ROT | SHORT | 1.0631 | 1.0607 | 0.5 (ok) |
+| EURUSD/Cloud-Lite | 30.12. 15:45 | 1.0621 | ROT | SHORT | 1.0628 | 1.0607 | 0.66 (ok) |
+| EURUSD/Muenze-1 | 30.12. 15:45 | 1.0621 | ROT | SHORT | 1.0628 | 1.0607 | 0.66 (ok) |
+| EURUSD/Muenze-2 | 30.12. 15:45 | 1.0621 | ROT | SHORT | 1.0628 | 1.0607 | 0.66 (ok) |
+| USDJPY/Cloud-Full | 30.12. 15:45 | 162.26 | ROT | SHORT | 162.37 | 162.05 | 0.69 (ok) |
+| USDJPY/Cloud-Full-B | 30.12. 15:45 | 162.26 | ROT | SHORT | 162.41 | 162.05 | 0.53 (ok) |
+| USDJPY/Cloud-Lite | 30.12. 15:45 | 162.26 | ROT | SHORT | 162.37 | 162.05 | 0.69 (ok) |
+| USDJPY/Muenze-1 | 30.12. 15:45 | 162.26 | ROT | SHORT | 162.37 | 162.05 | 0.69 (ok) |
+| USDJPY/Muenze-2 | 30.12. 15:45 | 162.26 | ROT | SHORT | 162.37 | 162.05 | 0.69 (ok) |
+| XAUUSD/Cloud-Full | 30.12. 15:30 | 3554.9 | ROT | SHORT | 3564.9 | 3535 | 0.04 (ok) |
+| XAUUSD/Cloud-Full-B | 30.12. 15:30 | 3554.9 | ROT | SHORT | 3568.2 | 3535 | 0.03 (ok) |
+| XAUUSD/Cloud-Lite | 30.12. 15:30 | 3554.9 | ROT | SHORT | 3564.9 | 3535 | 0.04 (ok) |
+| XAUUSD/Muenze-1 | 30.12. 15:30 | 3554.9 | ROT | SHORT | 3564.9 | 3535 | 0.04 (ok) |
+| XAUUSD/Muenze-2 | 30.12. 15:30 | 3554.9 | ROT | SHORT | 3564.9 | 3535 | 0.04 (ok) |
 
 ## Bilanz (seit Start)
 
