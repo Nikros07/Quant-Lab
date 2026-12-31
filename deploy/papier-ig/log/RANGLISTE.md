@@ -1,4 +1,4 @@
-# Rangliste der Varianten — Stand 31.12. 14:03 Berlin
+# Rangliste der Varianten — Stand 31.12. 14:18 Berlin
 
 Nur Papiergeld. R = Netto-Ergebnis je Trade durch 50 USD Risiko, nach Spread und Gebuehr. Rang nach unterer Vertrauensgrenze (Mittel-R minus 1 Standardfehler). Top 2 erst ab 30 abgeschlossenen Trades, Wechsel hoechstens einmal je 7 Tage.
 
@@ -11,7 +11,7 @@ Nur Papiergeld. R = Netto-Ergebnis je Trade durch 50 USD Risiko, nach Spread und
 | V10-TrendSchnell | 16 (noch 14 bis zur Wertung) | -0.28 | -0.54 | 9774 | Stunden-EMA 20 |
 | V04-B-Ziel2 | 15 (noch 15 bis zur Wertung) | -0.49 | -0.76 | 9627 | wie Full-B, Ziel 2 R |
 | V05-B-Kurz | 15 (noch 15 bis zur Wertung) | -0.41 | -0.62 | 9693 | wie Full-B, 1 Signal, Haltedauer 240 |
-| V01-FruehErnte | 13 (noch 17 bis zur Wertung) | -0.08 | -0.32 | 9943 | Ziel 1,0 R, Stop 1,5 ATR (hohe Trefferquote) |
+| V01-FruehErnte | 14 (noch 16 bis zur Wertung) | -0.02 | -0.25 | 9986 | Ziel 1,0 R, Stop 1,5 ATR (hohe Trefferquote) |
 | V08-Frisch | 13 (noch 17 bis zur Wertung) | -0.09 | -0.39 | 9939 | nur frische Ausbrueche (30 min) |
 | V09-TrendLangsam | 13 (noch 17 bis zur Wertung) | -0.30 | -0.57 | 9804 | Stunden-EMA 100 |
 | V02-WeiterStop | 12 (noch 18 bis zur Wertung) | -0.15 | -0.47 | 9906 | Stop 2,5 ATR, Ziel 2 R, Haltedauer 480 |
