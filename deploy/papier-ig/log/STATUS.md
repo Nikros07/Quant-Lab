@@ -1,4 +1,4 @@
-# Papierhandel Intraday Guide v5.2 (Cloud) — Stand 31.12. 23:17 Berlin
+# Papierhandel Intraday Guide v5.2 (Cloud) — Stand 01.01. 00:17 Berlin
 
 Nur Papiergeld. Rechnet den Indikator in Python nach (Full und Lite), FTMO-2-Step-Regeln, 10 000 USD.
 Kursquelle: **Yahoo** (Gold als Futures-Kurs GC=F, ein Aufschlag zum OANDA-Spot; Forex ohne Volumen, VWAP zeitgewichtet). Genauer wird es mit dem GitHub-Secret OANDA_TOKEN.
@@ -28,7 +28,7 @@ Vergleich Muenzwurf (Zufalls-Einstiege, gleiche Stop/Ziel-Regeln): Muenze-1: 12 
 
 ## Daten
 - XAUUSD: bis 31.12. 23:00 Berlin
-- EURUSD: bis 31.12. 23:15 Berlin
+- EURUSD: bis 31.12. 23:30 Berlin
 - USDJPY: bis 31.12. 23:05 Berlin
 - **Luecken XAUUSD:** 2 (Handelszeit 07-17 UTC), zuletzt 25.12. 08:00 bis 25.12. 18:00 Berlin
 - **Luecken EURUSD:** 2 (Handelszeit 07-17 UTC), zuletzt 25.12. 08:50 bis 25.12. 18:00 Berlin
@@ -48,11 +48,11 @@ Vergleich Muenzwurf (Zufalls-Einstiege, gleiche Stop/Ziel-Regeln): Muenze-1: 12 
 
 | Symbol/Konto | Kerze bis | Kurs | Ampel | Richtung | Stop | Ziel | Groesse |
 |---|---|---|---|---|---|---|---|
-| EURUSD/Cloud-Full | 31.12. 23:15 | 1.054 | ROT | - |  |  | 0.75 (ok) |
-| EURUSD/Cloud-Full-B | 31.12. 23:15 | 1.054 | ROT | - |  |  | 0.57 (ok) |
-| EURUSD/Cloud-Lite | 31.12. 23:15 | 1.054 | ROT | - |  |  | 0.75 (ok) |
-| EURUSD/Muenze-1 | 31.12. 23:15 | 1.054 | ROT | - |  |  | 0.75 (ok) |
-| EURUSD/Muenze-2 | 31.12. 23:15 | 1.054 | ROT | - |  |  | 0.75 (ok) |
+| EURUSD/Cloud-Full | 31.12. 23:30 | 1.054 | ROT | - |  |  | 0.8 (ok) |
+| EURUSD/Cloud-Full-B | 31.12. 23:30 | 1.054 | ROT | - |  |  | 0.61 (ok) |
+| EURUSD/Cloud-Lite | 31.12. 23:30 | 1.054 | ROT | - |  |  | 0.8 (ok) |
+| EURUSD/Muenze-1 | 31.12. 23:30 | 1.054 | ROT | - |  |  | 0.8 (ok) |
+| EURUSD/Muenze-2 | 31.12. 23:30 | 1.054 | ROT | - |  |  | 0.8 (ok) |
 | USDJPY/Cloud-Full | 31.12. 23:00 | 162.94 | ROT | - |  |  | 0.94 (ok) |
 | USDJPY/Cloud-Full-B | 31.12. 23:00 | 162.94 | ROT | - |  |  | 0.72 (ok) |
 | USDJPY/Cloud-Lite | 31.12. 23:00 | 162.94 | ROT | - |  |  | 0.94 (ok) |
