@@ -1,10 +1,10 @@
-# Papierhandel Intraday Guide v5.2 (Cloud) — Stand 01.01. 09:33 Berlin
+# Papierhandel Intraday Guide v5.2 (Cloud) — Stand 01.01. 09:48 Berlin
 
 Nur Papiergeld. Rechnet den Indikator in Python nach (Full und Lite), FTMO-2-Step-Regeln, 10 000 USD.
 Kursquelle: **Yahoo** (Gold als Futures-Kurs GC=F, ein Aufschlag zum OANDA-Spot; Forex ohne Volumen, VWAP zeitgewichtet). Genauer wird es mit dem GitHub-Secret OANDA_TOKEN.
 
 > [!WARNING]
-> DATEN VERALTET: XAUUSD: letzte Kerze vor 634 min; EURUSD: letzte Kerze vor 244 min
+> DATEN VERALTET: XAUUSD: letzte Kerze vor 648 min; EURUSD: letzte Kerze vor 258 min
 
 ## Kurzfassung
 
@@ -29,9 +29,9 @@ Vergleich Muenzwurf (Zufalls-Einstiege, gleiche Stop/Ziel-Regeln): Muenze-1: 12 
 ## Daten
 - XAUUSD: bis 31.12. 23:00 Berlin
 - EURUSD: bis 01.01. 05:30 Berlin
-- USDJPY: bis 01.01. 09:30 Berlin
-- **Luecken XAUUSD:** 3 (Handelszeit 07-17 UTC), zuletzt 01.01. 08:00 bis 01.01. 09:30 Berlin
-- **Luecken EURUSD:** 3 (Handelszeit 07-17 UTC), zuletzt 01.01. 08:00 bis 01.01. 09:30 Berlin
+- USDJPY: bis 01.01. 09:40 Berlin
+- **Luecken XAUUSD:** 3 (Handelszeit 07-17 UTC), zuletzt 01.01. 08:00 bis 01.01. 09:45 Berlin
+- **Luecken EURUSD:** 3 (Handelszeit 07-17 UTC), zuletzt 01.01. 08:00 bis 01.01. 09:45 Berlin
 - **Luecken USDJPY:** 1 (Handelszeit 07-17 UTC), zuletzt 25.12. 09:20 bis 25.12. 18:00 Berlin
 
 ## Konten
