@@ -1,4 +1,4 @@
-# Papierhandel Intraday Guide v5.2 (Cloud) — Stand 01.01. 05:17 Berlin
+# Papierhandel Intraday Guide v5.2 (Cloud) — Stand 01.01. 06:17 Berlin
 
 Nur Papiergeld. Rechnet den Indikator in Python nach (Full und Lite), FTMO-2-Step-Regeln, 10 000 USD.
 Kursquelle: **Yahoo** (Gold als Futures-Kurs GC=F, ein Aufschlag zum OANDA-Spot; Forex ohne Volumen, VWAP zeitgewichtet). Genauer wird es mit dem GitHub-Secret OANDA_TOKEN.
@@ -28,7 +28,7 @@ Vergleich Muenzwurf (Zufalls-Einstiege, gleiche Stop/Ziel-Regeln): Muenze-1: 12 
 
 ## Daten
 - XAUUSD: bis 31.12. 23:00 Berlin
-- EURUSD: bis 01.01. 05:15 Berlin
+- EURUSD: bis 01.01. 05:30 Berlin
 - USDJPY: bis 01.01. 04:50 Berlin
 - **Luecken XAUUSD:** 2 (Handelszeit 07-17 UTC), zuletzt 25.12. 08:00 bis 25.12. 18:00 Berlin
 - **Luecken EURUSD:** 2 (Handelszeit 07-17 UTC), zuletzt 25.12. 08:50 bis 25.12. 18:00 Berlin
@@ -48,11 +48,11 @@ Vergleich Muenzwurf (Zufalls-Einstiege, gleiche Stop/Ziel-Regeln): Muenze-1: 12 
 
 | Symbol/Konto | Kerze bis | Kurs | Ampel | Richtung | Stop | Ziel | Groesse |
 |---|---|---|---|---|---|---|---|
-| EURUSD/Cloud-Full | 01.01. 05:15 | 1.0552 | ROT | - |  |  | 0.8 (ok) |
-| EURUSD/Cloud-Full-B | 01.01. 05:15 | 1.0552 | ROT | - |  |  | 0.61 (ok) |
-| EURUSD/Cloud-Lite | 01.01. 05:15 | 1.0552 | ROT | - |  |  | 0.8 (ok) |
-| EURUSD/Muenze-1 | 01.01. 05:15 | 1.0552 | ROT | - |  |  | 0.8 (ok) |
-| EURUSD/Muenze-2 | 01.01. 05:15 | 1.0552 | ROT | - |  |  | 0.8 (ok) |
+| EURUSD/Cloud-Full | 01.01. 05:30 | 1.0552 | ROT | - |  |  | 0.86 (ok) |
+| EURUSD/Cloud-Full-B | 01.01. 05:30 | 1.0552 | ROT | - |  |  | 0.66 (ok) |
+| EURUSD/Cloud-Lite | 01.01. 05:30 | 1.0552 | ROT | - |  |  | 0.86 (ok) |
+| EURUSD/Muenze-1 | 01.01. 05:30 | 1.0552 | ROT | - |  |  | 0.86 (ok) |
+| EURUSD/Muenze-2 | 01.01. 05:30 | 1.0552 | ROT | - |  |  | 0.86 (ok) |
 | USDJPY/Cloud-Full | 01.01. 04:30 | 162.86 | ROT | - |  |  | 0.81 (ok) |
 | USDJPY/Cloud-Full-B | 01.01. 04:30 | 162.86 | ROT | - |  |  | 0.62 (ok) |
 | USDJPY/Cloud-Lite | 01.01. 04:30 | 162.86 | ROT | - |  |  | 0.81 (ok) |
